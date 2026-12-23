@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simbolu mednieks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #0b1020;
+      --bg-2: #161f3b;
+      --panel: rgba(255, 255, 255, 0.08);
+      --panel-strong: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.18);
+      --text: #f3f6ff;
+      --text-muted: #b6c2e2;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --ok: #10b981;
+      --err: #ef4444;
+      --warn: #f59e0b;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    body.light {
+      --bg-1: #eef2ff;
+      --bg-2: #dbeafe;
+      --panel: rgba(255, 255, 255, 0.72);
+      --panel-strong: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.14);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 15% 15%, var(--bg-2), var(--bg-1) 70%);
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    .bg-floats {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-float {
+      position: absolute;
+      font-size: clamp(1.3rem, 2.5vw, 2.4rem);
+      opacity: 0.12;
+      animation: floatSlow linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(105vh) rotate(0deg); }
+      100% { transform: translateY(-15vh) rotate(360deg); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      pointer-events: auto;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header.topbar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      color: var(--text);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-strong);
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    select, input {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: rgba(148, 163, 184, 0.45);
+    }
+
+    body.light select, body.light input {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.32);
+    }
+
+    select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    body.light select option {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 9px 13px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover { transform: translateY(-1px); border-color: var(--accent-2); }
+    button:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+    }
+    body.light .btn-danger { color: #991b1b; }
+
+    .btn-sm { padding: 7px 11px; font-size: 0.82rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .badge-pro { background: rgba(0, 0, 0, 0.28); color: #fff; }
+
+    .glass-card {
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .retention-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .retention-box {
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+    }
+
+    .retention-title { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .retention-val { font-size: 1.05rem; font-weight: 800; margin-top: 4px; }
+    .xp-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 { margin: 0; font-size: 1.55rem; font-weight: 800; }
+    .hero p { margin: 4px 0 0; color: var(--text-muted); }
+
+    .pack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pack-btn.active {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25);
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .level-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .level-card:hover { transform: translateY(-3px); border-color: var(--accent-2); }
+    .level-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .level-name { font-size: 1.08rem; font-weight: 800; }
+    .level-meta { font-size: 0.85rem; color: var(--text-muted); }
+
+    .level-xp-box {
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      backdrop-filter: blur(8px);
+    }
+
+    body.light .level-xp-box {
+      background: rgba(99, 102, 241, 0.08);
+      border-color: rgba(79, 70, 229, 0.24);
+    }
+
+    .level-xp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .level-xp-sub {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .level-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .hud-stats { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .hud-box { font-size: 0.85rem; }
+    .hud-box strong { display: block; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+
+    .targets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .target-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
+    }
+
+    .target-chip.found {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--ok);
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    .board-wrap {
+      position: relative;
+      overflow: auto;
+      max-height: 68vh;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+
+    body.light .board-wrap { background: rgba(255, 255, 255, 0.5); }
+
+    .grid-board {
+      display: grid;
+      gap: 4px;
+      transform-origin: center center;
+      transition: transform 0.15s ease;
+    }
+
+    .cell {
+      width: var(--cell-size, 40px);
+      height: var(--cell-size, 40px);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: calc(var(--cell-size, 40px) * 0.58);
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      padding: 0;
+      user-select: none;
+    }
+
+    .cell.found {
+      background: rgba(16, 185, 129, 0.35);
+      border-color: var(--ok);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+    }
+
+    .cell.wrong {
+      background: rgba(239, 68, 68, 0.42);
+      border-color: var(--err);
+      animation: shake 0.28s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .pause-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(11, 16, 32, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 5;
+      border-radius: 18px;
+    }
+
+    .pause-overlay.show { display: grid; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+      pointer-events: auto;
+    }
+
+    .modal-backdrop:not(.open) {
+      pointer-events: none;
+    }
+
+    .modal {
+      width: min(780px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      border-radius: 22px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    body.light .modal { background: #ffffff; }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 { margin: 0; font-size: 1.2rem; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+
+    .form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .form-row input, .form-row select { padding: 10px 12px; font-size: 0.95rem; }
+
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .top4-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .match-card {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .ach-card {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .ach-card.unlocked { border-color: var(--ok); background: rgba(16, 185, 129, 0.12); }
+
+    .codex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .codex-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .codex-card.unlocked {
+      border-color: var(--ok);
+      background: rgba(16, 185, 129, 0.10);
+    }
+
+    .codex-banner {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid var(--accent-2);
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .codex-symbol {
+      font-size: 2rem;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .codex-card:not(.unlocked) .codex-symbol {
+      filter: grayscale(1) blur(1.5px);
+      opacity: 0.45;
+    }
+
+    .codex-desc {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    .flag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .flag-emoji {
+      font-size: 1.25rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+    }
+
+    .flag-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 17px;
+      border-radius: 4px;
+      font-size: 0;
+      color: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .flag-LV { background: linear-gradient(180deg, #9e3039 0 38%, #ffffff 38% 62%, #9e3039 62% 100%); }
+    .flag-LT { background: linear-gradient(180deg, #fdb913 0 33%, #006a44 33% 66%, #c1272d 66% 100%); }
+    .flag-EE { background: linear-gradient(180deg, #0072ce 0 33%, #111827 33% 66%, #ffffff 66% 100%); }
+    .flag-SE { background: linear-gradient(90deg, transparent 0 30%, #fecc00 30% 42%, transparent 42% 100%), linear-gradient(180deg, #006aa7 0 40%, #fecc00 40% 60%, #006aa7 60% 100%); }
+    .flag-NO { background: linear-gradient(90deg, transparent 0 28%, #ffffff 28% 34%, #002868 34% 44%, #ffffff 44% 50%, transparent 50% 100%), linear-gradient(180deg, #ba0c2f 0 38%, #ffffff 38% 44%, #002868 44% 56%, #ffffff 56% 62%, #ba0c2f 62% 100%); }
+    .flag-FI { background: linear-gradient(90deg, transparent 0 30%, #003580 30% 45%, transparent 45% 100%), linear-gradient(180deg, #ffffff 0 38%, #003580 38% 62%, #ffffff 62% 100%); }
+    .flag-DE { background: linear-gradient(180deg, #111827 0 33%, #dd0000 33% 66%, #ffce00 66% 100%); }
+    .flag-GB { background: linear-gradient(135deg, #012169 0 45%, #c8102e 45% 55%, #012169 55% 100%); }
+    .flag-US { background: linear-gradient(180deg, #b22234 0 50%, #3c3b6e 50% 100%); }
+    .flag-PL { background: linear-gradient(180deg, #ffffff 0 50%, #dc143c 50% 100%); }
+    .flag-FR { background: linear-gradient(90deg, #0055a4 0 33%, #ffffff 33% 66%, #ef4135 66% 100%); }
+    .flag-ES { background: linear-gradient(180deg, #aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75% 100%); }
+    .flag-IT { background: linear-gradient(90deg, #009246 0 33%, #ffffff 33% 66%, #ce2b37 66% 100%); }
+    .flag-UA { background: linear-gradient(180deg, #0057b7 0 50%, #ffd700 50% 100%); }
+    .flag-JP { background: radial-gradient(circle, #bc002d 0 34%, #ffffff 36% 100%); }
+
+    .flag-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .flag-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 8px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .paywall-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px dashed var(--warn);
+      margin-top: 10px;
+    }
+
+    .pro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .pro-panel {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .pro-blur {
+      filter: blur(4px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 2000;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 12px; }
+      .glass-card { padding: 14px; }
+      .top4-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-floats" id="bgFloats"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" id="brandHome">
+        <div class="brand-logo">🔎</div>
+        <div>
+          <h1 data-i18n="appTitle">Simbolu mednieks</h1>
+          <p id="currentUserLabel">Profils: Viesis</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn-sm" id="btnOpenChallenge" data-i18n="btnChallenge">⚡ Izaicinājums</button>
+        <button class="btn-sm" id="btnOpenLeaderboard" data-i18n="btnTop10">🏆 Top 10</button>
+        <button class="btn-sm" id="btnOpenTournament" data-i18n="btnTournament">⚔️ Turnīrs</button>
+        <button class="btn-sm" id="btnOpenAchievements" data-i18n="btnAchievements">🏅 Sasniegumi</button>
+        <button class="btn-sm" id="btnOpenCodex" data-i18n="btnCodex">📖 Simbolu grāmata</button>
+        <button class="btn-sm btn-warning" id="btnOpenStats">📊 <span data-i18n="btnStats">Statistika</span> <span class="badge badge-pro">PRO</span></button>
+        <button class="btn-sm" id="btnOpenAuth" data-i18n="btnAccount">👤 Konts</button>
+        <button class="btn-sm" id="btnQuickCountry" title="Country"><span class="flag-emoji">🇱🇻</span></button>
+        <button class="btn-sm" id="btnThemeToggle" title="Theme">☀️</button>
+      </div>
+    </header>
+
+    <section class="glass-card" id="homeView">
+      <div class="retention-strip">
+        <div class="retention-box">
+          <div class="retention-title" data-i18n="rankTitle">Mednieka rangs & XP</div>
+          <div class="retention-val" id="rankLabel">Iesācējs · 0 XP</div>
+          <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+        </div>
+        <div class="retention-box">
+          <div class="retention-title" data-i18n="streakTitle">Dienas sērija</div>
+          <div class="retention-val" id="streakLabel">🔥 0</div>
+          <div class="level-meta" id="dailyMissionLabel"></div>
+        </div>
+        <div class="retention-box">
+          <div class="retention-title" data-i18n="achTitle">Sasniegumi</div>
+          <div class="retention-val" id="achSummaryLabel">0 / 9</div>
+          <div class="level-meta" data-i18n="achSub">Atbloķē arī simbolu pakas</div>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div>
+          <h2 data-i18n="chooseLevel">Izvēlies grūtības pakāpi</h2>
+          <p data-i18n="rulesHint">Katrs meklējamais simbols režģī ir tieši vienu reizi. Kļūda = +2.0s sods.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-accent" id="btnStartDaily" data-i18n="btnDaily">📅 Dienas izaicinājums</button>
+          <button class="btn-primary" id="btnQuickChallenge" data-i18n="btnQuickChallenge">⚡ Ātrais izaicinājums</button>
+        </div>
+      </div>
+
+      <div class="pack-row" id="packRow"></div>
+      <div class="levels-grid" id="levelsGrid"></div>
+    </section>
+
+    <section class="glass-card" id="gameView" style="display:none;">
+      <div class="game-hud">
+        <div class="hud-stats">
+          <div class="hud-box">
+            <span class="level-meta" id="hudModeLabel">Brīvā spēle</span>
+            <strong id="hudTimer">00:00.000</strong>
+          </div>
+          <div class="hud-box">
+            <span class="level-meta" data-i18n="hudFound">Atrasts</span>
+            <strong id="hudFound">0 / 3</strong>
+          </div>
+          <div class="hud-box">
+            <span class="level-meta" data-i18n="hudMistakes">Kļūdas</span>
+            <strong id="hudMistakes">0</strong>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button class="btn-sm" id="btnZoomOut">➖</button>
+          <span class="badge" id="zoomLabel">100%</span>
+          <button class="btn-sm" id="btnZoomIn">➕</button>
+          <button class="btn-sm" id="btnSoundToggle">🔊</button>
+          <button class="btn-sm" id="btnPause" data-i18n="btnPause">⏸ Pauze</button>
+          <button class="btn-sm btn-danger" id="btnExitGame" data-i18n="btnExit">✖ Iziet</button>
+        </div>
+      </div>
+
+      <div class="targets-bar" id="targetsBar"></div>
+
+      <div class="board-wrap">
+        <div class="pause-overlay" id="pauseOverlay">
+          <div style="text-align:center;">
+            <h3 data-i18n="pausedTitle">Spēle nopauzēta</h3>
+            <button class="btn-primary" id="btnResume" data-i18n="btnResume">▶ Turpināt</button>
+          </div>
+        </div>
+        <div class="grid-board" id="gridBoard"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Challenge Modal -->
+  <div class="modal-backdrop" id="modalChallenge">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="challengeModalTitle">⚡ Izaicinājuma režīms</h3>
+        <button class="btn-sm" data-close="modalChallenge">✕</button>
+      </div>
+      <div class="form-row">
+        <label for="challengeLevel" data-i18n="levelLabel">Grūtības pakāpe</label>
+        <select id="challengeLevel"></select>
+      </div>
+      <div class="form-row">
+        <label for="challengeDuration" data-i18n="timeLimitLabel">Laika limits</label>
+        <select id="challengeDuration">
+          <option value="20">20 s</option>
+          <option value="30" selected>30 s</option>
+          <option value="45">45 s</option>
+          <option value="60">60 s</option>
+        </select>
+      </div>
+      <button class="btn-primary" style="width:100%;" id="btnStartChallenge" data-i18n="btnStartChallenge">Sākt izaicinājumu</button>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="modalAuth">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="authTitle">👤 Konts & Profils</h3>
+        <button class="btn-sm" data-close="modalAuth">✕</button>
+      </div>
+
+      <div class="form-row">
+        <label for="accountLangSelect" data-i18n="langLabel">Valoda (6 valodas)</label>
+        <select id="accountLangSelect">
+          <option value="lv">🇱🇻 Latviešu (LV)</option>
+          <option value="en">🇬🇧 English (EN)</option>
+          <option value="es">🇪🇸 Español (ES)</option>
+          <option value="it">🇮🇹 Italiano (IT)</option>
+          <option value="de">🇩🇪 Deutsch (DE)</option>
+          <option value="fr">🇫🇷 Français (FR)</option>
+        </select>
+      </div>
+
+      <div id="authLoggedInBox" style="display:none;">
+        <p><span data-i18n="loggedInAs">Tu esi pieslēdzies kā:</span> <strong id="authCurrentName"></strong> <span id="authCurrentFlag" class="flag-chip"><span class="flag-emoji">🇱🇻</span></span></p>
+        <div class="form-row">
+          <label for="authCountryLogged" data-i18n="countryLabel">Pārstāvētā valsts</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="authCountryLogged" style="flex:1;"></select>
+            <button type="button" class="btn-sm" id="btnPickFlagLogged"><span class="flag-emoji">🇱🇻</span></button>
+          </div>
+        </div>
+        <p style="font-size:0.85rem;color:var(--text-muted);" data-i18n="authLocalNote">Parole glabājas lokāli ar SHA-256 + sāls hešēšanu (localStorage).</p>
+        <button class="btn-danger" id="btnLogout" data-i18n="btnLogout">Izrakstīties (Viesis)</button>
+      </div>
+      <div id="authFormsBox">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabLogin" data-i18n="tabLogin">Ienākt</button>
+          <button class="tab-btn" id="tabRegister" data-i18n="tabRegister">Reģistrēties</button>
+        </div>
+        <div class="form-row">
+          <label for="authNick" data-i18n="nickLabel">Nikneims</label>
+          <input type="text" id="authNick" data-i18n-placeholder="nickPlaceholder" placeholder="Marija" autocomplete="username" />
+        </div>
+        <div class="form-row">
+          <label for="authPass" data-i18n="passLabel">Parole</label>
+          <input type="password" id="authPass" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div class="form-row">
+          <label for="authCountry" data-i18n="countryLabel">Pārstāvētā valsts</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="authCountry" style="flex:1;"></select>
+            <button type="button" class="btn-sm" id="btnPickFlagReg"><span class="flag-emoji">🇱🇻</span></button>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;" id="btnAuthSubmit" data-i18n="tabLogin">Ienākt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flag Picker Modal -->
+  <div class="modal-backdrop" id="modalFlagPicker">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="flagPickerTitle">🏳️ Izvēlies karogu</h3>
+        <button class="btn-sm" data-close="modalFlagPicker">✕</button>
+      </div>
+      <div class="form-row">
+        <input type="search" id="flagSearchInput" data-i18n-placeholder="flagSearchPlaceholder" placeholder="LV, LT, EE, DE, FR, ES, IT..." autocomplete="off" />
+      </div>
+      <div class="flag-picker-grid" id="flagPickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div class="modal-backdrop" id="modalLeaderboard">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="lbTitle">🏆 Top 10 rezultāti</h3>
+        <button class="btn-sm" data-close="modalLeaderboard">✕</button>
+      </div>
+      <div class="tabs" id="leaderboardTabs"></div>
+      <table>
+        <thead>
+          <tr><th>#</th><th data-i18n="colPlayer">Spēlētājs</th><th data-i18n="colTime">Laiks</th><th data-i18n="colMistakes">Kļūdas</th></tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+
+      <div class="retention-box" style="margin-top:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div class="retention-title" data-i18n="top4Title">📊 4 kategoriju Top 10 (↻ 1s)</div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="badge" id="leaderboardLiveTick">↻ 1s</span>
+          </div>
+        </div>
+        <div class="top4-grid">
+          <div class="match-card">
+            <div class="retention-title" style="margin-bottom:6px;" data-i18n="catKeys">1. 🔑 Atslēgas</div>
+            <table>
+              <thead><tr><th>#</th><th data-i18n="colPlayer">Spēlētājs</th><th>🔑</th></tr></thead>
+              <tbody id="topKeysBody"></tbody>
+            </table>
+          </div>
+          <div class="match-card">
+            <div class="retention-title" style="margin-bottom:6px;" data-i18n="catDailyWins">2. 🏆 Dienas uzvaras</div>
+            <table>
+              <thead><tr><th>#</th><th data-i18n="colPlayer">Spēlētājs</th><th>🏆</th></tr></thead>
+              <tbody id="topDailyWinsBody"></tbody>
+            </table>
+          </div>
+          <div class="match-card">
+            <div class="retention-title" style="margin-bottom:6px;" data-i18n="catFreePicks">3. 🎯 Brīvās izvēles</div>
+            <table>
+              <thead><tr><th>#</th><th data-i18n="colPlayer">Spēlētājs</th><th>🎯</th></tr></thead>
+              <tbody id="topFreePicksBody"></tbody>
+            </table>
+          </div>
+          <div class="match-card">
+            <div class="retention-title" style="margin-bottom:6px;" data-i18n="catXp">4. ✨ XP punkti</div>
+            <table>
+              <thead><tr><th>#</th><th data-i18n="colPlayer">Spēlētājs</th><th>✨ XP</th></tr></thead>
+              <tbody id="topXpBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievements Modal -->
+  <div class="modal-backdrop" id="modalAchievements">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="achTitle">🏅 Sasniegumi</h3>
+        <button class="btn-sm" data-close="modalAchievements">✕</button>
+      </div>
+      <div class="tabs" id="achFilterTabs">
+        <button class="tab-btn active" data-filter="all" data-i18n="filterAll">Visi</button>
+        <button class="tab-btn" data-filter="mastery" data-i18n="filterMastery">Meistarība</button>
+        <button class="tab-btn" data-filter="endurance" data-i18n="filterEndurance">Izturība</button>
+        <button class="tab-btn" data-filter="social" data-i18n="filterSocial">Aktivitāte</button>
+      </div>
+      <div class="ach-grid" id="achGrid"></div>
+    </div>
+  </div>
+
+  <!-- Codex Modal -->
+  <div class="modal-backdrop" id="modalCodex">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="btnCodex">📖 Simbolu grāmata</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="badge" id="codexFreePicksCount">🎯 0</span>
+          <span class="badge" id="codexKeysCount">🔑 0</span>
+          <span class="badge" id="codexProgressLabel">0 / 12</span>
+          <button class="btn-sm" data-close="modalCodex">✕</button>
+        </div>
+      </div>
+      <div class="codex-banner" id="codexPickBanner" style="display:none;" data-i18n="codexFreePickBanner"></div>
+      <div class="tabs" id="codexCatTabs">
+        <button class="tab-btn active" data-codex-cat="all" data-i18n="filterAll">Visi</button>
+        <button class="tab-btn" data-codex-cat="egypt" data-i18n="catEgypt">Ēģipte</button>
+        <button class="tab-btn" data-codex-cat="wartime" data-i18n="catWartime">Kara laiks</button>
+        <button class="tab-btn" data-codex-cat="runes" data-i18n="catRunes">Rūnas</button>
+      </div>
+      <div class="codex-grid" id="codexGrid"></div>
+    </div>
+  </div>
+
+  <!-- Tournament Modal -->
+  <div class="modal-backdrop" id="modalTournament">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="btnTournament">⚔️ Turnīri</h3>
+        <button class="btn-sm" data-close="modalTournament">✕</button>
+      </div>
+
+      <div class="retention-box" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <div class="retention-title" data-i18n="dailyTournTitle">Dienas turnīrs (pēc reģiona)</div>
+            <div class="retention-val" id="tournCountdown">00:00:00</div>
+          </div>
+          <span class="badge" id="dailyTournStatusBadge"></span>
+        </div>
+        <div class="tabs" id="tournRegionTabs" style="margin-top:10px;">
+          <button class="tab-btn" data-region="asia">🌏 12:00 UTC</button>
+          <button class="tab-btn active" data-region="europe">🌍 18:00 UTC</button>
+          <button class="tab-btn" data-region="americas">🌎 01:00 UTC</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-accent" id="btnRegisterDailyTourn" data-i18n="btnJoinDailyTourn">Pieteikties Dienas turnīram</button>
+          <button class="btn-warning" id="btnSimulateDailyWin" data-i18n="btnSimDailyWin">🏆 Sim. Dienas uzvaru</button>
+        </div>
+      </div>
+
+      <div class="retention-title" style="margin-bottom:8px;" data-i18n="fixedTournsTitle">Fiksētie turnīri</div>
+      <div class="bracket-grid" id="fixedTournList"></div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+
+      <div class="retention-title" style="margin-bottom:8px;" data-i18n="localTournTitle">Lokālais izslēgšanas turnīrs</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div class="form-row" style="flex:1;min-width:140px;margin-bottom:0;">
+          <label for="tournSize" data-i18n="playersLabel">Dalībnieki</label>
+          <select id="tournSize">
+            <option value="4">4</option>
+            <option value="8">8</option>
+          </select>
+        </div>
+        <div class="form-row" style="flex:1;min-width:160px;margin-bottom:0;">
+          <label for="tournLevel" data-i18n="levelLabel">Grūtība</label>
+          <select id="tournLevel"></select>
+        </div>
+      </div>
+      <div class="bracket-grid" id="tournNameInputs"></div>
+      <button class="btn-primary" style="margin-top:12px;" id="btnCreateTournament" data-i18n="btnCreateBracket">Izveidot turnīra zarus</button>
+      <div class="bracket-grid" id="tournBracket"></div>
+    </div>
+  </div>
+
+  <!-- Stats PRO Modal -->
+  <div class="modal-backdrop" id="modalStats">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>📊 <span data-i18n="btnStats">Statistika</span> <span class="badge badge-pro">PRO</span></h3>
+        <button class="btn-sm" data-close="modalStats">✕</button>
+      </div>
+      <div class="retention-strip" id="statsSummaryCards"></div>
+      <div id="statsSvgChart"></div>
+
+      <div id="proExtendedSections" class="pro-grid">
+        <div class="pro-panel">
+          <div class="retention-title" data-i18n="proSpeed">Ātruma līkne</div>
+          <div class="pro-value" id="proSpeedSummary" style="margin-top:6px;font-weight:700;">—</div>
+        </div>
+        <div class="pro-panel">
+          <div class="retention-title" data-i18n="proAccuracy">Precizitāte & sodi</div>
+          <div class="pro-value" id="proPenaltySummary" style="margin-top:6px;font-weight:700;">—</div>
+        </div>
+        <div class="pro-panel">
+          <div class="retention-title" data-i18n="proBlindSpots">Simbolu "aklie punkti"</div>
+          <div class="pro-value" id="proBlindSpotsSummary" style="margin-top:6px;font-weight:700;">—</div>
+        </div>
+        <div class="pro-panel">
+          <div class="retention-title" data-i18n="proRegion">Reģions & turnīri</div>
+          <div class="pro-value" id="proRegionSummary" style="margin-top:6px;font-weight:700;">—</div>
+        </div>
+      </div>
+
+      <div class="paywall-box" id="statsLockedBox">
+        <strong data-i18n="proLockTitle">🔒 PRO statistika (DEMO aktivizēšana)</strong>
+        <p style="margin:6px 0 12px;font-size:0.88rem;color:var(--text-muted);" data-i18n="proLockDesc"></p>
+        <div class="form-row">
+          <label for="demoIbanInput" data-i18n="demoIbanLabel">Fiktīvs DEMO IBAN</label>
+          <input type="text" id="demoIbanInput" value="LV00DEMO0000000000000" />
+        </div>
+        <button class="btn-warning" id="btnUnlockProDemo" data-i18n="btnUnlockPro">Aktivizēt PRO (DEMO)</button>
+      </div>
+
+      <div id="statsUnlockedBox" style="display:none;margin-top:14px;">
+        <div class="retention-box">
+          <div class="retention-title" data-i18n="proActiveTitle">PRO statuss aktīvs</div>
+          <div id="proActiveIbanLabel" style="margin-top:4px;font-size:0.9rem;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn-sm btn-accent" id="btnMonthlyWrapped" data-i18n="btnWrapped">✉️ Mēneša Progresa vēstule</button>
+            <button class="btn-sm" id="btnExportJson">⬇ JSON</button>
+            <button class="btn-sm" id="btnExportCsv">⬇ CSV</button>
+            <button class="btn-sm btn-danger" id="btnPauseProDemo" data-i18n="btnPausePro">⏸ Pauzēt (1 mēnesis)</button>
+          </div>
+          <div id="proWrappedBox" style="display:none;margin-top:12px;padding:10px;border-radius:12px;background:var(--panel-strong);">
+            <div id="proWrappedText" style="font-size:0.88rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Modal -->
+  <div class="modal-backdrop" id="modalResult">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="resultTitle"></h3>
+        <button class="btn-sm" data-close="modalResult">✕</button>
+      </div>
+      <p id="resultBody"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        <button class="btn-primary" id="btnPlayAgain" data-i18n="btnPlayAgain">Spēlēt vēlreiz</button>
+        <button class="btn-sm" data-close="modalResult" data-i18n="btnClose">Aizvērt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      let audioCtx = null;
+      let flagPickerTargetSelectId = null;
+
+      // Future expansion note: 'ru' can be added later without changing storage keys.
+      const I18N = {
+        lv: {
+          appTitle: "Simbolu mednieks", profilePrefix: "Profils", guest: "Viesis",
+          btnChallenge: "⚡ Izaicinājums", btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnīrs",
+          btnAchievements: "🏅 Sasniegumi", btnCodex: "📖 Simbolu grāmata", btnStats: "Statistika", btnAccount: "👤 Konts",
+          rankTitle: "Mednieka rangs & XP", streakTitle: "Dienas sērija", achTitle: "Sasniegumi",
+          achSub: "Atbloķē arī simbolu pakas", chooseLevel: "Izvēlies grūtības pakāpi",
+          rulesHint: "Katrs meklējamais simbols režģī ir tieši vienu reizi. Kļūda = +2.0s sods.",
+          btnDaily: "📅 Dienas izaicinājums", btnQuickChallenge: "⚡ Ātrais izaicinājums",
+          modeFree: "Brīvā spēle", modeDaily: "Dienas izaicinājums", modeChallenge: "Izaicinājums",
+          hudFound: "Atrasts", hudMistakes: "Kļūdas", btnPause: "⏸ Pauze", btnExit: "✖ Iziet",
+          pausedTitle: "Spēle nopauzēta", btnResume: "▶ Turpināt",
+          challengeModalTitle: "⚡ Izaicinājuma režīms", levelLabel: "Grūtības pakāpe", timeLimitLabel: "Laika limits",
+          btnStartChallenge: "Sākt izaicinājumu", authTitle: "👤 Konts & Profils", langLabel: "Valoda (6 valodas)",
+          loggedInAs: "Tu esi pieslēdzies kā:", countryLabel: "Pārstāvētā valsts",
+          authLocalNote: "Parole glabājas lokāli ar SHA-256 + sāls hešēšanu (localStorage).",
+          btnLogout: "Izrakstīties (Viesis)", tabLogin: "Ienākt", tabRegister: "Reģistrēties",
+          nickLabel: "Nikneims", nickPlaceholder: "Spēlētāja vārds", passLabel: "Parole",
+          flagPickerTitle: "🏳️ Izvēlies karogu", flagSearchPlaceholder: "Meklēt valsti...",
+          lbTitle: "🏆 Top 10 rezultāti", colPlayer: "Spēlētājs", colTime: "Laiks", colMistakes: "Kļūdas",
+          top4Title: "📊 4 kategoriju Top 10 (↻ 1s)", catKeys: "1. 🔑 Atslēgas", catDailyWins: "2. 🏆 Dienas uzvaras",
+          catFreePicks: "3. 🎯 Brīvās izvēles", catXp: "4. ✨ XP punkti",
+          filterAll: "Visi", filterMastery: "Meistarība", filterEndurance: "Izturība", filterSocial: "Aktivitāte",
+          codexFreePickBanner: "🎯 Tev ir brīva izvēle! Spied uz jebkura slēgta simbola, lai to atvērtu.",
+          catEgypt: "Ēģipte", catWartime: "Kara laiks", catRunes: "Rūnas",
+          dailyTournTitle: "Dienas turnīrs (pēc reģiona)", tournNotJoined: "Nav pieteikts", tournJoined: "Pieteikts",
+          btnJoinDailyTourn: "Pieteikties Dienas turnīram", btnSimDailyWin: "🏆 Sim. Dienas uzvaru",
+          fixedTournsTitle: "Fiksētie turnīri", localTournTitle: "Lokālais izslēgšanas turnīrs",
+          playersLabel: "Dalībnieki", btnCreateBracket: "Izveidot turnīra zarus",
+          proSpeed: "Ātruma līkne", proAccuracy: "Precizitāte & sodi", proBlindSpots: "Simbolu \"aklie punkti\"", proRegion: "Reģions & turnīri",
+          proLockTitle: "🔒 PRO statistika (DEMO aktivizēšana)", proLockDesc: "Reālos maksājumus šeit neizmanto — ievadi fiktīvu testēšanas IBAN, lai pārbaudītu skatu.",
+          demoIbanLabel: "Fiktīvs DEMO IBAN", btnUnlockPro: "Aktivizēt PRO (DEMO)", proActiveTitle: "PRO statuss aktīvs",
+          btnWrapped: "✉️ Mēneša Progresa vēstule", btnPausePro: "⏸ Pauzēt (1 mēnesis)",
+          btnPlayAgain: "Spēlēt vēlreiz", btnClose: "Aizvērt", winTitle: "🎉 Uzvara!", timeoutTitle: "⌛ Laiks beidzies",
+          playBtn: "Spēlēt", targetsLabel: "Mērķi:", recordLabel: "Rekords:", earnedLevelXp: "Sasniegts šajā līmenī",
+          rewardLabel: "Balva:", noMistakeBonus: "Bez kļūdām:", langChanged: "Valoda mainīta: Latviešu",
+          missionDone: "Pabeigts", gamesCountLabel: "Spēles", lockedGlyph: "Slēgts",
+          levels: { mazajiem: "Mazajiem", iesacejiem: "Iesācējiem", petniekiem: "Pētniekiem", videjais: "Vidējais", meistars: "Meistars", eksperts: "Eksperts" },
+          packs: { classic: "Klasiskā", animals: "Dzīvnieki", food: "Ēdieni", space: "Kosmosā" },
+          ranks: ["Iesācējs", "Vērīgais", "Ātrais Mednieks", "Ērgļa Acs", "Leģenda", "Visredzošais"],
+          ach: {
+            first_win: "Pirmais loms", flawless: "Dzelzs nervi", expert_eye: "Eksperta acs",
+            ch_wins: "Zibens reflekss", marathon: "Maratonists", no_mistake5: "Ērgļa skatiens",
+            tourn_champ: "Turnīra čempions", streak3: "Nepārtraukta liesma", daily_done: "Dienas mednieks"
+          },
+          codex: {
+            ankh: ["Anh", "Ēģipte", "Dzīvības un svētības simbols."],
+            eye_horus: ["Udjat", "Ēģipte", "Aizsardzības un skaidras redzes zīme."],
+            scarab: ["Skarabejs", "Ēģipte", "Atdzimšanas simbols."],
+            cartouche: ["Kartuša", "Ēģipte", "Karaliskais zīmogs."],
+            enigma_sig: ["Signāls", "Kara laiks", "Šifrēts radiopārraides simbols."],
+            dead_drop: ["Slēptuve", "Kara laiks", "Slepenā punkta atzīme."],
+            semaphore: ["Semafors", "Kara laiks", "Karogu signālu kods."],
+            cipher_wheel: ["Kompass", "Kara laiks", "Navigācijas atslēga."],
+            algiz: ["Algiz", "Rūnas", "Aizsardzības rūna."],
+            valknut: ["Valknuts", "Rūnas", "Trīskāršais mezgls."],
+            sol_astrolabe: ["Astrolabija", "Rūnas", "Saules leņķa mērs."],
+            seal_keeper: ["Vaska zīmogs", "Rūnas", "Integritātes apliecinājums."]
+          },
+          countries: { LV: "Latvija", LT: "Lietuva", EE: "Igaunija", SE: "Zviedrija", NO: "Norvēģija", FI: "Somija", DE: "Vācija", GB: "Apvienotā Karaliste", US: "ASV", PL: "Polija", FR: "Francija", ES: "Spānija", IT: "Itālija", UA: "Ukraina", JP: "Japāna" }
+        },
+        en: {
+          appTitle: "Symbol Hunter", profilePrefix: "Profile", guest: "Guest",
+          btnChallenge: "⚡ Challenge", btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournament",
+          btnAchievements: "🏅 Achievements", btnCodex: "📖 Symbol Codex", btnStats: "Statistics", btnAccount: "👤 Account",
+          rankTitle: "Hunter Rank & XP", streakTitle: "Daily Streak", achTitle: "Achievements",
+          achSub: "Unlocks symbol packs too", chooseLevel: "Choose difficulty",
+          rulesHint: "Each target symbol appears once on the grid. Mistake = +2.0s penalty.",
+          btnDaily: "📅 Daily Challenge", btnQuickChallenge: "⚡ Quick Challenge",
+          modeFree: "Free Play", modeDaily: "Daily Challenge", modeChallenge: "Challenge",
+          hudFound: "Found", hudMistakes: "Mistakes", btnPause: "⏸ Pause", btnExit: "✖ Exit",
+          pausedTitle: "Game Paused", btnResume: "▶ Resume",
+          challengeModalTitle: "⚡ Challenge Mode", levelLabel: "Difficulty", timeLimitLabel: "Time Limit",
+          btnStartChallenge: "Start Challenge", authTitle: "👤 Account & Profile", langLabel: "Language (6 languages)",
+          loggedInAs: "Signed in as:", countryLabel: "Represented Country",
+          authLocalNote: "Password is stored locally with SHA-256 + salt (localStorage).",
+          btnLogout: "Sign Out (Guest)", tabLogin: "Sign In", tabRegister: "Register",
+          nickLabel: "Nickname", nickPlaceholder: "Player name", passLabel: "Password",
+          flagPickerTitle: "🏳️ Choose Flag", flagSearchPlaceholder: "Search country...",
+          lbTitle: "🏆 Top 10 Results", colPlayer: "Player", colTime: "Time", colMistakes: "Mistakes",
+          top4Title: "📊 4-Category Top 10 (↻ 1s)", catKeys: "1. 🔑 Keys", catDailyWins: "2. 🏆 Daily Wins",
+          catFreePicks: "3. 🎯 Free Picks", catXp: "4. ✨ XP Points",
+          filterAll: "All", filterMastery: "Mastery", filterEndurance: "Endurance", filterSocial: "Activity",
+          codexFreePickBanner: "🎯 You have a free pick! Click any locked symbol to unlock it.",
+          catEgypt: "Egypt", catWartime: "Wartime", catRunes: "Runes",
+          dailyTournTitle: "Daily Tournament (by region)", tournNotJoined: "Not joined", tournJoined: "Joined",
+          btnJoinDailyTourn: "Join Daily Tournament", btnSimDailyWin: "🏆 Sim. Daily Win",
+          fixedTournsTitle: "Fixed Tournaments", localTournTitle: "Local Knockout Bracket",
+          playersLabel: "Players", btnCreateBracket: "Create Bracket",
+          proSpeed: "Speed Curve", proAccuracy: "Accuracy & Penalties", proBlindSpots: "Symbol Blind Spots", proRegion: "Region & Tournaments",
+          proLockTitle: "🔒 PRO Statistics (DEMO activation)", proLockDesc: "No real payments here — enter a mock test IBAN to preview.",
+          demoIbanLabel: "Mock DEMO IBAN", btnUnlockPro: "Activate PRO (DEMO)", proActiveTitle: "PRO Status Active",
+          btnWrapped: "✉️ Monthly Progress Letter", btnPausePro: "⏸ Pause (1 month)",
+          btnPlayAgain: "Play Again", btnClose: "Close", winTitle: "🎉 Victory!", timeoutTitle: "⌛ Time Up",
+          playBtn: "Play", targetsLabel: "Targets:", recordLabel: "Record:", earnedLevelXp: "Earned in level",
+          rewardLabel: "Reward:", noMistakeBonus: "Flawless:", langChanged: "Language changed: English",
+          missionDone: "Completed", gamesCountLabel: "Games", lockedGlyph: "Locked",
+          levels: { mazajiem: "Kids", iesacejiem: "Beginners", petniekiem: "Explorers", videjais: "Medium", meistars: "Master", eksperts: "Expert" },
+          packs: { classic: "Classic", animals: "Animals", food: "Food", space: "Space" },
+          ranks: ["Novice", "Observant", "Swift Hunter", "Eagle Eye", "Legend", "All-Seeing"],
+          ach: {
+            first_win: "First Catch", flawless: "Iron Nerves", expert_eye: "Expert Eye",
+            ch_wins: "Lightning Reflex", marathon: "Marathoner", no_mistake5: "Eagle Gaze",
+            tourn_champ: "Tournament Champion", streak3: "Unbroken Flame", daily_done: "Daily Hunter"
+          },
+          codex: {
+            ankh: ["Ankh", "Egypt", "Symbol of life and blessing."],
+            eye_horus: ["Udjat", "Egypt", "Mark of protection and clear sight."],
+            scarab: ["Scarab", "Egypt", "Symbol of renewal."],
+            cartouche: ["Cartouche", "Egypt", "Royal seal."],
+            enigma_sig: ["Signal", "Wartime", "Encrypted radio transmission."],
+            dead_drop: ["Dead Drop", "Wartime", "Secret cache marker."],
+            semaphore: ["Semaphore", "Wartime", "Flag signal code."],
+            cipher_wheel: ["Compass", "Wartime", "Navigation key."],
+            algiz: ["Algiz", "Runes", "Rune of protection."],
+            valknut: ["Valknut", "Runes", "Triple knot."],
+            sol_astrolabe: ["Astrolabe", "Runes", "Solar angle gauge."],
+            seal_keeper: ["Wax Seal", "Runes", "Proof of integrity."]
+          },
+          countries: { LV: "Latvia", LT: "Lithuania", EE: "Estonia", SE: "Sweden", NO: "Norway", FI: "Finland", DE: "Germany", GB: "United Kingdom", US: "USA", PL: "Poland", FR: "France", ES: "Spain", IT: "Italy", UA: "Ukraine", JP: "Japan" }
+        },
+        es: {
+          appTitle: "Cazador de Símbolos", profilePrefix: "Perfil", guest: "Invitado",
+          btnChallenge: "⚡ Reto", btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo",
+          btnAchievements: "🏅 Logros", btnCodex: "📖 Códice", btnStats: "Estadísticas", btnAccount: "👤 Cuenta",
+          rankTitle: "Rango y XP", streakTitle: "Racha diaria", achTitle: "Logros",
+          achSub: "También desbloquea paquetes", chooseLevel: "Elige dificultad",
+          rulesHint: "Cada símbolo objetivo aparece una vez. Error = +2.0s de penalización.",
+          btnDaily: "📅 Reto diario", btnQuickChallenge: "⚡ Reto rápido",
+          modeFree: "Juego libre", modeDaily: "Reto diario", modeChallenge: "Reto",
+          hudFound: "Encontrados", hudMistakes: "Errores", btnPause: "⏸ Pausa", btnExit: "✖ Salir",
+          pausedTitle: "Juego en pausa", btnResume: "▶ Continuar",
+          challengeModalTitle: "⚡ Modo reto", levelLabel: "Dificultad", timeLimitLabel: "Límite de tiempo",
+          btnStartChallenge: "Iniciar reto", authTitle: "👤 Cuenta y perfil", langLabel: "Idioma (6 idiomas)",
+          loggedInAs: "Sesión iniciada como:", countryLabel: "País representado",
+          authLocalNote: "La contraseña se guarda localmente con SHA-256 + sal (localStorage).",
+          btnLogout: "Cerrar sesión (Invitado)", tabLogin: "Entrar", tabRegister: "Registrarse",
+          nickLabel: "Apodo", nickPlaceholder: "Nombre del jugador", passLabel: "Contraseña",
+          flagPickerTitle: "🏳️ Elige bandera", flagSearchPlaceholder: "Buscar país...",
+          lbTitle: "🏆 Top 10 resultados", colPlayer: "Jugador", colTime: "Tiempo", colMistakes: "Errores",
+          top4Title: "📊 Top 10 en 4 categorías (↻ 1s)", catKeys: "1. 🔑 Llaves", catDailyWins: "2. 🏆 Victorias diarias",
+          catFreePicks: "3. 🎯 Elecciones libres", catXp: "4. ✨ Puntos XP",
+          filterAll: "Todos", filterMastery: "Maestría", filterEndurance: "Resistencia", filterSocial: "Actividad",
+          codexFreePickBanner: "🎯 ¡Tienes una elección libre! Haz clic en un símbolo bloqueado.",
+          catEgypt: "Egipto", catWartime: "Tiempo de guerra", catRunes: "Runas",
+          dailyTournTitle: "Torneo diario", tournNotJoined: "Sin inscribir", tournJoined: "Inscrito",
+          btnJoinDailyTourn: "Unirse al torneo diario", btnSimDailyWin: "🏆 Sim. victoria",
+          fixedTournsTitle: "Torneos fijos", localTournTitle: "Eliminatoria local",
+          playersLabel: "Jugadores", btnCreateBracket: "Crear cuadro",
+          proSpeed: "Curva de velocidad", proAccuracy: "Precisión y sanciones", proBlindSpots: "Puntos ciegos", proRegion: "Región y torneos",
+          proLockTitle: "🔒 Estadísticas PRO (DEMO)", proLockDesc: "Sin pagos reales — introduce un IBAN de prueba.",
+          demoIbanLabel: "IBAN DEMO ficticio", btnUnlockPro: "Activar PRO (DEMO)", proActiveTitle: "PRO activo",
+          btnWrapped: "✉️ Carta de progreso", btnPausePro: "⏸ Pausar (1 mes)",
+          btnPlayAgain: "Jugar de nuevo", btnClose: "Cerrar", winTitle: "🎉 ¡Victoria!", timeoutTitle: "⌛ Tiempo agotado",
+          playBtn: "Jugar", targetsLabel: "Objetivos:", recordLabel: "Récord:", earnedLevelXp: "XP en nivel",
+          rewardLabel: "Recompensa:", noMistakeBonus: "Sin fallos:", langChanged: "Idioma cambiado: Español",
+          missionDone: "Completado", gamesCountLabel: "Partidas", lockedGlyph: "Bloqueado",
+          levels: { mazajiem: "Pequeños", iesacejiem: "Principiantes", petniekiem: "Exploradores", videjais: "Medio", meistars: "Maestro", eksperts: "Experto" },
+          packs: { classic: "Clásico", animals: "Animales", food: "Comida", space: "Espacio" },
+          ranks: ["Novato", "Observador", "Cazador Veloz", "Ojo de Águila", "Leyenda", "Omnividente"],
+          ach: {
+            first_win: "Primera captura", flawless: "Nervios de acero", expert_eye: "Ojo experto",
+            ch_wins: "Reflejo relámpago", marathon: "Maratoniano", no_mistake5: "Mirada de águila",
+            tourn_champ: "Campeón del torneo", streak3: "Llama continua", daily_done: "Cazador diario"
+          },
+          codex: {
+            ankh: ["Anj", "Egipto", "Símbolo de vida y bendición."],
+            eye_horus: ["Udyat", "Egipto", "Marca de protección y visión."],
+            scarab: ["Escarabajo", "Egipto", "Símbolo de renovación."],
+            cartouche: ["Cartucho", "Egipto", "Sello real."],
+            enigma_sig: ["Señal", "Guerra", "Transmisión cifrada."],
+            dead_drop: ["Buzón muerto", "Guerra", "Marcador secreto."],
+            semaphore: ["Semáforo", "Guerra", "Código de banderas."],
+            cipher_wheel: ["Brújula", "Guerra", "Clave de navegación."],
+            algiz: ["Algiz", "Runas", "Runa de protección."],
+            valknut: ["Valknut", "Runas", "Triple nudo."],
+            sol_astrolabe: ["Astrolabio", "Runas", "Medidor solar."],
+            seal_keeper: ["Sello de lacre", "Runas", "Prueba de integridad."]
+          },
+          countries: { LV: "Letonia", LT: "Lituania", EE: "Estonia", SE: "Suecia", NO: "Noruega", FI: "Finlandia", DE: "Alemania", GB: "Reino Unido", US: "EE. UU.", PL: "Polonia", FR: "Francia", ES: "España", IT: "Italia", UA: "Ucrania", JP: "Japón" }
+        },
+        it: {
+          appTitle: "Cacciatore di Simboli", profilePrefix: "Profilo", guest: "Ospite",
+          btnChallenge: "⚡ Sfida", btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo",
+          btnAchievements: "🏅 Traguardi", btnCodex: "📖 Codice", btnStats: "Statistiche", btnAccount: "👤 Account",
+          rankTitle: "Grado e XP", streakTitle: "Serie giornaliera", achTitle: "Traguardi",
+          achSub: "Sblocca anche i pacchetti", chooseLevel: "Scegli difficoltà",
+          rulesHint: "Ogni simbolo obiettivo compare una sola volta. Errore = +2.0s di penalità.",
+          btnDaily: "📅 Sfida giornaliera", btnQuickChallenge: "⚡ Sfida rapida",
+          modeFree: "Gioco libero", modeDaily: "Sfida giornaliera", modeChallenge: "Sfida",
+          hudFound: "Trovati", hudMistakes: "Errori", btnPause: "⏸ Pausa", btnExit: "✖ Esci",
+          pausedTitle: "Gioco in pausa", btnResume: "▶ Riprendi",
+          challengeModalTitle: "⚡ Modalità sfida", levelLabel: "Difficoltà", timeLimitLabel: "Limite di tempo",
+          btnStartChallenge: "Avvia sfida", authTitle: "👤 Account e profilo", langLabel: "Lingua (6 lingue)",
+          loggedInAs: "Accesso come:", countryLabel: "Paese rappresentato",
+          authLocalNote: "La password è salvata in locale con SHA-256 + salt (localStorage).",
+          btnLogout: "Esci (Ospite)", tabLogin: "Accedi", tabRegister: "Registrati",
+          nickLabel: "Nickname", nickPlaceholder: "Nome giocatore", passLabel: "Password",
+          flagPickerTitle: "🏳️ Scegli bandiera", flagSearchPlaceholder: "Cerca paese...",
+          lbTitle: "🏆 Top 10 risultati", colPlayer: "Giocatore", colTime: "Tempo", colMistakes: "Errori",
+          top4Title: "📊 Top 10 in 4 categorie (↻ 1s)", catKeys: "1. 🔑 Chiavi", catDailyWins: "2. 🏆 Vittorie giornaliere",
+          catFreePicks: "3. 🎯 Scelte libere", catXp: "4. ✨ Punti XP",
+          filterAll: "Tutti", filterMastery: "Maestria", filterEndurance: "Resistenza", filterSocial: "Attività",
+          codexFreePickBanner: "🎯 Hai una scelta libera! Clicca su un simbolo bloccato.",
+          catEgypt: "Egitto", catWartime: "Tempo di guerra", catRunes: "Rune",
+          dailyTournTitle: "Torneo giornaliero", tournNotJoined: "Non iscritto", tournJoined: "Iscritto",
+          btnJoinDailyTourn: "Iscriviti al torneo", btnSimDailyWin: "🏆 Sim. vittoria",
+          fixedTournsTitle: "Tornei fissi", localTournTitle: "Tabellone locale",
+          playersLabel: "Giocatori", btnCreateBracket: "Crea tabellone",
+          proSpeed: "Curva velocità", proAccuracy: "Precisione e penalità", proBlindSpots: "Punti ciechi", proRegion: "Regione e tornei",
+          proLockTitle: "🔒 Statistiche PRO (DEMO)", proLockDesc: "Nessun pagamento reale — inserisci un IBAN di test.",
+          demoIbanLabel: "IBAN DEMO fittizio", btnUnlockPro: "Attiva PRO (DEMO)", proActiveTitle: "PRO attivo",
+          btnWrapped: "✉️ Lettera progressi", btnPausePro: "⏸ Pausa (1 mese)",
+          btnPlayAgain: "Gioca ancora", btnClose: "Chiudi", winTitle: "🎉 Vittoria!", timeoutTitle: "⌛ Tempo scaduto",
+          playBtn: "Gioca", targetsLabel: "Obiettivi:", recordLabel: "Record:", earnedLevelXp: "XP nel livello",
+          rewardLabel: "Ricompensa:", noMistakeBonus: "Senza falli:", langChanged: "Lingua cambiata: Italiano",
+          missionDone: "Completato", gamesCountLabel: "Partite", lockedGlyph: "Bloccato",
+          levels: { mazajiem: "Bambini", iesacejiem: "Principianti", petniekiem: "Esploratori", videjais: "Medio", meistars: "Maestro", eksperts: "Esperto" },
+          packs: { classic: "Classico", animals: "Animali", food: "Cibo", space: "Spazio" },
+          ranks: ["Novizio", "Osservatore", "Cacciatore Rapido", "Occhio di Falco", "Leggenda", "Onniveggente"],
+          ach: {
+            first_win: "Prima cattura", flawless: "Nervi saldi", expert_eye: "Occhio esperto",
+            ch_wins: "Riflesso lampo", marathon: "Maratoneta", no_mistake5: "Sguardo d'aquila",
+            tourn_champ: "Campione del torneo", streak3: "Fiamma continua", daily_done: "Cacciatore giornaliero"
+          },
+          codex: {
+            ankh: ["Ankh", "Egitto", "Simbolo di vita e benedizione."],
+            eye_horus: ["Udjat", "Egitto", "Segno di protezione e vista."],
+            scarab: ["Scarabeo", "Egitto", "Simbolo di rinascita."],
+            cartouche: ["Cartiglio", "Egitto", "Sigillo reale."],
+            enigma_sig: ["Segnale", "Guerra", "Trasmissione cifrata."],
+            dead_drop: ["Nascondiglio", "Guerra", "Marcatore segreto."],
+            semaphore: ["Semaforo", "Guerra", "Codice a bandiere."],
+            cipher_wheel: ["Bussola", "Guerra", "Chiave di navigazione."],
+            algiz: ["Algiz", "Rune", "Runa di protezione."],
+            valknut: ["Valknut", "Rune", "Triplo nodo."],
+            sol_astrolabe: ["Astrolabio", "Rune", "Misuratore solare."],
+            seal_keeper: ["Sigillo", "Rune", "Prova di integrità."]
+          },
+          countries: { LV: "Lettonia", LT: "Lituania", EE: "Estonia", SE: "Svezia", NO: "Norvegia", FI: "Finlandia", DE: "Germania", GB: "Regno Unito", US: "USA", PL: "Polonia", FR: "Francia", ES: "Spagna", IT: "Italia", UA: "Ucraina", JP: "Giappone" }
+        },
+        de: {
+          appTitle: "Symboljäger", profilePrefix: "Profil", guest: "Gast",
+          btnChallenge: "⚡ Challenge", btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnier",
+          btnAchievements: "🏅 Erfolge", btnCodex: "📖 Symbolbuch", btnStats: "Statistik", btnAccount: "👤 Konto",
+          rankTitle: "Rang & XP", streakTitle: "Tagessträhne", achTitle: "Erfolge",
+          achSub: "Schaltet auch Pakete frei", chooseLevel: "Schwierigkeit wählen",
+          rulesHint: "Jedes Zielsymbol ist genau einmal im Raster. Fehler = +2.0s Strafe.",
+          btnDaily: "📅 Tages-Challenge", btnQuickChallenge: "⚡ Schnell-Challenge",
+          modeFree: "Freies Spiel", modeDaily: "Tages-Challenge", modeChallenge: "Challenge",
+          hudFound: "Gefunden", hudMistakes: "Fehler", btnPause: "⏸ Pause", btnExit: "✖ Beenden",
+          pausedTitle: "Spiel pausiert", btnResume: "▶ Fortsetzen",
+          challengeModalTitle: "⚡ Challenge-Modus", levelLabel: "Schwierigkeit", timeLimitLabel: "Zeitlimit",
+          btnStartChallenge: "Challenge starten", authTitle: "👤 Konto & Profil", langLabel: "Sprache (6 Sprachen)",
+          loggedInAs: "Angemeldet als:", countryLabel: "Land",
+          authLocalNote: "Passwort wird lokal mit SHA-256 + Salt gespeichert (localStorage).",
+          btnLogout: "Abmelden (Gast)", tabLogin: "Anmelden", tabRegister: "Registrieren",
+          nickLabel: "Spitzname", nickPlaceholder: "Spielername", passLabel: "Passwort",
+          flagPickerTitle: "🏳️ Flagge wählen", flagSearchPlaceholder: "Land suchen...",
+          lbTitle: "🏆 Top 10 Ergebnisse", colPlayer: "Spieler", colTime: "Zeit", colMistakes: "Fehler",
+          top4Title: "📊 Top 10 in 4 Kategorien (↻ 1s)", catKeys: "1. 🔑 Schlüssel", catDailyWins: "2. 🏆 Tagessiege",
+          catFreePicks: "3. 🎯 Freie Wahlen", catXp: "4. ✨ XP-Punkte",
+          filterAll: "Alle", filterMastery: "Meisterschaft", filterEndurance: "Ausdauer", filterSocial: "Aktivität",
+          codexFreePickBanner: "🎯 Freie Wahl! Klicke auf ein gesperrtes Symbol.",
+          catEgypt: "Ägypten", catWartime: "Kriegszeit", catRunes: "Runen",
+          dailyTournTitle: "Tagesturnier", tournNotJoined: "Nicht angemeldet", tournJoined: "Angemeldet",
+          btnJoinDailyTourn: "Für Tagesturnier anmelden", btnSimDailyWin: "🏆 Tagessieg sim.",
+          fixedTournsTitle: "Feste Turniere", localTournTitle: "Lokaler K.-o.-Baum",
+          playersLabel: "Spieler", btnCreateBracket: "Baum erstellen",
+          proSpeed: "Geschwindigkeitskurve", proAccuracy: "Genauigkeit & Strafen", proBlindSpots: "Blinde Flecken", proRegion: "Region & Turniere",
+          proLockTitle: "🔒 PRO Statistik (DEMO)", proLockDesc: "Keine echten Zahlungen — Test-IBAN eingeben.",
+          demoIbanLabel: "Test-DEMO-IBAN", btnUnlockPro: "PRO aktivieren (DEMO)", proActiveTitle: "PRO aktiv",
+          btnWrapped: "✉️ Monatsbericht", btnPausePro: "⏸ Pausieren (1 Monat)",
+          btnPlayAgain: "Nochmal spielen", btnClose: "Schließen", winTitle: "🎉 Sieg!", timeoutTitle: "⌛ Zeit abgelaufen",
+          playBtn: "Spielen", targetsLabel: "Ziele:", recordLabel: "Rekord:", earnedLevelXp: "XP im Level",
+          rewardLabel: "Belohnung:", noMistakeBonus: "Fehlerfrei:", langChanged: "Sprache geändert: Deutsch",
+          missionDone: "Erledigt", gamesCountLabel: "Spiele", lockedGlyph: "Gesperrt",
+          levels: { mazajiem: "Kinder", iesacejiem: "Einsteiger", petniekiem: "Entdecker", videjais: "Mittel", meistars: "Meister", eksperts: "Experte" },
+          packs: { classic: "Klassisch", animals: "Tiere", food: "Essen", space: "Weltraum" },
+          ranks: ["Neuling", "Aufmerksam", "Schneller Jäger", "Adlerauge", "Legende", "Allsehend"],
+          ach: {
+            first_win: "Erster Fang", flawless: "Eiserne Nerven", expert_eye: "Expertenblick",
+            ch_wins: "Blitzreflex", marathon: "Marathonläufer", no_mistake5: "Adlerblick",
+            tourn_champ: "Turniersieger", streak3: "Ungebrochene Flamme", daily_done: "Tagesjäger"
+          },
+          codex: {
+            ankh: ["Anch", "Ägypten", "Symbol des Lebens und Segens."],
+            eye_horus: ["Udjat", "Ägypten", "Zeichen des Schutzes."],
+            scarab: ["Skarabäus", "Ägypten", "Symbol der Erneuerung."],
+            cartouche: ["Kartusche", "Ägypten", "Königliches Siegel."],
+            enigma_sig: ["Signal", "Kriegszeit", "Verschlüsselter Funkspruch."],
+            dead_drop: ["Depot", "Kriegszeit", "Geheimer Übergabeort."],
+            semaphore: ["Semaphor", "Kriegszeit", "Flaggencode."],
+            cipher_wheel: ["Kompass", "Kriegszeit", "Navigationsschlüssel."],
+            algiz: ["Algiz", "Runen", "Schutzrune."],
+            valknut: ["Valknut", "Runen", "Dreifacher Knoten."],
+            sol_astrolabe: ["Astrolabium", "Runen", "Sonnenwinkelmesser."],
+            seal_keeper: ["Siegel", "Runen", "Integritätsnachweis."]
+          },
+          countries: { LV: "Lettland", LT: "Litauen", EE: "Estland", SE: "Schweden", NO: "Norwegen", FI: "Finnland", DE: "Deutschland", GB: "Vereinigtes Königreich", US: "USA", PL: "Polen", FR: "Frankreich", ES: "Spanien", IT: "Italien", UA: "Ukraine", JP: "Japan" }
+        },
+        fr: {
+          appTitle: "Chasseur de Symboles", profilePrefix: "Profil", guest: "Invité",
+          btnChallenge: "⚡ Défi", btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournoi",
+          btnAchievements: "🏅 Succès", btnCodex: "📖 Codex", btnStats: "Statistiques", btnAccount: "👤 Compte",
+          rankTitle: "Rang & XP", streakTitle: "Série quotidienne", achTitle: "Succès",
+          achSub: "Débloque aussi des packs", chooseLevel: "Choisir la difficulté",
+          rulesHint: "Chaque symbole cible apparaît une seule fois. Erreur = +2.0s de pénalité.",
+          btnDaily: "📅 Défi du jour", btnQuickChallenge: "⚡ Défi rapide",
+          modeFree: "Jeu libre", modeDaily: "Défi du jour", modeChallenge: "Défi",
+          hudFound: "Trouvés", hudMistakes: "Erreurs", btnPause: "⏸ Pause", btnExit: "✖ Quitter",
+          pausedTitle: "Jeu en pause", btnResume: "▶ Reprendre",
+          challengeModalTitle: "⚡ Mode défi", levelLabel: "Difficulté", timeLimitLabel: "Limite de temps",
+          btnStartChallenge: "Lancer le défi", authTitle: "👤 Compte & profil", langLabel: "Langue (6 langues)",
+          loggedInAs: "Connecté en tant que :", countryLabel: "Pays représenté",
+          authLocalNote: "Mot de passe stocké localement avec SHA-256 + sel (localStorage).",
+          btnLogout: "Déconnexion (Invité)", tabLogin: "Connexion", tabRegister: "Inscription",
+          nickLabel: "Pseudo", nickPlaceholder: "Nom du joueur", passLabel: "Mot de passe",
+          flagPickerTitle: "🏳️ Choisir un drapeau", flagSearchPlaceholder: "Rechercher un pays...",
+          lbTitle: "🏆 Top 10 résultats", colPlayer: "Joueur", colTime: "Temps", colMistakes: "Erreurs",
+          top4Title: "📊 Top 10 en 4 catégories (↻ 1s)", catKeys: "1. 🔑 Clés", catDailyWins: "2. 🏆 Victoires du jour",
+          catFreePicks: "3. 🎯 Choix libres", catXp: "4. ✨ Points XP",
+          filterAll: "Tous", filterMastery: "Maîtrise", filterEndurance: "Endurance", filterSocial: "Activité",
+          codexFreePickBanner: "🎯 Choix libre ! Cliquez sur un symbole verrouillé.",
+          catEgypt: "Égypte", catWartime: "Temps de guerre", catRunes: "Runes",
+          dailyTournTitle: "Tournoi quotidien", tournNotJoined: "Non inscrit", tournJoined: "Inscrit",
+          btnJoinDailyTourn: "Rejoindre le tournoi", btnSimDailyWin: "🏆 Sim. victoire",
+          fixedTournsTitle: "Tournois fixes", localTournTitle: "Tableau local",
+          playersLabel: "Joueurs", btnCreateBracket: "Créer le tableau",
+          proSpeed: "Courbe de vitesse", proAccuracy: "Précision & pénalités", proBlindSpots: "Angles morts", proRegion: "Région & tournois",
+          proLockTitle: "🔒 Statistiques PRO (DEMO)", proLockDesc: "Aucun vrai paiement — saisissez un IBAN fictif.",
+          demoIbanLabel: "IBAN DEMO fictif", btnUnlockPro: "Activer PRO (DEMO)", proActiveTitle: "PRO actif",
+          btnWrapped: "✉️ Lettre de progrès", btnPausePro: "⏸ Pause (1 mois)",
+          btnPlayAgain: "Rejouer", btnClose: "Fermer", winTitle: "🎉 Victoire !", timeoutTitle: "⌛ Temps écoulé",
+          playBtn: "Jouer", targetsLabel: "Cibles :", recordLabel: "Record :", earnedLevelXp: "XP du niveau",
+          rewardLabel: "Récompense :", noMistakeBonus: "Sans faute :", langChanged: "Langue changée : Français",
+          missionDone: "Terminé", gamesCountLabel: "Parties", lockedGlyph: "Verrouillé",
+          levels: { mazajiem: "Enfants", iesacejiem: "Débutants", petniekiem: "Explorateurs", videjais: "Moyen", meistars: "Maître", eksperts: "Expert" },
+          packs: { classic: "Classique", animals: "Animaux", food: "Nourriture", space: "Espace" },
+          ranks: ["Novice", "Attentif", "Chasseur Rapide", "Œil de Lynx", "Légende", "Omniscient"],
+          ach: {
+            first_win: "Première prise", flawless: "Nerfs d'acier", expert_eye: "Œil d'expert",
+            ch_wins: "Réflexe éclair", marathon: "Marathonien", no_mistake5: "Regard d'aigle",
+            tourn_champ: "Champion du tournoi", streak3: "Flamme continue", daily_done: "Chasseur quotidien"
+          },
+          codex: {
+            ankh: ["Ânkh", "Égypte", "Symbole de vie et de bénédiction."],
+            eye_horus: ["Oudjat", "Égypte", "Marque de protection."],
+            scarab: ["Scarabée", "Égypte", "Symbole de renaissance."],
+            cartouche: ["Cartouche", "Égypte", "Sceau royal."],
+            enigma_sig: ["Signal", "Guerre", "Transmission chiffrée."],
+            dead_drop: ["Boîte morte", "Guerre", "Marqueur secret."],
+            semaphore: ["Sémaphore", "Guerre", "Code à drapeaux."],
+            cipher_wheel: ["Boussole", "Guerre", "Clé de navigation."],
+            algiz: ["Algiz", "Runes", "Rune de protection."],
+            valknut: ["Valknut", "Runes", "Triple nœud."],
+            sol_astrolabe: ["Astrolabe", "Runes", "Mesure solaire."],
+            seal_keeper: ["Sceau", "Runes", "Preuve d'intégrité."]
+          },
+          countries: { LV: "Lettonie", LT: "Lituanie", EE: "Estonie", SE: "Suède", NO: "Norvège", FI: "Finlande", DE: "Allemagne", GB: "Royaume-Uni", US: "États-Unis", PL: "Pologne", FR: "France", ES: "Espagne", IT: "Italie", UA: "Ukraine", JP: "Japon" }
+        }
+      };
+
+      const STORAGE = {
+        users: "sm_users_v1",
+        session: "sm_session_v1",
+        scores: "sm_scores_v1",
+        history: "sm_history_v1",
+        theme: "sm_theme_v1",
+        pro: "sm_pro_v1",
+        progress: "sm_progress_v1",
+        countries: "sm_countries_v1",
+        langs: "sm_langs_v1",
+        dailyTourn: "sm_daily_tourn_v1"
+      };
+
+      function getLang(userName) {
+        const map = loadJSON(STORAGE.langs, {});
+        const key = (userName || state.user || "__guest__").toLowerCase();
+        return I18N[map[key]] ? map[key] : (I18N[map.__global__] ? map.__global__ : "lv");
+      }
+
+      function t(key) {
+        const lang = getLang(state.user);
+        return (I18N[lang] && I18N[lang][key]) || I18N.lv[key] || key;
+      }
+
+      function setLang(code, userName) {
+        const lang = I18N[code] ? code : "lv";
+        const map = loadJSON(STORAGE.langs, {});
+        const key = (userName || state.user || "__guest__").toLowerCase();
+        map[key] = lang;
+        map.__global__ = lang;
+        saveJSON(STORAGE.langs, map);
+        applyLanguageUI();
+      }
+
+      function applyLanguageUI() {
+        const lang = getLang(state.user);
+        document.documentElement.lang = lang;
+        document.title = t("appTitle");
+        if ($("accountLangSelect")) $("accountLangSelect").value = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (I18N[lang] && I18N[lang][k]) el.textContent = I18N[lang][k];
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const k = el.getAttribute("data-i18n-placeholder");
+          if (I18N[lang] && I18N[lang][k]) el.setAttribute("placeholder", I18N[lang][k]);
+        });
+        populateCountrySelects();
+        rebuildLevelSelects();
+        updateUserUI();
+        refreshAllLiveViews();
+        renderAchievements();
+        renderCodex();
+        renderFixedTournaments();
+        renderDailyTournStatus();
+      }
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      const LEVELS = [
+        { id: "mazajiem",    size: 8,  targets: 3, xp: 15 },
+        { id: "iesacejiem",  size: 10, targets: 3, xp: 20 },
+        { id: "petniekiem",  size: 12, targets: 4, xp: 30 },
+        { id: "videjais",    size: 15, targets: 4, xp: 40 },
+        { id: "meistars",    size: 18, targets: 5, xp: 55 },
+        { id: "eksperts",    size: 20, targets: 5, xp: 75 }
+      ];
+
+      const KIDS_EMOJIS = [
+        "🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🦄",
+        "🐧","🐥","🦋","🐝","🐞","🐙","🐳","🐬","🍓","🍒","🍉","🍍","🍑","🍌","🍏","🧁",
+        "🍩","🍪","🍦","🍭","🍫","🎈","🎁","🧸","🚂","🚀","🌈","☀️","⭐","🌙","❤️","💛",
+        "💚","💙","💜","💖","👑","🪄","🎨","🎵","⚽","🧩","🎲","🍀","🌸","🌻","🌺","🦉"
+      ];
+
+      const PACKS = [
+        { id: "classic", xpReq: 0, emojis: KIDS_EMOJIS.concat(["🎯","🔥","💎","⚡","🎲","🧭","🏆","🔔","🍋","🍇","🥝","🥥","🥑","🥕","🌽","🥦","🍄","🥨","🧀"]) },
+        { id: "animals", xpReq: 120, emojis: ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🐔","🐧","🐦","🦉","🦋","🐝","🐙","🐳","🐬","🦈","🐊","🐅","🐘","🦒","🦘"] },
+        { id: "food", xpReq: 260, emojis: ["🍏","🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🫐","🍒","🍑","🥭","🍍","🥥","🥝","🍕","🍔","🍟","🌮","🍣","🍩","🍪","🧁","🍦","🍫","☕","🍵"] },
+        { id: "space", xpReq: 420, emojis: ["🚀","🛸","🛰️","🌌","🪐","🌍","🌎","🌏","🌕","🌙","⭐","🌟","✨","☄️","☀️","🔭","👽","👾","🤖","👨‍🚀","🧭","⚡","💎"] }
+      ];
+
+      const RANK_THRESHOLDS = [0, 100, 250, 500, 900, 8000];
+
+      const ACHIEVEMENTS = [
+        { id: "first_win",  cat: "mastery",   icon: "🌱", goal: 1, xp: 25 },
+        { id: "flawless",   cat: "mastery",   icon: "🧊", goal: 1, xp: 40 },
+        { id: "expert_eye", cat: "mastery",   icon: "🎯", goal: 1, xp: 80 },
+        { id: "ch_wins",    cat: "endurance", icon: "⚡", goal: 3, xp: 60 },
+        { id: "marathon",   cat: "endurance", icon: "⏱️", goal: 10, xp: 70 },
+        { id: "no_mistake5",cat: "endurance", icon: "🦅", goal: 5, xp: 90 },
+        { id: "tourn_champ",cat: "social",    icon: "👑", goal: 1, xp: 100 },
+        { id: "streak3",    cat: "social",    icon: "🔥", goal: 3, xp: 65 },
+        { id: "daily_done", cat: "social",    icon: "📅", goal: 1, xp: 45 }
+      ];
+
+      const CODEX_SYMBOLS = [
+        { id: "ankh", cat: "egypt", glyph: "☥" },
+        { id: "eye_horus", cat: "egypt", glyph: "𓂀" },
+        { id: "scarab", cat: "egypt", glyph: "🪲" },
+        { id: "cartouche", cat: "egypt", glyph: "𓍹" },
+        { id: "enigma_sig", cat: "wartime", glyph: "📡" },
+        { id: "dead_drop", cat: "wartime", glyph: "🗝️" },
+        { id: "semaphore", cat: "wartime", glyph: "🚩" },
+        { id: "cipher_wheel", cat: "wartime", glyph: "🧭" },
+        { id: "algiz", cat: "runes", glyph: "ᛉ" },
+        { id: "valknut", cat: "runes", glyph: "🔺" },
+        { id: "sol_astrolabe", cat: "runes", glyph: "☀️" },
+        { id: "seal_keeper", cat: "runes", glyph: "🔏" }
+      ];
+
+      const COUNTRIES = [
+        { code: "LV", flag: "🇱🇻" }, { code: "LT", flag: "🇱🇹" }, { code: "EE", flag: "🇪🇪" },
+        { code: "SE", flag: "🇸🇪" }, { code: "NO", flag: "🇳🇴" }, { code: "FI", flag: "🇫🇮" },
+        { code: "DE", flag: "🇩🇪" }, { code: "GB", flag: "🇬🇧" }, { code: "US", flag: "🇺🇸" },
+        { code: "PL", flag: "🇵🇱" }, { code: "FR", flag: "🇫🇷" }, { code: "ES", flag: "🇪🇸" },
+        { code: "IT", flag: "🇮🇹" }, { code: "UA", flag: "🇺🇦" }, { code: "JP", flag: "🇯🇵" }
+      ];
+
+      const FIXED_TOURNAMENTS = [
+        { id: "sprint_8", size: 8, levelName: "10×10", rewards: "🔑 +1 · +60 XP" },
+        { id: "classic_16", size: 16, levelName: "12×12", rewards: "🔑 +1 · +100 XP" },
+        { id: "master_32", size: 32, levelName: "18×18", rewards: "🔑 +2 · +180 XP" }
+      ];
+
+      const state = {
+        user: null,
+        authMode: "login",
+        packId: "classic",
+        levelIdx: 0,
+        leaderboardLevelId: LEVELS[0].id,
+        achFilter: "all",
+        codexCat: "all",
+        proUnlocked: false,
+        soundEnabled: true,
+        zoom: 1,
+        mode: "free",
+        challengeSec: 30,
+        remainingMs: 0,
+        elapsedMs: 0,
+        mistakes: 0,
+        targets: [],
+        foundSet: new Set(),
+        paused: false,
+        running: false,
+        rafId: null,
+        lastFrame: 0,
+        tournament: null,
+        tournRegion: "europe"
+      };
+
+      function getLevelName(id) { return (I18N[getLang(state.user)]?.levels?.[id]) || I18N.lv.levels[id] || id; }
+      function getPackName(id) { return (I18N[getLang(state.user)]?.packs?.[id]) || I18N.lv.packs[id] || id; }
+      function getCountryName(code) { return (I18N[getLang(state.user)]?.countries?.[code]) || I18N.lv.countries[code] || code; }
+      function getCodexMeta(id) { return (I18N[getLang(state.user)]?.codex?.[id]) || I18N.lv.codex[id] || [id, "", ""]; }
+      function getAchTitle(id) { return (I18N[getLang(state.user)]?.ach?.[id]) || I18N.lv.ach[id] || id; }
+
+      function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+      function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+      function formatTime(ms) {
+        const clamped = Math.max(0, Math.floor(ms));
+        return `${String(Math.floor(clamped / 60000)).padStart(2, "0")}:${String(Math.floor((clamped % 60000) / 1000)).padStart(2, "0")}.${String(clamped % 1000).padStart(3, "0")}`;
+      }
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+      function playTone(freq, dur = 0.09, type = "sine") {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch {}
+      }
+      function getTodayKey() { return new Date().toISOString().slice(0, 10); }
+      function getProgress() {
+        return Object.assign({
+          xp: 0, levelXp: {}, streak: 0, gamesPlayed: 0, flawlessGames: 0,
+          expertWins: 0, challengeWins: 0, tournamentWins: 0, codexKeys: 0, freeCodexPicks: 0,
+          unlockedCodex: [], dailyDoneDates: [], unlockedAch: []
+        }, loadJSON(STORAGE.progress, {}));
+      }
+      function getRankInfo(xp) {
+        const titles = (I18N[getLang(state.user)]?.ranks) || I18N.lv.ranks;
+        let idx = 0;
+        for (let i = 0; i < RANK_THRESHOLDS.length; i++) {
+          if (xp >= RANK_THRESHOLDS[i]) idx = i;
+        }
+        const currentMin = RANK_THRESHOLDS[idx];
+        const nextMin = RANK_THRESHOLDS[idx + 1] || null;
+        const pct = nextMin ? Math.min(100, Math.max(0, Math.round(((xp - currentMin) / (nextMin - currentMin)) * 100))) : 100;
+        return { title: titles[idx] || titles[0], pct };
+      }
+      function addXp(amount, reason = "", levelId = null) {
+        const p = getProgress();
+        p.xp = (p.xp || 0) + amount;
+        if (levelId) { p.levelXp = p.levelXp || {}; p.levelXp[levelId] = (p.levelXp[levelId] || 0) + amount; }
+        saveJSON(STORAGE.progress, p);
+        refreshAllLiveViews();
+        showToast(`+${amount} XP${reason ? ` (${reason})` : ""}`);
+      }
+      function refreshAllLiveViews() {
+        renderRetentionUI();
+        renderPacks();
+        renderLevels();
+        if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard();
+        if ($("modalStats")?.classList.contains("open")) renderStatsModal();
+      }
+      function renderRetentionUI() {
+        const p = getProgress();
+        const rank = getRankInfo(p.xp || 0);
+        $("rankLabel").textContent = `${rank.title} · ${p.xp || 0} XP`;
+        $("xpFill").style.width = `${rank.pct}%`;
+        $("streakLabel").textContent = `🔥 ${p.streak || 0}`;
+        const todayDone = (p.dailyDoneDates || []).includes(getTodayKey());
+        const dayLvl = LEVELS[new Date().getDate() % LEVELS.length];
+        $("dailyMissionLabel").textContent = todayDone ? `✓ ${t("missionDone")}` : `${getLevelName(dayLvl.id)} (${dayLvl.size}×${dayLvl.size})`;
+        $("achSummaryLabel").textContent = `${(p.unlockedAch || []).length} / ${ACHIEVEMENTS.length}`;
+      }
+      function getCountryByCode(code) { return COUNTRIES.find((c) => c.code === code) || COUNTRIES[0]; }
+      function renderFlagHtml(code) {
+        const c = getCountryByCode(code);
+        return `<span class="flag-badge flag-${escapeHtml(c.code)}" title="${escapeHtml(getCountryName(c.code))}" aria-label="${escapeHtml(getCountryName(c.code))}"></span>`;
+      }
+      function getProfileCountryCode(userName) {
+        const map = loadJSON(STORAGE.countries, {});
+        return map[(userName || state.user || "__guest__").toLowerCase()] || "LV";
+      }
+      function setProfileCountryCode(code, userName) {
+        const c = getCountryByCode(code);
+        const map = loadJSON(STORAGE.countries, {});
+        map[(userName || state.user || "__guest__").toLowerCase()] = c.code;
+        saveJSON(STORAGE.countries, map);
+        updateCountryUI();
+        return c;
+      }
+      function populateCountrySelects() {
+        [$("authCountry"), $("authCountryLogged")].forEach((sel) => {
+          if (!sel) return;
+          const prev = sel.value || "LV";
+          sel.innerHTML = "";
+          COUNTRIES.forEach((c) => sel.add(new Option(`${c.flag} ${getCountryName(c.code)}`, c.code)));
+          sel.value = prev;
+        });
+      }
+      function rebuildLevelSelects() {
+        [$("challengeLevel"), $("tournLevel")].forEach((sel) => {
+          if (!sel) return;
+          const prev = sel.value || "0";
+          sel.innerHTML = "";
+          LEVELS.forEach((lvl, idx) => sel.add(new Option(`${getLevelName(lvl.id)} (${lvl.size}×${lvl.size})`, String(idx))));
+          sel.value = prev;
+        });
+      }
+      function updateCountryUI() {
+        const code = getProfileCountryCode(state.user);
+        const label = getCountryName(code);
+        if ($("btnQuickCountry")) $("btnQuickCountry").innerHTML = renderFlagHtml(code);
+        if ($("btnPickFlagLogged")) $("btnPickFlagLogged").innerHTML = renderFlagHtml(code);
+        if ($("btnPickFlagReg")) $("btnPickFlagReg").innerHTML = renderFlagHtml(code);
+        if ($("authCurrentFlag")) $("authCurrentFlag").innerHTML = `${renderFlagHtml(code)} <span>${escapeHtml(label)}</span>`;
+        if ($("authCountryLogged")) $("authCountryLogged").value = code;
+        if ($("authCountry") && !$("authCountry").dataset.touched) $("authCountry").value = code;
+      }
+      function openFlagPicker(targetSelectId) {
+        flagPickerTargetSelectId = targetSelectId;
+        $("flagSearchInput").value = "";
+        renderFlagPicker("");
+        openModal("modalFlagPicker");
+      }
+      function renderFlagPicker(query = "") {
+        const q = query.trim().toLowerCase();
+        const filtered = COUNTRIES.filter((c) => !q || getCountryName(c.code).toLowerCase().includes(q) || c.code.toLowerCase().includes(q));
+        $("flagPickerGrid").innerHTML = filtered.map((c) => `
+          <button type="button" class="flag-tile" data-flag-code="${c.code}">${renderFlagHtml(c.code)}<span>${escapeHtml(getCountryName(c.code))}</span></button>
+        `).join("");
+        $("flagPickerGrid").querySelectorAll("[data-flag-code]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const code = btn.dataset.flagCode;
+            if (flagPickerTargetSelectId && $(flagPickerTargetSelectId)) $(flagPickerTargetSelectId).value = code;
+            setProfileCountryCode(code, state.user);
+            closeModal("modalFlagPicker");
+          });
+        });
+      }
+      function renderPacks() {
+        const xp = getProgress().xp || 0;
+        const row = $("packRow");
+        row.innerHTML = "";
+        PACKS.forEach((pack) => {
+          const unlocked = xp >= pack.xpReq;
+          const btn = document.createElement("button");
+          btn.className = `btn-sm pack-btn ${state.packId === pack.id ? "active" : ""}`;
+          btn.innerHTML = `${unlocked ? "🎨" : "🔒"} ${escapeHtml(getPackName(pack.id))} ${unlocked ? "" : `<span class="badge">${pack.xpReq} XP</span>`}`;
+          btn.addEventListener("click", () => {
+            if (!unlocked) { showToast(`${pack.xpReq} XP`); return; }
+            state.packId = pack.id; renderPacks();
+          });
+          row.appendChild(btn);
+        });
+      }
+      function renderLevels() {
+        const scores = loadJSON(STORAGE.scores, {});
+        const levelXpMap = getProgress().levelXp || {};
+        const grid = $("levelsGrid");
+        grid.innerHTML = "";
+        LEVELS.forEach((lvl, idx) => {
+          const best = scores[lvl.id]?.[0] ? formatTime(scores[lvl.id][0].timeMs) : "—";
+          const earned = levelXpMap[lvl.id] || 0;
+          const card = document.createElement("div");
+          card.className = "level-card";
+          card.innerHTML = `
+            <div>
+              <div class="level-top"><span class="level-name">${escapeHtml(getLevelName(lvl.id))}</span><span class="badge">${lvl.size}×${lvl.size}</span></div>
+              <div class="level-meta" style="margin-top:6px;">${t("targetsLabel")} <strong>${lvl.targets}</strong></div>
+              <div class="level-meta" style="margin-top:4px;">${t("recordLabel")} <strong>${best}</strong></div>
+            </div>
+            <div class="level-action-stack">
+              <div class="level-xp-box">
+                <div class="level-xp-row"><span>✨ ${t("earnedLevelXp")}</span><span>${earned} XP</span></div>
+                <div class="level-xp-sub"><span>${t("rewardLabel")} +${lvl.xp} XP</span><span>${t("noMistakeBonus")} +10 XP</span></div>
+              </div>
+              <button class="btn-primary" data-level-idx="${idx}">${t("playBtn")}</button>
+            </div>
+          `;
+          card.querySelector("[data-level-idx]").addEventListener("click", () => startGame(idx, "free"));
+          grid.appendChild(card);
+        });
+      }
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+      function renderTargetsBar() {
+        const bar = $("targetsBar");
+        bar.innerHTML = `<span class="level-meta" style="font-weight:700;">${t("targetsLabel")}</span>`;
+        state.targets.forEach((emoji) => {
+          const chip = document.createElement("span");
+          chip.className = `target-chip ${state.foundSet.has(emoji) ? "found" : ""}`;
+          chip.textContent = emoji;
+          bar.appendChild(chip);
+        });
+        $("hudFound").textContent = `${state.foundSet.size} / ${state.targets.length}`;
+      }
+      function handleCellClick(btn, emoji) {
+        if (!state.running || state.paused) return;
+        if (state.targets.includes(emoji) && !state.foundSet.has(emoji)) {
+          state.foundSet.add(emoji); btn.classList.add("found"); playTone(660, 0.1, "triangle");
+          renderTargetsBar();
+          if (state.foundSet.size >= state.targets.length) finishGame(true);
+        } else {
+          state.mistakes += 1; $("hudMistakes").textContent = String(state.mistakes);
+          btn.classList.add("wrong"); setTimeout(() => btn.classList.remove("wrong"), 300); playTone(210, 0.14, "sawtooth");
+          if (state.mode === "challenge" || state.mode === "daily") {
+            state.remainingMs -= 2000; if (state.remainingMs <= 0) finishGame(false);
+          } else state.elapsedMs += 2000;
+        }
+      }
+      function startGame(levelIdx, mode = "free", opts = {}) {
+        const lvl = LEVELS[levelIdx] || LEVELS[0];
+        state.levelIdx = levelIdx; state.mode = mode;
+        state.challengeSec = opts.duration || 30; state.remainingMs = state.challengeSec * 1000;
+        state.elapsedMs = 0; state.mistakes = 0; state.paused = false; state.zoom = 1; state.foundSet = new Set();
+        const pack = PACKS.find((x) => x.id === state.packId) || PACKS[0];
+        const pool = shuffleArray([...new Set(pack.emojis)]).slice(0, lvl.size * lvl.size);
+        state.targets = pool.slice(0, lvl.targets);
+        $("homeView").style.display = "none"; $("gameView").style.display = "block"; $("pauseOverlay").classList.remove("show");
+        $("hudModeLabel").textContent = mode === "daily" ? t("modeDaily") : mode === "challenge" ? `${t("modeChallenge")} (${state.challengeSec}s)` : t("modeFree");
+        $("hudMistakes").textContent = "0"; $("zoomLabel").textContent = "100%";
+        const board = $("gridBoard");
+        const cellSize = lvl.size <= 10 ? 44 : lvl.size <= 15 ? 36 : 30;
+        board.style.setProperty("--cell-size", `${cellSize}px`);
+        board.style.gridTemplateColumns = `repeat(${lvl.size}, var(--cell-size))`;
+        board.style.transform = "scale(1)"; board.innerHTML = "";
+        pool.forEach((emoji) => {
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "cell"; btn.textContent = emoji;
+          btn.addEventListener("click", () => handleCellClick(btn, emoji)); board.appendChild(btn);
+        });
+        renderTargetsBar();
+        state.running = true; state.lastFrame = performance.now();
+        cancelAnimationFrame(state.rafId); state.rafId = requestAnimationFrame(gameLoop);
+      }
+      function gameLoop(now) {
+        if (!state.running) return;
+        const dt = now - state.lastFrame; state.lastFrame = now;
+        if (!state.paused) {
+          state.elapsedMs += dt;
+          if (state.mode === "challenge" || state.mode === "daily") {
+            state.remainingMs -= dt;
+            $("hudTimer").textContent = formatTime(state.remainingMs);
+            if (state.remainingMs <= 0) { finishGame(false); return; }
+          } else $("hudTimer").textContent = formatTime(state.elapsedMs);
+        }
+        state.rafId = requestAnimationFrame(gameLoop);
+      }
+      function finishGame(won) {
+        state.running = false; cancelAnimationFrame(state.rafId);
+        const lvl = LEVELS[state.levelIdx];
+        const playerName = state.user || t("guest");
+        const countryCode = getProfileCountryCode(playerName);
+        const finalMs = Math.round(state.elapsedMs);
+        const p = getProgress();
+        const today = getTodayKey();
+        if (won) {
+          p.gamesPlayed += 1; if (state.mistakes === 0) p.flawlessGames += 1;
+          if (lvl.id === "eksperts") p.expertWins += 1;
+          if (state.mode === "challenge" || state.mode === "daily") p.challengeWins += 1;
+          if (state.mode === "daily" && !(p.dailyDoneDates || []).includes(today)) p.dailyDoneDates.push(today);
+          saveJSON(STORAGE.progress, p);
+          saveScoreAndHistory(lvl.id, playerName, finalMs, state.mistakes, state.targets.length, countryCode);
+          addXp(lvl.xp + (state.mistakes === 0 ? 10 : 0), getLevelName(lvl.id), lvl.id);
+        } else refreshAllLiveViews();
+        checkAchievements();
+        $("resultTitle").textContent = won ? t("winTitle") : t("timeoutTitle");
+        $("resultBody").innerHTML = `${renderFlagHtml(countryCode)} <strong>${escapeHtml(playerName)}</strong> · ${escapeHtml(getLevelName(lvl.id))} · <strong>${formatTime(finalMs)}</strong>`;
+        openModal("modalResult");
+      }
+      function saveScoreAndHistory(levelId, player, timeMs, mistakes, targetsCount, countryCode) {
+        const scores = loadJSON(STORAGE.scores, {});
+        scores[levelId] = scores[levelId] || [];
+        scores[levelId].push({ player, country: countryCode, timeMs, mistakes, date: Date.now() });
+        scores[levelId].sort((a, b) => (a.timeMs - b.timeMs) || (a.mistakes - b.mistakes));
+        scores[levelId] = scores[levelId].slice(0, 10);
+        saveJSON(STORAGE.scores, scores);
+        const hist = loadJSON(STORAGE.history, []);
+        hist.push({ levelId, player, country: countryCode, timeMs, mistakes, targetsCount, date: Date.now() });
+        saveJSON(STORAGE.history, hist.slice(-200));
+      }
+      function renderLeaderboard() {
+        const tabs = $("leaderboardTabs"); tabs.innerHTML = "";
+        LEVELS.forEach((lvl) => {
+          const btn = document.createElement("button");
+          btn.className = `tab-btn ${state.leaderboardLevelId === lvl.id ? "active" : ""}`;
+          btn.textContent = getLevelName(lvl.id);
+          btn.addEventListener("click", () => { state.leaderboardLevelId = lvl.id; renderLeaderboard(); });
+          tabs.appendChild(btn);
+        });
+        const list = (loadJSON(STORAGE.scores, {})[state.leaderboardLevelId]) || [];
+        $("leaderboardBody").innerHTML = list.length ? list.map((r, i) => `
+          <tr><td>${i + 1}</td><td>${renderFlagHtml(r.country)} <strong>${escapeHtml(r.player)}</strong></td><td>${formatTime(r.timeMs)}</td><td>${r.mistakes}</td></tr>
+        `).join("") : '<tr><td colspan="4">—</td></tr>';
+        renderKeyWinnersLeaderboard();
+      }
+      function renderKeyWinnersLeaderboard() {
+        const p = getProgress();
+        const activeName = state.user || t("guest");
+        const activeCountry = getProfileCountryCode(activeName);
+        const combined = [
+          { player: "Anete_R", country: "LV", keys: 7, dailyWins: 4, freePicks: 1, xp: 6420 },
+          { player: "Kenji", country: "JP", keys: 6, dailyWins: 3, freePicks: 0, xp: 5180 },
+          { player: activeName, country: activeCountry, keys: (p.codexKeys || 0) + (p.unlockedCodex || []).length, dailyWins: p.tournamentWins || 0, freePicks: p.freeCodexPicks || 0, xp: p.xp || 0 }
+        ];
+        if ($("leaderboardLiveTick")) $("leaderboardLiveTick").textContent = `↻ ${new Date().toLocaleTimeString()}`;
+        const fill = (id, key) => {
+          const body = $(id); if (!body) return;
+          body.innerHTML = combined.slice().sort((a, b) => b[key] - a[key]).slice(0, 10).map((r, i) => `
+            <tr><td>${i + 1}</td><td>${renderFlagHtml(r.country)} ${escapeHtml(r.player)}</td><td><strong>${r[key]}</strong></td></tr>
+          `).join("");
+        };
+        fill("topKeysBody", "keys"); fill("topDailyWinsBody", "dailyWins"); fill("topFreePicksBody", "freePicks"); fill("topXpBody", "xp");
+      }
+      function checkAchievements() {
+        const p = getProgress(); const unlocked = new Set(p.unlockedAch || []);
+        ACHIEVEMENTS.forEach((a) => {
+          if (unlocked.has(a.id)) return;
+          const val = a.id === "first_win" ? p.gamesPlayed : a.id === "flawless" ? p.flawlessGames : a.id === "expert_eye" ? p.expertWins : a.id === "ch_wins" ? p.challengeWins : a.id === "marathon" ? p.gamesPlayed : a.id === "no_mistake5" ? p.flawlessGames : a.id === "tourn_champ" ? p.tournamentWins : a.id === "streak3" ? p.streak : (p.dailyDoneDates || []).length;
+          if (val >= a.goal) { unlocked.add(a.id); p.xp += a.xp; }
+        });
+        p.unlockedAch = [...unlocked]; saveJSON(STORAGE.progress, p);
+      }
+      function renderAchievements() {
+        const unlocked = new Set(getProgress().unlockedAch || []);
+        $("achGrid").innerHTML = ACHIEVEMENTS.filter((a) => state.achFilter === "all" || a.cat === state.achFilter).map((a) => `
+          <div class="ach-card ${unlocked.has(a.id) ? "unlocked" : ""}"><div>${a.icon} <strong>${escapeHtml(getAchTitle(a.id))}</strong></div><div class="badge" style="margin-top:6px;">+${a.xp} XP</div></div>
+        `).join("");
+      }
+      function renderCodex() {
+        const p = getProgress(); const unlocked = new Set(p.unlockedCodex || []);
+        $("codexFreePicksCount").textContent = `🎯 ${p.freeCodexPicks || 0}`;
+        $("codexKeysCount").textContent = `🔑 ${p.codexKeys || 0}`;
+        $("codexProgressLabel").textContent = `${unlocked.size} / ${CODEX_SYMBOLS.length}`;
+        $("codexPickBanner").style.display = (p.freeCodexPicks || 0) > 0 ? "block" : "none";
+        $("codexGrid").innerHTML = CODEX_SYMBOLS.filter((item) => state.codexCat === "all" || item.cat === state.codexCat).map((item) => {
+          const [title, era, desc] = getCodexMeta(item.id);
+          return `
+            <div class="codex-card ${unlocked.has(item.id) ? "unlocked" : ""}">
+              <div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${item.glyph}</div><div><strong>${escapeHtml(title)}</strong><div class="level-meta">${escapeHtml(era)}</div></div></div>
+              <p class="codex-desc">${unlocked.has(item.id) ? escapeHtml(desc) : `🔒 ${escapeHtml(t("lockedGlyph"))}`}</p>
+            </div>
+          `;
+        }).join("");
+      }
+      function renderDailyTournStatus() {
+        const data = loadJSON(STORAGE.dailyTourn, {});
+        const joined = Boolean(data[`${getTodayKey()}_${state.tournRegion}`]);
+        if ($("dailyTournStatusBadge")) $("dailyTournStatusBadge").textContent = joined ? t("tournJoined") : t("tournNotJoined");
+      }
+      async function sha256Hex(text) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      function randomSalt() {
+        const arr = new Uint8Array(8); crypto.getRandomValues(arr);
+        return [...arr].map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      function updateUserUI() {
+        $("currentUserLabel").textContent = `${t("profilePrefix")}: ${state.user || t("guest")}`;
+        if (state.user) { $("authLoggedInBox").style.display = "block"; $("authFormsBox").style.display = "none"; $("authCurrentName").textContent = state.user; }
+        else { $("authLoggedInBox").style.display = "none"; $("authFormsBox").style.display = "block"; }
+        updateCountryUI();
+      }
+      async function handleAuthSubmit() {
+        const nick = $("authNick").value.trim(), pass = $("authPass").value, country = $("authCountry").value || "LV";
+        if (nick.length < 2 || pass.length < 4) return;
+        const users = loadJSON(STORAGE.users, {}), key = nick.toLowerCase();
+        if (state.authMode === "register") {
+          if (users[key]) return;
+          const salt = randomSalt(), hash = await sha256Hex(salt + ":" + pass);
+          users[key] = { name: nick, salt, hash }; saveJSON(STORAGE.users, users);
+          state.user = nick; saveJSON(STORAGE.session, nick); setProfileCountryCode(country, nick);
+        } else {
+          const u = users[key]; if (!u) return;
+          if ((await sha256Hex(u.salt + ":" + pass)) !== u.hash) return;
+          state.user = u.name; saveJSON(STORAGE.session, u.name); setProfileCountryCode(country, u.name);
+        }
+        applyLanguageUI(); closeModal("modalAuth");
+      }
+      function renderTournNameInputs() {
+        const size = Number($("tournSize").value), box = $("tournNameInputs"); box.innerHTML = "";
+        for (let i = 0; i < size; i++) {
+          const inp = document.createElement("input"); inp.value = i === 0 && state.user ? state.user : `P${i + 1}`; box.appendChild(inp);
+        }
+      }
+      function createTournament() {
+        const players = [...$("tournNameInputs").querySelectorAll("input")].map((i, idx) => i.value.trim() || `P${idx + 1}`);
+        const matches = [];
+        for (let i = 0; i < players.length; i += 2) matches.push({ round: 1, players: [players[i], players[i + 1]], times: [null, null], winner: null });
+        state.tournament = { matches };
+        $("tournBracket").innerHTML = matches.map((m, idx) => `<div class="match-card">#${idx + 1}: ${escapeHtml(m.players.join(" vs "))}</div>`).join("");
+      }
+      function renderFixedTournaments() {
+        $("fixedTournList").innerHTML = FIXED_TOURNAMENTS.map((ft) => `<div class="match-card"><strong>${escapeHtml(t("btnTournament"))} ${ft.size}</strong><div class="level-meta">${ft.levelName} · ${ft.rewards}</div></div>`).join("");
+      }
+      function renderStatsModal() {
+        const hist = loadJSON(STORAGE.history, []);
+        $("statsSummaryCards").innerHTML = `<div class="retention-box"><div class="retention-title">${escapeHtml(t("gamesCountLabel"))}</div><div class="retention-val">${hist.length}</div></div>`;
+        const locked = !state.proUnlocked;
+        $("statsLockedBox").style.display = locked ? "block" : "none";
+        $("statsUnlockedBox").style.display = locked ? "none" : "block";
+        document.querySelectorAll("#proExtendedSections .pro-value").forEach((el) => el.classList.toggle("pro-blur", locked));
+      }
+      function openModal(id) { document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open")); $(id)?.classList.add("open"); }
+      function closeModal(id) { $(id)?.classList.remove("open"); }
+      function applyTheme(theme) { document.body.classList.toggle("light", theme === "light"); $("btnThemeToggle").textContent = theme === "light" ? "🌙" : "☀️"; saveJSON(STORAGE.theme, theme); }
+
+      function bindEvents() {
+        document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
+        $("brandHome").addEventListener("click", () => { state.running = false; $("gameView").style.display = "none"; $("homeView").style.display = "block"; refreshAllLiveViews(); });
+        $("btnThemeToggle").addEventListener("click", () => applyTheme(document.body.classList.contains("light") ? "dark" : "light"));
+        $("btnOpenChallenge").addEventListener("click", () => openModal("modalChallenge"));
+        $("btnQuickChallenge").addEventListener("click", () => startGame(1, "challenge", { duration: 30 }));
+        $("btnStartChallenge").addEventListener("click", () => { closeModal("modalChallenge"); startGame(Number($("challengeLevel").value), "challenge", { duration: Number($("challengeDuration").value) }); });
+        $("btnStartDaily").addEventListener("click", () => startGame(new Date().getDate() % LEVELS.length, "daily", { duration: 30 }));
+        $("btnOpenLeaderboard").addEventListener("click", () => { renderLeaderboard(); openModal("modalLeaderboard"); });
+        $("btnOpenAchievements").addEventListener("click", () => { renderAchievements(); openModal("modalAchievements"); });
+        $("btnOpenCodex").addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
+        $("btnOpenTournament").addEventListener("click", () => { renderTournNameInputs(); renderFixedTournaments(); renderDailyTournStatus(); openModal("modalTournament"); });
+        $("btnRegisterDailyTourn").addEventListener("click", () => { const d = loadJSON(STORAGE.dailyTourn, {}); d[`${getTodayKey()}_${state.tournRegion}`] = true; saveJSON(STORAGE.dailyTourn, d); renderDailyTournStatus(); });
+        $("btnCreateTournament").addEventListener("click", createTournament);
+        $("btnOpenStats").addEventListener("click", () => { renderStatsModal(); openModal("modalStats"); });
+        $("btnUnlockProDemo").addEventListener("click", () => { state.proUnlocked = true; saveJSON(STORAGE.pro, true); renderStatsModal(); });
+        $("btnPauseProDemo").addEventListener("click", () => { state.proUnlocked = false; saveJSON(STORAGE.pro, false); renderStatsModal(); });
+        $("btnOpenAuth").addEventListener("click", () => { $("accountLangSelect").value = getLang(state.user); updateUserUI(); openModal("modalAuth"); });
+        $("accountLangSelect").addEventListener("change", (e) => { setLang(e.target.value, state.user); showToast(t("langChanged")); });
+        $("tabLogin").addEventListener("click", () => { state.authMode = "login"; $("tabLogin").classList.add("active"); $("tabRegister").classList.remove("active"); $("btnAuthSubmit").textContent = t("tabLogin"); });
+        $("tabRegister").addEventListener("click", () => { state.authMode = "register"; $("tabRegister").classList.add("active"); $("tabLogin").classList.remove("active"); $("btnAuthSubmit").textContent = t("tabRegister"); });
+        $("btnAuthSubmit").addEventListener("click", handleAuthSubmit);
+        $("btnLogout").addEventListener("click", () => { state.user = null; saveJSON(STORAGE.session, null); applyLanguageUI(); });
+        $("btnQuickCountry").addEventListener("click", () => openFlagPicker("authCountryLogged"));
+        $("btnPickFlagLogged").addEventListener("click", () => openFlagPicker("authCountryLogged"));
+        $("btnPickFlagReg").addEventListener("click", () => openFlagPicker("authCountry"));
+        $("flagSearchInput").addEventListener("input", (e) => renderFlagPicker(e.target.value));
+        $("btnPause").addEventListener("click", () => { state.paused = true; $("pauseOverlay").classList.add("show"); });
+        $("btnResume").addEventListener("click", () => { state.paused = false; state.lastFrame = performance.now(); $("pauseOverlay").classList.remove("show"); });
+        $("btnExitGame").addEventListener("click", () => { state.running = false; $("gameView").style.display = "none"; $("homeView").style.display = "block"; });
+        $("btnPlayAgain").addEventListener("click", () => { closeModal("modalResult"); startGame(state.levelIdx, state.mode, { duration: state.challengeSec }); });
+      }
+
+      window.addEventListener("load", () => {
+        populateCountrySelects();
+        rebuildLevelSelects();
+        applyTheme(loadJSON(STORAGE.theme, "dark"));
+        state.user = loadJSON(STORAGE.session, null);
+        state.proUnlocked = loadJSON(STORAGE.pro, false);
+        bindEvents();
+        applyLanguageUI();
+        setInterval(() => { if ($("modalLeaderboard")?.classList.contains("open")) renderKeyWinnersLeaderboard(); }, 1000);
+      });
+    })();
+  </script>
+</body>
+</html>
