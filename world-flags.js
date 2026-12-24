@@ -245,17 +245,21 @@
       document.querySelector('input[placeholder*="Meklēt valsti"]');
     if (!input) return;
 
-    const modal = input.closest(".modal, .modal-content, [id*='Flag'], [id*='flag']") || input.parentElement?.parentElement;
-    if (!modal) return;
+    // Meklējam modāli plašāk, vai pašu document kā rezerves variantu
+    const modal =
+      input.closest(".modal, .modal-content, .dialog, [role='dialog'], [id*='Flag'], [id*='flag']") ||
+      input.parentElement?.parentElement?.parentElement ||
+      document;
 
-    // Atrodam esošo karogu režģa konteineru (kuru izmanto spēle)
+    // Atrodam esošo karogu režģa konteineru
     let grid = modal.querySelector(".wf-injected-grid, #flagGrid, .flag-grid, .flags-grid");
     if (!grid) {
-      // Meklējam elementu, kurā atrodas sākotnējās pogas ("Latvija", "Lietuva"...)
-      const buttons = Array.from(modal.querySelectorAll("button")).filter((b) =>
-        /Latvija|Lietuva|Igaunija/.test(b.textContent || "")
+      // Meklējam pogas ar zināmiem valstu nosaukumiem visā modālī (vai lapā)
+      const scope = modal === document ? document : modal;
+      const buttons = Array.from(scope.querySelectorAll("button")).filter((b) =>
+        /Latvija|Lietuva|Igaunija|Zviedrija|Norvēģija/.test(b.textContent || "")
       );
-      if (buttons.length > 0) {
+      if (buttons.length >= 2) {
         grid = buttons[0].parentElement;
       }
     }
@@ -263,14 +267,12 @@
 
     grid.classList.add("wf-injected-grid");
 
-    // Ja jau uzzīmējām un meklēšanas teksts nav mainījies, nepārzīmējam bez vajadzības
     const q = String(searchText || "").trim().toLowerCase();
     if (grid.getAttribute("data-wf-query") === q && grid.querySelectorAll(".wf-country-btn").length > 0) {
       return;
     }
     grid.setAttribute("data-wf-query", q);
 
-    // Paņemam stilu klases no pirmās oriģinālās pogas, lai jaunie karogi izskatītos tieši tāpat
     const sampleBtn = grid.querySelector("button");
     const btnClass = sampleBtn ? sampleBtn.className.replace(/\bwf-country-btn\b/g, "").trim() : "flag-btn";
 
@@ -288,15 +290,12 @@
       )
       .join("");
 
-    // Pievienojam klikšķa apstrādi katrai jaunajai pogai
     grid.querySelectorAll(".wf-country-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const code = btn.getAttribute("data-code");
-        const name = btn.getAttribute("data-name");
         const country = WORLD_COUNTRIES.find((c) => c.code === code);
         if (!country) return;
 
-        // Ja spēlē ir select lauki ar valstīm, atjaunojam arī tos
         document.querySelectorAll("select").forEach((sel) => {
           const opt = Array.from(sel.options).find((o) => o.value === code);
           if (opt) {
@@ -305,13 +304,12 @@
           }
         });
 
-        // Aizveram modāli, ja tajā ir aizvēršanas poga
         const closeBtn = modal.querySelector('.close, .btn-close, [aria-label="Close"], button');
         if (closeBtn && (closeBtn.textContent || "").trim() === "×") {
           closeBtn.click();
         } else {
-          modal.classList.remove("open", "show");
-          const parentModal = modal.closest(".modal");
+          if (modal !== document) modal.classList.remove("open", "show");
+          const parentModal = input.closest(".modal, [role='dialog']");
           if (parentModal) parentModal.classList.remove("open", "show");
         }
       });
