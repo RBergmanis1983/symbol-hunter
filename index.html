@@ -1894,6 +1894,8 @@
         const pack = PACKS.find((x) => x.id === state.packId) || PACKS[0];
         const pool = shuffleArray([...new Set(pack.emojis)]).slice(0, lvl.size * lvl.size);
         state.targets = pool.slice(0, lvl.targets);
+        const boardSymbols = shuffleArray([...pool]);
+        state.grid = boardSymbols;
         $("homeView").style.display = "none"; $("gameView").style.display = "block"; $("pauseOverlay").classList.remove("show");
         $("hudModeLabel").textContent = mode === "daily" ? t("modeDaily") : mode === "challenge" ? `${t("modeChallenge")} (${state.challengeSec}s)` : t("modeFree");
         $("hudMistakes").textContent = "0"; $("zoomLabel").textContent = "100%";
@@ -1902,7 +1904,7 @@
         board.style.setProperty("--cell-size", `${cellSize}px`);
         board.style.gridTemplateColumns = `repeat(${lvl.size}, var(--cell-size))`;
         board.style.transform = "scale(1)"; board.innerHTML = "";
-        pool.forEach((emoji) => {
+        boardSymbols.forEach((emoji) => {
           const btn = document.createElement("button"); btn.type = "button"; btn.className = "cell"; btn.textContent = emoji;
           btn.addEventListener("click", () => handleCellClick(btn, emoji)); board.appendChild(btn);
         });
