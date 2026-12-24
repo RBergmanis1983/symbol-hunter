@@ -197,7 +197,6 @@
     { code: "ZW", flag: "🇿🇼", name: "Zimbabve" }
   ];
 
-  // 1. Pievienojam SVG karogu stilu, lai karogi vienādi rādītos arī Windows pārlūkā.
   const style = document.createElement("style");
   style.textContent = `
     .wf-flag-img {
@@ -212,7 +211,6 @@
   `;
   document.head.appendChild(style);
 
-  // 2. Paplašinām esošo COUNTRIES masīvu (ja tāds jau ir), lai saglabātu saderību.
   function syncCountriesArray() {
     if (Array.isArray(window.COUNTRIES)) {
       const existing = new Set(window.COUNTRIES.map((c) => String(c.code || "").toUpperCase()));
@@ -236,34 +234,29 @@
     return `<img class="wf-flag-img" src="https://flagcdn.com/${iso}.svg" alt="${iso.toUpperCase()}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag-emoji',textContent:'${fallback}'}))">`;
   }
 
-  // 3. Automātiski atjaunojam karogu izvēlnes modāli (ja tā atvērta vai tiek atvērta).
+  // Atjaunojam TIKAI karogu izvēlnes modāļa elementus, nevis līderu tabulas cilnes vai pogas.
   function enhanceFlagModal() {
     const byCode = new Map(WORLD_COUNTRIES.map((c) => [c.code, c]));
     const byName = new Map(WORLD_COUNTRIES.map((c) => [c.name.toLowerCase(), c]));
 
-    document.querySelectorAll("button, .flag-item, .country-option").forEach((el) => {
+    const modal = document.getElementById("modalFlagPicker") || document.querySelector(".flag-picker-modal, .flag-modal");
+    if (!modal) return;
+
+    modal.querySelectorAll(".flag-item, .country-option, [data-flag-code]").forEach((el) => {
+      if (el.querySelector(".wf-flag-img")) return;
+      const codeAttr = (el.getAttribute("data-flag-code") || "").trim().toUpperCase();
       const txt = (el.textContent || "").trim();
-      if (!txt) return;
       const match =
-        byCode.get(txt.slice(0, 2).toUpperCase()) ||
+        (codeAttr && byCode.get(codeAttr)) ||
         byName.get(txt.toLowerCase()) ||
         Array.from(byName.values()).find((c) => txt.toLowerCase().includes(c.name.toLowerCase()));
       if (!match) return;
-      if (el.querySelector(".wf-flag-img")) return;
-
       el.innerHTML = `${flagSvgHtml(match.code, match.flag)}<span>${match.name}</span>`;
     });
   }
 
   function init() {
     syncCountriesArray();
-    if (typeof window.populateCountrySelects === "function") {
-      try {
-        window.populateCountrySelects();
-      } catch (e) {
-        console.warn("populateCountrySelects sync warning:", e);
-      }
-    }
     enhanceFlagModal();
 
     const observer = new MutationObserver(() => {
