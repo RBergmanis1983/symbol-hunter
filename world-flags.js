@@ -197,19 +197,33 @@
     { code: "ZW", flag: "🇿🇼", name: "Zimbabve" }
   ];
 
+  // Stils SVG karogiem un ritināmam karogu izvēlnes režģim
   const style = document.createElement("style");
   style.textContent = `
     .wf-flag-img {
-      width: 22px;
-      height: 15px;
+      width: 24px;
+      height: 16px;
       border-radius: 3px;
       object-fit: cover;
       vertical-align: middle;
-      margin-right: 6px;
       box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+    .wf-injected-grid {
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 4px;
     }
   `;
   document.head.appendChild(style);
+
+  function flagSvgHtml(code, fallbackFlag = "") {
+    const iso = String(code || "").trim().toLowerCase();
+    if (!/^[a-z]{2}$/.test(iso)) {
+      return `<span class="flag-emoji">${fallbackFlag || "🏳"}</span>`;
+    }
+    const fallback = String(fallbackFlag || iso.toUpperCase()).replace(/"/g, "&quot;");
+    return `<img class="wf-flag-img" src="https://flagcdn.com/${iso}.svg" alt="${iso.toUpperCase()}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag-emoji',textContent:'${fallback}'}))">`;
+  }
 
   function syncCountriesArray() {
     if (Array.isArray(window.COUNTRIES)) {
@@ -225,42 +239,108 @@
     }
   }
 
-  function flagSvgHtml(code, fallbackFlag = "") {
-    const iso = String(code || "").trim().toLowerCase();
-    if (!/^[a-z]{2}$/.test(iso)) {
-      return `<span class="flag-emoji">${fallbackFlag || "🏳"}</span>`;
-    }
-    const fallback = String(fallbackFlag || iso.toUpperCase()).replace(/"/g, "&quot;");
-    return `<img class="wf-flag-img" src="https://flagcdn.com/${iso}.svg" alt="${iso.toUpperCase()}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'flag-emoji',textContent:'${fallback}'}))">`;
-  }
+  function renderAllFlagsIntoPicker(searchText = "") {
+    const input =
+      document.getElementById("flagSearchInput") ||
+      document.querySelector('input[placeholder*="Meklēt valsti"]');
+    if (!input) return;
 
-  // Atjaunojam TIKAI karogu izvēlnes modāļa elementus, nevis līderu tabulas cilnes vai pogas.
-  function enhanceFlagModal() {
-    const byCode = new Map(WORLD_COUNTRIES.map((c) => [c.code, c]));
-    const byName = new Map(WORLD_COUNTRIES.map((c) => [c.name.toLowerCase(), c]));
-
-    const modal = document.getElementById("modalFlagPicker") || document.querySelector(".flag-picker-modal, .flag-modal");
+    const modal = input.closest(".modal, .modal-content, [id*='Flag'], [id*='flag']") || input.parentElement?.parentElement;
     if (!modal) return;
 
-    modal.querySelectorAll(".flag-item, .country-option, [data-flag-code]").forEach((el) => {
-      if (el.querySelector(".wf-flag-img")) return;
-      const codeAttr = (el.getAttribute("data-flag-code") || "").trim().toUpperCase();
-      const txt = (el.textContent || "").trim();
-      const match =
-        (codeAttr && byCode.get(codeAttr)) ||
-        byName.get(txt.toLowerCase()) ||
-        Array.from(byName.values()).find((c) => txt.toLowerCase().includes(c.name.toLowerCase()));
-      if (!match) return;
-      el.innerHTML = `${flagSvgHtml(match.code, match.flag)}<span>${match.name}</span>`;
+    // Atrodam esošo karogu režģa konteineru (kuru izmanto spēle)
+    let grid = modal.querySelector(".wf-injected-grid, #flagGrid, .flag-grid, .flags-grid");
+    if (!grid) {
+      // Meklējam elementu, kurā atrodas sākotnējās pogas ("Latvija", "Lietuva"...)
+      const buttons = Array.from(modal.querySelectorAll("button")).filter((b) =>
+        /Latvija|Lietuva|Igaunija/.test(b.textContent || "")
+      );
+      if (buttons.length > 0) {
+        grid = buttons[0].parentElement;
+      }
+    }
+    if (!grid) return;
+
+    grid.classList.add("wf-injected-grid");
+
+    // Ja jau uzzīmējām un meklēšanas teksts nav mainījies, nepārzīmējam bez vajadzības
+    const q = String(searchText || "").trim().toLowerCase();
+    if (grid.getAttribute("data-wf-query") === q && grid.querySelectorAll(".wf-country-btn").length > 0) {
+      return;
+    }
+    grid.setAttribute("data-wf-query", q);
+
+    // Paņemam stilu klases no pirmās oriģinālās pogas, lai jaunie karogi izskatītos tieši tāpat
+    const sampleBtn = grid.querySelector("button");
+    const btnClass = sampleBtn ? sampleBtn.className.replace(/\bwf-country-btn\b/g, "").trim() : "flag-btn";
+
+    const filtered = WORLD_COUNTRIES.filter(
+      (c) => !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)
+    );
+
+    grid.innerHTML = filtered
+      .map(
+        (c) =>
+          `<button type="button" class="${btnClass} wf-country-btn" data-code="${c.code}" data-name="${c.name}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+            ${flagSvgHtml(c.code, c.flag)}
+            <span style="font-size:12px;line-height:1.2;text-align:center;">${c.name}</span>
+          </button>`
+      )
+      .join("");
+
+    // Pievienojam klikšķa apstrādi katrai jaunajai pogai
+    grid.querySelectorAll(".wf-country-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const code = btn.getAttribute("data-code");
+        const name = btn.getAttribute("data-name");
+        const country = WORLD_COUNTRIES.find((c) => c.code === code);
+        if (!country) return;
+
+        // Ja spēlē ir select lauki ar valstīm, atjaunojam arī tos
+        document.querySelectorAll("select").forEach((sel) => {
+          const opt = Array.from(sel.options).find((o) => o.value === code);
+          if (opt) {
+            sel.value = code;
+            sel.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        });
+
+        // Aizveram modāli, ja tajā ir aizvēršanas poga
+        const closeBtn = modal.querySelector('.close, .btn-close, [aria-label="Close"], button');
+        if (closeBtn && (closeBtn.textContent || "").trim() === "×") {
+          closeBtn.click();
+        } else {
+          modal.classList.remove("open", "show");
+          const parentModal = modal.closest(".modal");
+          if (parentModal) parentModal.classList.remove("open", "show");
+        }
+      });
+    });
+  }
+
+  function bindSearch() {
+    const input =
+      document.getElementById("flagSearchInput") ||
+      document.querySelector('input[placeholder*="Meklēt valsti"]');
+    if (!input || input.getAttribute("data-wf-bound") === "1") return;
+    input.setAttribute("data-wf-bound", "1");
+
+    input.addEventListener("input", (e) => {
+      renderAllFlagsIntoPicker(e.target.value);
     });
   }
 
   function init() {
     syncCountriesArray();
-    enhanceFlagModal();
+    bindSearch();
+    renderAllFlagsIntoPicker();
 
     const observer = new MutationObserver(() => {
-      enhanceFlagModal();
+      bindSearch();
+      const input =
+        document.getElementById("flagSearchInput") ||
+        document.querySelector('input[placeholder*="Meklēt valsti"]');
+      renderAllFlagsIntoPicker(input ? input.value : "");
     });
     observer.observe(document.body, { childList: true, subtree: true });
   }
