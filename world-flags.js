@@ -329,7 +329,7 @@
   }
 function upgradeExistingFlagButtons() {
     const byCode = new Map(WORLD_COUNTRIES.map((c) => [c.code, c]));
-    document.querySelectorAll("button").forEach((btn) => {}
+    document.querySelectorAll("button").forEach((btn) => {
       if (btn.classList.contains("wf-country-btn")) return;
       const text = (btn.textContent || "").trim();
       const match = text.match(/^([A-Z]{2})$/);
