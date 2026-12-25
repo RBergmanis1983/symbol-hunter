@@ -1204,7 +1204,7 @@
       }
 
       function renderLevels() {
-        const sizes = [4, 6, 8, 10, 12, 14, 16, 18, 20];
+        const sizes = [4, 6, 8, 10, 12, 14, 16, 18];
         $("levelsGrid").innerHTML = LEVELS.map((l, i) => {
           l.targets = getTargetsForSize(l.size);
           l.xp = getXpForSize(l.size);
