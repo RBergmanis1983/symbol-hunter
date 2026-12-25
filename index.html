@@ -571,6 +571,7 @@
         <button type="button" class="btn-primary" id="btnStartDuelNow" data-i18n="btnStartDuel">⚔️ Sākt dueli</button>
         <button type="button" class="btn-accent" id="btnCopyDuelLink" data-i18n="btnCopyDuel">📋 Kopēt dueļa saiti</button>
       </div>
+      <div id="duelRoomStatus" class="level-meta" style="margin-top:10px;display:none;"></div>
     </div>
   </div>
 
@@ -772,210 +773,22 @@
           langChanged: "Language changed to EN", needXp: "Not enough XP!", saved: "Profile saved!",
           copied: "Copied!", exited: "Exited game", needFreePick: "Win a Daily Tournament first to earn 🎯!",
           levels: { mazajiem: "Kids", iesacejiem: "Beginner", petniekiem: "Explorer", videjais: "Medium", meistars: "Master", eksperts: "Expert" }
-        },
-        es: {
-          appTitle: "Cazador de Símbolos", profilePrefix: "Perfil:", guest: "Invitado",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnCodex: "📖 Libro", btnShop: "🛒 Tienda",
-          btnInvite: "👥 Invitar", btnDuel: "⚔️ Duelo", btnStats: "📊 Estadísticas", btnAccount: "👤 Cuenta",
-          flagsBtn: "Banderas", rankTitle: "Rango y XP", rankBeginner: "Principiante", rankFast: "Cazador Veloz",
-          streakTitle: "Racha diaria", entryFee: "Entrada: 500 XP", cupsTitle: "Copas y elección",
-          cupsHint: "🎯 desbloquea en el Libro", heroTitle: "Elige la dificultad",
-          heroSub: "Cada símbolo objetivo aparece una sola vez. Error = +2.0s.",
-          btnDailyChallenge: "📅 Desafío diario (500 XP)", btnQuickChallenge: "⚡ Desafío rápido",
-          lblBoard: "Tablero", lblSymbols: "Símbolos", autoLabel: "auto", lblReward: "Premio", noRisk: "sin riesgo",
-          btnPlay: "Jugar", hudFoundLabel: "Hallados", hudMistakesLabel: "Errores", btnExit: "✖ Salir",
-          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Copas", lbDailyWins: "2. 🏆 Victorias diarias", lbXp: "3. ✨ Puntos XP (↻ 1s)",
-          thPlayer: "Jugador", codexTitle: "📖 Libro de Símbolos",
-          codexPickBanner: "🎯 ¡Tienes una elección libre! Toca un símbolo bloqueado para leer su leyenda.",
-          btnBackToCodex: "← Volver al libro", tournTitle: "⚔️ Torneos", dailyTournTitle: "Torneo diario",
-          dailyTournDesc: "Entrada: 500 XP. Ganar otorga +1 🎯 elección libre.",
-          btnRegDaily: "Inscribirse (500 XP)", btnSimDaily: "🏆 Sim. victoria",
-          fixedTournTitle: "Torneos fijos",
-          fixedTournDesc: "Elige nivel y jugadores para ganar copas (🏆).",
-          lblLevel: "Dificultad", t8Players: "8 jugadores", t8Meta: "3 rondas · 100 XP · 🏆 +1",
-          t16Players: "16 jugadores", t16Meta: "4 rondas · 200 XP · 🏆 +1", t32Players: "32 jugadores", t32Meta: "5 rondas · 350 XP · 🏆 +2",
-          btnPlay100: "Jugar (100 XP)", btnPlay200: "Jugar (200 XP)", btnPlay350: "Jugar (350 XP)",
-          timedTournTitle: "Torneos contrarreloj", timedTournDesc: "El tiempo corre solo al jugar.",
-          btnJoin150: "Entrar (150 XP)", btnJoin250: "Entrar (250 XP)", btnJoin400: "Entrar (400 XP)",
-          shopTitle: "🛒 Tienda (DEMO)", shopProTitle: "📊 Estadísticas PRO", plan1m: "1 mes", plan30d: "30 días",
-          plan3m: "3 meses", plan90d: "90 días", plan1y: "1 año", plan365d: "365 días",
-          shopXpTitle: "✨ Fichas XP", xp500Desc: "Entrada rápida", xp1000Desc: "~24% más barato", xp2500Desc: "Paquete grande",
-          shopBundlesTitle: "🎁 Paquetes", bStarter: "🚀 Inicial", bTourn: "⚔️ Torneo", bHunter: "👑 Cazador",
-          btnPlayAgain: "Jugar de nuevo", btnNextRound: "➡️ Siguiente ronda", btnClose: "Cerrar",
-          inviteTitle: "👥 Invitar amigo", inviteDesc: "Comparte y gana +300 XP (DEMO).",
-          lblInviteLink: "Tu enlace", btnCopyLink: "📋 Copiar", btnClaimInvite: "🎁 Reclamar +300 XP",
-          duelTitle: "⚔️ Duelo 1v1", lblSelectedOpp: "Rival", lblSearchOpp: "Buscar rival",
-          phName: "Escribe nombre...", btnStartDuel: "⚔️ Iniciar duelo", btnCopyDuel: "📋 Copiar enlace", btnChallenge: "⚔️ Retar",
-          statsTitle: "📊 Estadísticas PRO", proLockedTitle: "🔒 PRO bloqueado",
-          proLockedDesc: "Desbloquea el historial detallado (DEMO).",
-          stGames: "Partidas", stMistakes: "Errores", stAvg: "Tiempo medio", stAcc: "Precisión",
-          stBestByLvl: "Mejores tiempos", thLvl: "Nivel", thGames: "Partidas", thBest: "Mejor",
-          btnLockPro: "Bloquear PRO (DEMO)", authTitle: "👤 Cuenta y ajustes", authQuickTitle: "Acceso rápido",
-          btnGoogle: "Continuar con Google", btnLogout: "Salir",
-          lblNick: "Nombre", lblCountry: "País", lblLang: "Idioma", btnSaveProfile: "💾 Guardar",
-          flagTitle: "🌍 Elegir país", phSearchCountry: "Buscar país...",
-          winTitle: "🎉 ¡Victoria!", loseTitle: "😔 Derrota", nextRoundTitle: "🎯 ¡Siguiente ronda!",
-          eliminated: "❌ ¡Eliminado, inténtalo de nuevo!", wonLabel: "🎁 Ganaste:",
-          langChanged: "Idioma cambiado a ES", needXp: "¡XP insuficiente!", saved: "¡Guardado!",
-          copied: "¡Copiado!", exited: "Saliste del juego", needFreePick: "¡Gana el torneo diario para obtener 🎯!",
-          levels: { mazajiem: "Niños", iesacejiem: "Principiante", petniekiem: "Explorador", videjais: "Medio", meistars: "Maestro", eksperts: "Experto" }
-        },
-        it: {
-          appTitle: "Cacciatore di Simboli", profilePrefix: "Profilo:", guest: "Ospite",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnCodex: "📖 Libro", btnShop: "🛒 Negozio",
-          btnInvite: "👥 Invita", btnDuel: "⚔️ Duello", btnStats: "📊 Statistiche", btnAccount: "👤 Account",
-          flagsBtn: "Bandiere", rankTitle: "Grado & XP", rankBeginner: "Principiante", rankFast: "Cacciatore Veloce",
-          streakTitle: "Serie giornaliera", entryFee: "Iscrizione: 500 XP", cupsTitle: "Coppe e scelta",
-          cupsHint: "🎯 sblocca nel Libro", heroTitle: "Scegli la difficoltà",
-          heroSub: "Ogni simbolo appare una sola volta. Errore = +2.0s.",
-          btnDailyChallenge: "📅 Sfida giornaliera (500 XP)", btnQuickChallenge: "⚡ Sfida rapida",
-          lblBoard: "Griglia", lblSymbols: "Simboli", autoLabel: "auto", lblReward: "Premio", noRisk: "senza rischi",
-          btnPlay: "Gioca", hudFoundLabel: "Trovati", hudMistakesLabel: "Errori", btnExit: "✖ Esci",
-          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Coppe", lbDailyWins: "2. 🏆 Vittorie giornaliere", lbXp: "3. ✨ Punti XP (↻ 1s)",
-          thPlayer: "Giocatore", codexTitle: "📖 Libro dei Simboli",
-          codexPickBanner: "🎯 Hai una scelta libera! Tocca un simbolo bloccato per leggere la leggenda.",
-          btnBackToCodex: "← Torna al libro", tournTitle: "⚔️ Tornei", dailyTournTitle: "Torneo giornaliero",
-          dailyTournDesc: "Iscrizione: 500 XP. Vincere dà +1 🎯 scelta libera.",
-          btnRegDaily: "Iscriviti (500 XP)", btnSimDaily: "🏆 Sim. vittoria",
-          fixedTournTitle: "Tornei fissi",
-          fixedTournDesc: "Scegli livello e giocatori per vincere coppe (🏆).",
-          lblLevel: "Difficoltà", t8Players: "8 giocatori", t8Meta: "3 turni · 100 XP · 🏆 +1",
-          t16Players: "16 giocatori", t16Meta: "4 turni · 200 XP · 🏆 +1", t32Players: "32 giocatori", t32Meta: "5 turni · 350 XP · 🏆 +2",
-          btnPlay100: "Gioca (100 XP)", btnPlay200: "Gioca (200 XP)", btnPlay350: "Gioca (350 XP)",
-          timedTournTitle: "Tornei a tempo", timedTournDesc: "Il timer parte solo in partita.",
-          btnJoin150: "Partecipa (150 XP)", btnJoin250: "Partecipa (250 XP)", btnJoin400: "Partecipa (400 XP)",
-          shopTitle: "🛒 Negozio (DEMO)", shopProTitle: "📊 Statistiche PRO", plan1m: "1 mese", plan30d: "30 giorni",
-          plan3m: "3 mesi", plan90d: "90 giorni", plan1y: "1 anno", plan365d: "365 giorni",
-          shopXpTitle: "✨ Gettoni XP", xp500Desc: "Accesso rapido", xp1000Desc: "~24% risparmio", xp2500Desc: "Pacchetto grande",
-          shopBundlesTitle: "🎁 Pacchetti", bStarter: "🚀 Base", bTourn: "⚔️ Torneo", bHunter: "👑 Cacciatore",
-          btnPlayAgain: "Gioca ancora", btnNextRound: "➡️ Prossimo turno", btnClose: "Chiudi",
-          inviteTitle: "👥 Invita un amico", inviteDesc: "Condividi e ottieni +300 XP (DEMO).",
-          lblInviteLink: "Il tuo link", btnCopyLink: "📋 Copia", btnClaimInvite: "🎁 Ottieni +300 XP",
-          duelTitle: "⚔️ Duello 1v1", lblSelectedOpp: "Avversario", lblSearchOpp: "Cerca avversario",
-          phName: "Inserisci nome...", btnStartDuel: "⚔️ Inizia duello", btnCopyDuel: "📋 Copia link", btnChallenge: "⚔️ Sfida",
-          statsTitle: "📊 Statistiche PRO", proLockedTitle: "🔒 PRO bloccato",
-          proLockedDesc: "Sblocca la cronologia dettagliata (DEMO).",
-          stGames: "Partite", stMistakes: "Errori", stAvg: "Tempo medio", stAcc: "Precisione",
-          stBestByLvl: "Migliori tempi", thLvl: "Livello", thGames: "Partite", thBest: "Migliore",
-          btnLockPro: "Blocca PRO (DEMO)", authTitle: "👤 Account e impostazioni", authQuickTitle: "Accesso rapido",
-          btnGoogle: "Continua con Google", btnLogout: "Esci",
-          lblNick: "Nome", lblCountry: "Paese", lblLang: "Lingua", btnSaveProfile: "💾 Salva",
-          flagTitle: "🌍 Scegli paese", phSearchCountry: "Cerca paese...",
-          winTitle: "🎉 Vittoria!", loseTitle: "😔 Sconfitta", nextRoundTitle: "🎯 Prossimo turno!",
-          eliminated: "❌ Eliminato, riprova!", wonLabel: "🎁 Hai vinto:",
-          langChanged: "Lingua cambiata in IT", needXp: "XP insufficienti!", saved: "Salvato!",
-          copied: "Copiato!", exited: "Sei uscito", needFreePick: "Vinci il torneo giornaliero per ottenere 🎯!",
-          levels: { mazajiem: "Bambini", iesacejiem: "Principiante", petniekiem: "Esploratore", videjais: "Medio", meistars: "Maestro", eksperts: "Esperto" }
-        },
-        de: {
-          appTitle: "Symboljäger", profilePrefix: "Profil:", guest: "Gast",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnier", btnCodex: "📖 Symbolbuch", btnShop: "🛒 Shop",
-          btnInvite: "👥 Einladen", btnDuel: "⚔️ Duell", btnStats: "📊 Statistik", btnAccount: "👤 Konto",
-          flagsBtn: "Flaggen", rankTitle: "Rang & XP", rankBeginner: "Anfänger", rankFast: "Schnelljäger",
-          streakTitle: "Tägliche Serie", entryFee: "Eintritt: 500 XP", cupsTitle: "Pokale & Wahl",
-          cupsHint: "🎯 schaltet im Buch frei", heroTitle: "Schwierigkeit wählen",
-          heroSub: "Jedes Zielsymbol erscheint genau einmal. Fehler = +2.0s.",
-          btnDailyChallenge: "📅 Tages-Challenge (500 XP)", btnQuickChallenge: "⚡ Schnellspiel",
-          lblBoard: "Feld", lblSymbols: "Symbole", autoLabel: "auto", lblReward: "Belohnung", noRisk: "kein Risiko",
-          btnPlay: "Spielen", hudFoundLabel: "Gefunden", hudMistakesLabel: "Fehler", btnExit: "✖ Beenden",
-          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Pokale", lbDailyWins: "2. 🏆 Tagessiege", lbXp: "3. ✨ XP-Punkte (↻ 1s)",
-          thPlayer: "Spieler", codexTitle: "📖 Symbolbuch",
-          codexPickBanner: "🎯 Du hast eine freie Wahl! Tippe auf ein gesperrtes Symbol.",
-          btnBackToCodex: "← Zurück", tournTitle: "⚔️ Turniere", dailyTournTitle: "Tagesturnier",
-          dailyTournDesc: "Eintritt: 500 XP. Ein Sieg gibt +1 🎯 freie Wahl.",
-          btnRegDaily: "Anmelden (500 XP)", btnSimDaily: "🏆 Sim. Sieg",
-          fixedTournTitle: "Kleine Turniere",
-          fixedTournDesc: "Wähle Level und Spielerzahl für Pokale (🏆).",
-          lblLevel: "Schwierigkeit", t8Players: "8 Spieler", t8Meta: "3 Runden · 100 XP · 🏆 +1",
-          t16Players: "16 Spieler", t16Meta: "4 Runden · 200 XP · 🏆 +1", t32Players: "32 Spieler", t32Meta: "5 Runden · 350 XP · 🏆 +2",
-          btnPlay100: "Spielen (100 XP)", btnPlay200: "Spielen (200 XP)", btnPlay350: "Spielen (350 XP)",
-          timedTournTitle: "Zeit-Turniere", timedTournDesc: "Der Timer läuft nur im Spiel.",
-          btnJoin150: "Teilnehmen (150 XP)", btnJoin250: "Teilnehmen (250 XP)", btnJoin400: "Teilnehmen (400 XP)",
-          shopTitle: "🛒 Shop (DEMO)", shopProTitle: "📊 PRO Statistik", plan1m: "1 Monat", plan30d: "30 Tage",
-          plan3m: "3 Monate", plan90d: "90 Tage", plan1y: "1 Jahr", plan365d: "365 Tage",
-          shopXpTitle: "✨ XP-Marken", xp500Desc: "Schnelleintritt", xp1000Desc: "~24% günstiger", xp2500Desc: "Großes Paket",
-          shopBundlesTitle: "🎁 Pakete", bStarter: "🚀 Starter", bTourn: "⚔️ Turnier", bHunter: "👑 Jäger",
-          btnPlayAgain: "Nochmal", btnNextRound: "➡️ Nächste Runde", btnClose: "Schließen",
-          inviteTitle: "👥 Freund einladen", inviteDesc: "Teilen und +300 XP erhalten (DEMO).",
-          lblInviteLink: "Dein Link", btnCopyLink: "📋 Kopieren", btnClaimInvite: "🎁 +300 XP holen",
-          duelTitle: "⚔️ 1v1 Duell", lblSelectedOpp: "Gegner", lblSearchOpp: "Gegner suchen",
-          phName: "Name eingeben...", btnStartDuel: "⚔️ Duell starten", btnCopyDuel: "📋 Link kopieren", btnChallenge: "⚔️ Fordern",
-          statsTitle: "📊 Statistik PRO", proLockedTitle: "🔒 PRO gesperrt",
-          proLockedDesc: "Schalte detaillierte Analysen frei (DEMO).",
-          stGames: "Spiele", stMistakes: "Fehler", stAvg: "Ø Zeit", stAcc: "Genauigkeit",
-          stBestByLvl: "Bestzeiten", thLvl: "Level", thGames: "Spiele", thBest: "Beste",
-          btnLockPro: "PRO sperren (DEMO)", authTitle: "👤 Konto & Einstellungen", authQuickTitle: "Schnell-Login",
-          btnGoogle: "Weiter mit Google", btnLogout: "Abmelden",
-          lblNick: "Spielername", lblCountry: "Land", lblLang: "Sprache", btnSaveProfile: "💾 Speichern",
-          flagTitle: "🌍 Land wählen", phSearchCountry: "Land suchen...",
-          winTitle: "🎉 Sieg!", loseTitle: "😔 Niederlage", nextRoundTitle: "🎯 Nächste Runde!",
-          eliminated: "❌ Ausgeschieden, versuch es nochmal!", wonLabel: "🎁 Gewonnen:",
-          langChanged: "Sprache auf DE geändert", needXp: "Nicht genug XP!", saved: "Gespeichert!",
-          copied: "Kopiert!", exited: "Spiel verlassen", needFreePick: "Gewinne ein Tagesturnier für 🎯!",
-          levels: { mazajiem: "Kinder", iesacejiem: "Anfänger", petniekiem: "Entdecker", videjais: "Mittel", meistars: "Meister", eksperts: "Experte" }
-        },
-        fr: {
-          appTitle: "Chasseur de Symboles", profilePrefix: "Profil :", guest: "Invité",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournoi", btnCodex: "📖 Livre", btnShop: "🛒 Boutique",
-          btnInvite: "👥 Inviter", btnDuel: "⚔️ Duel", btnStats: "📊 Stats", btnAccount: "👤 Compte",
-          flagsBtn: "Drapeaux", rankTitle: "Rang & XP", rankBeginner: "Débutant", rankFast: "Chasseur Rapide",
-          streakTitle: "Série quotidienne", entryFee: "Entrée : 500 XP", cupsTitle: "Coupes & choix",
-          cupsHint: "🎯 débloque dans le Livre", heroTitle: "Choisir la difficulté",
-          heroSub: "Chaque symbole cible apparaît une seule fois. Erreur = +2.0s.",
-          btnDailyChallenge: "📅 Défi du jour (500 XP)", btnQuickChallenge: "⚡ Défi rapide",
-          lblBoard: "Grille", lblSymbols: "Symboles", autoLabel: "auto", lblReward: "Prix", noRisk: "sans risque",
-          btnPlay: "Jouer", hudFoundLabel: "Trouvés", hudMistakesLabel: "Erreurs", btnExit: "✖ Quitter",
-          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Coupes", lbDailyWins: "2. 🏆 Victoires du jour", lbXp: "3. ✨ Points XP (↻ 1s)",
-          thPlayer: "Joueur", codexTitle: "📖 Livre des Symboles",
-          codexPickBanner: "🎯 Vous avez un choix libre ! Touchez un symbole verrouillé.",
-          btnBackToCodex: "← Retour", tournTitle: "⚔️ Tournois", dailyTournTitle: "Tournoi du jour",
-          dailyTournDesc: "Entrée : 500 XP. Une victoire donne +1 🎯 choix libre.",
-          btnRegDaily: "S'inscrire (500 XP)", btnSimDaily: "🏆 Sim. victoire",
-          fixedTournTitle: "Petits tournois",
-          fixedTournDesc: "Choisissez le niveau pour gagner des coupes (🏆).",
-          lblLevel: "Difficulté", t8Players: "8 joueurs", t8Meta: "3 tours · 100 XP · 🏆 +1",
-          t16Players: "16 joueurs", t16Meta: "4 tours · 200 XP · 🏆 +1", t32Players: "32 joueurs", t32Meta: "5 tours · 350 XP · 🏆 +2",
-          btnPlay100: "Jouer (100 XP)", btnPlay200: "Jouer (200 XP)", btnPlay350: "Jouer (350 XP)",
-          timedTournTitle: "Tournois chronométrés", timedTournDesc: "Le chrono ne tourne qu'en jeu.",
-          btnJoin150: "Rejoindre (150 XP)", btnJoin250: "Rejoindre (250 XP)", btnJoin400: "Rejoindre (400 XP)",
-          shopTitle: "🛒 Boutique (DEMO)", shopProTitle: "📊 Stats PRO", plan1m: "1 mois", plan30d: "30 jours",
-          plan3m: "3 mois", plan90d: "90 jours", plan1y: "1 an", plan365d: "365 jours",
-          shopXpTitle: "✨ Jetons XP", xp500Desc: "Entrée rapide", xp1000Desc: "~24% d'économie", xp2500Desc: "Grand pack",
-          shopBundlesTitle: "🎁 Packs", bStarter: "🚀 Débutant", bTourn: "⚔️ Tournoi", bHunter: "👑 Chasseur",
-          btnPlayAgain: "Rejouer", btnNextRound: "➡️ Tour suivant", btnClose: "Fermer",
-          inviteTitle: "👥 Inviter un ami", inviteDesc: "Partagez et gagnez +300 XP (DEMO).",
-          lblInviteLink: "Votre lien", btnCopyLink: "📋 Copier", btnClaimInvite: "🎁 Prendre +300 XP",
-          duelTitle: "⚔️ Duel 1v1", lblSelectedOpp: "Adversaire", lblSearchOpp: "Chercher",
-          phName: "Entrez un nom...", btnStartDuel: "⚔️ Lancer le duel", btnCopyDuel: "📋 Copier le lien", btnChallenge: "⚔️ Défier",
-          statsTitle: "📊 Stats PRO", proLockedTitle: "🔒 PRO verrouillé",
-          proLockedDesc: "Débloquez l'historique détaillé (DEMO).",
-          stGames: "Parties", stMistakes: "Erreurs", stAvg: "Temps moy.", stAcc: "Précision",
-          stBestByLvl: "Meilleurs temps", thLvl: "Niveau", thGames: "Parties", thBest: "Meilleur",
-          btnLockPro: "Verrouiller PRO (DEMO)", authTitle: "👤 Compte & réglages", authQuickTitle: "Connexion rapide",
-          btnGoogle: "Continuer avec Google", btnLogout: "Déconnexion",
-          lblNick: "Nom", lblCountry: "Pays", lblLang: "Langue", btnSaveProfile: "💾 Enregistrer",
-          flagTitle: "🌍 Choisir un pays", phSearchCountry: "Rechercher...",
-          winTitle: "🎉 Victoire !", loseTitle: "😔 Défaite", nextRoundTitle: "🎯 Tour suivant !",
-          eliminated: "❌ Éliminé, réessayez !", wonLabel: "🎁 Gagné :",
-          langChanged: "Langue changée en FR", needXp: "XP insuffisant !", saved: "Enregistré !",
-          copied: "Copié !", exited: "Partie quittée", needFreePick: "Gagnez le tournoi du jour pour 🎯 !",
-          levels: { mazajiem: "Enfants", iesacejiem: "Débutant", petniekiem: "Explorateur", videjais: "Moyen", meistars: "Maître", eksperts: "Expert" }
         }
       };
 
       const CODEX = [
-        { id: "ankh", glyph: "☥", t: { lv: "Anh", en: "Ankh", es: "Anj", it: "Ankh", de: "Anch", fr: "Ankh" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Senās Ēģiptes dzīvības un svētības simbols, ko nesa faraoni un dievi.", en: "Ancient Egyptian symbol of life and blessing carried by pharaohs and gods.", es: "Símbolo egipcio antiguo de vida y bendición llevado por faraones y dioses.", it: "Antico simbolo egizio di vita e benedizione portato da faraoni e dei.", de: "Altägyptisches Symbol des Lebens und Segens, getragen von Pharaonen und Göttern.", fr: "Symbole égyptien antique de vie et de bénédiction porté par les pharaons et les dieux." } },
-        { id: "eye_horus", glyph: "𓂀", t: { lv: "Udjat", en: "Eye of Horus", es: "Ojo de Horus", it: "Occhio di Horus", de: "Horusauge", fr: "Œil d'Horus" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Aizsardzības un skaidras redzes zīme, kas pasargā no ļaunuma.", en: "A mark of protection and clear vision guarding against evil.", es: "Signo de protección y visión clara que protege contra el mal.", it: "Segno di protezione e chiara visione che difende dal male.", de: "Zeichen des Schutzes und der klaren Sicht gegen das Böse.", fr: "Signe de protection et de clairvoyance qui garde du mal." } },
-        { id: "scarab", glyph: "🪲", t: { lv: "Skarabejs", en: "Scarab", es: "Escarabajo", it: "Scarabeo", de: "Skarabäus", fr: "Scarabée" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Atdzimšanas un saules ceļa simbols.", en: "A symbol of rebirth and the journey of the sun.", es: "Símbolo de renacimiento y del camino del sol.", it: "Simbolo di rinascita e del cammino del sole.", de: "Ein Symbol der Wiedergeburt und des Sonnenlaufs.", fr: "Symbole de renaissance et du voyage du soleil." } },
-        { id: "cartouche", glyph: "𓍹", t: { lv: "Kartuša", en: "Cartouche", es: "Cartucho", it: "Cartiglio", de: "Kartusche", fr: "Cartouche" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Karaliskais zīmogs, kurā ierakstīja valdnieka vārdu.", en: "A royal seal enclosing the sacred name of a ruler.", es: "Sello real que encerraba el nombre sagrado de un gobernante.", it: "Sigillo reale che racchiudeva il nome sacro di un sovrano.", de: "Königliches Siegel, das den Namen eines Herrschers umschloss.", fr: "Sceau royal renfermant le nom sacré d'un souverain." } },
-        { id: "signal", glyph: "📡", t: { lv: "Signāls", en: "Signal", es: "Señal", it: "Segnale", de: "Signal", fr: "Signal" }, e: { lv: "Kara laiks", en: "Wartime", es: "Tiempos de guerra", it: "Tempo di guerra", de: "Kriegszeit", fr: "Temps de guerre" }, s: { lv: "Šifrēta radiopārraide, kas nodeva svarīgas ziņas pāri frontei.", en: "An encrypted radio broadcast carrying vital messages across the front.", es: "Transmisión de radio cifrada con mensajes vitales a través del frente.", it: "Trasmissione radio cifrata che portava messaggi vitali oltre il fronte.", de: "Verschlüsselte Funksendung mit wichtigen Nachrichten über die Front.", fr: "Transmission radio chiffrée portant des messages vitaux à travers le front." } },
-        { id: "deaddrop", glyph: "🗝️", t: { lv: "Slēptuve", en: "Dead Drop", es: "Buzón secreto", it: "Nascondiglio", de: "Toter Briefkasten", fr: "Boîte morte" }, e: { lv: "Kara laiks", en: "Wartime", es: "Tiempos de guerra", it: "Tempo di guerra", de: "Kriegszeit", fr: "Temps de guerre" }, s: { lv: "Slepena atzīme ziņojumu apmaiņai bez tikšanās.", en: "A secret mark for exchanging intelligence without meeting in person.", es: "Marca secreta para intercambiar mensajes sin encontrarse.", it: "Segno segreto per scambiare messaggi senza incontrarsi.", de: "Geheimes Zeichen zum Nachrichtenaustausch ohne persönliches Treffen.", fr: "Marque secrète permettant d'échanger des messages sans se rencontrer." } },
-        { id: "semaphore", glyph: "🚩", t: { lv: "Semafors", en: "Semaphore", es: "Semáforo", it: "Semaforo", de: "Semaphor", fr: "Sémaphore" }, e: { lv: "Kara laiks", en: "Wartime", es: "Tiempos de guerra", it: "Tempo di guerra", de: "Kriegszeit", fr: "Temps de guerre" }, s: { lv: "Karogu signālu kods saziņai starp kuģiem.", en: "A flag signaling code used for communication between ships.", es: "Código de señales con banderas para comunicarse entre barcos.", it: "Codice di segnalazione a bandiere per comunicare tra navi.", de: "Flaggensignalcode zur Kommunikation zwischen Schiffen.", fr: "Code de signalisation par drapeaux entre navires." } },
-        { id: "compass", glyph: "🧭", t: { lv: "Kompass", en: "Compass", es: "Brújula", it: "Bussola", de: "Kompass", fr: "Boussole" }, e: { lv: "Kara laiks", en: "Wartime", es: "Tiempos de guerra", it: "Tempo di guerra", de: "Kriegszeit", fr: "Temps de guerre" }, s: { lv: "Navigācijas atslēga naktī un miglā.", en: "The key to navigation through darkness and fog.", es: "La clave de la navegación en la noche y la niebla.", it: "La chiave della navigazione nella notte e nella nebbia.", de: "Der Schlüssel zur Navigation bei Nacht und Nebel.", fr: "La clé de la navigation dans la nuit et le brouillard." } },
-        { id: "algiz", glyph: "ᛉ", t: { lv: "Algiz", en: "Algiz", es: "Algiz", it: "Algiz", de: "Algiz", fr: "Algiz" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Aizsardzības un modrības rūna.", en: "A rune of protection and vigilance.", es: "Una runa de protección y vigilancia.", it: "Una runa di protezione e vigilanza.", de: "Eine Rune des Schutzes und der Wachsamkeit.", fr: "Une rune de protection et de vigilance." } },
-        { id: "valknut", glyph: "🔺", t: { lv: "Valknuts", en: "Valknut", es: "Valknut", it: "Valknut", de: "Valknut", fr: "Valknut" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Trīskāršais mezgls — drosmes zīme.", en: "The triple knot — a mark of courage.", es: "El triple nudo: signo de valentía.", it: "Il triplo nodo: segno di coraggio.", de: "Der dreifache Knoten — ein Zeichen des Mutes.", fr: "Le triple nœud — signe de courage." } },
-        { id: "astro", glyph: "☀️", t: { lv: "Astrolabija", en: "Astrolabe", es: "Astrolabio", it: "Astrolabio", de: "Astrolabium", fr: "Astrolabe" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Saules leņķa mērs ceļotājiem.", en: "An instrument measuring the sun's angle for travelers.", es: "Medida del ángulo solar para viajeros.", it: "Strumento per misurare l'angolo del sole per i viaggiatori.", de: "Messgerät für den Sonnenwinkel auf Reisen.", fr: "Instrument mesurant l'angle du soleil pour les voyageurs." } },
-        { id: "seal", glyph: "🔏", t: { lv: "Vaska zīmogs", en: "Wax Seal", es: "Sello de cera", it: "Sigillo di ceralacca", de: "Wachssiegel", fr: "Sceau de cire" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Vēstules integritātes apliecinājums.", en: "A proof of a letter's integrity and authenticity.", es: "Prueba de la integridad de una carta.", it: "Prova dell'integrità e autenticità di una lettera.", de: "Beweis für die Unversehrtheit eines Briefes.", fr: "Preuve de l'intégrité et de l'authenticité d'une lettre." } }
+        { id: "ankh", glyph: "☥", t: { lv: "Anh", en: "Ankh" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Senās Ēģiptes dzīvības un svētības simbols, ko nesa faraoni un dievi.", en: "Ancient Egyptian symbol of life and blessing carried by pharaohs and gods." } },
+        { id: "eye_horus", glyph: "𓂀", t: { lv: "Udjat", en: "Eye of Horus" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Aizsardzības un skaidras redzes zīme, kas pasargā no ļaunuma.", en: "A mark of protection and clear vision guarding against evil." } },
+        { id: "scarab", glyph: "🪲", t: { lv: "Skarabejs", en: "Scarab" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Atdzimšanas un saules ceļa simbols.", en: "A symbol of rebirth and the journey of the sun." } },
+        { id: "cartouche", glyph: "𓍹", t: { lv: "Kartuša", en: "Cartouche" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Karaliskais zīmogs, kurā ierakstīja valdnieka vārdu.", en: "A royal seal enclosing the sacred name of a ruler." } },
+        { id: "signal", glyph: "📡", t: { lv: "Signāls", en: "Signal" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Šifrēta radiopārraide, kas nodeva svarīgas ziņas pāri frontei.", en: "An encrypted radio broadcast carrying vital messages across the front." } },
+        { id: "deaddrop", glyph: "🗝️", t: { lv: "Slēptuve", en: "Dead Drop" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Slepena atzīme ziņojumu apmaiņai bez tikšanās.", en: "A secret mark for exchanging intelligence without meeting in person." } },
+        { id: "semaphore", glyph: "🚩", t: { lv: "Semafors", en: "Semaphore" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Karogu signālu kods saziņai starp kuģiem.", en: "A flag signaling code used for communication between ships." } },
+        { id: "compass", glyph: "🧭", t: { lv: "Kompass", en: "Compass" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Navigācijas atslēga naktī un miglā.", en: "The key to navigation through darkness and fog." } },
+        { id: "algiz", glyph: "ᛉ", t: { lv: "Algiz", en: "Algiz" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Aizsardzības un modrības rūna.", en: "A rune of protection and vigilance." } },
+        { id: "valknut", glyph: "🔺", t: { lv: "Valknuts", en: "Valknut" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Trīskāršais mezgls — drosmes zīme.", en: "The triple knot — a mark of courage." } },
+        { id: "astro", glyph: "☀️", t: { lv: "Astrolabija", en: "Astrolabe" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Saules leņķa mērs ceļotājiem.", en: "An instrument measuring the sun's angle for travelers." } },
+        { id: "seal", glyph: "🔏", t: { lv: "Vaska zīmogs", en: "Wax Seal" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Vēstules integritātes apliecinājums.", en: "A proof of a letter's integrity and authenticity." } }
       ];
 
       const LEVELS = [
@@ -995,15 +808,7 @@
         { code: "IT", flag: "🇮🇹", name: "Itālija" }, { code: "GB", flag: "🇬🇧", name: "Apvienotā Karaliste" }, { code: "US", flag: "🇺🇸", name: "ASV" },
         { code: "SE", flag: "🇸🇪", name: "Zviedrija" }, { code: "NO", flag: "🇳🇴", name: "Norvēģija" }, { code: "FI", flag: "🇫🇮", name: "Somija" },
         { code: "DK", flag: "🇩🇰", name: "Dānija" }, { code: "PL", flag: "🇵🇱", name: "Polija" }, { code: "UA", flag: "🇺🇦", name: "Ukraina" },
-        { code: "JP", flag: "🇯🇵", name: "Japāna" }, { code: "CA", flag: "🇨🇦", name: "Kanāda" }, { code: "AU", flag: "🇦🇺", name: "Austrālija" },
-        { code: "BR", flag: "🇧🇷", name: "Brazīlija" }, { code: "NL", flag: "🇳🇱", name: "Nīderlande" }, { code: "BE", flag: "🇧🇪", name: "Beļģija" },
-        { code: "CH", flag: "🇨🇭", name: "Šveice" }, { code: "AT", flag: "🇦🇹", name: "Austrija" }, { code: "PT", flag: "🇵🇹", name: "Portugāle" },
-        { code: "GR", flag: "🇬🇷", name: "Grieķija" }, { code: "TR", flag: "🇹🇷", name: "Turcija" }, { code: "IE", flag: "🇮🇪", name: "Īrija" },
-        { code: "CZ", flag: "🇨🇿", name: "Čehija" }, { code: "SK", flag: "🇸🇰", name: "Slovākija" }, { code: "HU", flag: "🇭🇺", name: "Ungārija" },
-        { code: "RO", flag: "🇷🇴", name: "Rumānija" }, { code: "BG", flag: "🇧🇬", name: "Bulgārija" }, { code: "HR", flag: "🇭🇷", name: "Horvātija" },
-        { code: "IS", flag: "🇮🇸", name: "Islande" }, { code: "KR", flag: "🇰🇷", name: "Dienvidkoreja" }, { code: "CN", flag: "🇨🇳", name: "Ķīna" },
-        { code: "IN", flag: "🇮🇳", name: "Indija" }, { code: "MX", flag: "🇲🇽", name: "Meksika" }, { code: "AR", flag: "🇦🇷", name: "Argentīna" },
-        { code: "EG", flag: "🇪🇬", name: "Ēģipte" }, { code: "ZA", flag: "🇿🇦", name: "Dienvidāfrika" }, { code: "NZ", flag: "🇳🇿", name: "Jaunzēlande" }
+        { code: "JP", flag: "🇯🇵", name: "Japāna" }, { code: "CA", flag: "🇨🇦", name: "Kanāda" }, { code: "AU", flag: "🇦🇺", name: "Austrālija" }
       ];
       COUNTRIES.sort((a, b) => a.name.localeCompare(b.name, "lv"));
 
@@ -1023,7 +828,8 @@
         levelIdx: 0, mode: "free", pendingCups: 0, pendingFreePicks: 0,
         tournRound: 0, tournTotalRounds: 0, tournTitle: "",
         targets: [], found: new Set(), mistakes: 0,
-        elapsedMs: 0, timeLimitMs: 0, lastBeepSec: -1, running: false, rafId: null, lastFrame: 0, duelOpp: PLAYERS[0]
+        elapsedMs: 0, timeLimitMs: 0, lastBeepSec: -1, running: false, rafId: null, lastFrame: 0,
+        duelOpp: PLAYERS[0], activeDuelId: null
       };
       window.__shState = state;
       window.__shRemotePlayers = [];
@@ -1110,6 +916,8 @@
         clearTimeout(toast._t);
         toast._t = setTimeout(() => el.classList.remove("show"), 2600);
       }
+      window.__shToast = toast;
+
       function openModal(id) {
         document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
         $(id)?.classList.add("open");
@@ -1119,6 +927,8 @@
         const c = Math.max(0, Math.floor(ms));
         return `${String(Math.floor(c / 60000)).padStart(2, "0")}:${String(Math.floor((c % 60000) / 1000)).padStart(2, "0")}.${String(c % 1000).padStart(3, "0")}`;
       }
+      window.__shFormatTime = formatTime;
+
       function flagHtml(code) {
         const c = COUNTRIES.find((x) => x.code === code) || COUNTRIES[0];
         const iso = String((c && c.code) || code || "LV").trim().toLowerCase();
@@ -1211,6 +1021,7 @@
         const lvl = LEVELS[idx] || LEVELS[0];
         state.levelIdx = idx; state.mode = mode; state.found = new Set(); state.mistakes = 0; state.elapsedMs = 0;
         if (mode !== "tournament" && mode !== "daily") { state.pendingCups = 0; state.pendingFreePicks = 0; state.tournRound = 0; state.tournTotalRounds = 0; state.tournTitle = ""; }
+        if (mode !== "duel") state.activeDuelId = null;
         state.timeLimitMs = timeLimitSec > 0 ? timeLimitSec * 1000 : 0;
         state.lastBeepSec = -1; state.running = true; state.lastFrame = performance.now();
 
@@ -1225,7 +1036,7 @@
         document.body.classList.add("in-game");
         $("homeView").style.display = "none";
         $("gameView").style.display = "flex";
-        $("hudModeLabel").textContent = mode === "duel" ? `⚔️ ${state.duelOpp?.name || ""}` : `${lvlName(lvl)} · ${lvl.size}×${lvl.size}`;
+        $("hudModeLabel").textContent = mode === "duel" ? `⚔️ ${state.activeDuelId ? "Online Duelis" : (state.duelOpp?.name || "")}` : `${lvlName(lvl)} · ${lvl.size}×${lvl.size}`;
         $("hudFound").textContent = `0 / ${state.targets.length}`;
         $("hudMistakes").textContent = "0";
         $("hudTimer").textContent = formatTime(state.timeLimitMs > 0 ? state.timeLimitMs : 0);
@@ -1268,6 +1079,7 @@
         };
         state.rafId = requestAnimationFrame(tick);
       }
+      window.__shStartGame = startGame;
 
       function exitToHome() {
         document.body.classList.remove("in-game");
@@ -1275,17 +1087,22 @@
         $("gameView").style.display = "none"; $("homeView").style.display = "block";
       }
 
-      function finishGame(timeUp = false) {
+      async function finishGame(timeUp = false) {
         state.running = false; cancelAnimationFrame(state.rafId);
         const lvl = LEVELS[state.levelIdx] || LEVELS[0];
         const rewards = [];
         let isWin = !timeUp && state.found.size === state.targets.length;
         let isRoundAdvance = false;
+        let duelExtraHtml = "";
+
         state.gamesPlayed++; state.totalTimeMs += state.elapsedMs;
         state.gamesByLevel[lvl.id] = (state.gamesByLevel[lvl.id] || 0) + 1;
         if (isWin && (!state.bestByLevel[lvl.id] || state.elapsedMs < state.bestByLevel[lvl.id])) state.bestByLevel[lvl.id] = state.elapsedMs;
 
-        if (isWin) {
+        if (state.mode === "duel" && state.activeDuelId && typeof window.__shSubmitDuelResult === "function") {
+          duelExtraHtml = await window.__shSubmitDuelResult(state.activeDuelId, Math.round(state.elapsedMs));
+          if (isWin) { state.xp += 50; rewards.push("✨ +50 XP (Online duelis)"); }
+        } else if (isWin) {
           const earnedXp = getXpForSize(lvl.size); state.xp += earnedXp; rewards.push(`✨ +${earnedXp} XP`);
           if (state.mistakes === 0) { state.xp += 10; rewards.push("✨ +10 XP"); }
           if ((state.mode === "tournament" || state.mode === "daily") && state.tournTotalRounds > 0) {
@@ -1305,6 +1122,7 @@
         updateUI();
         $("resultTitle").textContent = isRoundAdvance ? tr("nextRoundTitle") : (isWin ? tr("winTitle") : tr("loseTitle"));
         $("resultBody").innerHTML = `${flagHtml(state.country)} <strong>${state.user === "Viesis" ? tr("guest") : state.user}</strong> · ${lvlName(lvl)} · <strong>${formatTime(state.elapsedMs)}</strong>` +
+          duelExtraHtml +
           (rewards.length ? `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);"><strong>${tr("wonLabel")}</strong> ${rewards.join(" · ")}</div>` : `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("eliminated")}</div>`);
         $("btnPlayAgain").textContent = isRoundAdvance ? tr("btnNextRound") : tr("btnPlayAgain");
         openModal("modalResult");
@@ -1454,7 +1272,18 @@
       });
       $("duelSearchInput")?.addEventListener("input", (e) => renderDuelList(e.target.value));
       $("btnStartDuelNow")?.addEventListener("click", () => { closeModal("modalDuel"); startGame(Number($("duelLevelSelect")?.value || 0), "duel"); });
-      $("btnCopyDuelLink")?.addEventListener("click", () => {
+      $("btnCopyDuelLink")?.addEventListener("click", async () => {
+        if (typeof window.__shCreateOnlineDuel === "function") {
+          const id = await window.__shCreateOnlineDuel(Number($("duelLevelSelect")?.value || 0));
+          if (id) {
+            const url = window.location.href.split("?")[0] + `?duel=${encodeURIComponent(id)}`;
+            try { await navigator.clipboard.writeText(url); } catch {}
+            const status = $("duelRoomStatus");
+            if (status) { status.style.display = "block"; status.innerHTML = `✅ Tiešsaistes duelis izveidots! Saite nokopēta: <strong>${url}</strong>`; }
+            toast("Tiešsaistes dueļa saite nokopēta!");
+            return;
+          }
+        }
         const tmp = document.createElement("input"); tmp.value = window.location.href.split("?")[0] + `?duel=${encodeURIComponent(state.user)}`;
         document.body.appendChild(tmp); tmp.select(); try { document.execCommand("copy"); } catch {} tmp.remove(); toast(tr("copied"));
       });
@@ -1462,10 +1291,8 @@
       document.querySelectorAll("[data-buy-pro]").forEach((btn) => btn.addEventListener("click", () => { state.isPro = true; playCoinSound(); updateUI(); }));
       $("btnDisablePro")?.addEventListener("click", () => { state.isPro = false; updateUI(); });
       $("btnOpenAuth")?.addEventListener("click", () => { $("authNickInput").value = state.user; $("accountLangSelect").value = state.lang; updateUI(); openModal("modalAuth"); });
-      $("btnAuthGoogle")?.addEventListener("click", () => { state.authProvider = "Google"; state.authEmail = "mednieks.demo@gmail.com"; if (state.user === "Viesis") state.user = "GoogleMednieks"; $("authNickInput").value = state.user; playCoinSound(); updateUI(); });
-      $("btnAuthLogout")?.addEventListener("click", () => { state.authProvider = ""; state.authEmail = ""; state.user = "Viesis"; $("authNickInput").value = state.user; updateUI(); });
-      $("accountLangSelect")?.addEventListener("change", (e) => { state.lang = e.target.value; applyLang(); toast(tr("langChanged")); });
       $("btnSaveNick")?.addEventListener("click", () => { state.user = $("authNickInput").value.trim() || "Viesis"; updateUI(); closeModal("modalAuth"); toast(tr("saved")); });
+      $("accountLangSelect")?.addEventListener("change", (e) => { state.lang = e.target.value; applyLang(); toast(tr("langChanged")); });
       $("authCountryLogged")?.addEventListener("change", (e) => { state.country = e.target.value; updateUI(); if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard(); });
       $("btnQuickCountry")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
       $("btnPickFlagLogged")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
@@ -1481,24 +1308,8 @@
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      setDoc,
-      getDoc,
-      collection,
-      getDocs,
-      query,
-      orderBy,
-      limit
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCBALzSmZNVwEshE21DVf4JvaoxhZKWTxk",
@@ -1538,10 +1349,56 @@
             totalMistakes: Number(s.totalMistakes || 0),
             updatedAt: new Date().toISOString()
           }, { merge: true });
-        } catch (e) {
-          console.warn("Cloud save error:", e);
-        }
+        } catch (e) { console.warn("Cloud save error:", e); }
       }, 400);
+    };
+
+    window.__shCreateOnlineDuel = async (levelIdx) => {
+      const u = auth.currentUser;
+      const s = window.__shState;
+      if (!u || !s) {
+        if (typeof window.__shToast === "function") window.__shToast("Lai izveidotu tiešsaistes dueli, vispirms pieslēdzies ar Google!");
+        return null;
+      }
+      const duelId = "d-" + Math.random().toString(36).slice(2, 9);
+      try {
+        await setDoc(doc(db, "duels", duelId), {
+          id: duelId,
+          levelIdx: Number(levelIdx || 0),
+          creatorUid: u.uid,
+          creatorName: s.user || u.displayName || "Mednieks",
+          results: {},
+          createdAt: new Date().toISOString()
+        });
+        s.activeDuelId = duelId;
+        return duelId;
+      } catch (e) {
+        console.warn("Create duel error:", e);
+        return null;
+      }
+    };
+
+    window.__shSubmitDuelResult = async (duelId, timeMs) => {
+      const u = auth.currentUser;
+      const s = window.__shState;
+      if (!u || !s || !duelId) return "";
+      try {
+        const ref = doc(db, "duels", duelId);
+        const snap = await getDoc(ref);
+        const existing = snap.exists() ? (snap.data().results || {}) : {};
+        existing[u.uid] = { name: s.user || u.displayName || "Mednieks", timeMs: Number(timeMs) };
+        await setDoc(ref, { results: existing }, { merge: true });
+
+        const rows = Object.values(existing).sort((a, b) => a.timeMs - b.timeMs);
+        const fmt = window.__shFormatTime || ((x) => `${(x/1000).toFixed(2)}s`);
+        return `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(34,211,238,0.14);border:1px solid var(--accent-2);font-size:0.88rem;">
+          <strong>⚔️ Tiešsaistes dueļa rezultāti:</strong><br/>
+          ${rows.map((r, i) => `${i === 0 ? "🏆 " : ""}${r.name}: <strong>${fmt(r.timeMs)}</strong>`).join("<br/>")}
+        </div>`;
+      } catch (e) {
+        console.warn("Submit duel error:", e);
+        return "";
+      }
     };
 
     async function loadCloudProfile(u) {
@@ -1569,9 +1426,8 @@
         s.authEmail = u.email || "";
         const nick = document.getElementById("authNickInput");
         if (nick) nick.value = s.user;
-      } catch (e) {
-        console.warn("Cloud load error:", e);
-      } finally {
+      } catch (e) { console.warn("Cloud load error:", e); }
+      finally {
         isLoadingCloud = false;
         if (typeof window.__shUpdateUI === "function") window.__shUpdateUI();
         window.__shCloudSave();
@@ -1586,9 +1442,7 @@
         try {
           const result = await signInWithPopup(auth, provider);
           await loadCloudProfile(result.user);
-        } catch (err) {
-          console.error("Google Auth kļūda:", err);
-        }
+        } catch (err) { console.error("Google Auth kļūda:", err); }
       });
     }
 
@@ -1599,17 +1453,26 @@
       realLogoutBtn.addEventListener("click", async () => {
         await signOut(auth);
         const s = window.__shState;
-        if (s) {
-          s.authProvider = "";
-          s.authEmail = "";
-          s.user = "Viesis";
-        }
+        if (s) { s.authProvider = ""; s.authEmail = ""; s.user = "Viesis"; }
         if (typeof window.__shUpdateUI === "function") window.__shUpdateUI();
       });
     }
 
     onAuthStateChanged(auth, async (u) => {
-      if (u) await loadCloudProfile(u);
+      if (u) {
+        await loadCloudProfile(u);
+        const params = new URLSearchParams(window.location.search);
+        const duelId = params.get("duel");
+        if (duelId && window.__shState) {
+          try {
+            const snap = await getDoc(doc(db, "duels", duelId));
+            if (snap.exists()) {
+              window.__shState.activeDuelId = duelId;
+              if (typeof window.__shStartGame === "function") window.__shStartGame(Number(snap.data().levelIdx || 0), "duel");
+            }
+          } catch (_) {}
+        }
+      }
     });
 
     async function fetchTop10FromCloud() {
@@ -1619,11 +1482,8 @@
           window.__shRemotePlayers = snap.docs.map((d) => d.data());
           if (typeof window.__shRenderLeaderboard === "function") window.__shRenderLeaderboard();
         }
-      } catch (e) {
-        console.warn("Top 10 ielādes brīdinājums:", e);
-      }
+      } catch (e) { console.warn("Top 10 ielādes brīdinājums:", e); }
     }
-
     document.getElementById("btnOpenLeaderboard")?.addEventListener("click", fetchTop10FromCloud);
   </script>
 </body>
