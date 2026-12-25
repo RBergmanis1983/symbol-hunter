@@ -1,0 +1,23 @@
+{
+"name": "Simbolu mednieks",
+"short_name": "Simbolu mednieks",
+"description": "Ātruma un vērības spēle 6 valodās — atrodi simbolus, piedalies turnīros un krāj kausus!",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#0b1020",
+"theme_color": "#6366f1",
+"icons": [
+{
+"src": "https://rbergmanis1983.github.io/symbol-hunter/icon-192.png",
+"sizes": "192x192",
+"type": "image/png"
+},
+{
+"src": "https://rbergmanis1983.github.io/symbol-hunter/icon-512.png",
+"sizes": "512x512",
+"type": "image/png"
+}
+]
+}
