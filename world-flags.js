@@ -434,6 +434,8 @@
         <span style="font-size:12px;line-height:1.2;text-align:center;">${country.name}</span>
       </div>`;
     });
+  }
+
   // Paslēpj virsējo galveno Top 10 tabulu/sarakstu un atstāj tikai "4 KATEGORIJU TOP 10" tabulas
   function hideExtraCategoryTop10() {
     const allEls = Array.from(document.querySelectorAll("div, section, article, h2, h3, h4, span"));
