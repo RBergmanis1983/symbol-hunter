@@ -327,21 +327,42 @@
       renderAllFlagsIntoPicker(e.target.value);
     });
   }
+function upgradeExistingFlagButtons() {
+    const byCode = new Map(WORLD_COUNTRIES.map((c) => [c.code, c]));
+    document.querySelectorAll("button").forEach((btn) => {}
+      if (btn.classList.contains("wf-country-btn")) return;
+      const text = (btn.textContent || "").trim();
+      const match = text.match(/^([A-Z]{2})$/);
+      if (!match) return;
+      const country = byCode.get(match[1]);
+      if (!country) return;
+      btn.classList.add("wf-country-btn");
+      btn.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
+        ${flagSvgHtml(country.code, country.flag)}
+        <span style="font-size:12px;line-height:1.2;text-align:center;">${country.name}</span>
+      </div>`;
+    });
+  }
 
   function init() {
     syncCountriesArray();
+    populateAllCountrySelects();
     bindSearch();
     renderAllFlagsIntoPicker();
+    upgradeExistingFlagButtons();
 
     const observer = new MutationObserver(() => {
+      populateAllCountrySelects();
       bindSearch();
       const input =
         document.getElementById("flagSearchInput") ||
         document.querySelector('input[placeholder*="Meklēt valsti"]');
       renderAllFlagsIntoPicker(input ? input.value : "");
+      upgradeExistingFlagButtons();
     });
     observer.observe(document.body, { childList: true, subtree: true });
   }
+  
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
