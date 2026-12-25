@@ -281,16 +281,19 @@
         /flag/i.test(btn.id || "") ||
         /flag/i.test(btn.className || "") ||
         (isTopBar && (text === "" || /^[A-Z]{2}$/.test(text) || !!btn.querySelector("img, svg, .flag-emoji")));
-      // Izslēdzam "Konts" un tēmas pogu (saules ikonu)
       const isKonts = /konts/i.test(text);
       const isTheme = btn.title && /tēm|theme|dark|light/i.test(btn.title);
       return isTopBar && looksLikeFlagBtn && !isKonts && !isTheme;
     });
 
     if (profileFlagBtn) {
-      profileFlagBtn.setAttribute("data-wf-profile-flag", "1");
-      profileFlagBtn.title = country.name;
-      profileFlagBtn.innerHTML = flagSvgHtml(country.code, country.flag);
+      const targetHtml = flagSvgHtml(country.code, country.flag);
+      if (profileFlagBtn.getAttribute("data-wf-applied-code") !== country.code || profileFlagBtn.innerHTML !== targetHtml) {
+        profileFlagBtn.setAttribute("data-wf-profile-flag", "1");
+        profileFlagBtn.setAttribute("data-wf-applied-code", country.code);
+        profileFlagBtn.title = country.name;
+        profileFlagBtn.innerHTML = targetHtml;
+      }
     }
 
     // 2. Atjaunina karogu pie lietotāja ("Viesis" / aktīvā spēlētāja) rindām Top 10 tabulā
@@ -305,10 +308,13 @@
       if (!rowText.includes(activePlayerName) && !rowText.includes("Viesis")) return;
 
       const img = tr.querySelector("img");
+      const expectedSrc = `https://flagcdn.com/${country.code.toLowerCase()}.svg`;
       if (img) {
-        img.src = `https://flagcdn.com/${country.code.toLowerCase()}.svg`;
-        img.alt = country.code;
-        img.classList.add("wf-flag-img");
+        if (img.getAttribute("src") !== expectedSrc) {
+          img.src = expectedSrc;
+          img.alt = country.code;
+          img.classList.add("wf-flag-img");
+        }
         return;
       }
 
@@ -429,11 +435,10 @@
   function hideExtraCategoryTop10() {
     const allEls = Array.from(document.querySelectorAll("div, section, article, h2, h3, h4, span"));
     allEls.forEach((el) => {
-      if (el.querySelector(".wf-country-btn") || el.closest(".modal-backdrop")) return;
+      if (el.classList.contains("wf-hidden-block") || el.querySelector(".wf-country-btn") || el.closest(".modal-backdrop")) return;
       const text = (el.textContent || "").trim();
       if (text.startsWith("4 KATEGORIJU TOP 10") && text.length < 180) {
         const container = el.closest("div[class], section, article") || el;
-        // Nepaslēpjam pašu modāli
         if (!container.matches(".modal, [role='dialog']")) {
           container.classList.add("wf-hidden-block");
         }
@@ -447,26 +452,51 @@
       if (typeof populateAllCountrySelects === "function") {
         populateAllCountrySelects();
       }
-      bindSearch();
-      renderAllFlagsIntoPicker();
-      upgradeExistingFlagButtons();
-      applyCountryToProfileAndTop10(getSavedCountryCode());
-      hideExtraCategoryTop10();
 
-      const observer = new MutationObserver(() => {
-        if (typeof populateAllCountrySelects === "function") {
-          populateAllCountrySelects();
+      let isApplying = false;
+      let scheduled = false;
+
+      const runPasses = () => {
+        if (isApplying) return;
+        isApplying = true;
+        try {
+          if (observer) observer.disconnect();
+          bindSearch();
+          const input =
+            document.getElementById("flagSearchInput") ||
+            document.querySelector('input[placeholder*="Meklēt valsti"]');
+          renderAllFlagsIntoPicker(input ? input.value : "");
+          upgradeExistingFlagButtons();
+          applyCountryToProfileAndTop10(getSavedCountryCode());
+          hideExtraCategoryTop10();
+        } finally {
+          isApplying = false;
+          if (observer && document.body) {
+            observer.observe(document.body, { childList: true, subtree: true });
+          }
         }
-        bindSearch();
-        const input =
-          document.getElementById("flagSearchInput") ||
-          document.querySelector('input[placeholder*="Meklēt valsti"]');
-        renderAllFlagsIntoPicker(input ? input.value : "");
-        upgradeExistingFlagButtons();
-        applyCountryToProfileAndTop10(getSavedCountryCode());
-        hideExtraCategoryTop10();
+      };
+
+      const schedulePasses = () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+          scheduled = false;
+          runPasses();
+        });
+      };
+
+      const observer = new MutationObserver((mutations) => {
+        const onlyOurChanges = mutations.every((m) => {
+          const target = m.target instanceof Element ? m.target : m.target?.parentElement;
+          return !target || target.closest(".wf-injected-grid") || target.hasAttribute("data-wf-profile-flag");
+        });
+        if (!onlyOurChanges) {
+          schedulePasses();
+        }
       });
-      observer.observe(document.body, { childList: true, subtree: true });
+
+      runPasses();
     } catch (err) {
       console.error("world-flags init error:", err);
     }
