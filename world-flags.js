@@ -310,6 +310,10 @@
       const img = tr.querySelector("img");
       const expectedSrc = `https://flagcdn.com/${country.code.toLowerCase()}.svg`;
       if (img) {
+        // Ja rindiņā jau ir vairāk nekā viens karoga attēls, noņemam liekos
+        const allImgs = Array.from(tr.querySelectorAll("img.wf-flag-img, img[src*='flagcdn.com']"));
+        allImgs.slice(1).forEach((extraImg) => extraImg.remove());
+
         if (img.getAttribute("src") !== expectedSrc) {
           img.src = expectedSrc;
           img.alt = country.code;
@@ -319,7 +323,7 @@
       }
 
       const firstCell = tr.cells && tr.cells[1];
-      if (firstCell && !firstCell.querySelector(".wf-flag-img")) {
+      if (firstCell && !firstCell.querySelector(".wf-flag-img, img, .flag-emoji")) {
         firstCell.insertAdjacentHTML("afterbegin", `${flagSvgHtml(country.code, country.flag)} `);
       }
     });
@@ -433,17 +437,46 @@
 
   // Paslēpj apakšējo "4 KATEGORIJU TOP 10" bloku Top 10 modālī, lai paliek tikai galvenā tabula
   function hideExtraCategoryTop10() {
+    // Atrodam "4 KATEGORIJU TOP 10" sadaļu un paslēpjam sarakstu/tabulu virs tās,
+    // lai paliek tikai pašas 4 kategoriju tabulas (katrā līdz 10 ierakstiem).
     const allEls = Array.from(document.querySelectorAll("div, section, article, h2, h3, h4, span"));
-    allEls.forEach((el) => {
-      if (el.classList.contains("wf-hidden-block") || el.querySelector(".wf-country-btn") || el.closest(".modal-backdrop")) return;
-      const text = (el.textContent || "").trim();
-      if (text.startsWith("4 KATEGORIJU TOP 10") && text.length < 180) {
-        const container = el.closest("div[class], section, article") || el;
-        if (!container.matches(".modal, [role='dialog']")) {
-          container.classList.add("wf-hidden-block");
-        }
-      }
+    const catHeader = allEls.find((el) => {
+      if (el.closest(".modal-backdrop") || el.querySelector(".wf-country-btn")) return false;
+      const text = (el.textContent || "").replace(/\s+/g, " ").trim();
+      return /^4 KATEGORIJU TOP 10\b/i.test(text) && text.length < 180;
     });
+
+    if (catHeader) {
+      const catSection =
+        catHeader.closest("section, article") ||
+        catHeader.parentElement?.closest("div[class]") ||
+        catHeader.parentElement;
+      const modal = catHeader.closest(".modal, .modal-content, .dialog, [role='dialog']") || document.body;
+
+      // Paslēpjam tabulas / sarakstus, kas atrodas pirms 4 kategoriju bloka tajā pašā modālī
+      if (catSection && modal) {
+        modal.querySelectorAll("table, .leaderboard-table, .top10-list, .results-list").forEach((tbl) => {
+          if (catSection.contains(tbl)) return;
+          const pos = catSection.compareDocumentPosition(tbl);
+          if (pos & Node.DOCUMENT_POSITION_PRECEDING) {
+            const wrapper = tbl.closest(".table-responsive, .table-wrap, [class*='table']") || tbl;
+            wrapper.classList.add("wf-hidden-block");
+          }
+        });
+      }
+
+      // Katrā no 4 kategoriju kartēm/tabulām atstājam ne vairāk kā 10 labākos ierakstus
+      if (catSection) {
+        catSection.querySelectorAll("table").forEach((tbl) => {
+          const rows = Array.from(tbl.querySelectorAll("tbody tr"));
+          rows.slice(10).forEach((tr) => tr.classList.add("wf-hidden-block"));
+        });
+        catSection.querySelectorAll("ol, ul").forEach((list) => {
+          const items = Array.from(list.children);
+          items.slice(10).forEach((li) => li.classList.add("wf-hidden-block"));
+        });
+      }
+    }
   }
 
   function init() {
