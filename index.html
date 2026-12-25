@@ -2,7 +2,7 @@
 <html lang="lv">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Simbolu mednieks</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,6 +45,32 @@
       background: radial-gradient(circle at 15% 15%, var(--bg-2), var(--bg-1) 70%);
       overflow-x: hidden;
       transition: background 0.35s ease, color 0.25s ease;
+    }
+
+    /* Pilnekrāna režīms aktīvās spēles laikā */
+    body.in-game {
+      overflow: hidden;
+      height: 100dvh;
+    }
+    body.in-game .app {
+      max-width: 100%;
+      height: 100dvh;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+    }
+    body.in-game header.topbar {
+      display: none !important;
+    }
+    body.in-game #gameView {
+      margin-top: 0;
+      padding: 8px;
+      border-radius: 16px;
+      flex: 1;
+      display: flex !important;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .app {
@@ -144,31 +170,55 @@
     .level-meta { font-size: 0.85rem; color: var(--text-muted); }
 
     .game-hud {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 16px; border-radius: 16px; background: var(--panel-strong); border: 1px solid var(--border); margin-bottom: 14px;
+      display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 10px; border-radius: 12px; background: var(--panel-strong); border: 1px solid var(--border); margin-bottom: 6px;
+      flex-shrink: 0;
     }
-    .hud-stats { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-    .hud-box strong { display: block; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+    .hud-stats { display: flex; flex-wrap: nowrap; gap: 10px; align-items: center; }
+    .hud-box .level-meta { font-size: 0.68rem; line-height: 1.1; }
+    .hud-box strong { display: block; font-size: 0.92rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
 
     .targets-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-      padding: 12px 16px; border-radius: 16px; background: var(--panel-strong); border: 1px solid var(--border); margin-bottom: 14px;
+      display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; align-items: center; justify-content: center;
+      padding: 6px 8px; border-radius: 12px; background: var(--panel-strong); border: 1px solid var(--border); margin-bottom: 6px;
+      flex-shrink: 0;
     }
     .target-chip {
-      display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; padding: 4px 9px; border-radius: 999px;
       font-size: 1.15rem; font-weight: 700; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--border);
+      flex-shrink: 0;
     }
-    .target-chip.found { background: rgba(16, 185, 129, 0.22); border-color: var(--ok); text-decoration: line-through; opacity: 0.78; }
+    .target-chip.found { background: rgba(16, 185, 129, 0.22); border-color: var(--ok); text-decoration: line-through; opacity: 0.65; }
 
     .board-wrap {
-      overflow: auto; max-height: 68vh; padding: 14px; border-radius: 18px;
-      background: rgba(0, 0, 0, 0.18); border: 1px solid var(--border); display: grid; place-items: center;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
     }
-    .grid-board { display: grid; gap: 4px; }
+    .grid-board {
+      display: grid;
+      gap: var(--cell-gap, 3px);
+    }
     .cell {
-      width: var(--cell-size, 42px); height: var(--cell-size, 42px); border-radius: 10px;
-      display: grid; place-items: center; font-size: calc(var(--cell-size, 42px) * 0.58);
-      background: var(--panel-strong); border: 1px solid var(--border); padding: 0;
+      width: var(--cell-size, 42px);
+      height: var(--cell-size, 42px);
+      border-radius: clamp(4px, calc(var(--cell-size, 42px) * 0.2), 10px);
+      display: grid;
+      place-items: center;
+      font-size: calc(var(--cell-size, 42px) * 0.62);
+      line-height: 1;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
     .cell.found { background: rgba(16, 185, 129, 0.35); border-color: var(--ok); }
     .cell.wrong { background: rgba(239, 68, 68, 0.42); border-color: var(--err); }
@@ -289,12 +339,12 @@
           <div class="hud-box"><span class="level-meta">Atrasts</span><strong id="hudFound">0 / 3</strong></div>
           <div class="hud-box"><span class="level-meta">Kļūdas</span><strong id="hudMistakes">0</strong></div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn-sm btn-danger" id="btnExitGame">✖ Iziet</button>
+        <div style="display:flex;gap:6px;flex-wrap:nowrap;">
+          <button class="btn-sm btn-danger" id="btnExitGame" style="padding:6px 10px;">✖ Iziet</button>
         </div>
       </div>
       <div class="targets-bar" id="targetsBar"></div>
-      <div class="board-wrap"><div class="grid-board" id="gridBoard"></div></div>
+      <div class="board-wrap" id="boardWrap"><div class="grid-board" id="gridBoard"></div></div>
     </section>
   </div>
 
@@ -1022,6 +1072,27 @@
         setTimeout(() => playBeep(1318.51, 0.18, "sine", 0.08), 80);
       }
 
+      function fitBoardToScreen(size) {
+        const board = $("gridBoard");
+        const wrap = $("boardWrap");
+        if (!board || !wrap) return;
+        const gap = size >= 16 ? 2 : size >= 10 ? 3 : 4;
+        const availW = Math.max(180, wrap.clientWidth - 10);
+        const availH = Math.max(180, wrap.clientHeight - 10);
+        const maxSide = Math.min(availW, availH);
+        const cellSize = Math.max(14, Math.floor((maxSide - gap * (size - 1)) / size));
+        board.style.setProperty("--cell-gap", `${gap}px`);
+        board.style.setProperty("--cell-size", `${cellSize}px`);
+        board.style.gridTemplateColumns = `repeat(${size}, ${cellSize}px)`;
+      }
+
+      window.addEventListener("resize", () => {
+        if (document.body.classList.contains("in-game")) {
+          const lvl = LEVELS[state.levelIdx] || LEVELS[0];
+          fitBoardToScreen(lvl.size);
+        }
+      });
+
       function applyLang() {
         const dict = I18N[state.lang] || I18N.lv;
         document.documentElement.lang = state.lang;
@@ -1208,14 +1279,15 @@
         }
         const boardData = shuffle(cells);
 
+        document.body.classList.add("in-game");
         if ($("homeView")) $("homeView").style.display = "none";
-        if ($("gameView")) $("gameView").style.display = "block";
+        if ($("gameView")) $("gameView").style.display = "flex";
         if ($("hudModeLabel")) {
           $("hudModeLabel").textContent =
-            mode === "daily" ? `Dienas turnīrs (${state.tournRound || 1}/${state.tournTotalRounds || 3})`
+            mode === "daily" ? `Dienas (${state.tournRound || 1}/${state.tournTotalRounds || 3})`
             : mode === "tournament" ? (state.timeLimitMs > 0 ? `Turnīrs ${timeLimitSec}s` : `${state.tournTitle || "Turnīrs"} (${state.tournRound || 1}/${state.tournTotalRounds || 3})`)
-            : mode === "duel" ? `Duelis pret ${state.duelOpp?.name || "Pretinieks"}`
-            : `Brīvā spēle · ${lvl.name}`;
+            : mode === "duel" ? `Duelis · ${state.duelOpp?.name || "Pretinieks"}`
+            : `${lvl.name} · ${lvl.size}×${lvl.size}`;
         }
         if ($("hudFound")) $("hudFound").textContent = `0 / ${state.targets.length}`;
         if ($("hudMistakes")) $("hudMistakes").textContent = "0";
@@ -1227,10 +1299,8 @@
 
         const board = $("gridBoard");
         if (board) {
-          const cellSize = lvl.size >= 14 ? 36 : lvl.size >= 12 ? 40 : 46;
-          board.style.setProperty("--cell-size", `${cellSize}px`);
-          board.style.gridTemplateColumns = `repeat(${lvl.size}, ${cellSize}px)`;
           board.innerHTML = boardData.map((sym) => `<button type="button" class="cell" data-sym="${sym}">${sym}</button>`).join("");
+          requestAnimationFrame(() => fitBoardToScreen(lvl.size));
           board.querySelectorAll(".cell").forEach((cell) => {
             cell.addEventListener("click", () => {
               if (!state.running || cell.classList.contains("found")) return;
@@ -1283,6 +1353,14 @@
           state.rafId = requestAnimationFrame(tick);
         };
         state.rafId = requestAnimationFrame(tick);
+      }
+
+      function exitToHome() {
+        document.body.classList.remove("in-game");
+        state.running = false;
+        cancelAnimationFrame(state.rafId);
+        if ($("gameView")) $("gameView").style.display = "none";
+        if ($("homeView")) $("homeView").style.display = "block";
       }
 
       function finishGame(timeUp = false) {
@@ -1353,7 +1431,6 @@
             state.pendingCups = 0;
           }
         } else {
-          // Zaudējums turnīrā vai laika atskaitē: noņem XP no konta
           if (state.mode === "tournament" || state.mode === "daily") {
             const losePenalty = Math.min(state.xp, lvl.xp);
             state.xp -= losePenalty;
@@ -1489,7 +1566,11 @@
       }
 
       // Bind
-      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
+      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => {
+        const id = b.dataset.close;
+        closeModal(id);
+        if (id === "modalResult") exitToHome();
+      }));
       $("btnSoundToggle")?.addEventListener("click", () => {
         state.soundOn = !state.soundOn;
         if ($("btnSoundToggle")) $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕";
@@ -1504,19 +1585,14 @@
       });
       $("btnExitGame")?.addEventListener("click", () => {
         if (state.running && (state.mode === "tournament" || state.mode === "daily")) {
-          // Turnīrā vai Dienas turnīrā iziešana skaitās kā zaudējums un izkrišana
           finishGame(true);
-          if ($("gameView")) $("gameView").style.display = "none";
-          if ($("homeView")) $("homeView").style.display = "block";
+          exitToHome();
           return;
         }
-        state.running = false;
-        cancelAnimationFrame(state.rafId);
-        if ($("gameView")) $("gameView").style.display = "none";
-        if ($("homeView")) $("homeView").style.display = "block";
+        exitToHome();
         toast("Izgāji no spēles");
       });
-      $("brandHome")?.addEventListener("click", () => { state.running = false; cancelAnimationFrame(state.rafId); $("gameView").style.display = "none"; $("homeView").style.display = "block"; });
+      $("brandHome")?.addEventListener("click", () => exitToHome());
       $("btnOpenLeaderboard")?.addEventListener("click", () => { renderLeaderboard(); openModal("modalLeaderboard"); });
       $("btnOpenTournament")?.addEventListener("click", () => {
         if ($("fixedTournLevelSelect") && $("fixedTournLevelSelect").options.length === 0) {
@@ -1576,33 +1652,6 @@
         } else {
           startGame(state.levelIdx, "free");
         }
-      });
-      $("btnSimulateDailyWin")?.addEventListener("click", () => {
-        state.dailyWins++;
-        state.cups++;
-        state.freePicks++;
-        updateUI();
-        toast("🏆 Simulēta Dienas uzvara: +1 kauss, +1 🎯 brīvā izvēle!");
-      });
-      document.querySelectorAll("[data-fixed-tourn]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const size = Number(btn.dataset.fixedTourn || 8);
-          const rewardCups = Number(btn.dataset.cups || 1);
-          const costXp = Number(btn.dataset.cost || 0);
-          if (state.xp < costXp) {
-            toast(`Nepietiek XP! Šim turnīram vajag ${costXp} XP.`);
-            return;
-          }
-          const lvlIdx = Number($("fixedTournLevelSelect")?.value || 0);
-          const lvlName = (LEVELS[lvlIdx] || LEVELS[0]).name;
-          state.xp -= costXp;
-          state.pendingCups = rewardCups;
-          state.pendingFreePicks = 0;
-          updateUI();
-          closeModal("modalTournament");
-          toast(`🏆 Turnīrs (${size} sp., ${lvlName}): -${costXp} XP. Uzvari, lai iegūtu 🏆 +${rewardCups}!`);
-          startGame(lvlIdx, "tournament");
-        });
       });
       document.querySelectorAll("[data-timed-tourn]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1714,8 +1763,6 @@
         updateUI();
         toast("PRO izslēgts (DEMO).");
       });
-      $("btnBuy500Xp")?.addEventListener("click", () => { state.xp += 500; updateUI(); toast("+500 XP pievienoti (DEMO)!"); });
-      $("btnBuy1000Xp")?.addEventListener("click", () => { state.xp += 1000; updateUI(); toast("+1000 XP pievienoti (DEMO)!"); });
       $("btnOpenAuth")?.addEventListener("click", () => {
         if ($("authNickInput")) $("authNickInput").value = state.user;
         if ($("accountLangSelect")) $("accountLangSelect").value = state.lang;
