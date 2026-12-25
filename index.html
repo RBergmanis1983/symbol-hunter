@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="lv">
 <head>
   <meta charset="UTF-8" />
@@ -251,6 +251,8 @@
 
     @media (max-width: 640px) { .top4-grid { grid-template-columns: 1fr; } }
   </style>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#6366f1">
 </head>
 <body>
   <div class="app">
@@ -1614,5 +1616,6 @@
       setInterval(() => { if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard(); }, 1000);
     })();
   </script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
 </body>
 </html>
