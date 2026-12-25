@@ -307,25 +307,25 @@
       const rowText = (tr.textContent || "").trim();
       if (!rowText.includes(activePlayerName) && !rowText.includes("Viesis")) return;
 
-      const img = tr.querySelector("img");
+      const playerCell = (tr.cells && tr.cells[1]) || tr;
+      const imgs = Array.from(playerCell.querySelectorAll("img"));
       const expectedSrc = `https://flagcdn.com/${country.code.toLowerCase()}.svg`;
-      if (img) {
-        // Ja rindiņā jau ir vairāk nekā viens karoga attēls vai emocijzīme, noņemam liekos
-        const allImgs = Array.from(tr.querySelectorAll("img"));
-        allImgs.slice(1).forEach((extraImg) => extraImg.remove());
-        tr.querySelectorAll(".flag-emoji").forEach((el) => el.remove());
 
-        if (img.getAttribute("src") !== expectedSrc) {
-          img.src = expectedSrc;
-          img.alt = country.code;
-          img.classList.add("wf-flag-img");
+      // Vienmēr noņemam visus liekos karogu dublikātus (gan img, gan emoji)
+      playerCell.querySelectorAll(".flag-emoji").forEach((el) => el.remove());
+      if (imgs.length > 0) {
+        const firstImg = imgs[0];
+        imgs.slice(1).forEach((extraImg) => extraImg.remove());
+        if (firstImg.getAttribute("src") !== expectedSrc) {
+          firstImg.src = expectedSrc;
+          firstImg.alt = country.code;
+          firstImg.classList.add("wf-flag-img");
         }
         return;
       }
 
-      const firstCell = tr.cells && tr.cells[1];
-      if (firstCell && !firstCell.querySelector(".wf-flag-img, img, .flag-emoji")) {
-        firstCell.insertAdjacentHTML("afterbegin", `${flagSvgHtml(country.code, country.flag)} `);
+      if (tr.cells && tr.cells[1]) {
+        tr.cells[1].insertAdjacentHTML("afterbegin", `${flagSvgHtml(country.code, country.flag)} `);
       }
     });
   }
@@ -445,48 +445,54 @@
       return text.includes("4 KATEGORIJU TOP 10") && text.length < 180;
     });
 
-    if (catHeader) {
-      const catSection =
-        catHeader.closest("section, article") ||
-        catHeader.parentElement?.closest("div[class]") ||
-        catHeader.parentElement;
-      const modal = catHeader.closest(".modal, .modal-content, .dialog, [role='dialog']") || document.body;
+    if (!catHeader) return;
 
-      // Paslēpjam virsējo galveno Top 10 tabulu un grūtības cilnes, lai paliek tikai 4 kategoriju tabulas
-      if (catSection && modal) {
-        modal.querySelectorAll("table, .leaderboard-table, .top10-list, .results-list").forEach((tbl) => {
-          if (catSection.contains(tbl)) return;
-          const pos = catSection.compareDocumentPosition(tbl);
-          if (pos & Node.DOCUMENT_POSITION_PRECEDING) {
-            const wrapper =
-              tbl.closest(".table-responsive, .table-wrap, [class*='table'], .leaderboard, .top10-wrap") || tbl;
-            wrapper.classList.add("wf-hidden-block");
-          }
-        });
+    const catSection =
+      catHeader.closest("section, article") ||
+      catHeader.parentElement?.closest("div[class]") ||
+      catHeader.parentElement;
+    const modal =
+      catHeader.closest(".modal, .modal-content, .dialog, [role='dialog']") || document.body;
 
-        let prev = catSection.previousElementSibling;
-        while (prev) {
-          if (
-            prev.querySelector("table, tr, li") ||
-            /spēlētājs|laiks|kļūdas|mazajiem|iesācējiem/i.test(prev.textContent || "")
-          ) {
-            prev.classList.add("wf-hidden-block");
-          }
-          prev = prev.previousElementSibling;
+    // 1. Paslēpjam jebkuru <table> vai sarakstu, kas atrodas PIRMS "4 KATEGORIJU TOP 10" bloka
+    if (catSection && modal) {
+      modal.querySelectorAll("table, .leaderboard-table, .top10-list, .results-list").forEach((tbl) => {
+        if (catSection.contains(tbl)) return;
+        const pos = catSection.compareDocumentPosition(tbl);
+        if (pos & Node.DOCUMENT_POSITION_PRECEDING) {
+          const wrapper =
+            tbl.closest(".table-responsive, .table-wrap, [class*='table'], .leaderboard, .top10-wrap") || tbl;
+          wrapper.classList.add("wf-hidden-block");
+          wrapper.style.display = "none";
         }
-      }
+      });
 
-      // Katrā no 4 kategoriju tabulām/sarakstiem atstājam ne vairāk kā 10 labākos spēlētājus
-      if (catSection) {
-        catSection.querySelectorAll("table").forEach((tbl) => {
-          const rows = Array.from(tbl.querySelectorAll("tbody tr"));
-          rows.slice(10).forEach((tr) => tr.classList.add("wf-hidden-block"));
-        });
-        catSection.querySelectorAll("ol, ul").forEach((list) => {
-          const items = Array.from(list.children);
-          items.slice(10).forEach((li) => li.classList.add("wf-hidden-block"));
-        });
+      // 2. Paslēpjam arī virsējo cilņu rindu un konteinerus tieši virs 4 kategoriju bloka
+      let prev = catSection.previousElementSibling;
+      while (prev) {
+        if (
+          prev.querySelector("table, tr, li") ||
+          /spēlētājs|laiks|kļūdas|mazajiem|iesācējiem|pētniekiem|vidējais|meistars|eksperts/i.test(
+            prev.textContent || ""
+          )
+        ) {
+          prev.classList.add("wf-hidden-block");
+          prev.style.display = "none";
+        }
+        prev = prev.previousElementSibling;
       }
+    }
+
+    // 3. Katrā no 4 kategoriju tabulām/sarakstiem atstājam ne vairāk kā 10 labākos spēlētājus
+    if (catSection) {
+      catSection.querySelectorAll("table").forEach((tbl) => {
+        const rows = Array.from(tbl.querySelectorAll("tbody tr"));
+        rows.slice(10).forEach((tr) => tr.classList.add("wf-hidden-block"));
+      });
+      catSection.querySelectorAll("ol, ul").forEach((list) => {
+        const items = Array.from(list.children);
+        items.slice(10).forEach((li) => li.classList.add("wf-hidden-block"));
+      });
     }
   }
 
