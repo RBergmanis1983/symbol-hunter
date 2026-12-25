@@ -331,44 +331,66 @@
       (Array.isArray(window.COUNTRIES) && window.COUNTRIES) ||
       [];
     if (!sourceList.length) return;
+  // Paslēpj tikai sarakstu/tabulu virs "4 KATEGORIJU TOP 10", atstājot pašas 4 tabulas redzamas
+  function hideExtraCategoryTop10() {
+    const headings = Array.from(document.querySelectorAll("div, section, article, h2, h3, h4"));
+    const header = headings.find((el) => {
+      const t = (el.textContent || "").trim();
+      return t.includes("4 KATEGORIJU TOP 10") && t.length < 120;
+    });
+    if (!header) return;
 
-    const byCode = new Map(sourceList.map((c) => [String(c.code || "").toUpperCase(), c]));
-    document.querySelectorAll("button").forEach((btn) => {
-      if (btn.classList.contains("wf-country-btn")) return;
-      const raw = (btn.innerText || btn.textContent || "").replace(/\s+/g, " ").trim();
-      const match = raw.match(/\b([A-Z]{2})\b/);
-      if (!match) return;
-      const country = byCode.get(match[1]);
-      if (!country) return;
-      btn.classList.add("wf-country-btn");
-      btn.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;">
-        ${flagSvgHtml(country.code, country.flag)}
-        <span style="font-size:12px;line-height:1.2;text-align:center;">${country.name}</span>
-      </div>`;
+    const container =
+      header.closest(".modal, .modal-content, .dialog, [role='dialog']") || document.body;
+
+    // Meklējam tabulu/sarakstu tieši virs "4 KATEGORIJU TOP 10" bloka (galvenā Top 10 tabula)
+    const block = header.closest("div, section, article") || header;
+    let prev = block.previousElementSibling;
+    while (prev) {
+      const hasTable = prev.tagName === "TABLE" || !!prev.querySelector("table");
+      if (hasTable) {
+        prev.style.display = "none";
+        break;
+      }
+      prev = prev.previousElementSibling;
+    }
+
+    // Nodrošinām, ka pats "4 KATEGORIJU TOP 10" bloks un 4 tabulas tā iekšpusē paliek redzamas
+    block.style.display = "";
+    container.querySelectorAll("table").forEach((tbl) => {
+      if (block.contains(tbl)) {
+        tbl.style.display = "";
+      }
     });
   }
 
   function init() {
-    syncCountriesArray();
-    if (typeof populateAllCountrySelects === "function") {
-      populateAllCountrySelects();
-    }
-    bindSearch();
-    renderAllFlagsIntoPicker();
-    upgradeExistingFlagButtons();
-
-    const observer = new MutationObserver(() => {
+    try {
+      syncCountriesArray();
       if (typeof populateAllCountrySelects === "function") {
         populateAllCountrySelects();
       }
       bindSearch();
-      const input =
-        document.getElementById("flagSearchInput") ||
-        document.querySelector('input[placeholder*="Meklēt valsti"]');
-      renderAllFlagsIntoPicker(input ? input.value : "");
+      renderAllFlagsIntoPicker();
       upgradeExistingFlagButtons();
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
+      hideExtraCategoryTop10();
+
+      const observer = new MutationObserver(() => {
+        if (typeof populateAllCountrySelects === "function") {
+          populateAllCountrySelects();
+        }
+        bindSearch();
+        const input =
+          document.getElementById("flagSearchInput") ||
+          document.querySelector('input[placeholder*="Meklēt valsti"]');
+        renderAllFlagsIntoPicker(input ? input.value : "");
+        upgradeExistingFlagButtons();
+        hideExtraCategoryTop10();
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    } catch (err) {
+      console.error("world-flags init error:", err);
+    }
   }
 
   if (document.readyState === "loading") {
