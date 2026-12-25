@@ -437,8 +437,7 @@
 
   // Paslēpj apakšējo "4 KATEGORIJU TOP 10" bloku Top 10 modālī, lai paliek tikai galvenā tabula
   function hideExtraCategoryTop10() {
-    // Atrodam "4 KATEGORIJU TOP 10" sadaļu un paslēpjam sarakstu/tabulu virs tās,
-    // lai paliek tikai pašas 4 kategoriju tabulas (katrā līdz 10 ierakstiem).
+    // Atrodam "4 KATEGORIJU TOP 10" sadaļu un atstājam tikai 4 kategoriju tabulas (katrā līdz 10 ierakstiem).
     const allEls = Array.from(document.querySelectorAll("div, section, article, h2, h3, h4, span"));
     const catHeader = allEls.find((el) => {
       if (el.closest(".modal-backdrop") || el.querySelector(".wf-country-btn")) return false;
@@ -453,19 +452,28 @@
         catHeader.parentElement;
       const modal = catHeader.closest(".modal, .modal-content, .dialog, [role='dialog']") || document.body;
 
-      // Paslēpjam tabulas / sarakstus, kas atrodas pirms 4 kategoriju bloka tajā pašā modālī
+      // Paslēpjam virsējo galveno Top 10 tabulu / sarakstu, lai paliek tikai 4 kategoriju tabulas
       if (catSection && modal) {
         modal.querySelectorAll("table, .leaderboard-table, .top10-list, .results-list").forEach((tbl) => {
           if (catSection.contains(tbl)) return;
           const pos = catSection.compareDocumentPosition(tbl);
           if (pos & Node.DOCUMENT_POSITION_PRECEDING) {
-            const wrapper = tbl.closest(".table-responsive, .table-wrap, [class*='table']") || tbl;
+            const wrapper =
+              tbl.closest(".table-responsive, .table-wrap, [class*='table'], .leaderboard, .top10-wrap") || tbl;
             wrapper.classList.add("wf-hidden-block");
           }
         });
+
+        let prev = catSection.previousElementSibling;
+        while (prev) {
+          if (prev.querySelector("table, tr, li") || /spēlētājs|laiks|kļūdas/i.test(prev.textContent || "")) {
+            prev.classList.add("wf-hidden-block");
+          }
+          prev = prev.previousElementSibling;
+        }
       }
 
-      // Katrā no 4 kategoriju kartēm/tabulām atstājam ne vairāk kā 10 labākos ierakstus
+      // Katrā no 4 kategoriju tabulām/sarakstiem atstājam ne vairāk kā 10 labākos spēlētājus
       if (catSection) {
         catSection.querySelectorAll("table").forEach((tbl) => {
           const rows = Array.from(tbl.querySelectorAll("tbody tr"));
@@ -477,6 +485,17 @@
         });
       }
     }
+  }
+
+  // Nodrošina, ka katrā no 4 kategoriju tabulām ir redzami līdz 10 spēlētājiem (arī ja tās tiek atveidotas dinamiski)
+  function ensureCategoryTop10Limit() {
+    document.querySelectorAll("table").forEach((tbl) => {
+      const wrapText = (tbl.closest("div, section") || tbl).textContent || "";
+      if (/atslēgas|dienas uzvaras|pieredze|sērijas/i.test(wrapText)) {
+        const rows = Array.from(tbl.querySelectorAll("tbody tr"));
+        rows.slice(10).forEach((tr) => tr.classList.add("wf-hidden-block"));
+      }
+    });
   }
 
   function init() {
@@ -502,6 +521,7 @@
           upgradeExistingFlagButtons();
           applyCountryToProfileAndTop10(getSavedCountryCode());
           hideExtraCategoryTop10();
+          ensureCategoryTop10Limit();
         } finally {
           isApplying = false;
           if (observer && document.body) {
