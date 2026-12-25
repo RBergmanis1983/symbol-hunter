@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="lv">
 <head>
   <meta charset="UTF-8" />
@@ -47,7 +47,6 @@
       transition: background 0.35s ease, color 0.25s ease;
     }
 
-    /* Pilnekrāna režīms aktīvās spēles laikā */
     body.in-game {
       overflow: hidden;
       height: 100dvh;
@@ -59,9 +58,7 @@
       display: flex;
       flex-direction: column;
     }
-    body.in-game header.topbar {
-      display: none !important;
-    }
+    body.in-game header.topbar { display: none !important; }
     body.in-game #gameView {
       margin-top: 0;
       padding: 8px;
@@ -191,34 +188,17 @@
     .target-chip.found { background: rgba(16, 185, 129, 0.22); border-color: var(--ok); text-decoration: line-through; opacity: 0.65; }
 
     .board-wrap {
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      overflow: hidden;
-      padding: 4px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.18);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
+      flex: 1; min-height: 0; width: 100%; overflow: hidden; padding: 4px;
+      border-radius: 14px; background: rgba(0, 0, 0, 0.18); border: 1px solid var(--border);
+      display: grid; place-items: center;
     }
-    .grid-board {
-      display: grid;
-      gap: var(--cell-gap, 3px);
-    }
+    .grid-board { display: grid; gap: var(--cell-gap, 3px); }
     .cell {
-      width: var(--cell-size, 42px);
-      height: var(--cell-size, 42px);
+      width: var(--cell-size, 42px); height: var(--cell-size, 42px);
       border-radius: clamp(4px, calc(var(--cell-size, 42px) * 0.2), 10px);
-      display: grid;
-      place-items: center;
-      font-size: calc(var(--cell-size, 42px) * 0.62);
-      line-height: 1;
-      background: var(--panel-strong);
-      border: 1px solid var(--border);
-      padding: 0;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      display: grid; place-items: center; font-size: calc(var(--cell-size, 42px) * 0.62); line-height: 1;
+      background: var(--panel-strong); border: 1px solid var(--border); padding: 0;
+      user-select: none; -webkit-tap-highlight-color: transparent;
     }
     .cell.found { background: rgba(16, 185, 129, 0.35); border-color: var(--ok); }
     .cell.wrong { background: rgba(239, 68, 68, 0.42); border-color: var(--err); }
@@ -258,7 +238,6 @@
 
     .flag-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 16px; border-radius: 3px; flex-shrink: 0; }
     .wf-flag-img { width: 24px; height: 16px; border-radius: 3px; object-fit: cover; display: block; }
-
     .flag-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
     .flag-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); font-size: 0.78rem; }
 
@@ -279,7 +258,7 @@
       <div class="brand" id="brandHome">
         <div class="brand-logo">🔎</div>
         <div>
-          <h1>Simbolu mednieks</h1>
+          <h1 id="appTitle">Simbolu mednieks</h1>
           <p id="currentUserLabel">Profils: Viesis</p>
         </div>
       </div>
@@ -302,30 +281,30 @@
     <section class="glass-card" id="homeView">
       <div class="retention-strip">
         <div class="retention-box">
-          <div class="retention-title">Mednieka rangs & XP</div>
+          <div class="retention-title" data-i18n="rankTitle">Mednieka rangs & XP</div>
           <div class="retention-val" id="rankLabel">Iesācējs · 0 XP</div>
           <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
         </div>
         <div class="retention-box">
-          <div class="retention-title">Dienas sērija</div>
+          <div class="retention-title" data-i18n="streakTitle">Dienas sērija</div>
           <div class="retention-val" id="streakLabel">🔥 0</div>
           <div class="level-meta" id="dailyMissionLabel">Dalības maksa: 500 XP</div>
         </div>
         <div class="retention-box">
-          <div class="retention-title">Kausi & brīvā izvēle</div>
+          <div class="retention-title" data-i18n="cupsTitle">Kausi & brīvā izvēle</div>
           <div class="retention-val" id="cupsSummaryLabel">🏆 0 · 🎯 0</div>
-          <div class="level-meta">🎯 atver simbolu grāmatā</div>
+          <div class="level-meta" data-i18n="cupsHint">🎯 atver simbolu grāmatā</div>
         </div>
       </div>
 
       <div class="hero">
         <div>
-          <h2>Izvēlies grūtības pakāpi</h2>
-          <p>Katrs meklējamais simbols režģī ir tieši vienu reizi. Kļūda = +2.0s sods.</p>
+          <h2 data-i18n="heroTitle">Izvēlies grūtības pakāpi</h2>
+          <p data-i18n="heroSub">Katrs meklējamais simbols režģī ir tieši vienu reizi. Kļūda = +2.0s sods.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn-accent" id="btnStartDaily">📅 Dienas izaicinājums (500 XP)</button>
-          <button class="btn-primary" id="btnQuickChallenge">⚡ Ātrais izaicinājums</button>
+          <button class="btn-accent" id="btnStartDaily" data-i18n="btnDailyChallenge">📅 Dienas izaicinājums (500 XP)</button>
+          <button class="btn-primary" id="btnQuickChallenge" data-i18n="btnQuickChallenge">⚡ Ātrais izaicinājums</button>
         </div>
       </div>
 
@@ -336,11 +315,11 @@
       <div class="game-hud">
         <div class="hud-stats">
           <div class="hud-box"><span class="level-meta" id="hudModeLabel">Brīvā spēle</span><strong id="hudTimer">00:00.000</strong></div>
-          <div class="hud-box"><span class="level-meta">Atrasts</span><strong id="hudFound">0 / 3</strong></div>
-          <div class="hud-box"><span class="level-meta">Kļūdas</span><strong id="hudMistakes">0</strong></div>
+          <div class="hud-box"><span class="level-meta" data-i18n="hudFoundLabel">Atrasts</span><strong id="hudFound">0 / 3</strong></div>
+          <div class="hud-box"><span class="level-meta" data-i18n="hudMistakesLabel">Kļūdas</span><strong id="hudMistakes">0</strong></div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:nowrap;">
-          <button class="btn-sm btn-danger" id="btnExitGame" style="padding:6px 10px;">✖ Iziet</button>
+          <button class="btn-sm btn-danger" id="btnExitGame" style="padding:6px 10px;" data-i18n="btnExit">✖ Iziet</button>
         </div>
       </div>
       <div class="targets-bar" id="targetsBar"></div>
@@ -353,23 +332,23 @@
     <div class="modal">
       <div class="modal-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h3>🏆 Top 10 rezultāti</h3>
+          <h3 data-i18n="lbTitle">🏆 Top 10 rezultāti</h3>
           <span class="badge" id="lbLiveTick">↻ 1s</span>
         </div>
         <button class="btn-sm" data-close="modalLeaderboard">✕</button>
       </div>
       <div class="top4-grid">
         <div class="match-card">
-          <div class="retention-title" style="margin-bottom:6px;">1. 🏆 Kausi</div>
-          <table><thead><tr><th>#</th><th>Spēlētājs</th><th>🏆</th></tr></thead><tbody id="topCupsBody"></tbody></table>
+          <div class="retention-title" style="margin-bottom:6px;" data-i18n="lbCups">1. 🏆 Kausi</div>
+          <table><thead><tr><th>#</th><th data-i18n="thPlayer">Spēlētājs</th><th>🏆</th></tr></thead><tbody id="topCupsBody"></tbody></table>
         </div>
         <div class="match-card">
-          <div class="retention-title" style="margin-bottom:6px;">2. 🏆 Dienas uzvaras</div>
-          <table><thead><tr><th>#</th><th>Spēlētājs</th><th>🏆</th></tr></thead><tbody id="topDailyWinsBody"></tbody></table>
+          <div class="retention-title" style="margin-bottom:6px;" data-i18n="lbDailyWins">2. 🏆 Dienas uzvaras</div>
+          <table><thead><tr><th>#</th><th data-i18n="thPlayer">Spēlētājs</th><th>🏆</th></tr></thead><tbody id="topDailyWinsBody"></tbody></table>
         </div>
         <div class="match-card" style="grid-column: 1 / -1;">
-          <div class="retention-title" style="margin-bottom:6px;">3. ✨ XP punkti (↻ 1s)</div>
-          <table><thead><tr><th>#</th><th>Spēlētājs</th><th>✨ XP</th></tr></thead><tbody id="topXpBody"></tbody></table>
+          <div class="retention-title" style="margin-bottom:6px;" data-i18n="lbXp">3. ✨ XP punkti (↻ 1s)</div>
+          <table><thead><tr><th>#</th><th data-i18n="thPlayer">Spēlētājs</th><th>✨ XP</th></tr></thead><tbody id="topXpBody"></tbody></table>
         </div>
       </div>
     </div>
@@ -379,14 +358,14 @@
   <div class="modal-backdrop" id="modalCodex">
     <div class="modal">
       <div class="modal-head">
-        <h3>📖 Simbolu grāmata</h3>
+        <h3 data-i18n="codexTitle">📖 Simbolu grāmata</h3>
         <div style="display:flex;gap:8px;align-items:center;">
           <span class="badge" id="codexFreePicksCount">🎯 0</span>
           <span class="badge" id="codexProgressLabel">0 / 12</span>
           <button class="btn-sm" data-close="modalCodex">✕</button>
         </div>
       </div>
-      <div id="codexPickBanner" style="display:none;padding:10px 12px;border-radius:12px;background:rgba(34,211,238,0.14);border:1px solid var(--accent-2);margin-bottom:10px;font-size:0.88rem;font-weight:600;">
+      <div id="codexPickBanner" data-i18n="codexPickBanner" style="display:none;padding:10px 12px;border-radius:12px;background:rgba(34,211,238,0.14);border:1px solid var(--accent-2);margin-bottom:10px;font-size:0.88rem;font-weight:600;">
         🎯 Tev ir brīva izvēle! Spied uz jebkura slēgta simbola, lai to atvērtu un izlasītu leģendu.
       </div>
       <div class="codex-grid" id="codexGrid"></div>
@@ -401,70 +380,67 @@
         <div id="codexDetailGlyph" style="font-size:3.2rem;width:82px;height:82px;border-radius:18px;display:grid;place-items:center;background:var(--panel-strong);border:1px solid var(--border);"></div>
         <div><div class="badge" id="codexDetailEra"></div><p id="codexDetailStory" style="margin:10px 0 0;color:var(--text-muted);line-height:1.5;"></p></div>
       </div>
-      <button class="btn-primary" id="btnBackToCodex">← Atpakaļ uz grāmatu</button>
+      <button class="btn-primary" id="btnBackToCodex" data-i18n="btnBackToCodex">← Atpakaļ uz grāmatu</button>
     </div>
   </div>
 
   <!-- Tournament Modal -->
   <div class="modal-backdrop" id="modalTournament">
     <div class="modal">
-      <div class="modal-head"><h3>⚔️ Turnīri</h3><button class="btn-sm" data-close="modalTournament">✕</button></div>
+      <div class="modal-head"><h3 data-i18n="tournTitle">⚔️ Turnīri</h3><button class="btn-sm" data-close="modalTournament">✕</button></div>
       <div class="retention-box" style="margin-bottom:12px;">
-        <div class="retention-title">Dienas turnīrs</div>
-        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);">Dalības maksa: <strong>500 XP</strong>. Uzvara dod <strong>+1 🎯 brīvo izvēli</strong> Simbolu grāmatai.</p>
+        <div class="retention-title" data-i18n="dailyTournTitle">Dienas turnīrs</div>
+        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);" data-i18n="dailyTournDesc">Dalības maksa: 500 XP. Uzvara dod +1 🎯 brīvo izvēli Simbolu grāmatai.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn-accent" id="btnRegisterDailyTourn">Pieteikties Dienas turnīram (500 XP)</button>
-          <button class="btn-warning" id="btnSimulateDailyWin">🏆 Sim. Dienas uzvaru</button>
+          <button class="btn-accent" id="btnRegisterDailyTourn" data-i18n="btnRegDaily">Pieteikties Dienas turnīram (500 XP)</button>
+          <button class="btn-warning" id="btnSimulateDailyWin" data-i18n="btnSimDaily">🏆 Sim. Dienas uzvaru</button>
         </div>
       </div>
 
       <div class="retention-box">
-        <div class="retention-title">Mazie (fiksētie) turnīri</div>
-        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);">Izvēlies <strong>līmeni</strong> un dalībnieku skaitu, lai izcīnītu <strong>kausus (🏆)</strong> vietai <strong>Top 10</strong> tabulā.</p>
+        <div class="retention-title" data-i18n="fixedTournTitle">Mazie (fiksētie) turnīri</div>
+        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);" data-i18n="fixedTournDesc">Izvēlies līmeni un dalībnieku skaitu, lai izcīnītu kausus (🏆) vietai Top 10 tabulā.</p>
         <div class="form-row" style="margin-bottom:12px;">
-          <label for="fixedTournLevelSelect">Grūtības pakāpe (līmenis)</label>
+          <label for="fixedTournLevelSelect" data-i18n="lblLevel">Grūtības pakāpe (līmenis)</label>
           <select id="fixedTournLevelSelect"></select>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
           <div class="match-card">
-            <strong>8 spēlētāji</strong>
-            <div class="level-meta" style="margin:4px 0 8px;">3 kārtas · Maksa: <strong>100 XP</strong> · Balva: <strong>🏆 +1</strong></div>
-            <button type="button" class="btn-sm btn-primary" data-fixed-tourn="8" data-cups="1" data-cost="100">Spēlēt (100 XP)</button>
+            <strong data-i18n="t8Players">8 spēlētāji</strong>
+            <div class="level-meta" style="margin:4px 0 8px;" data-i18n="t8Meta">3 kārtas · 100 XP · 🏆 +1</div>
+            <button type="button" class="btn-sm btn-primary" data-fixed-tourn="8" data-cups="1" data-cost="100" data-i18n="btnPlay100">Spēlēt (100 XP)</button>
           </div>
           <div class="match-card">
-            <strong>16 spēlētāji</strong>
-            <div class="level-meta" style="margin:4px 0 8px;">4 kārtas · Maksa: <strong>200 XP</strong> · Balva: <strong>🏆 +1</strong></div>
-            <button type="button" class="btn-sm btn-primary" data-fixed-tourn="16" data-cups="1" data-cost="200">Spēlēt (200 XP)</button>
+            <strong data-i18n="t16Players">16 spēlētāji</strong>
+            <div class="level-meta" style="margin:4px 0 8px;" data-i18n="t16Meta">4 kārtas · 200 XP · 🏆 +1</div>
+            <button type="button" class="btn-sm btn-primary" data-fixed-tourn="16" data-cups="1" data-cost="200" data-i18n="btnPlay200">Spēlēt (200 XP)</button>
           </div>
           <div class="match-card">
-            <strong>32 spēlētāji</strong>
-            <div class="level-meta" style="margin:4px 0 8px;">5 kārtas · Maksa: <strong>350 XP</strong> · Balva: <strong>🏆 +2</strong></div>
-            <button type="button" class="btn-sm btn-primary" data-fixed-tourn="32" data-cups="2" data-cost="350">Spēlēt (350 XP)</button>
+            <strong data-i18n="t32Players">32 spēlētāji</strong>
+            <div class="level-meta" style="margin:4px 0 8px;" data-i18n="t32Meta">5 kārtas · 350 XP · 🏆 +2</div>
+            <button type="button" class="btn-sm btn-primary" data-fixed-tourn="32" data-cups="2" data-cost="350" data-i18n="btnPlay350">Spēlēt (350 XP)</button>
           </div>
         </div>
       </div>
 
       <div class="retention-box" style="margin-top:12px;">
-        <div class="retention-title">Turnīri uz atskaites laiku (sekundēs)</div>
-        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);">Piedalies laika ierobežotā turnīrā — atskaite sākas <strong>tikai spēles laikā</strong>.</p>
+        <div class="retention-title" data-i18n="timedTournTitle">Turnīri uz atskaites laiku (sekundēs)</div>
+        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);" data-i18n="timedTournDesc">Atskaite sākas tikai spēles laikā.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
           <div class="match-card">
-            <strong>⏱️ 30 sek. turnīrs</strong>
-            <div class="level-meta" style="margin:4px 0 4px;">Ilgums: <strong>30s</strong></div>
-            <div class="level-meta" style="margin:0 0 8px;">Maksa: <strong>150 XP</strong> · Balva: <strong>🏆 +1</strong></div>
-            <button type="button" class="btn-sm btn-accent" data-timed-tourn="30s" data-cups="1" data-cost="150">Piedalīties (150 XP)</button>
+            <strong>⏱️ 30s</strong>
+            <div class="level-meta" style="margin:4px 0 8px;">150 XP · 🏆 +1</div>
+            <button type="button" class="btn-sm btn-accent" data-timed-tourn="30s" data-cups="1" data-cost="150" data-i18n="btnJoin150">Piedalīties (150 XP)</button>
           </div>
           <div class="match-card">
-            <strong>⏱️ 60 sek. turnīrs</strong>
-            <div class="level-meta" style="margin:4px 0 4px;">Ilgums: <strong>60s</strong></div>
-            <div class="level-meta" style="margin:0 0 8px;">Maksa: <strong>250 XP</strong> · Balva: <strong>🏆 +1</strong></div>
-            <button type="button" class="btn-sm btn-primary" data-timed-tourn="60s" data-cups="1" data-cost="250">Piedalīties (250 XP)</button>
+            <strong>⏱️ 60s</strong>
+            <div class="level-meta" style="margin:4px 0 8px;">250 XP · 🏆 +1</div>
+            <button type="button" class="btn-sm btn-primary" data-timed-tourn="60s" data-cups="1" data-cost="250" data-i18n="btnJoin250">Piedalīties (250 XP)</button>
           </div>
           <div class="match-card">
-            <strong>⏱️ 90 sek. turnīrs</strong>
-            <div class="level-meta" style="margin:4px 0 4px;">Ilgums: <strong>90s</strong></div>
-            <div class="level-meta" style="margin:0 0 8px;">Maksa: <strong>400 XP</strong> · Balva: <strong>🏆 +2</strong></div>
-            <button type="button" class="btn-sm btn-warning" data-timed-tourn="90s" data-cups="2" data-cost="400">Piedalīties (400 XP)</button>
+            <strong>⏱️ 90s</strong>
+            <div class="level-meta" style="margin:4px 0 8px;">400 XP · 🏆 +2</div>
+            <button type="button" class="btn-sm btn-warning" data-timed-tourn="90s" data-cups="2" data-cost="400" data-i18n="btnJoin400">Piedalīties (400 XP)</button>
           </div>
         </div>
       </div>
@@ -475,67 +451,67 @@
   <div class="modal-backdrop" id="modalShop">
     <div class="modal">
       <div class="modal-head">
-        <h3>🛒 Veikals (DEMO)</h3>
+        <h3 data-i18n="shopTitle">🛒 Veikals (DEMO)</h3>
         <div style="display:flex;gap:8px;align-items:center;">
           <span class="badge" id="shopXpBalance">✨ 0 XP</span>
           <button class="btn-sm" data-close="modalShop">✕</button>
         </div>
       </div>
 
-      <div class="retention-title" style="margin-bottom:8px;">📊 PRO statistika</div>
+      <div class="retention-title" style="margin-bottom:8px;" data-i18n="shopProTitle">📊 PRO statistika</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px;">
         <div class="match-card">
-          <strong>1 mēnesis</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">Pilnā statistika (30 dienas)</div>
+          <strong data-i18n="plan1m">1 mēnesis</strong>
+          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="plan30d">Pilnā statistika (30 dienas)</div>
           <button type="button" class="btn-sm btn-accent" data-buy-pro="1m">0.99 €</button>
         </div>
         <div class="match-card">
-          <strong>3 mēneši</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">Pilnā statistika (90 dienas)</div>
+          <strong data-i18n="plan3m">3 mēneši</strong>
+          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="plan90d">Pilnā statistika (90 dienas)</div>
           <button type="button" class="btn-sm btn-primary" data-buy-pro="3m">2.49 €</button>
         </div>
         <div class="match-card" style="border-color:var(--warn);">
-          <strong>1 gads</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">Pilnā statistika (365 dienas)</div>
+          <strong data-i18n="plan1y">1 gads</strong>
+          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="plan365d">Pilnā statistika (365 dienas)</div>
           <button type="button" class="btn-sm btn-warning" data-buy-pro="1y">6.99 €</button>
         </div>
       </div>
 
-      <div class="retention-title" style="margin-bottom:8px;">✨ XP žetoni</div>
+      <div class="retention-title" style="margin-bottom:8px;" data-i18n="shopXpTitle">✨ XP žetoni</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px;">
         <div class="match-card">
-          <strong>500 XP žetoni</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">Ātrā ieeja Dienas turnīrā</div>
-          <button class="btn-sm btn-warning" data-buy-xp="500" data-buy-label="500 XP">0.99 €</button>
+          <strong>500 XP</strong>
+          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp500Desc">Ātrā ieeja Dienas turnīrā</div>
+          <button class="btn-sm btn-warning" data-buy-xp="500">0.99 €</button>
         </div>
         <div class="match-card">
-          <strong>1000 XP žetoni</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">~24% izdevīgāk par 1 XP</div>
-          <button class="btn-sm btn-primary" data-buy-xp="1000" data-buy-label="1000 XP">1.50 €</button>
+          <strong>1000 XP</strong>
+          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp1000Desc">~24% izdevīgāk par 1 XP</div>
+          <button class="btn-sm btn-primary" data-buy-xp="1000">1.50 €</button>
         </div>
         <div class="match-card">
-          <strong>2500 XP žetoni</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">Lielā paka aktīviem spēlētājiem</div>
-          <button class="btn-sm btn-accent" data-buy-xp="2500" data-buy-label="2500 XP">2.99 €</button>
+          <strong>2500 XP</strong>
+          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp2500Desc">Lielā paka aktīviem spēlētājiem</div>
+          <button class="btn-sm btn-accent" data-buy-xp="2500">2.99 €</button>
         </div>
       </div>
 
-      <div class="retention-title" style="margin-bottom:8px;">🎁 Izdevīgie komplekti</div>
+      <div class="retention-title" style="margin-bottom:8px;" data-i18n="shopBundlesTitle">🎁 Izdevīgie komplekti</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
         <div class="match-card">
-          <strong>🚀 Iesācēja komplekts</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">+500 XP · +1 🏆 kauss</div>
-          <button class="btn-sm btn-accent" data-buy-bundle="starter">Pirkt — 1.49 €</button>
+          <strong data-i18n="bStarter">🚀 Iesācēja komplekts</strong>
+          <div class="level-meta" style="margin:4px 0 10px;">+500 XP · +1 🏆</div>
+          <button class="btn-sm btn-accent" data-buy-bundle="starter">1.49 €</button>
         </div>
         <div class="match-card">
-          <strong>⚔️ Turnīra komplekts</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">+1500 XP · +2 🏆 kausi</div>
-          <button class="btn-sm btn-primary" data-buy-bundle="tournament">Pirkt — 2.99 €</button>
+          <strong data-i18n="bTourn">⚔️ Turnīra komplekts</strong>
+          <div class="level-meta" style="margin:4px 0 10px;">+1500 XP · +2 🏆</div>
+          <button class="btn-sm btn-primary" data-buy-bundle="tournament">2.99 €</button>
         </div>
         <div class="match-card" style="border-color:var(--warn);">
-          <strong>👑 Mednieka komplekts</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">+1000 XP · PRO statistika (6 mēneši)</div>
-          <button type="button" class="btn-sm btn-warning" data-buy-bundle="hunter">Pirkt — 6.99 €</button>
+          <strong data-i18n="bHunter">👑 Mednieka komplekts</strong>
+          <div class="level-meta" style="margin:4px 0 10px;">+1000 XP · PRO (6m)</div>
+          <button type="button" class="btn-sm btn-warning" data-buy-bundle="hunter">6.99 €</button>
         </div>
       </div>
     </div>
@@ -547,8 +523,8 @@
       <div class="modal-head"><h3 id="resultTitle"></h3><button class="btn-sm" data-close="modalResult">✕</button></div>
       <p id="resultBody"></p>
       <div style="display:flex;gap:10px;margin-top:12px;">
-        <button class="btn-primary" id="btnPlayAgain">Spēlēt vēlreiz</button>
-        <button class="btn-sm" data-close="modalResult">Aizvērt</button>
+        <button class="btn-primary" id="btnPlayAgain" data-i18n="btnPlayAgain">Spēlēt vēlreiz</button>
+        <button class="btn-sm" data-close="modalResult" data-i18n="btnClose">Aizvērt</button>
       </div>
     </div>
   </div>
@@ -556,42 +532,42 @@
   <!-- Invite Modal -->
   <div class="modal-backdrop" id="modalInvite">
     <div class="modal">
-      <div class="modal-head"><h3>👥 Uzaicināt draugu</h3><button class="btn-sm" data-close="modalInvite">✕</button></div>
-      <p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;">Kopīgo saiti ar draugu un saņem <strong>+300 XP</strong> bonusu (DEMO).</p>
+      <div class="modal-head"><h3 data-i18n="inviteTitle">👥 Uzaicināt draugu</h3><button class="btn-sm" data-close="modalInvite">✕</button></div>
+      <p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;" data-i18n="inviteDesc">Kopīgo saiti ar draugu un saņem +300 XP bonusu (DEMO).</p>
       <div class="form-row">
-        <label for="inviteLinkInput">Tava uzaicinājuma saite</label>
+        <label for="inviteLinkInput" data-i18n="lblInviteLink">Tava uzaicinājuma saite</label>
         <input id="inviteLinkInput" type="text" readonly />
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-        <button type="button" class="btn-primary" id="btnCopyInvite">📋 Kopēt saiti</button>
+        <button type="button" class="btn-primary" id="btnCopyInvite" data-i18n="btnCopyLink">📋 Kopēt saiti</button>
         <a class="btn-link btn-accent" id="inviteWhatsApp" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn-link" id="inviteTelegram" target="_blank" rel="noopener">Telegram</a>
         <a class="btn-link" id="inviteFacebook" target="_blank" rel="noopener">Facebook</a>
       </div>
-      <button type="button" class="btn-warning" id="btnClaimInviteDemo">🎁 Saņemt +300 XP (DEMO)</button>
+      <button type="button" class="btn-warning" id="btnClaimInviteDemo" data-i18n="btnClaimInvite">🎁 Saņemt +300 XP (DEMO)</button>
     </div>
   </div>
 
   <!-- Duel Modal -->
   <div class="modal-backdrop" id="modalDuel">
     <div class="modal">
-      <div class="modal-head"><h3>⚔️ Duelis 1 pret 1</h3><button class="btn-sm" data-close="modalDuel">✕</button></div>
+      <div class="modal-head"><h3 data-i18n="duelTitle">⚔️ Duelis 1 pret 1</h3><button class="btn-sm" data-close="modalDuel">✕</button></div>
       <div class="form-row">
-        <label for="duelLevelSelect">Grūtības pakāpe</label>
+        <label for="duelLevelSelect" data-i18n="lblLevel">Grūtības pakāpe</label>
         <select id="duelLevelSelect"></select>
       </div>
       <div class="retention-box" style="margin-bottom:12px;">
-        <div class="retention-title">Izvēlētais pretinieks</div>
+        <div class="retention-title" data-i18n="lblSelectedOpp">Izvēlētais pretinieks</div>
         <div id="duelSelectedOpponent" style="display:flex;align-items:center;gap:8px;font-weight:700;margin-top:4px;"></div>
       </div>
       <div class="form-row">
-        <label for="duelSearchInput">Meklēt pretinieku</label>
-        <input id="duelSearchInput" type="text" placeholder="Ievadi vārdu..." />
+        <label for="duelSearchInput" data-i18n="lblSearchOpp">Meklēt pretinieku</label>
+        <input id="duelSearchInput" type="text" data-i18n-ph="phName" placeholder="Ievadi vārdu..." />
       </div>
       <div id="duelPlayersList" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;margin-bottom:12px;"></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button type="button" class="btn-primary" id="btnStartDuelNow">⚔️ Sākt dueli</button>
-        <button type="button" class="btn-accent" id="btnCopyDuelLink">📋 Kopēt dueļa saiti</button>
+        <button type="button" class="btn-primary" id="btnStartDuelNow" data-i18n="btnStartDuel">⚔️ Sākt dueli</button>
+        <button type="button" class="btn-accent" id="btnCopyDuelLink" data-i18n="btnCopyDuel">📋 Kopēt dueļa saiti</button>
       </div>
     </div>
   </div>
@@ -601,7 +577,7 @@
     <div class="modal">
       <div class="modal-head">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h3>📊 Statistika & PRO</h3>
+          <h3 data-i18n="statsTitle">📊 Statistika & PRO</h3>
           <span class="badge" id="proPlanActiveBadge" style="display:none;"></span>
         </div>
         <button class="btn-sm" data-close="modalStats">✕</button>
@@ -609,40 +585,28 @@
 
       <div id="statsLockedView">
         <div class="retention-box" style="margin-bottom:14px;">
-          <div class="retention-title">🔒 PRO analītika ir aizslēgta</div>
-          <p id="proStatusText" style="margin:6px 0 12px;font-size:0.9rem;color:var(--text-muted);">Atbloķē detalizētu progresa vēsturi un reakcijas laika grafiku (DEMO).</p>
+          <div class="retention-title" data-i18n="proLockedTitle">🔒 PRO analītika ir aizslēgta</div>
+          <p id="proStatusText" style="margin:6px 0 12px;font-size:0.9rem;color:var(--text-muted);" data-i18n="proLockedDesc">Atbloķē detalizētu progresa vēsturi un reakcijas laika grafiku (DEMO).</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
-            <div class="match-card">
-              <strong>1 mēnesis</strong>
-              <div class="level-meta" style="margin:4px 0 8px;">30 dienas</div>
-              <button type="button" class="btn-sm btn-accent" data-buy-pro="1m">0.99 €</button>
-            </div>
-            <div class="match-card">
-              <strong>3 mēneši</strong>
-              <div class="level-meta" style="margin:4px 0 8px;">90 dienas</div>
-              <button type="button" class="btn-sm btn-primary" data-buy-pro="3m">2.49 €</button>
-            </div>
-            <div class="match-card" style="border-color:var(--warn);">
-              <strong>1 gads</strong>
-              <div class="level-meta" style="margin:4px 0 8px;">365 dienas</div>
-              <button type="button" class="btn-sm btn-warning" data-buy-pro="1y">6.99 €</button>
-            </div>
+            <div class="match-card"><strong data-i18n="plan1m">1 mēnesis</strong><div class="level-meta" style="margin:4px 0 8px;">30d</div><button type="button" class="btn-sm btn-accent" data-buy-pro="1m">0.99 €</button></div>
+            <div class="match-card"><strong data-i18n="plan3m">3 mēneši</strong><div class="level-meta" style="margin:4px 0 8px;">90d</div><button type="button" class="btn-sm btn-primary" data-buy-pro="3m">2.49 €</button></div>
+            <div class="match-card" style="border-color:var(--warn);"><strong data-i18n="plan1y">1 gads</strong><div class="level-meta" style="margin:4px 0 8px;">365d</div><button type="button" class="btn-sm btn-warning" data-buy-pro="1y">6.99 €</button></div>
           </div>
         </div>
       </div>
 
       <div id="statsUnlockedView" style="display:none;">
         <div class="top4-grid" style="margin-bottom:12px;">
-          <div class="match-card"><div class="retention-title">Nospēlētās spēles</div><strong id="statsGamesCount" style="font-size:1.3rem;">0</strong></div>
-          <div class="match-card"><div class="retention-title">Kopējās kļūdas</div><strong id="statsMistakesCount" style="font-size:1.3rem;">0</strong></div>
-          <div class="match-card"><div class="retention-title">Vidējais laiks</div><strong id="statsAvgTime" style="font-size:1.3rem;">00:00.000</strong></div>
-          <div class="match-card"><div class="retention-title">Precizitāte</div><strong id="statsAccuracy" style="font-size:1.3rem;">100%</strong></div>
+          <div class="match-card"><div class="retention-title" data-i18n="stGames">Nospēlētās spēles</div><strong id="statsGamesCount" style="font-size:1.3rem;">0</strong></div>
+          <div class="match-card"><div class="retention-title" data-i18n="stMistakes">Kopējās kļūdas</div><strong id="statsMistakesCount" style="font-size:1.3rem;">0</strong></div>
+          <div class="match-card"><div class="retention-title" data-i18n="stAvg">Vidējais laiks</div><strong id="statsAvgTime" style="font-size:1.3rem;">00:00.000</strong></div>
+          <div class="match-card"><div class="retention-title" data-i18n="stAcc">Precizitāte</div><strong id="statsAccuracy" style="font-size:1.3rem;">100%</strong></div>
         </div>
         <div class="match-card" style="margin-bottom:12px;">
-          <div class="retention-title" style="margin-bottom:6px;">Labākie laiki pa līmeņiem</div>
-          <table><thead><tr><th>Līmenis</th><th>Spēles</th><th>Labākais laiks</th></tr></thead><tbody id="statsLevelsBody"></tbody></table>
+          <div class="retention-title" style="margin-bottom:6px;" data-i18n="stBestByLvl">Labākie laiki pa līmeņiem</div>
+          <table><thead><tr><th data-i18n="thLvl">Līmenis</th><th data-i18n="thGames">Spēles</th><th data-i18n="thBest">Labākais laiks</th></tr></thead><tbody id="statsLevelsBody"></tbody></table>
         </div>
-        <button type="button" class="btn-sm btn-danger" id="btnDisablePro">Aizslēgt PRO (DEMO)</button>
+        <button type="button" class="btn-sm btn-danger" id="btnDisablePro" data-i18n="btnLockPro">Aizslēgt PRO (DEMO)</button>
       </div>
     </div>
   </div>
@@ -650,42 +614,42 @@
   <!-- Account / Auth Modal -->
   <div class="modal-backdrop" id="modalAuth">
     <div class="modal">
-      <div class="modal-head"><h3>👤 Konts un iestatījumi</h3><button class="btn-sm" data-close="modalAuth">✕</button></div>
+      <div class="modal-head"><h3 data-i18n="authTitle">👤 Konts un iestatījumi</h3><button class="btn-sm" data-close="modalAuth">✕</button></div>
 
       <div id="authSocialBox" class="retention-box" style="margin-bottom:14px;">
-        <div class="retention-title" style="margin-bottom:8px;">Ātrā pieslēgšanās (DEMO)</div>
+        <div class="retention-title" style="margin-bottom:8px;" data-i18n="authQuickTitle">Ātrā pieslēgšanās (DEMO)</div>
         <div id="authLoggedOutView" style="display:flex;flex-direction:column;gap:8px;">
           <button type="button" class="btn-primary" id="btnAuthGoogle" style="justify-content:center;background:#ffffff;color:#0f172a;border-color:rgba(148,163,184,0.5);">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/></svg>
-            Turpināt ar Google (DEMO)
+            <span data-i18n="btnGoogle">Turpināt ar Google (DEMO)</span>
           </button>
           <button type="button" class="btn-primary" id="btnAuthApple" style="justify-content:center;background:#0f172a;color:#ffffff;border-color:rgba(255,255,255,0.2);">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
-            Turpināt ar Apple (DEMO)
+            <span data-i18n="btnApple">Turpināt ar Apple (DEMO)</span>
           </button>
         </div>
         <div id="authLoggedInView" style="display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <div>
-            <div style="font-weight:700;" id="authProviderStatus">Pieslēdzies ar Google</div>
-            <div class="level-meta" id="authProviderEmail">demo.mednieks@example.com</div>
+            <div style="font-weight:700;" id="authProviderStatus">Pieslēdzies</div>
+            <div class="level-meta" id="authProviderEmail">demo@example.com</div>
           </div>
-          <button type="button" class="btn-sm btn-danger" id="btnAuthLogout">Iziet</button>
+          <button type="button" class="btn-sm btn-danger" id="btnAuthLogout" data-i18n="btnLogout">Iziet</button>
         </div>
       </div>
 
       <div class="form-row">
-        <label for="authNickInput">Spēlētāja vārds</label>
-        <input id="authNickInput" type="text" placeholder="Ievadi vārdu..." />
+        <label for="authNickInput" data-i18n="lblNick">Spēlētāja vārds</label>
+        <input id="authNickInput" type="text" data-i18n-ph="phName" placeholder="Ievadi vārdu..." />
       </div>
       <div class="form-row">
-        <label for="authCountryLogged">Valsts</label>
+        <label for="authCountryLogged" data-i18n="lblCountry">Valsts</label>
         <div style="display:flex;gap:8px;align-items:center;">
           <select id="authCountryLogged" style="flex:1;"></select>
           <button type="button" class="btn-sm" id="btnPickFlagLogged">🌍 Karogi</button>
         </div>
       </div>
       <div class="form-row">
-        <label for="accountLangSelect">Valoda</label>
+        <label for="accountLangSelect" data-i18n="lblLang">Valoda</label>
         <select id="accountLangSelect">
           <option value="lv">Latviešu (LV)</option>
           <option value="en">English (EN)</option>
@@ -695,16 +659,16 @@
           <option value="fr">Français (FR)</option>
         </select>
       </div>
-      <button type="button" class="btn-primary" id="btnSaveNick">💾 Saglabāt profilu</button>
+      <button type="button" class="btn-primary" id="btnSaveNick" data-i18n="btnSaveProfile">💾 Saglabāt profilu</button>
     </div>
   </div>
 
   <!-- Flag Picker Modal -->
   <div class="modal-backdrop" id="modalFlagPicker">
     <div class="modal">
-      <div class="modal-head"><h3>🌍 Izvēlies valsti</h3><button class="btn-sm" data-close="modalFlagPicker">✕</button></div>
+      <div class="modal-head"><h3 data-i18n="flagTitle">🌍 Izvēlies valsti</h3><button class="btn-sm" data-close="modalFlagPicker">✕</button></div>
       <div class="form-row">
-        <input id="flagSearchInput" type="text" placeholder="Meklēt valsti..." />
+        <input id="flagSearchInput" type="text" data-i18n-ph="phSearchCountry" placeholder="Meklēt valsti..." />
       </div>
       <div class="flag-picker-grid" id="flagPickerGrid"></div>
     </div>
@@ -715,295 +679,480 @@
   <script>
     (() => {
       const $ = (id) => document.getElementById(id);
-      const LEVELS = [
-        { id: "mazajiem", size: 6, targets: 3, name: "Mazajiem", xp: 15 },
-        { id: "iesacejiem", size: 8, targets: 3, name: "Iesācējiem", xp: 20 },
-        { id: "petniekiem", size: 10, targets: 4, name: "Pētniekiem", xp: 30 },
-        { id: "videjais", size: 12, targets: 4, name: "Vidējais", xp: 40 },
-        { id: "meistars", size: 14, targets: 5, name: "Meistars", xp: 55 },
-        { id: "eksperts", size: 16, targets: 5, name: "Eksperts", xp: 75 }
-      ];
-      const EMOJIS = ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🦄","🐧","🐥","🦋","🐝","🐞","🐙","🐳","🐬","🍓","🍒","🍉","🍍","🍑","🍌","🍏","🧁","🍩","🍪","🍦","🍭","🍫","🎈","🎁","🧸","🚂","🚀","🌈","☀️","⭐","🌙","❤️","💛","💚","💙","💜","💖","👑","🪄","🎨","🎵","⚽","🧩","🎲","🍀","🌸","🌻","🌺","🦉","🎯","🔥","💎","⚡","🧭","🏆","🔔","🍋","🍇","🥝","🥥","🥑","🥕","🌽","🥦","🍄","🥨","🧀","🛸","🛰️","🪐","🌍","🌕","☄️","🔭","👽","🤖","☕","🍕","🍔","🍟","🌮","🍣","🦈","🐊","🐘","🦒"];
-      const COUNTRIES = [
-        { code: "LV", flag: "🇱🇻", name: "Latvija" },
-        { code: "LT", flag: "🇱🇹", name: "Lietuva" },
-        { code: "EE", flag: "🇪🇪", name: "Igaunija" },
-        { code: "AF", flag: "🇦🇫", name: "Afganistāna" },
-        { code: "AL", flag: "🇦🇱", name: "Albānija" },
-        { code: "DZ", flag: "🇩🇿", name: "Alžīrija" },
-        { code: "AD", flag: "🇦🇩", name: "Andora" },
-        { code: "AO", flag: "🇦🇴", name: "Angola" },
-        { code: "AG", flag: "🇦🇬", name: "Antigva un Barbuda" },
-        { code: "AR", flag: "🇦🇷", name: "Argentīna" },
-        { code: "AM", flag: "🇦🇲", name: "Armēnija" },
-        { code: "AU", flag: "🇦🇺", name: "Austrālija" },
-        { code: "AT", flag: "🇦🇹", name: "Austrija" },
-        { code: "AZ", flag: "🇦🇿", name: "Azerbaidžāna" },
-        { code: "BS", flag: "🇧🇸", name: "Bahamu salas" },
-        { code: "BH", flag: "🇧🇭", name: "Bahreina" },
-        { code: "BD", flag: "🇧🇩", name: "Bangladeša" },
-        { code: "BB", flag: "🇧🇧", name: "Barbadosa" },
-        { code: "BY", flag: "🇧🇾", name: "Baltkrievija" },
-        { code: "BE", flag: "🇧🇪", name: "Beļģija" },
-        { code: "BZ", flag: "🇧🇿", name: "Beliza" },
-        { code: "BJ", flag: "🇧🇯", name: "Benina" },
-        { code: "BT", flag: "🇧🇹", name: "Butāna" },
-        { code: "BO", flag: "🇧🇴", name: "Bolīvija" },
-        { code: "BA", flag: "🇧🇦", name: "Bosnija un Hercegovina" },
-        { code: "BW", flag: "🇧🇼", name: "Botsvāna" },
-        { code: "BR", flag: "🇧🇷", name: "Brazīlija" },
-        { code: "BN", flag: "🇧🇳", name: "Bruneja" },
-        { code: "BG", flag: "🇧🇬", name: "Bulgārija" },
-        { code: "BF", flag: "🇧🇫", name: "Burkinafaso" },
-        { code: "BI", flag: "🇧🇮", name: "Burundi" },
-        { code: "CV", flag: "🇨🇻", name: "Kaboverde" },
-        { code: "KH", flag: "🇰🇭", name: "Kambodža" },
-        { code: "CM", flag: "🇨🇲", name: "Kamerūna" },
-        { code: "CA", flag: "🇨🇦", name: "Kanāda" },
-        { code: "CF", flag: "🇨🇫", name: "Centrālāfrikas Republika" },
-        { code: "TD", flag: "🇹🇩", name: "Čada" },
-        { code: "CL", flag: "🇨🇱", name: "Čīle" },
-        { code: "CN", flag: "🇨🇳", name: "Ķīna" },
-        { code: "CO", flag: "🇨🇴", name: "Kolumbija" },
-        { code: "KM", flag: "🇰🇲", name: "Komoru salas" },
-        { code: "CG", flag: "🇨🇬", name: "Kongo Republika" },
-        { code: "CD", flag: "🇨🇩", name: "Kongo Demokrātiskā Republika" },
-        { code: "CR", flag: "🇨🇷", name: "Kostarika" },
-        { code: "CI", flag: "🇨🇮", name: "Kotdivuāra" },
-        { code: "HR", flag: "🇭🇷", name: "Horvātija" },
-        { code: "CU", flag: "🇨🇺", name: "Kuba" },
-        { code: "CY", flag: "🇨🇾", name: "Kipra" },
-        { code: "CZ", flag: "🇨🇿", name: "Čehija" },
-        { code: "DK", flag: "🇩🇰", name: "Dānija" },
-        { code: "DJ", flag: "🇩🇯", name: "Džibutija" },
-        { code: "DM", flag: "🇩🇲", name: "Dominika" },
-        { code: "DO", flag: "🇩🇴", name: "Dominikānas Republika" },
-        { code: "EC", flag: "🇪🇨", name: "Ekvadora" },
-        { code: "EG", flag: "🇪🇬", name: "Ēģipte" },
-        { code: "SV", flag: "🇸🇻", name: "Salvadora" },
-        { code: "GQ", flag: "🇬🇶", name: "Ekvatoriālā Gvineja" },
-        { code: "ER", flag: "🇪🇷", name: "Eritreja" },
-        { code: "SZ", flag: "🇸🇿", name: "Esvatini" },
-        { code: "ET", flag: "🇪🇹", name: "Etiopija" },
-        { code: "FJ", flag: "🇫🇯", name: "Fidži" },
-        { code: "FI", flag: "🇫🇮", name: "Somija" },
-        { code: "FR", flag: "🇫🇷", name: "Francija" },
-        { code: "GA", flag: "🇬🇦", name: "Gabona" },
-        { code: "GM", flag: "🇬🇲", name: "Gambija" },
-        { code: "GE", flag: "🇬🇪", name: "Gruzija" },
-        { code: "DE", flag: "🇩🇪", name: "Vācija" },
-        { code: "GH", flag: "🇬🇭", name: "Gana" },
-        { code: "GR", flag: "🇬🇷", name: "Grieķija" },
-        { code: "GD", flag: "🇬🇩", name: "Grenāda" },
-        { code: "GT", flag: "🇬🇹", name: "Gvatemala" },
-        { code: "GN", flag: "🇬🇳", name: "Gvineja" },
-        { code: "GW", flag: "🇬🇼", name: "Gvineja-Bisava" },
-        { code: "GY", flag: "🇬🇾", name: "Gajāna" },
-        { code: "HT", flag: "🇭🇹", name: "Haiti" },
-        { code: "HN", flag: "🇭🇳", name: "Hondurasa" },
-        { code: "HU", flag: "🇭🇺", name: "Ungārija" },
-        { code: "IS", flag: "🇮🇸", name: "Islande" },
-        { code: "IN", flag: "🇮🇳", name: "Indija" },
-        { code: "ID", flag: "🇮🇩", name: "Indonēzija" },
-        { code: "IR", flag: "🇮🇷", name: "Irāna" },
-        { code: "IQ", flag: "🇮🇶", name: "Irāka" },
-        { code: "IE", flag: "🇮🇪", name: "Īrija" },
-        { code: "IL", flag: "🇮🇱", name: "Izraēla" },
-        { code: "IT", flag: "🇮🇹", name: "Itālija" },
-        { code: "JM", flag: "🇯🇲", name: "Jamaika" },
-        { code: "JP", flag: "🇯🇵", name: "Japāna" },
-        { code: "JO", flag: "🇯🇴", name: "Jordānija" },
-        { code: "KZ", flag: "🇰🇿", name: "Kazahstāna" },
-        { code: "KE", flag: "🇰🇪", name: "Kenija" },
-        { code: "KI", flag: "🇰🇮", name: "Kiribati" },
-        { code: "KP", flag: "🇰🇵", name: "Ziemeļkoreja" },
-        { code: "KR", flag: "🇰🇷", name: "Dienvidkoreja" },
-        { code: "KW", flag: "🇰🇼", name: "Kuveita" },
-        { code: "KG", flag: "🇰🇬", name: "Kirgizstāna" },
-        { code: "LA", flag: "🇱🇦", name: "Laosa" },
-        { code: "LB", flag: "🇱🇧", name: "Libāna" },
-        { code: "LS", flag: "🇱🇸", name: "Lesoto" },
-        { code: "LR", flag: "🇱🇷", name: "Libērija" },
-        { code: "LY", flag: "🇱🇾", name: "Lībija" },
-        { code: "LI", flag: "🇱🇮", name: "Lihtenšteina" },
-        { code: "LU", flag: "🇱🇺", name: "Luksemburga" },
-        { code: "MG", flag: "🇲🇬", name: "Madagaskara" },
-        { code: "MW", flag: "🇲🇼", name: "Malāvija" },
-        { code: "MY", flag: "🇲🇾", name: "Malaizija" },
-        { code: "MV", flag: "🇲🇻", name: "Maldīvija" },
-        { code: "ML", flag: "🇲🇱", name: "Mali" },
-        { code: "MT", flag: "🇲🇹", name: "Malta" },
-        { code: "MH", flag: "🇲🇭", name: "Māršala salas" },
-        { code: "MR", flag: "🇲🇷", name: "Mauritānija" },
-        { code: "MU", flag: "🇲🇺", name: "Maurīcija" },
-        { code: "MX", flag: "🇲🇽", name: "Meksika" },
-        { code: "FM", flag: "🇫🇲", name: "Mikronēzija" },
-        { code: "MD", flag: "🇲🇩", name: "Moldova" },
-        { code: "MC", flag: "🇲🇨", name: "Monako" },
-        { code: "MN", flag: "🇲🇳", name: "Mongolija" },
-        { code: "ME", flag: "🇲🇪", name: "Melnkalne" },
-        { code: "MA", flag: "🇲🇦", name: "Maroka" },
-        { code: "MZ", flag: "🇲🇿", name: "Mozambika" },
-        { code: "MM", flag: "🇲🇲", name: "Mjanma" },
-        { code: "NA", flag: "🇳🇦", name: "Namībija" },
-        { code: "NR", flag: "🇳🇷", name: "Nauru" },
-        { code: "NP", flag: "🇳🇵", name: "Nepāla" },
-        { code: "NL", flag: "🇳🇱", name: "Nīderlande" },
-        { code: "NZ", flag: "🇳🇿", name: "Jaunzēlande" },
-        { code: "NI", flag: "🇳🇮", name: "Nikaragva" },
-        { code: "NE", flag: "🇳🇪", name: "Nigēra" },
-        { code: "NG", flag: "🇳🇬", name: "Nigērija" },
-        { code: "MK", flag: "🇲🇰", name: "Ziemeļmaķedonija" },
-        { code: "NO", flag: "🇳🇴", name: "Norvēģija" },
-        { code: "OM", flag: "🇴🇲", name: "Omāna" },
-        { code: "PK", flag: "🇵🇰", name: "Pakistāna" },
-        { code: "PW", flag: "🇵🇼", name: "Palau" },
-        { code: "PA", flag: "🇵🇦", name: "Panama" },
-        { code: "PG", flag: "🇵🇬", name: "Papua-Jaungvineja" },
-        { code: "PY", flag: "🇵🇾", name: "Paragvaja" },
-        { code: "PE", flag: "🇵🇪", name: "Peru" },
-        { code: "PH", flag: "🇵🇭", name: "Filipīnas" },
-        { code: "PL", flag: "🇵🇱", name: "Polija" },
-        { code: "PT", flag: "🇵🇹", name: "Portugāle" },
-        { code: "QA", flag: "🇶🇦", name: "Katara" },
-        { code: "RO", flag: "🇷🇴", name: "Rumānija" },
-        { code: "RU", flag: "🇷🇺", name: "Krievija" },
-        { code: "RW", flag: "🇷🇼", name: "Ruanda" },
-        { code: "KN", flag: "🇰🇳", name: "Sentkitsa un Nevisa" },
-        { code: "LC", flag: "🇱🇨", name: "Sentlūsija" },
-        { code: "VC", flag: "🇻🇨", name: "Sentvinsenta un Grenadīnas" },
-        { code: "WS", flag: "🇼🇸", name: "Samoa" },
-        { code: "SM", flag: "🇸🇲", name: "Sanmarīno" },
-        { code: "ST", flag: "🇸🇹", name: "Santome un Prinsipi" },
-        { code: "SA", flag: "🇸🇦", name: "Saūda Arābija" },
-        { code: "SN", flag: "🇸🇳", name: "Senegāla" },
-        { code: "RS", flag: "🇷🇸", name: "Serbija" },
-        { code: "SC", flag: "🇸🇨", name: "Seišelu salas" },
-        { code: "SL", flag: "🇸🇱", name: "Sjerraleone" },
-        { code: "SG", flag: "🇸🇬", name: "Singapūra" },
-        { code: "SK", flag: "🇸🇰", name: "Slovākija" },
-        { code: "SI", flag: "🇸🇮", name: "Slovēnija" },
-        { code: "SB", flag: "🇸🇧", name: "Zālamana salas" },
-        { code: "SO", flag: "🇸🇴", name: "Somālija" },
-        { code: "ZA", flag: "🇿🇦", name: "Dienvidāfrika" },
-        { code: "SS", flag: "🇸🇸", name: "Dienvidsudāna" },
-        { code: "ES", flag: "🇪🇸", name: "Spānija" },
-        { code: "LK", flag: "🇱🇰", name: "Šrilanka" },
-        { code: "SD", flag: "🇸🇩", name: "Sudāna" },
-        { code: "SR", flag: "🇸🇷", name: "Surinama" },
-        { code: "SE", flag: "🇸🇪", name: "Zviedrija" },
-        { code: "CH", flag: "🇨🇭", name: "Šveice" },
-        { code: "SY", flag: "🇸🇾", name: "Sīrija" },
-        { code: "TW", flag: "🇹🇼", name: "Taivāna" },
-        { code: "TJ", flag: "🇹🇯", name: "Tadžikistāna" },
-        { code: "TZ", flag: "🇹🇿", name: "Tanzānija" },
-        { code: "TH", flag: "🇹🇭", name: "Taizeme" },
-        { code: "TL", flag: "🇹🇱", name: "Austrumtimora" },
-        { code: "TG", flag: "🇹🇬", name: "Togo" },
-        { code: "TO", flag: "🇹🇴", name: "Tonga" },
-        { code: "TT", flag: "🇹🇹", name: "Trinidāda un Tobāgo" },
-        { code: "TN", flag: "🇹🇳", name: "Tunisija" },
-        { code: "TR", flag: "🇹🇷", name: "Turcija" },
-        { code: "TM", flag: "🇹🇲", name: "Turkmenistāna" },
-        { code: "TV", flag: "🇹🇻", name: "Tuvalu" },
-        { code: "UG", flag: "🇺🇬", name: "Uganda" },
-        { code: "UA", flag: "🇺🇦", name: "Ukraina" },
-        { code: "AE", flag: "🇦🇪", name: "Apvienotie Arābu Emirāti" },
-        { code: "GB", flag: "🇬🇧", name: "Apvienotā Karaliste" },
-        { code: "US", flag: "🇺🇸", name: "ASV" },
-        { code: "UY", flag: "🇺🇾", name: "Urugvaja" },
-        { code: "UZ", flag: "🇺🇿", name: "Uzbekistāna" },
-        { code: "VU", flag: "🇻🇺", name: "Vanuatu" },
-        { code: "VA", flag: "🇻🇦", name: "Vatikāns" },
-        { code: "VE", flag: "🇻🇪", name: "Venecuēla" },
-        { code: "VN", flag: "🇻🇳", name: "Vjetnama" },
-        { code: "YE", flag: "🇾🇪", name: "Jemena" },
-        { code: "ZM", flag: "🇿🇲", name: "Zambija" },
-        { code: "ZW", flag: "🇿🇼", name: "Zimbabve" }
-      ];
-      COUNTRIES.sort((a, b) => a.name.localeCompare(b.name, "lv"));
+
       const I18N = {
         lv: {
-          btnTop10: "🏆 Top 10",
-          btnTournament: "⚔️ Turnīrs",
-          btnCodex: "📖 Simbolu grāmata",
-          btnShop: "🛒 Veikals",
-          btnInvite: "👥 Uzaicināt draugu",
-          btnDuel: "⚔️ Duelis",
-          btnStats: "📊 Statistika",
-          btnAccount: "👤 Konts",
-          langChanged: "Valoda nomainīta uz LV"
+          appTitle: "Simbolu mednieks", profilePrefix: "Profils:", guest: "Viesis",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnīrs", btnCodex: "📖 Simbolu grāmata", btnShop: "🛒 Veikals",
+          btnInvite: "👥 Uzaicināt draugu", btnDuel: "⚔️ Duelis", btnStats: "📊 Statistika", btnAccount: "👤 Konts",
+          flagsBtn: "Karogi", rankTitle: "Mednieka rangs & XP", rankBeginner: "Iesācējs", rankFast: "Ātrais Mednieks",
+          streakTitle: "Dienas sērija", entryFee: "Dalības maksa: 500 XP", cupsTitle: "Kausi & brīvā izvēle",
+          cupsHint: "🎯 atver simbolu grāmatā", heroTitle: "Izvēlies grūtības pakāpi",
+          heroSub: "Katrs meklējamais simbols režģī ir tieši vienu reizi. Kļūda = +2.0s sods.",
+          btnDailyChallenge: "📅 Dienas izaicinājums (500 XP)", btnQuickChallenge: "⚡ Ātrais izaicinājums",
+          lblBoard: "Laukums", lblSymbols: "Simboli", autoLabel: "auto", lblReward: "Balva", noRisk: "bez riska",
+          btnPlay: "Spēlēt", hudFoundLabel: "Atrasts", hudMistakesLabel: "Kļūdas", btnExit: "✖ Iziet",
+          lbTitle: "🏆 Top 10 rezultāti", lbCups: "1. 🏆 Kausi", lbDailyWins: "2. 🏆 Dienas uzvaras", lbXp: "3. ✨ XP punkti (↻ 1s)",
+          thPlayer: "Spēlētājs", codexTitle: "📖 Simbolu grāmata",
+          codexPickBanner: "🎯 Tev ir brīva izvēle! Spied uz jebkura slēgta simbola, lai to atvērtu un izlasītu leģendu.",
+          btnBackToCodex: "← Atpakaļ uz grāmatu", tournTitle: "⚔️ Turnīri", dailyTournTitle: "Dienas turnīrs",
+          dailyTournDesc: "Dalības maksa: 500 XP. Uzvara dod +1 🎯 brīvo izvēli Simbolu grāmatai.",
+          btnRegDaily: "Pieteikties Dienas turnīram (500 XP)", btnSimDaily: "🏆 Sim. Dienas uzvaru",
+          fixedTournTitle: "Mazie (fiksētie) turnīri",
+          fixedTournDesc: "Izvēlies līmeni un dalībnieku skaitu, lai izcīnītu kausus (🏆) vietai Top 10 tabulā.",
+          lblLevel: "Grūtības pakāpe", t8Players: "8 spēlētāji", t8Meta: "3 kārtas · 100 XP · 🏆 +1",
+          t16Players: "16 spēlētāji", t16Meta: "4 kārtas · 200 XP · 🏆 +1", t32Players: "32 spēlētāji", t32Meta: "5 kārtas · 350 XP · 🏆 +2",
+          btnPlay100: "Spēlēt (100 XP)", btnPlay200: "Spēlēt (200 XP)", btnPlay350: "Spēlēt (350 XP)",
+          timedTournTitle: "Turnīri uz atskaites laiku (sekundēs)", timedTournDesc: "Atskaite sākas tikai spēles laikā.",
+          btnJoin150: "Piedalīties (150 XP)", btnJoin250: "Piedalīties (250 XP)", btnJoin400: "Piedalīties (400 XP)",
+          shopTitle: "🛒 Veikals (DEMO)", shopProTitle: "📊 PRO statistika", plan1m: "1 mēnesis", plan30d: "Pilnā statistika (30 dienas)",
+          plan3m: "3 mēneši", plan90d: "Pilnā statistika (90 dienas)", plan1y: "1 gads", plan365d: "Pilnā statistika (365 dienas)",
+          shopXpTitle: "✨ XP žetoni", xp500Desc: "Ātrā ieeja Dienas turnīrā", xp1000Desc: "~24% izdevīgāk par 1 XP", xp2500Desc: "Lielā paka aktīviem spēlētājiem",
+          shopBundlesTitle: "🎁 Izdevīgie komplekti", bStarter: "🚀 Iesācēja komplekts", bTourn: "⚔️ Turnīra komplekts", bHunter: "👑 Mednieka komplekts",
+          btnPlayAgain: "Spēlēt vēlreiz", btnNextRound: "➡️ Nākamā kārta", btnClose: "Aizvērt",
+          inviteTitle: "👥 Uzaicināt draugu", inviteDesc: "Kopīgo saiti ar draugu un saņem +300 XP bonusu (DEMO).",
+          lblInviteLink: "Tava uzaicinājuma saite", btnCopyLink: "📋 Kopēt saiti", btnClaimInvite: "🎁 Saņemt +300 XP (DEMO)",
+          duelTitle: "⚔️ Duelis 1 pret 1", lblSelectedOpp: "Izvēlētais pretinieks", lblSearchOpp: "Meklēt pretinieku",
+          phName: "Ievadi vārdu...", btnStartDuel: "⚔️ Sākt dueli", btnCopyDuel: "📋 Kopēt dueļa saiti", btnChallenge: "⚔️ Izaicināt",
+          statsTitle: "📊 Statistika & PRO", proLockedTitle: "🔒 PRO analītika ir aizslēgta",
+          proLockedDesc: "Atbloķē detalizētu progresa vēsturi un reakcijas laika grafiku (DEMO).",
+          stGames: "Nospēlētās spēles", stMistakes: "Kopējās kļūdas", stAvg: "Vidējais laiks", stAcc: "Precizitāte",
+          stBestByLvl: "Labākie laiki pa līmeņiem", thLvl: "Līmenis", thGames: "Spēles", thBest: "Labākais laiks",
+          btnLockPro: "Aizslēgt PRO (DEMO)", authTitle: "👤 Konts un iestatījumi", authQuickTitle: "Ātrā pieslēgšanās (DEMO)",
+          btnGoogle: "Turpināt ar Google (DEMO)", btnApple: "Turpināt ar Apple (DEMO)", btnLogout: "Iziet",
+          lblNick: "Spēlētāja vārds", lblCountry: "Valsts", lblLang: "Valoda", btnSaveProfile: "💾 Saglabāt profilu",
+          flagTitle: "🌍 Izvēlies valsti", phSearchCountry: "Meklēt valsti...",
+          winTitle: "🎉 Uzvara!", loseTitle: "😔 Zaudējums", nextRoundTitle: "🎯 Nākamā kārta!",
+          eliminated: "❌ Diemžēl tu izkriti, mēģini vēl!", wonLabel: "🎁 Tu vinnēji:",
+          langChanged: "Valoda nomainīta uz LV", needXp: "Nepietiek XP!", saved: "Profils saglabāts!",
+          copied: "Nokopēts!", exited: "Izgāji no spēles", needFreePick: "Vispirms uzvari Dienas turnīrā, lai iegūtu 🎯!",
+          levels: { mazajiem: "Mazajiem", iesacejiem: "Iesācējiem", petniekiem: "Pētniekiem", videjais: "Vidējais", meistars: "Meistars", eksperts: "Eksperts" }
         },
         en: {
-          btnTop10: "🏆 Top 10",
-          btnTournament: "⚔️ Tournament",
-          btnCodex: "📖 Symbol Book",
-          btnShop: "🛒 Shop",
-          btnInvite: "👥 Invite Friend",
-          btnDuel: "⚔️ Duel",
-          btnStats: "📊 Stats",
-          btnAccount: "👤 Account",
-          langChanged: "Language changed to EN"
+          appTitle: "Symbol Hunter", profilePrefix: "Profile:", guest: "Guest",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournament", btnCodex: "📖 Symbol Book", btnShop: "🛒 Shop",
+          btnInvite: "👥 Invite Friend", btnDuel: "⚔️ Duel", btnStats: "📊 Stats", btnAccount: "👤 Account",
+          flagsBtn: "Flags", rankTitle: "Hunter Rank & XP", rankBeginner: "Beginner", rankFast: "Fast Hunter",
+          streakTitle: "Daily Streak", entryFee: "Entry fee: 500 XP", cupsTitle: "Cups & Free Pick",
+          cupsHint: "🎯 unlocks in Symbol Book", heroTitle: "Choose Difficulty",
+          heroSub: "Each target symbol appears exactly once. Mistake = +2.0s penalty.",
+          btnDailyChallenge: "📅 Daily Challenge (500 XP)", btnQuickChallenge: "⚡ Quick Challenge",
+          lblBoard: "Board", lblSymbols: "Symbols", autoLabel: "auto", lblReward: "Reward", noRisk: "no risk",
+          btnPlay: "Play", hudFoundLabel: "Found", hudMistakesLabel: "Mistakes", btnExit: "✖ Exit",
+          lbTitle: "🏆 Top 10 Leaderboard", lbCups: "1. 🏆 Cups", lbDailyWins: "2. 🏆 Daily Wins", lbXp: "3. ✨ XP Points (↻ 1s)",
+          thPlayer: "Player", codexTitle: "📖 Symbol Book",
+          codexPickBanner: "🎯 You have a free pick! Tap any locked symbol to unlock it and read its legend.",
+          btnBackToCodex: "← Back to Book", tournTitle: "⚔️ Tournaments", dailyTournTitle: "Daily Tournament",
+          dailyTournDesc: "Entry fee: 500 XP. Winning awards +1 🎯 free pick for the Symbol Book.",
+          btnRegDaily: "Join Daily Tournament (500 XP)", btnSimDaily: "🏆 Sim. Daily Win",
+          fixedTournTitle: "Small (Fixed) Tournaments",
+          fixedTournDesc: "Choose level and player count to win cups (🏆) for the Top 10.",
+          lblLevel: "Difficulty Level", t8Players: "8 Players", t8Meta: "3 rounds · 100 XP · 🏆 +1",
+          t16Players: "16 Players", t16Meta: "4 rounds · 200 XP · 🏆 +1", t32Players: "32 Players", t32Meta: "5 rounds · 350 XP · 🏆 +2",
+          btnPlay100: "Play (100 XP)", btnPlay200: "Play (200 XP)", btnPlay350: "Play (350 XP)",
+          timedTournTitle: "Countdown Tournaments (Seconds)", timedTournDesc: "Countdown runs only during gameplay.",
+          btnJoin150: "Join (150 XP)", btnJoin250: "Join (250 XP)", btnJoin400: "Join (400 XP)",
+          shopTitle: "🛒 Shop (DEMO)", shopProTitle: "📊 PRO Stats", plan1m: "1 Month", plan30d: "Full stats (30 days)",
+          plan3m: "3 Months", plan90d: "Full stats (90 days)", plan1y: "1 Year", plan365d: "Full stats (365 days)",
+          shopXpTitle: "✨ XP Tokens", xp500Desc: "Quick entry to Daily Tournament", xp1000Desc: "~24% better per XP", xp2500Desc: "Big pack for active players",
+          shopBundlesTitle: "🎁 Value Bundles", bStarter: "🚀 Starter Pack", bTourn: "⚔️ Tournament Pack", bHunter: "👑 Hunter Pack",
+          btnPlayAgain: "Play Again", btnNextRound: "➡️ Next Round", btnClose: "Close",
+          inviteTitle: "👥 Invite a Friend", inviteDesc: "Share the link with a friend and get +300 XP bonus (DEMO).",
+          lblInviteLink: "Your invite link", btnCopyLink: "📋 Copy link", btnClaimInvite: "🎁 Claim +300 XP (DEMO)",
+          duelTitle: "⚔️ 1v1 Duel", lblSelectedOpp: "Selected opponent", lblSearchOpp: "Search opponent",
+          phName: "Enter name...", btnStartDuel: "⚔️ Start Duel", btnCopyDuel: "📋 Copy duel link", btnChallenge: "⚔️ Challenge",
+          statsTitle: "📊 Stats & PRO", proLockedTitle: "🔒 PRO Analytics Locked",
+          proLockedDesc: "Unlock detailed progress history and reaction charts (DEMO).",
+          stGames: "Games Played", stMistakes: "Total Mistakes", stAvg: "Average Time", stAcc: "Accuracy",
+          stBestByLvl: "Best Times by Level", thLvl: "Level", thGames: "Games", thBest: "Best Time",
+          btnLockPro: "Lock PRO (DEMO)", authTitle: "👤 Account & Settings", authQuickTitle: "Quick Sign-In (DEMO)",
+          btnGoogle: "Continue with Google (DEMO)", btnApple: "Continue with Apple (DEMO)", btnLogout: "Log out",
+          lblNick: "Player Name", lblCountry: "Country", lblLang: "Language", btnSaveProfile: "💾 Save Profile",
+          flagTitle: "🌍 Choose Country", phSearchCountry: "Search country...",
+          winTitle: "🎉 Victory!", loseTitle: "😔 Defeat", nextRoundTitle: "🎯 Next Round!",
+          eliminated: "❌ You were eliminated, try again!", wonLabel: "🎁 You won:",
+          langChanged: "Language changed to EN", needXp: "Not enough XP!", saved: "Profile saved!",
+          copied: "Copied!", exited: "Exited game", needFreePick: "Win a Daily Tournament first to earn 🎯!",
+          levels: { mazajiem: "Kids", iesacejiem: "Beginner", petniekiem: "Explorer", videjais: "Medium", meistars: "Master", eksperts: "Expert" }
         },
         es: {
-          btnTop10: "🏆 Top 10",
-          btnTournament: "⚔️ Torneo",
-          btnCodex: "📖 Libro",
-          btnShop: "🛒 Tienda",
-          btnInvite: "👥 Invitar",
-          btnDuel: "⚔️ Duelo",
-          btnStats: "📊 Estadísticas",
-          btnAccount: "👤 Cuenta",
-          langChanged: "Idioma cambiado a ES"
+          appTitle: "Cazador de Símbolos", profilePrefix: "Perfil:", guest: "Invitado",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnCodex: "📖 Libro", btnShop: "🛒 Tienda",
+          btnInvite: "👥 Invitar", btnDuel: "⚔️ Duelo", btnStats: "📊 Estadísticas", btnAccount: "👤 Cuenta",
+          flagsBtn: "Banderas", rankTitle: "Rango y XP", rankBeginner: "Principiante", rankFast: "Cazador Veloz",
+          streakTitle: "Racha diaria", entryFee: "Entrada: 500 XP", cupsTitle: "Copas y elección",
+          cupsHint: "🎯 desbloquea en el Libro", heroTitle: "Elige la dificultad",
+          heroSub: "Cada símbolo objetivo aparece una sola vez. Error = +2.0s.",
+          btnDailyChallenge: "📅 Desafío diario (500 XP)", btnQuickChallenge: "⚡ Desafío rápido",
+          lblBoard: "Tablero", lblSymbols: "Símbolos", autoLabel: "auto", lblReward: "Premio", noRisk: "sin riesgo",
+          btnPlay: "Jugar", hudFoundLabel: "Hallados", hudMistakesLabel: "Errores", btnExit: "✖ Salir",
+          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Copas", lbDailyWins: "2. 🏆 Victorias diarias", lbXp: "3. ✨ Puntos XP (↻ 1s)",
+          thPlayer: "Jugador", codexTitle: "📖 Libro de Símbolos",
+          codexPickBanner: "🎯 ¡Tienes una elección libre! Toca un símbolo bloqueado para leer su leyenda.",
+          btnBackToCodex: "← Volver al libro", tournTitle: "⚔️ Torneos", dailyTournTitle: "Torneo diario",
+          dailyTournDesc: "Entrada: 500 XP. Ganar otorga +1 🎯 elección libre.",
+          btnRegDaily: "Inscribirse (500 XP)", btnSimDaily: "🏆 Sim. victoria",
+          fixedTournTitle: "Torneos fijos",
+          fixedTournDesc: "Elige nivel y jugadores para ganar copas (🏆).",
+          lblLevel: "Dificultad", t8Players: "8 jugadores", t8Meta: "3 rondas · 100 XP · 🏆 +1",
+          t16Players: "16 jugadores", t16Meta: "4 rondas · 200 XP · 🏆 +1", t32Players: "32 jugadores", t32Meta: "5 rondas · 350 XP · 🏆 +2",
+          btnPlay100: "Jugar (100 XP)", btnPlay200: "Jugar (200 XP)", btnPlay350: "Jugar (350 XP)",
+          timedTournTitle: "Torneos contrarreloj", timedTournDesc: "El tiempo corre solo al jugar.",
+          btnJoin150: "Entrar (150 XP)", btnJoin250: "Entrar (250 XP)", btnJoin400: "Entrar (400 XP)",
+          shopTitle: "🛒 Tienda (DEMO)", shopProTitle: "📊 Estadísticas PRO", plan1m: "1 mes", plan30d: "30 días",
+          plan3m: "3 meses", plan90d: "90 días", plan1y: "1 año", plan365d: "365 días",
+          shopXpTitle: "✨ Fichas XP", xp500Desc: "Entrada rápida", xp1000Desc: "~24% más barato", xp2500Desc: "Paquete grande",
+          shopBundlesTitle: "🎁 Paquetes", bStarter: "🚀 Inicial", bTourn: "⚔️ Torneo", bHunter: "👑 Cazador",
+          btnPlayAgain: "Jugar de nuevo", btnNextRound: "➡️ Siguiente ronda", btnClose: "Cerrar",
+          inviteTitle: "👥 Invitar amigo", inviteDesc: "Comparte y gana +300 XP (DEMO).",
+          lblInviteLink: "Tu enlace", btnCopyLink: "📋 Copiar", btnClaimInvite: "🎁 Reclamar +300 XP",
+          duelTitle: "⚔️ Duelo 1v1", lblSelectedOpp: "Rival", lblSearchOpp: "Buscar rival",
+          phName: "Escribe nombre...", btnStartDuel: "⚔️ Iniciar duelo", btnCopyDuel: "📋 Copiar enlace", btnChallenge: "⚔️ Retar",
+          statsTitle: "📊 Estadísticas PRO", proLockedTitle: "🔒 PRO bloqueado",
+          proLockedDesc: "Desbloquea el historial detallado (DEMO).",
+          stGames: "Partidas", stMistakes: "Errores", stAvg: "Tiempo medio", stAcc: "Precisión",
+          stBestByLvl: "Mejores tiempos", thLvl: "Nivel", thGames: "Partidas", thBest: "Mejor",
+          btnLockPro: "Bloquear PRO (DEMO)", authTitle: "👤 Cuenta y ajustes", authQuickTitle: "Acceso rápido (DEMO)",
+          btnGoogle: "Continuar con Google (DEMO)", btnApple: "Continuar con Apple (DEMO)", btnLogout: "Salir",
+          lblNick: "Nombre", lblCountry: "País", lblLang: "Idioma", btnSaveProfile: "💾 Guardar",
+          flagTitle: "🌍 Elegir país", phSearchCountry: "Buscar país...",
+          winTitle: "🎉 ¡Victoria!", loseTitle: "😔 Derrota", nextRoundTitle: "🎯 ¡Siguiente ronda!",
+          eliminated: "❌ ¡Eliminado, inténtalo de nuevo!", wonLabel: "🎁 Ganaste:",
+          langChanged: "Idioma cambiado a ES", needXp: "¡XP insuficiente!", saved: "¡Guardado!",
+          copied: "¡Copiado!", exited: "Saliste del juego", needFreePick: "¡Gana el torneo diario para obtener 🎯!",
+          levels: { mazajiem: "Niños", iesacejiem: "Principiante", petniekiem: "Explorador", videjais: "Medio", meistars: "Maestro", eksperts: "Experto" }
         },
         it: {
-          btnTop10: "🏆 Top 10",
-          btnTournament: "⚔️ Torneo",
-          btnCodex: "📖 Libro",
-          btnShop: "🛒 Negozio",
-          btnInvite: "👥 Invita",
-          btnDuel: "⚔️ Duello",
-          btnStats: "📊 Statistiche",
-          btnAccount: "👤 Account",
-          langChanged: "Lingua cambiata in IT"
+          appTitle: "Cacciatore di Simboli", profilePrefix: "Profilo:", guest: "Ospite",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnCodex: "📖 Libro", btnShop: "🛒 Negozio",
+          btnInvite: "👥 Invita", btnDuel: "⚔️ Duello", btnStats: "📊 Statistiche", btnAccount: "👤 Account",
+          flagsBtn: "Bandiere", rankTitle: "Grado & XP", rankBeginner: "Principiante", rankFast: "Cacciatore Veloce",
+          streakTitle: "Serie giornaliera", entryFee: "Iscrizione: 500 XP", cupsTitle: "Coppe e scelta",
+          cupsHint: "🎯 sblocca nel Libro", heroTitle: "Scegli la difficoltà",
+          heroSub: "Ogni simbolo appare una sola volta. Errore = +2.0s.",
+          btnDailyChallenge: "📅 Sfida giornaliera (500 XP)", btnQuickChallenge: "⚡ Sfida rapida",
+          lblBoard: "Griglia", lblSymbols: "Simboli", autoLabel: "auto", lblReward: "Premio", noRisk: "senza rischi",
+          btnPlay: "Gioca", hudFoundLabel: "Trovati", hudMistakesLabel: "Errori", btnExit: "✖ Esci",
+          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Coppe", lbDailyWins: "2. 🏆 Vittorie giornaliere", lbXp: "3. ✨ Punti XP (↻ 1s)",
+          thPlayer: "Giocatore", codexTitle: "📖 Libro dei Simboli",
+          codexPickBanner: "🎯 Hai una scelta libera! Tocca un simbolo bloccato per leggere la leggenda.",
+          btnBackToCodex: "← Torna al libro", tournTitle: "⚔️ Tornei", dailyTournTitle: "Torneo giornaliero",
+          dailyTournDesc: "Iscrizione: 500 XP. Vincere dà +1 🎯 scelta libera.",
+          btnRegDaily: "Iscriviti (500 XP)", btnSimDaily: "🏆 Sim. vittoria",
+          fixedTournTitle: "Tornei fissi",
+          fixedTournDesc: "Scegli livello e giocatori per vincere coppe (🏆).",
+          lblLevel: "Difficoltà", t8Players: "8 giocatori", t8Meta: "3 turni · 100 XP · 🏆 +1",
+          t16Players: "16 giocatori", t16Meta: "4 turni · 200 XP · 🏆 +1", t32Players: "32 giocatori", t32Meta: "5 turni · 350 XP · 🏆 +2",
+          btnPlay100: "Gioca (100 XP)", btnPlay200: "Gioca (200 XP)", btnPlay350: "Gioca (350 XP)",
+          timedTournTitle: "Tornei a tempo", timedTournDesc: "Il timer parte solo in partita.",
+          btnJoin150: "Partecipa (150 XP)", btnJoin250: "Partecipa (250 XP)", btnJoin400: "Partecipa (400 XP)",
+          shopTitle: "🛒 Negozio (DEMO)", shopProTitle: "📊 Statistiche PRO", plan1m: "1 mese", plan30d: "30 giorni",
+          plan3m: "3 mesi", plan90d: "90 giorni", plan1y: "1 anno", plan365d: "365 giorni",
+          shopXpTitle: "✨ Gettoni XP", xp500Desc: "Accesso rapido", xp1000Desc: "~24% risparmio", xp2500Desc: "Pacchetto grande",
+          shopBundlesTitle: "🎁 Pacchetti", bStarter: "🚀 Base", bTourn: "⚔️ Torneo", bHunter: "👑 Cacciatore",
+          btnPlayAgain: "Gioca ancora", btnNextRound: "➡️ Prossimo turno", btnClose: "Chiudi",
+          inviteTitle: "👥 Invita un amico", inviteDesc: "Condividi e ottieni +300 XP (DEMO).",
+          lblInviteLink: "Il tuo link", btnCopyLink: "📋 Copia", btnClaimInvite: "🎁 Ottieni +300 XP",
+          duelTitle: "⚔️ Duello 1v1", lblSelectedOpp: "Avversario", lblSearchOpp: "Cerca avversario",
+          phName: "Inserisci nome...", btnStartDuel: "⚔️ Inizia duello", btnCopyDuel: "📋 Copia link", btnChallenge: "⚔️ Sfida",
+          statsTitle: "📊 Statistiche PRO", proLockedTitle: "🔒 PRO bloccato",
+          proLockedDesc: "Sblocca la cronologia dettagliata (DEMO).",
+          stGames: "Partite", stMistakes: "Errori", stAvg: "Tempo medio", stAcc: "Precisione",
+          stBestByLvl: "Migliori tempi", thLvl: "Livello", thGames: "Partite", thBest: "Migliore",
+          btnLockPro: "Blocca PRO (DEMO)", authTitle: "👤 Account e impostazioni", authQuickTitle: "Accesso rapido (DEMO)",
+          btnGoogle: "Continua con Google (DEMO)", btnApple: "Continua con Apple (DEMO)", btnLogout: "Esci",
+          lblNick: "Nome", lblCountry: "Paese", lblLang: "Lingua", btnSaveProfile: "💾 Salva",
+          flagTitle: "🌍 Scegli paese", phSearchCountry: "Cerca paese...",
+          winTitle: "🎉 Vittoria!", loseTitle: "😔 Sconfitta", nextRoundTitle: "🎯 Prossimo turno!",
+          eliminated: "❌ Eliminato, riprova!", wonLabel: "🎁 Hai vinto:",
+          langChanged: "Lingua cambiata in IT", needXp: "XP insufficienti!", saved: "Salvato!",
+          copied: "Copiato!", exited: "Sei uscito", needFreePick: "Vinci il torneo giornaliero per ottenere 🎯!",
+          levels: { mazajiem: "Bambini", iesacejiem: "Principiante", petniekiem: "Esploratore", videjais: "Medio", meistars: "Maestro", eksperts: "Esperto" }
         },
         de: {
-          btnTop10: "🏆 Top 10",
-          btnTournament: "⚔️ Turnier",
-          btnCodex: "📖 Symbolbuch",
-          btnShop: "🛒 Shop",
-          btnInvite: "👥 Einladen",
-          btnDuel: "⚔️ Duell",
-          btnStats: "📊 Statistik",
-          btnAccount: "👤 Konto",
-          langChanged: "Sprache auf DE geändert"
+          appTitle: "Symboljäger", profilePrefix: "Profil:", guest: "Gast",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnier", btnCodex: "📖 Symbolbuch", btnShop: "🛒 Shop",
+          btnInvite: "👥 Einladen", btnDuel: "⚔️ Duell", btnStats: "📊 Statistik", btnAccount: "👤 Konto",
+          flagsBtn: "Flaggen", rankTitle: "Rang & XP", rankBeginner: "Anfänger", rankFast: "Schnelljäger",
+          streakTitle: "Tägliche Serie", entryFee: "Eintritt: 500 XP", cupsTitle: "Pokale & Wahl",
+          cupsHint: "🎯 schaltet im Buch frei", heroTitle: "Schwierigkeit wählen",
+          heroSub: "Jedes Zielsymbol erscheint genau einmal. Fehler = +2.0s.",
+          btnDailyChallenge: "📅 Tages-Challenge (500 XP)", btnQuickChallenge: "⚡ Schnellspiel",
+          lblBoard: "Feld", lblSymbols: "Symbole", autoLabel: "auto", lblReward: "Belohnung", noRisk: "kein Risiko",
+          btnPlay: "Spielen", hudFoundLabel: "Gefunden", hudMistakesLabel: "Fehler", btnExit: "✖ Beenden",
+          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Pokale", lbDailyWins: "2. 🏆 Tagessiege", lbXp: "3. ✨ XP-Punkte (↻ 1s)",
+          thPlayer: "Spieler", codexTitle: "📖 Symbolbuch",
+          codexPickBanner: "🎯 Du hast eine freie Wahl! Tippe auf ein gesperrtes Symbol.",
+          btnBackToCodex: "← Zurück", tournTitle: "⚔️ Turniere", dailyTournTitle: "Tagesturnier",
+          dailyTournDesc: "Eintritt: 500 XP. Ein Sieg gibt +1 🎯 freie Wahl.",
+          btnRegDaily: "Anmelden (500 XP)", btnSimDaily: "🏆 Sim. Sieg",
+          fixedTournTitle: "Kleine Turniere",
+          fixedTournDesc: "Wähle Level und Spielerzahl für Pokale (🏆).",
+          lblLevel: "Schwierigkeit", t8Players: "8 Spieler", t8Meta: "3 Runden · 100 XP · 🏆 +1",
+          t16Players: "16 Spieler", t16Meta: "4 Runden · 200 XP · 🏆 +1", t32Players: "32 Spieler", t32Meta: "5 Runden · 350 XP · 🏆 +2",
+          btnPlay100: "Spielen (100 XP)", btnPlay200: "Spielen (200 XP)", btnPlay350: "Spielen (350 XP)",
+          timedTournTitle: "Zeit-Turniere", timedTournDesc: "Der Timer läuft nur im Spiel.",
+          btnJoin150: "Teilnehmen (150 XP)", btnJoin250: "Teilnehmen (250 XP)", btnJoin400: "Teilnehmen (400 XP)",
+          shopTitle: "🛒 Shop (DEMO)", shopProTitle: "📊 PRO Statistik", plan1m: "1 Monat", plan30d: "30 Tage",
+          plan3m: "3 Monate", plan90d: "90 Tage", plan1y: "1 Jahr", plan365d: "365 Tage",
+          shopXpTitle: "✨ XP-Marken", xp500Desc: "Schnelleintritt", xp1000Desc: "~24% günstiger", xp2500Desc: "Großes Paket",
+          shopBundlesTitle: "🎁 Pakete", bStarter: "🚀 Starter", bTourn: "⚔️ Turnier", bHunter: "👑 Jäger",
+          btnPlayAgain: "Nochmal", btnNextRound: "➡️ Nächste Runde", btnClose: "Schließen",
+          inviteTitle: "👥 Freund einladen", inviteDesc: "Teilen und +300 XP erhalten (DEMO).",
+          lblInviteLink: "Dein Link", btnCopyLink: "📋 Kopieren", btnClaimInvite: "🎁 +300 XP holen",
+          duelTitle: "⚔️ 1v1 Duell", lblSelectedOpp: "Gegner", lblSearchOpp: "Gegner suchen",
+          phName: "Name eingeben...", btnStartDuel: "⚔️ Duell starten", btnCopyDuel: "📋 Link kopieren", btnChallenge: "⚔️ Fordern",
+          statsTitle: "📊 Statistik PRO", proLockedTitle: "🔒 PRO gesperrt",
+          proLockedDesc: "Schalte detaillierte Analysen frei (DEMO).",
+          stGames: "Spiele", stMistakes: "Fehler", stAvg: "Ø Zeit", stAcc: "Genauigkeit",
+          stBestByLvl: "Bestzeiten", thLvl: "Level", thGames: "Spiele", thBest: "Beste",
+          btnLockPro: "PRO sperren (DEMO)", authTitle: "👤 Konto & Einstellungen", authQuickTitle: "Schnell-Login (DEMO)",
+          btnGoogle: "Weiter mit Google (DEMO)", btnApple: "Weiter mit Apple (DEMO)", btnLogout: "Abmelden",
+          lblNick: "Spielername", lblCountry: "Land", lblLang: "Sprache", btnSaveProfile: "💾 Speichern",
+          flagTitle: "🌍 Land wählen", phSearchCountry: "Land suchen...",
+          winTitle: "🎉 Sieg!", loseTitle: "😔 Niederlage", nextRoundTitle: "🎯 Nächste Runde!",
+          eliminated: "❌ Ausgeschieden, versuch es nochmal!", wonLabel: "🎁 Gewonnen:",
+          langChanged: "Sprache auf DE geändert", needXp: "Nicht genug XP!", saved: "Gespeichert!",
+          copied: "Kopiert!", exited: "Spiel verlassen", needFreePick: "Gewinne ein Tagesturnier für 🎯!",
+          levels: { mazajiem: "Kinder", iesacejiem: "Anfänger", petniekiem: "Entdecker", videjais: "Mittel", meistars: "Meister", eksperts: "Experte" }
         },
         fr: {
-          btnTop10: "🏆 Top 10",
-          btnTournament: "⚔️ Tournoi",
-          btnCodex: "📖 Livre",
-          btnShop: "🛒 Boutique",
-          btnInvite: "👥 Inviter",
-          btnDuel: "⚔️ Duel",
-          btnStats: "📊 Stats",
-          btnAccount: "👤 Compte",
-          langChanged: "Langue changée en FR"
+          appTitle: "Chasseur de Symboles", profilePrefix: "Profil :", guest: "Invité",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournoi", btnCodex: "📖 Livre", btnShop: "🛒 Boutique",
+          btnInvite: "👥 Inviter", btnDuel: "⚔️ Duel", btnStats: "📊 Stats", btnAccount: "👤 Compte",
+          flagsBtn: "Drapeaux", rankTitle: "Rang & XP", rankBeginner: "Débutant", rankFast: "Chasseur Rapide",
+          streakTitle: "Série quotidienne", entryFee: "Entrée : 500 XP", cupsTitle: "Coupes & choix",
+          cupsHint: "🎯 débloque dans le Livre", heroTitle: "Choisir la difficulté",
+          heroSub: "Chaque symbole cible apparaît une seule fois. Erreur = +2.0s.",
+          btnDailyChallenge: "📅 Défi du jour (500 XP)", btnQuickChallenge: "⚡ Défi rapide",
+          lblBoard: "Grille", lblSymbols: "Symboles", autoLabel: "auto", lblReward: "Prix", noRisk: "sans risque",
+          btnPlay: "Jouer", hudFoundLabel: "Trouvés", hudMistakesLabel: "Erreurs", btnExit: "✖ Quitter",
+          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Coupes", lbDailyWins: "2. 🏆 Victoires du jour", lbXp: "3. ✨ Points XP (↻ 1s)",
+          thPlayer: "Joueur", codexTitle: "📖 Livre des Symboles",
+          codexPickBanner: "🎯 Vous avez un choix libre ! Touchez un symbole verrouillé.",
+          btnBackToCodex: "← Retour", tournTitle: "⚔️ Tournois", dailyTournTitle: "Tournoi du jour",
+          dailyTournDesc: "Entrée : 500 XP. Une victoire donne +1 🎯 choix libre.",
+          btnRegDaily: "S'inscrire (500 XP)", btnSimDaily: "🏆 Sim. victoire",
+          fixedTournTitle: "Petits tournois",
+          fixedTournDesc: "Choisissez le niveau pour gagner des coupes (🏆).",
+          lblLevel: "Difficulté", t8Players: "8 joueurs", t8Meta: "3 tours · 100 XP · 🏆 +1",
+          t16Players: "16 joueurs", t16Meta: "4 tours · 200 XP · 🏆 +1", t32Players: "32 joueurs", t32Meta: "5 tours · 350 XP · 🏆 +2",
+          btnPlay100: "Jouer (100 XP)", btnPlay200: "Jouer (200 XP)", btnPlay350: "Jouer (350 XP)",
+          timedTournTitle: "Tournois chronométrés", timedTournDesc: "Le chrono ne tourne qu'en jeu.",
+          btnJoin150: "Rejoindre (150 XP)", btnJoin250: "Rejoindre (250 XP)", btnJoin400: "Rejoindre (400 XP)",
+          shopTitle: "🛒 Boutique (DEMO)", shopProTitle: "📊 Stats PRO", plan1m: "1 mois", plan30d: "30 jours",
+          plan3m: "3 mois", plan90d: "90 jours", plan1y: "1 an", plan365d: "365 jours",
+          shopXpTitle: "✨ Jetons XP", xp500Desc: "Entrée rapide", xp1000Desc: "~24% d'économie", xp2500Desc: "Grand pack",
+          shopBundlesTitle: "🎁 Packs", bStarter: "🚀 Débutant", bTourn: "⚔️ Tournoi", bHunter: "👑 Chasseur",
+          btnPlayAgain: "Rejouer", btnNextRound: "➡️ Tour suivant", btnClose: "Fermer",
+          inviteTitle: "👥 Inviter un ami", inviteDesc: "Partagez et gagnez +300 XP (DEMO).",
+          lblInviteLink: "Votre lien", btnCopyLink: "📋 Copier", btnClaimInvite: "🎁 Prendre +300 XP",
+          duelTitle: "⚔️ Duel 1v1", lblSelectedOpp: "Adversaire", lblSearchOpp: "Chercher",
+          phName: "Entrez un nom...", btnStartDuel: "⚔️ Lancer le duel", btnCopyDuel: "📋 Copier le lien", btnChallenge: "⚔️ Défier",
+          statsTitle: "📊 Stats PRO", proLockedTitle: "🔒 PRO verrouillé",
+          proLockedDesc: "Débloquez l'historique détaillé (DEMO).",
+          stGames: "Parties", stMistakes: "Erreurs", stAvg: "Temps moy.", stAcc: "Précision",
+          stBestByLvl: "Meilleurs temps", thLvl: "Niveau", thGames: "Parties", thBest: "Meilleur",
+          btnLockPro: "Verrouiller PRO (DEMO)", authTitle: "👤 Compte & réglages", authQuickTitle: "Connexion rapide (DEMO)",
+          btnGoogle: "Continuer avec Google (DEMO)", btnApple: "Continuer avec Apple (DEMO)", btnLogout: "Déconnexion",
+          lblNick: "Nom", lblCountry: "Pays", lblLang: "Langue", btnSaveProfile: "💾 Enregistrer",
+          flagTitle: "🌍 Choisir un pays", phSearchCountry: "Rechercher...",
+          winTitle: "🎉 Victoire !", loseTitle: "😔 Défaite", nextRoundTitle: "🎯 Tour suivant !",
+          eliminated: "❌ Éliminé, réessayez !", wonLabel: "🎁 Gagné :",
+          langChanged: "Langue changée en FR", needXp: "XP insuffisant !", saved: "Enregistré !",
+          copied: "Copié !", exited: "Partie quittée", needFreePick: "Gagnez le tournoi du jour pour 🎯 !",
+          levels: { mazajiem: "Enfants", iesacejiem: "Débutant", petniekiem: "Explorateur", videjais: "Moyen", meistars: "Maître", eksperts: "Expert" }
         }
       };
+
       const CODEX = [
-        { id: "ankh", glyph: "☥", title: "Anh", era: "Ēģipte", story: "Senās Ēģiptes dzīvības un svētības simbols, ko nesa faraoni un dievi." },
-        { id: "eye_horus", glyph: "𓂀", title: "Udjat", era: "Ēģipte", story: "Aizsardzības un skaidras redzes zīme, kas pasargā no ļaunuma." },
-        { id: "scarab", glyph: "🪲", title: "Skarabejs", era: "Ēģipte", story: "Atdzimšanas un saules ceļa simbols." },
-        { id: "cartouche", glyph: "𓍹", title: "Kartuša", era: "Ēģipte", story: "Karaliskais zīmogs, kurā ierakstīja valdnieka vārdu." },
-        { id: "signal", glyph: "📡", title: "Signāls", era: "Kara laiks", story: "Šifrēta radiopārraide, kas nodeva svarīgas ziņas pāri frontei." },
-        { id: "deaddrop", glyph: "🗝️", title: "Slēptuve", era: "Kara laiks", story: "Slepena atzīme ziņojumu apmaiņai bez tikšanās." },
-        { id: "semaphore", glyph: "🚩", title: "Semafors", era: "Kara laiks", story: "Karogu signālu kods saziņai starp kuģiem." },
-        { id: "compass", glyph: "🧭", title: "Kompass", era: "Kara laiks", story: "Navigācijas atslēga naktī un miglā." },
-        { id: "algiz", glyph: "ᛉ", title: "Algiz", era: "Rūnas", story: "Aizsardzības un modrības rūna." },
-        { id: "valknut", glyph: "🔺", title: "Valknuts", era: "Rūnas", story: "Trīskāršais mezgls — drosmes zīme." },
-        { id: "astro", glyph: "☀️", title: "Astrolabija", era: "Rūnas", story: "Saules leņķa mērs ceļotājiem." },
-        { id: "seal", glyph: "🔏", title: "Vaska zīmogs", era: "Rūnas", story: "Vēstules integritātes apliecinājums." }
+        {
+          id: "ankh", glyph: "☥",
+          t: { lv: "Anh", en: "Ankh", es: "Anj", it: "Ankh", de: "Anch", fr: "Ankh" },
+          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
+          s: {
+            lv: "Senās Ēģiptes dzīvības un svētības simbols, ko nesa faraoni un dievi.",
+            en: "Ancient Egyptian symbol of life and blessing carried by pharaohs and gods.",
+            es: "Símbolo egipcio antiguo de vida y bendición llevado por faraones y dioses.",
+            it: "Antico simbolo egizio di vita e benedizione portato da faraoni e dei.",
+            de: "Altägyptisches Symbol des Lebens und Segens, getragen von Pharaonen und Göttern.",
+            fr: "Symbole égyptien antique de vie et de bénédiction porté par les pharaons et les dieux."
+          }
+        },
+        {
+          id: "eye_horus", glyph: "𓂀",
+          t: { lv: "Udjat", en: "Eye of Horus", es: "Ojo de Horus", it: "Occhio di Horus", de: "Horusauge", fr: "Œil d'Horus" },
+          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
+          s: {
+            lv: "Aizsardzības un skaidras redzes zīme, kas pasargā no ļaunuma.",
+            en: "A mark of protection and clear vision guarding against evil.",
+            es: "Signo de protección y visión clara que protege contra el mal.",
+            it: "Segno di protezione e chiara visione che difende dal male.",
+            de: "Zeichen des Schutzes und der klaren Sicht gegen das Böse.",
+            fr: "Signe de protection et de clairvoyance qui garde du mal."
+          }
+        },
+        {
+          id: "scarab", glyph: "🪲",
+          t: { lv: "Skarabejs", en: "Scarab", es: "Escarabajo", it: "Scarabeo", de: "Skarabäus", fr: "Scarabée" },
+          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
+          s: {
+            lv: "Atdzimšanas un saules ceļa simbols.",
+            en: "A symbol of rebirth and the journey of the sun.",
+            es: "Símbolo de renacimiento y del camino del sol.",
+            it: "Simbolo di rinascita e del cammino del sole.",
+            de: "Ein Symbol der Wiedergeburt und des Sonnenlaufs.",
+            fr: "Symbole de renaissance et du voyage du soleil."
+          }
+        },
+        {
+          id: "cartouche", glyph: "𓍹",
+          t: { lv: "Kartuša", en: "Cartouche", es: "Cartucho", it: "Cartiglio", de: "Kartusche", fr: "Cartouche" },
+          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
+          s: {
+            lv: "Karaliskais zīmogs, kurā ierakstīja valdnieka vārdu.",
+            en: "A royal seal enclosing the sacred name of a ruler.",
+            es: "Sello real que encerraba el nombre sagrado de un gobernante.",
+            it: "Sigillo reale che racchiudeva il nome sacro di un sovrano.",
+            de: "Königliches Siegel, das den Namen eines Herrschers umschloss.",
+            fr: "Sceau royal renfermant le nom sacré d'un souverain."
+          }
+        },
+        {
+          id: "signal", glyph: "📡",
+          t: { lv: "Signāls", en: "Signal", es: "Señal", it: "Segnale", de: "Signal", fr: "Signal" },
+          e: { lv: "Kara laiks", en: "Wartime", es: "Tiempos de guerra", it: "Tempo di guerra", de: "Kriegszeit", fr: "Temps de guerre" },
+          s: {
+            lv: "Šifrēta radiopārraide, kas nodeva svarīgas ziņas pāri frontei.",
+            en: "An encrypted radio broadcast carrying vital messages across the front.",
+            es: "Transmisión de radio cifrada con mensajes vitales a través del frente.",
+            it: "Trasmissione radio cifrata che portava messaggi vitali oltre il fronte.",
+            de: "Verschlüsselte Funksendung mit wichtigen Nachrichten über die Front.",
+            fr: "Transmission radio chiffrée portant des messages vitaux à travers le front."
+          }
+        },
+        {
+          id: "deaddrop", glyph: "🗝️",
+          t: { lv: "Slēptuve", en: "Dead Drop", es: "Buzón secreto", it: "Nascondiglio", de: "Toter Briefkasten", fr: "Boîte morte" },
+          e: { lv: "Kara laiks", en: "Wartime", es: "Tiempos de guerra", it: "Tempo di guerra", de: "Kriegszeit", fr: "Temps de guerre" },
+          s: {
+            lv: "Slepena atzīme ziņojumu apmaiņai bez tikšanās.",
+            en: "A secret mark for exchanging intelligence without meeting in person.",
+            es: "Marca secreta para intercambiar mensajes sin encontrarse.",
+            it: "Segno segreto per scambiare messaggi senza incontrarsi.",
+            de: "Geheimes Zeichen zum Nachrichtenaustausch ohne persönliches Treffen.",
+            fr: "Marque secrète permettant d'échanger des messages sans se rencontrer."
+          }
+        },
+        {
+          id: "semaphore", glyph: "🚩",
+          t: { lv: "Semafors", en: "Semaphore", es: "Semáforo", it: "Semaforo", de: "Semaphor", fr: "Sémaphore" },
+          e: { lv: "Kara laiks", en: "Wartime", es: "Tiempos de guerra", it: "Tempo di guerra", de: "Kriegszeit", fr: "Temps de guerre" },
+          s: {
+            lv: "Karogu signālu kods saziņai starp kuģiem.",
+            en: "A flag signaling code used for communication between ships.",
+            es: "Código de señales con banderas para comunicarse entre barcos.",
+            it: "Codice di segnalazione a bandiere per comunicare tra navi.",
+            de: "Flaggensignalcode zur Kommunikation zwischen Schiffen.",
+            fr: "Code de signalisation par drapeaux entre navires."
+          }
+        },
+        {
+          id: "compass", glyph: "🧭",
+          t: { lv: "Kompass", en: "Compass", es: "Brújula", it: "Bussola", de: "Kompass", fr: "Boussole" },
+          e: { lv: "Kara laiks", en: "Wartime", es: "Tiempos de guerra", it: "Tempo di guerra", de: "Kriegszeit", fr: "Temps de guerre" },
+          s: {
+            lv: "Navigācijas atslēga naktī un miglā.",
+            en: "The key to navigation through darkness and fog.",
+            es: "La clave de la navegación en la noche y la niebla.",
+            it: "La chiave della navigazione nella notte e nella nebbia.",
+            de: "Der Schlüssel zur Navigation bei Nacht und Nebel.",
+            fr: "La clé de la navigation dans la nuit et le brouillard."
+          }
+        },
+        {
+          id: "algiz", glyph: "ᛉ",
+          t: { lv: "Algiz", en: "Algiz", es: "Algiz", it: "Algiz", de: "Algiz", fr: "Algiz" },
+          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
+          s: {
+            lv: "Aizsardzības un modrības rūna.",
+            en: "A rune of protection and vigilance.",
+            es: "Una runa de protección y vigilancia.",
+            it: "Una runa di protezione e vigilanza.",
+            de: "Eine Rune des Schutzes und der Wachsamkeit.",
+            fr: "Une rune de protection et de vigilance."
+          }
+        },
+        {
+          id: "valknut", glyph: "🔺",
+          t: { lv: "Valknuts", en: "Valknut", es: "Valknut", it: "Valknut", de: "Valknut", fr: "Valknut" },
+          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
+          s: {
+            lv: "Trīskāršais mezgls — drosmes zīme.",
+            en: "The triple knot — a mark of courage.",
+            es: "El triple nudo: signo de valentía.",
+            it: "Il triplo nodo: segno di coraggio.",
+            de: "Der dreifache Knoten — ein Zeichen des Mutes.",
+            fr: "Le triple nœud — signe de courage."
+          }
+        },
+        {
+          id: "astro", glyph: "☀️",
+          t: { lv: "Astrolabija", en: "Astrolabe", es: "Astrolabio", it: "Astrolabio", de: "Astrolabium", fr: "Astrolabe" },
+          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
+          s: {
+            lv: "Saules leņķa mērs ceļotājiem.",
+            en: "An instrument measuring the sun's angle for travelers.",
+            es: "Medida del ángulo solar para viajeros.",
+            it: "Strumento per misurare l'angolo del sole per i viaggiatori.",
+            de: "Messgerät für den Sonnenwinkel auf Reisen.",
+            fr: "Instrument mesurant l'angle du soleil pour les voyageurs."
+          }
+        },
+        {
+          id: "seal", glyph: "🔏",
+          t: { lv: "Vaska zīmogs", en: "Wax Seal", es: "Sello de cera", it: "Sigillo di ceralacca", de: "Wachssiegel", fr: "Sceau de cire" },
+          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
+          s: {
+            lv: "Vēstules integritātes apliecinājums.",
+            en: "A proof of a letter's integrity and authenticity.",
+            es: "Prueba de la integridad de una carta.",
+            it: "Prova dell'integrità e autenticità di una lettera.",
+            de: "Beweis für die Unversehrtheit eines Briefes.",
+            fr: "Preuve de l'intégrité et de l'authenticité d'une lettre."
+          }
+        }
       ];
+
+      const LEVELS = [
+        { id: "mazajiem", size: 6, targets: 3, name: "Mazajiem", xp: 10 },
+        { id: "iesacejiem", size: 8, targets: 3, name: "Iesācējiem", xp: 10 },
+        { id: "petniekiem", size: 10, targets: 4, name: "Pētniekiem", xp: 20 },
+        { id: "videjais", size: 12, targets: 4, name: "Vidējais", xp: 20 },
+        { id: "meistars", size: 14, targets: 4, name: "Meistars", xp: 20 },
+        { id: "eksperts", size: 16, targets: 5, name: "Eksperts", xp: 30 }
+      ];
+
+      const EMOJIS = ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🦄","🐧","🐥","🦋","🐝","🐞","🐙","🐳","🐬","🍓","🍒","🍉","🍍","🍑","🍌","🍏","🧁","🍩","🍪","🍦","🍭","🍫","🎈","🎁","🧸","🚂","🚀","🌈","☀️","⭐","🌙","❤️","💛","💚","💙","💜","💖","👑","🪄","🎨","🎵","⚽","🧩","🎲","🍀","🌸","🌻","🌺","🦉","🎯","🔥","💎","⚡","🧭","🏆","🔔","🍋","🍇","🥝","🥥","🥑","🥕","🌽","🥦","🍄","🥨","🧀","🛸","🛰️","🪐","🌍","🌕","☄️","🔭","👽","🤖","☕","🍕","🍔","🍟","🌮","🍣","🦈","🐊","🐘","🦒"];
+
+      const COUNTRIES = [
+        { code: "LV", flag: "🇱🇻", name: "Latvija" }, { code: "LT", flag: "🇱🇹", name: "Lietuva" }, { code: "EE", flag: "🇪🇪", name: "Igaunija" },
+        { code: "DE", flag: "🇩🇪", name: "Vācija" }, { code: "FR", flag: "🇫🇷", name: "Francija" }, { code: "ES", flag: "🇪🇸", name: "Spānija" },
+        { code: "IT", flag: "🇮🇹", name: "Itālija" }, { code: "GB", flag: "🇬🇧", name: "Apvienotā Karaliste" }, { code: "US", flag: "🇺🇸", name: "ASV" },
+        { code: "SE", flag: "🇸🇪", name: "Zviedrija" }, { code: "NO", flag: "🇳🇴", name: "Norvēģija" }, { code: "FI", flag: "🇫🇮", name: "Somija" },
+        { code: "DK", flag: "🇩🇰", name: "Dānija" }, { code: "PL", flag: "🇵🇱", name: "Polija" }, { code: "UA", flag: "🇺🇦", name: "Ukraina" },
+        { code: "JP", flag: "🇯🇵", name: "Japāna" }, { code: "CA", flag: "🇨🇦", name: "Kanāda" }, { code: "AU", flag: "🇦🇺", name: "Austrālija" },
+        { code: "BR", flag: "🇧🇷", name: "Brazīlija" }, { code: "NL", flag: "🇳🇱", name: "Nīderlande" }, { code: "BE", flag: "🇧🇪", name: "Beļģija" },
+        { code: "CH", flag: "🇨🇭", name: "Šveice" }, { code: "AT", flag: "🇦🇹", name: "Austrija" }, { code: "PT", flag: "🇵🇹", name: "Portugāle" },
+        { code: "GR", flag: "🇬🇷", name: "Grieķija" }, { code: "TR", flag: "🇹🇷", name: "Turcija" }, { code: "IE", flag: "🇮🇪", name: "Īrija" },
+        { code: "CZ", flag: "🇨🇿", name: "Čehija" }, { code: "SK", flag: "🇸🇰", name: "Slovākija" }, { code: "HU", flag: "🇭🇺", name: "Ungārija" },
+        { code: "RO", flag: "🇷🇴", name: "Rumānija" }, { code: "BG", flag: "🇧🇬", name: "Bulgārija" }, { code: "HR", flag: "🇭🇷", name: "Horvātija" },
+        { code: "IS", flag: "🇮🇸", name: "Islande" }, { code: "KR", flag: "🇰🇷", name: "Dienvidkoreja" }, { code: "CN", flag: "🇨🇳", name: "Ķīna" },
+        { code: "IN", flag: "🇮🇳", name: "Indija" }, { code: "MX", flag: "🇲🇽", name: "Meksika" }, { code: "AR", flag: "🇦🇷", name: "Argentīna" },
+        { code: "EG", flag: "🇪🇬", name: "Ēģipte" }, { code: "ZA", flag: "🇿🇦", name: "Dienvidāfrika" }, { code: "NZ", flag: "🇳🇿", name: "Jaunzēlande" }
+      ];
+      COUNTRIES.sort((a, b) => a.name.localeCompare(b.name, "lv"));
+
       const PLAYERS = [
         { name: "Anete_R", country: "LV", cups: 7, dailyWins: 4, xp: 6420 },
         { name: "Kenji", country: "JP", cups: 6, dailyWins: 3, xp: 5180 },
@@ -1023,6 +1172,9 @@
         elapsedMs: 0, timeLimitMs: 0, lastBeepSec: -1, running: false, rafId: null, lastFrame: 0, duelOpp: PLAYERS[0]
       };
 
+      const tr = (key) => (I18N[state.lang] || I18N.lv)[key] || I18N.lv[key] || key;
+      const lvlName = (l) => ((I18N[state.lang] || I18N.lv).levels || {})[l.id] || l.name;
+
       let audioCtx = null;
       function playBeep(freq = 880, duration = 0.08, type = "sine", vol = 0.08) {
         if (!state.soundOn) return;
@@ -1035,71 +1187,42 @@
           osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
           gain.gain.setValueAtTime(vol, audioCtx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + duration);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + duration);
         } catch (_) {}
       }
-
-      function playWinSound() {
-        if (!state.soundOn) return;
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((n, i) => {
-          setTimeout(() => playBeep(n, i === notes.length - 1 ? 0.36 : 0.14, "triangle", 0.09), i * 110);
-        });
-      }
-
-      function playLoseSound() {
-        if (!state.soundOn) return;
-        const notes = [392.0, 349.23, 293.66, 220.0];
-        notes.forEach((n, i) => {
-          setTimeout(() => playBeep(n, i === notes.length - 1 ? 0.38 : 0.16, "sawtooth", 0.06), i * 130);
-        });
-      }
-
-      function playNextRoundSound() {
-        if (!state.soundOn) return;
-        const notes = [587.33, 783.99, 987.77];
-        notes.forEach((n, i) => {
-          setTimeout(() => playBeep(n, i === notes.length - 1 ? 0.28 : 0.11, "triangle", 0.09), i * 95);
-        });
-      }
-
-      function playCoinSound() {
-        if (!state.soundOn) return;
-        playBeep(987.77, 0.08, "sine", 0.08);
-        setTimeout(() => playBeep(1318.51, 0.18, "sine", 0.08), 80);
-      }
+      function playWinSound() { [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => setTimeout(() => playBeep(n, i === 3 ? 0.36 : 0.14, "triangle", 0.09), i * 110)); }
+      function playLoseSound() { [392, 349.23, 293.66, 220].forEach((n, i) => setTimeout(() => playBeep(n, i === 3 ? 0.38 : 0.16, "sawtooth", 0.06), i * 130)); }
+      function playNextRoundSound() { [587.33, 783.99, 987.77].forEach((n, i) => setTimeout(() => playBeep(n, i === 2 ? 0.28 : 0.11, "triangle", 0.09), i * 95)); }
+      function playCoinSound() { playBeep(987.77, 0.08, "sine", 0.08); setTimeout(() => playBeep(1318.51, 0.18, "sine", 0.08), 80); }
 
       function fitBoardToScreen(size) {
-        const board = $("gridBoard");
-        const wrap = $("boardWrap");
+        const board = $("gridBoard"); const wrap = $("boardWrap");
         if (!board || !wrap) return;
         const gap = size >= 16 ? 2 : size >= 10 ? 3 : 4;
-        const availW = Math.max(180, wrap.clientWidth - 10);
-        const availH = Math.max(180, wrap.clientHeight - 10);
-        const maxSide = Math.min(availW, availH);
+        const maxSide = Math.min(Math.max(180, wrap.clientWidth - 10), Math.max(180, wrap.clientHeight - 10));
         const cellSize = Math.max(14, Math.floor((maxSide - gap * (size - 1)) / size));
         board.style.setProperty("--cell-gap", `${gap}px`);
         board.style.setProperty("--cell-size", `${cellSize}px`);
         board.style.gridTemplateColumns = `repeat(${size}, ${cellSize}px)`;
       }
-
       window.addEventListener("resize", () => {
-        if (document.body.classList.contains("in-game")) {
-          const lvl = LEVELS[state.levelIdx] || LEVELS[0];
-          fitBoardToScreen(lvl.size);
-        }
+        if (document.body.classList.contains("in-game")) fitBoardToScreen((LEVELS[state.levelIdx] || LEVELS[0]).size);
       });
 
       function applyLang() {
         const dict = I18N[state.lang] || I18N.lv;
         document.documentElement.lang = state.lang;
+        document.title = dict.appTitle;
+        if ($("appTitle")) $("appTitle").textContent = dict.appTitle;
         if ($("accountLangSelect")) $("accountLangSelect").value = state.lang;
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const k = el.getAttribute("data-i18n");
           if (dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+          const k = el.getAttribute("data-i18n-ph");
+          if (dict[k]) el.placeholder = dict[k];
         });
         if ($("btnOpenLeaderboard")) $("btnOpenLeaderboard").textContent = dict.btnTop10;
         if ($("btnOpenTournament")) $("btnOpenTournament").textContent = dict.btnTournament;
@@ -1109,36 +1232,37 @@
         if ($("btnOpenDuel")) $("btnOpenDuel").textContent = dict.btnDuel;
         if ($("btnOpenStats")) $("btnOpenStats").innerHTML = `${dict.btnStats} <span class="badge badge-pro">PRO</span>`;
         if ($("btnOpenAuth")) $("btnOpenAuth").textContent = dict.btnAccount;
+        if ($("dailyMissionLabel")) $("dailyMissionLabel").textContent = dict.entryFee;
+        if ($("fixedTournLevelSelect")) {
+          const prev = $("fixedTournLevelSelect").value || "0";
+          $("fixedTournLevelSelect").innerHTML = LEVELS.map((l, i) => `<option value="${i}">${lvlName(l)} (${l.size}×${l.size})</option>`).join("");
+          $("fixedTournLevelSelect").value = prev;
+        }
+        if ($("duelLevelSelect")) {
+          const prev = $("duelLevelSelect").value || "0";
+          $("duelLevelSelect").innerHTML = LEVELS.map((l, i) => `<option value="${i}">${lvlName(l)} (${l.size}×${l.size})</option>`).join("");
+          $("duelLevelSelect").value = prev;
+        }
+        renderLevels();
+        updateUI();
+        if ($("modalCodex")?.classList.contains("open")) renderCodex();
       }
 
       function toast(msg) {
-        const el = $("toast");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("show");
+        const el = $("toast"); if (!el) return;
+        el.textContent = msg; el.classList.add("show");
         clearTimeout(toast._t);
         toast._t = setTimeout(() => el.classList.remove("show"), 2600);
       }
-
       function openModal(id) {
         document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
-        const el = $(id);
-        if (el) el.classList.add("open");
+        $(id)?.classList.add("open");
       }
-
-      function closeModal(id) {
-        const el = $(id);
-        if (el) el.classList.remove("open");
-      }
-
+      function closeModal(id) { $(id)?.classList.remove("open"); }
       function formatTime(ms) {
-        const clamped = Math.max(0, Math.floor(ms));
-        const m = String(Math.floor(clamped / 60000)).padStart(2, "0");
-        const s = String(Math.floor((clamped % 60000) / 1000)).padStart(2, "0");
-        const d = String(clamped % 1000).padStart(3, "0");
-        return `${m}:${s}.${d}`;
+        const c = Math.max(0, Math.floor(ms));
+        return `${String(Math.floor(c / 60000)).padStart(2, "0")}:${String(Math.floor((c % 60000) / 1000)).padStart(2, "0")}.${String(c % 1000).padStart(3, "0")}`;
       }
-
       function flagHtml(code) {
         const c = COUNTRIES.find((x) => x.code === code) || COUNTRIES[0];
         const iso = String((c && c.code) || code || "LV").trim().toLowerCase();
@@ -1148,27 +1272,23 @@
       }
 
       function updateUI() {
-        if ($("currentUserLabel")) $("currentUserLabel").textContent = state.authProvider ? `Profils: ${state.user} (${state.authProvider})` : `Profils: ${state.user}`;
+        const displayUser = state.user === "Viesis" ? tr("guest") : state.user;
+        if ($("currentUserLabel")) $("currentUserLabel").textContent = state.authProvider ? `${tr("profilePrefix")} ${displayUser} (${state.authProvider})` : `${tr("profilePrefix")} ${displayUser}`;
         if ($("authLoggedOutView")) $("authLoggedOutView").style.display = state.authProvider ? "none" : "flex";
         if ($("authLoggedInView")) $("authLoggedInView").style.display = state.authProvider ? "flex" : "none";
-        if ($("authProviderStatus")) $("authProviderStatus").textContent = `✅ Pieslēdzies ar ${state.authProvider}`;
+        if ($("authProviderStatus")) $("authProviderStatus").textContent = `✅ ${state.authProvider}`;
         if ($("authProviderEmail")) $("authProviderEmail").textContent = state.authEmail || "";
-        if ($("rankLabel")) $("rankLabel").textContent = `${state.xp >= 500 ? "Ātrais Mednieks" : "Iesācējs"} · ${state.xp} XP`;
+        if ($("rankLabel")) $("rankLabel").textContent = `${state.xp >= 500 ? tr("rankFast") : tr("rankBeginner")} · ${state.xp} XP`;
         if ($("xpFill")) $("xpFill").style.width = `${Math.min(100, (state.xp / 1000) * 100)}%`;
         if ($("shopXpBalance")) $("shopXpBalance").textContent = `✨ ${state.xp} XP · 🏆 ${state.cups} · 🎯 ${state.freePicks}`;
         if ($("streakLabel")) $("streakLabel").textContent = `🔥 ${state.streak}`;
         if ($("cupsSummaryLabel")) $("cupsSummaryLabel").textContent = `🏆 ${state.cups} · 🎯 ${state.freePicks}`;
         if ($("codexFreePicksCount")) $("codexFreePicksCount").textContent = `🎯 ${state.freePicks}`;
         if ($("btnQuickCountry")) $("btnQuickCountry").innerHTML = flagHtml(state.country);
-        if ($("btnPickFlagLogged")) $("btnPickFlagLogged").innerHTML = `${flagHtml(state.country)} Karogi`;
+        if ($("btnPickFlagLogged")) $("btnPickFlagLogged").innerHTML = `${flagHtml(state.country)} ${tr("flagsBtn")}`;
         if ($("authCountryLogged")) $("authCountryLogged").value = state.country;
         if ($("statsUnlockedView")) $("statsUnlockedView").style.display = state.isPro ? "block" : "none";
         if ($("statsLockedView")) $("statsLockedView").style.display = state.isPro ? "none" : "block";
-        if ($("proPlanActiveBadge")) {
-          $("proPlanActiveBadge").textContent = state.proPlanLabel
-            ? `✅ PRO aktīvs · ${state.proPlanLabel}`
-            : "✅ PRO aktīvs";
-        }
         if ($("statsGamesCount")) $("statsGamesCount").textContent = String(state.gamesPlayed);
         if ($("statsMistakesCount")) $("statsMistakesCount").textContent = String(state.totalMistakes);
         if ($("statsAvgTime")) $("statsAvgTime").textContent = state.gamesPlayed > 0 ? formatTime(state.totalTimeMs / state.gamesPlayed) : "00:00.000";
@@ -1176,32 +1296,14 @@
         if ($("statsAccuracy")) $("statsAccuracy").textContent = totalClicks > 0 ? `${Math.round((state.totalHits / totalClicks) * 100)}%` : "100%";
         if ($("statsLevelsBody")) {
           $("statsLevelsBody").innerHTML = LEVELS.map((l) => {
-            const best = state.bestByLevel[l.id];
-            const cnt = state.gamesByLevel[l.id] || 0;
-            return `<tr><td>${l.name} (${l.size}×${l.size})</td><td>${cnt}</td><td><strong>${best ? formatTime(best) : "—"}</strong></td></tr>`;
+            const best = state.bestByLevel[l.id]; const cnt = state.gamesByLevel[l.id] || 0;
+            return `<tr><td>${lvlName(l)} (${l.size}×${l.size})</td><td>${cnt}</td><td><strong>${best ? formatTime(best) : "—"}</strong></td></tr>`;
           }).join("");
         }
-        if ($("proStatusText")) {
-          $("proStatusText").textContent = state.isPro
-            ? "✅ PRO ir aktīvs! Detalizētā statistika un progresa analītika ir atbloķēta."
-            : "Atbloķē detalizētu progresa vēsturi un reakcijas laika grafiku (DEMO).";
-        }
-        if ($("btnTogglePro")) {
-          $("btnTogglePro").textContent = state.isPro ? "PRO aktīvs ✓" : "Aktivizēt PRO (DEMO)";
-        }
       }
 
-      function getTargetsForSize(size) {
-        if (size <= 8) return 3;
-        if (size <= 14) return 4;
-        return 5;
-      }
-
-      function getXpForSize(size) {
-        if (size <= 8) return 10;
-        if (size <= 14) return 20;
-        return 30;
-      }
+      function getTargetsForSize(size) { return size <= 8 ? 3 : size <= 14 ? 4 : 5; }
+      function getXpForSize(size) { return size <= 8 ? 10 : size <= 14 ? 20 : 30; }
 
       function renderLevels() {
         const sizes = [4, 6, 8, 10, 12, 14, 16, 18];
@@ -1211,34 +1313,30 @@
           return `
           <div class="level-card">
             <div>
-              <div class="level-top"><span class="level-name">${l.name}</span><span class="badge">${l.size}×${l.size}</span></div>
+              <div class="level-top"><span class="level-name">${lvlName(l)}</span><span class="badge">${l.size}×${l.size}</span></div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
                 <label class="level-meta" style="display:flex;flex-direction:column;gap:4px;">
-                  Laukums
+                  ${tr("lblBoard")}
                   <select data-lvl-size="${i}" style="padding:6px 8px;font-size:0.84rem;">
                     ${sizes.map((s) => `<option value="${s}" ${s === l.size ? "selected" : ""}>${s}×${s}</option>`).join("")}
                   </select>
                 </label>
                 <div class="level-meta" style="display:flex;flex-direction:column;gap:4px;">
-                  Simboli
+                  ${tr("lblSymbols")}
                   <div style="padding:6px 8px;font-size:0.84rem;border-radius:12px;border:1px solid var(--border);background:var(--panel);font-weight:700;">
-                    ${l.targets} (auto)
+                    ${l.targets} (${tr("autoLabel")})
                   </div>
                 </div>
               </div>
-              <div class="level-meta" style="margin-top:8px;">Balva: <strong>+${l.xp} XP</strong> (bez riska)</div>
+              <div class="level-meta" style="margin-top:8px;">${tr("lblReward")}: <strong>+${l.xp} XP</strong> (${tr("noRisk")})</div>
             </div>
-            <button class="btn-primary" data-lvl="${i}">Spēlēt</button>
+            <button class="btn-primary" data-lvl="${i}">${tr("btnPlay")}</button>
           </div>`;
         }).join("");
-
         $("levelsGrid").querySelectorAll("[data-lvl-size]").forEach((sel) => {
           sel.addEventListener("change", () => {
-            const idx = Number(sel.dataset.lvlSize);
-            const newSize = Number(sel.value);
-            LEVELS[idx].size = newSize;
-            LEVELS[idx].targets = getTargetsForSize(newSize);
-            LEVELS[idx].xp = getXpForSize(newSize);
+            const idx = Number(sel.dataset.lvlSize); const ns = Number(sel.value);
+            LEVELS[idx].size = ns; LEVELS[idx].targets = getTargetsForSize(ns); LEVELS[idx].xp = getXpForSize(ns);
             renderLevels();
           });
         });
@@ -1247,109 +1345,67 @@
 
       function shuffle(arr) {
         const a = arr.slice();
-        for (let i = a.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [a[i], a[j]] = [a[j], a[i]];
-        }
+        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
         return a;
       }
 
       function startGame(idx, mode = "free", timeLimitSec = 0) {
         const lvl = LEVELS[idx] || LEVELS[0];
         state.levelIdx = idx; state.mode = mode; state.found = new Set(); state.mistakes = 0; state.elapsedMs = 0;
-        if (mode !== "tournament" && mode !== "daily") {
-          state.pendingCups = 0;
-          state.pendingFreePicks = 0;
-          state.tournRound = 0;
-          state.tournTotalRounds = 0;
-          state.tournTitle = "";
-        }
+        if (mode !== "tournament" && mode !== "daily") { state.pendingCups = 0; state.pendingFreePicks = 0; state.tournRound = 0; state.tournTotalRounds = 0; state.tournTitle = ""; }
         state.timeLimitMs = timeLimitSec > 0 ? timeLimitSec * 1000 : 0;
-        state.lastBeepSec = -1;
-        state.running = true;
-        state.lastFrame = performance.now();
+        state.lastBeepSec = -1; state.running = true; state.lastFrame = performance.now();
 
         const pool = shuffle(EMOJIS);
         state.targets = pool.slice(0, lvl.targets);
         const total = lvl.size * lvl.size;
         const fillers = pool.slice(lvl.targets);
         const cells = state.targets.slice();
-        while (cells.length < total) {
-          cells.push(fillers[Math.floor(Math.random() * fillers.length)]);
-        }
+        while (cells.length < total) cells.push(fillers[Math.floor(Math.random() * fillers.length)]);
         const boardData = shuffle(cells);
 
         document.body.classList.add("in-game");
-        if ($("homeView")) $("homeView").style.display = "none";
-        if ($("gameView")) $("gameView").style.display = "flex";
-        if ($("hudModeLabel")) {
-          $("hudModeLabel").textContent =
-            mode === "daily" ? `Dienas (${state.tournRound || 1}/${state.tournTotalRounds || 3})`
-            : mode === "tournament" ? (state.timeLimitMs > 0 ? `Turnīrs ${timeLimitSec}s` : `${state.tournTitle || "Turnīrs"} (${state.tournRound || 1}/${state.tournTotalRounds || 3})`)
-            : mode === "duel" ? `Duelis · ${state.duelOpp?.name || "Pretinieks"}`
-            : `${lvl.name} · ${lvl.size}×${lvl.size}`;
-        }
-        if ($("hudFound")) $("hudFound").textContent = `0 / ${state.targets.length}`;
-        if ($("hudMistakes")) $("hudMistakes").textContent = "0";
-        if ($("hudTimer")) $("hudTimer").textContent = formatTime(state.timeLimitMs > 0 ? state.timeLimitMs : 0);
-
-        if ($("targetsBar")) {
-          $("targetsBar").innerHTML = state.targets.map((sym) => `<span class="target-chip" data-tsym="${sym}">${sym}</span>`).join("");
-        }
+        $("homeView").style.display = "none";
+        $("gameView").style.display = "flex";
+        $("hudModeLabel").textContent = mode === "duel" ? `⚔️ ${state.duelOpp?.name || ""}` : `${lvlName(lvl)} · ${lvl.size}×${lvl.size}`;
+        $("hudFound").textContent = `0 / ${state.targets.length}`;
+        $("hudMistakes").textContent = "0";
+        $("hudTimer").textContent = formatTime(state.timeLimitMs > 0 ? state.timeLimitMs : 0);
+        $("targetsBar").innerHTML = state.targets.map((sym) => `<span class="target-chip" data-tsym="${sym}">${sym}</span>`).join("");
 
         const board = $("gridBoard");
-        if (board) {
-          board.innerHTML = boardData.map((sym) => `<button type="button" class="cell" data-sym="${sym}">${sym}</button>`).join("");
-          requestAnimationFrame(() => fitBoardToScreen(lvl.size));
-          board.querySelectorAll(".cell").forEach((cell) => {
-            cell.addEventListener("click", () => {
-              if (!state.running || cell.classList.contains("found")) return;
-              const sym = cell.dataset.sym;
-              if (state.targets.includes(sym) && !state.found.has(sym)) {
-                state.found.add(sym);
-                state.totalHits++;
-                cell.classList.add("found");
-                playBeep(784, 0.08, "sine", 0.08);
-                const chip = $("targetsBar")?.querySelector(`[data-tsym="${sym}"]`);
-                if (chip) chip.classList.add("found");
-                if ($("hudFound")) $("hudFound").textContent = `${state.found.size} / ${state.targets.length}`;
-                if (state.found.size === state.targets.length) {
-                  finishGame(false);
-                }
-              } else {
-                state.mistakes++;
-                state.totalMistakes++;
-                state.elapsedMs += 2000;
-                cell.classList.add("wrong");
-                playBeep(220, 0.14, "sawtooth", 0.07);
-                setTimeout(() => cell.classList.remove("wrong"), 320);
-                if ($("hudMistakes")) $("hudMistakes").textContent = String(state.mistakes);
-              }
-            });
+        board.innerHTML = boardData.map((sym) => `<button type="button" class="cell" data-sym="${sym}">${sym}</button>`).join("");
+        requestAnimationFrame(() => fitBoardToScreen(lvl.size));
+        board.querySelectorAll(".cell").forEach((cell) => {
+          cell.addEventListener("click", () => {
+            if (!state.running || cell.classList.contains("found")) return;
+            const sym = cell.dataset.sym;
+            if (state.targets.includes(sym) && !state.found.has(sym)) {
+              state.found.add(sym); state.totalHits++; cell.classList.add("found");
+              playBeep(784, 0.08, "sine", 0.08);
+              $("targetsBar").querySelector(`[data-tsym="${sym}"]`)?.classList.add("found");
+              $("hudFound").textContent = `${state.found.size} / ${state.targets.length}`;
+              if (state.found.size === state.targets.length) finishGame(false);
+            } else {
+              state.mistakes++; state.totalMistakes++; state.elapsedMs += 2000; cell.classList.add("wrong");
+              playBeep(220, 0.14, "sawtooth", 0.07);
+              setTimeout(() => cell.classList.remove("wrong"), 320);
+              $("hudMistakes").textContent = String(state.mistakes);
+            }
           });
-        }
+        });
 
         cancelAnimationFrame(state.rafId);
         const tick = (now) => {
           if (!state.running) return;
-          const dt = now - state.lastFrame;
-          state.lastFrame = now;
-          state.elapsedMs += dt;
+          state.elapsedMs += now - state.lastFrame; state.lastFrame = now;
           if (state.timeLimitMs > 0) {
             const left = Math.max(0, state.timeLimitMs - state.elapsedMs);
-            if ($("hudTimer")) $("hudTimer").textContent = formatTime(left);
+            $("hudTimer").textContent = formatTime(left);
             const leftSec = Math.ceil(left / 1000);
-            if (leftSec <= 5 && leftSec > 0 && leftSec !== state.lastBeepSec) {
-              state.lastBeepSec = leftSec;
-              playBeep(leftSec === 1 ? 1046 : 660, 0.07, "square", 0.06);
-            }
-            if (left <= 0) {
-              finishGame(true);
-              return;
-            }
-          } else {
-            if ($("hudTimer")) $("hudTimer").textContent = formatTime(state.elapsedMs);
-          }
+            if (leftSec <= 5 && leftSec > 0 && leftSec !== state.lastBeepSec) { state.lastBeepSec = leftSec; playBeep(leftSec === 1 ? 1046 : 660, 0.07, "square", 0.06); }
+            if (left <= 0) { finishGame(true); return; }
+          } else { $("hudTimer").textContent = formatTime(state.elapsedMs); }
           state.rafId = requestAnimationFrame(tick);
         };
         state.rafId = requestAnimationFrame(tick);
@@ -1357,141 +1413,53 @@
 
       function exitToHome() {
         document.body.classList.remove("in-game");
-        state.running = false;
-        cancelAnimationFrame(state.rafId);
-        if ($("gameView")) $("gameView").style.display = "none";
-        if ($("homeView")) $("homeView").style.display = "block";
+        state.running = false; cancelAnimationFrame(state.rafId);
+        $("gameView").style.display = "none"; $("homeView").style.display = "block";
       }
 
       function finishGame(timeUp = false) {
-        state.running = false;
-        cancelAnimationFrame(state.rafId);
-
+        state.running = false; cancelAnimationFrame(state.rafId);
         const lvl = LEVELS[state.levelIdx] || LEVELS[0];
         const rewards = [];
         let isWin = !timeUp && state.found.size === state.targets.length;
         let isRoundAdvance = false;
-        let tournStatusHtml = "";
-        let oppInfo = "";
-
-        state.gamesPlayed++;
-        state.totalTimeMs += state.elapsedMs;
+        state.gamesPlayed++; state.totalTimeMs += state.elapsedMs;
         state.gamesByLevel[lvl.id] = (state.gamesByLevel[lvl.id] || 0) + 1;
-        if (isWin && (!state.bestByLevel[lvl.id] || state.elapsedMs < state.bestByLevel[lvl.id])) {
-          state.bestByLevel[lvl.id] = state.elapsedMs;
-        }
+        if (isWin && (!state.bestByLevel[lvl.id] || state.elapsedMs < state.bestByLevel[lvl.id])) state.bestByLevel[lvl.id] = state.elapsedMs;
 
-        if (state.mode === "duel") {
-          const oppTime = Math.max(5000, state.elapsedMs * (0.88 + Math.random() * 0.28));
-          isWin = isWin && state.elapsedMs <= oppTime;
-          oppInfo = `<div style="margin-top:8px;font-size:0.9rem;color:var(--text-muted);">Pretinieks <strong>${state.duelOpp?.name || "Pretinieks"}</strong>: <strong>${formatTime(oppTime)}</strong></div>`;
-          if (isWin) {
-            state.xp += 50;
-            rewards.push("✨ +50 XP (duelis)");
-          } else {
-            const losePenalty = Math.min(state.xp, 25);
-            state.xp -= losePenalty;
-            if (losePenalty > 0) rewards.push(`⚠️ -${losePenalty} XP (zaudējums duelī)`);
-          }
-        } else if (isWin) {
-          const earnedXp = getXpForSize(lvl.size);
-          state.xp += earnedXp;
-          rewards.push(`✨ +${earnedXp} XP`);
-          if (state.mistakes === 0) {
-            state.xp += 10;
-            rewards.push("✨ +10 XP (0 kļūdas)");
-          }
-
+        if (isWin) {
+          const earnedXp = getXpForSize(lvl.size); state.xp += earnedXp; rewards.push(`✨ +${earnedXp} XP`);
+          if (state.mistakes === 0) { state.xp += 10; rewards.push("✨ +10 XP"); }
           if ((state.mode === "tournament" || state.mode === "daily") && state.tournTotalRounds > 0) {
-            if (state.tournRound < state.tournTotalRounds) {
-              isRoundAdvance = true;
-              tournStatusHtml = `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(34,211,238,0.14);border:1px solid var(--accent-2);font-weight:700;">✅ Apsveicam! Esi ticis nākamajā kārtā! (Kārta ${state.tournRound + 1} / ${state.tournTotalRounds})</div>`;
-              state.tournRound++;
-            } else {
+            if (state.tournRound < state.tournTotalRounds) { isRoundAdvance = true; state.tournRound++; }
+            else {
               if (state.mode === "daily") state.dailyWins++;
-              if (state.pendingCups > 0) {
-                state.cups += state.pendingCups;
-                rewards.push(`🏆 +${state.pendingCups} kauss`);
-              }
-              if (state.pendingFreePicks > 0) {
-                state.freePicks += state.pendingFreePicks;
-                rewards.push(`🎯 +${state.pendingFreePicks} brīvā izvēle`);
-              }
-              tournStatusHtml = `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);font-weight:700;">🏆 Tu uzvarēji visu turnīru (${state.tournTitle || "Turnīrs"})!</div>`;
-              state.tournRound = 0;
-              state.tournTotalRounds = 0;
-              state.pendingCups = 0;
-              state.pendingFreePicks = 0;
+              if (state.pendingCups > 0) { state.cups += state.pendingCups; rewards.push(`🏆 +${state.pendingCups}`); }
+              if (state.pendingFreePicks > 0) { state.freePicks += state.pendingFreePicks; rewards.push(`🎯 +${state.pendingFreePicks}`); }
+              state.tournRound = 0; state.tournTotalRounds = 0; state.pendingCups = 0; state.pendingFreePicks = 0;
             }
-          } else if (state.mode === "tournament") {
-            if (state.pendingCups > 0) {
-              state.cups += state.pendingCups;
-              rewards.push(`🏆 +${state.pendingCups} kauss`);
-            }
-            state.pendingCups = 0;
           }
-        } else {
-          if (state.mode === "tournament" || state.mode === "daily") {
-            const losePenalty = Math.min(state.xp, lvl.xp);
-            state.xp -= losePenalty;
-            if (losePenalty > 0) {
-              rewards.push(`⚠️ -${losePenalty} XP (zaudējums turnīrā)`);
-            }
-            state.tournRound = 0;
-            state.tournTotalRounds = 0;
-            state.pendingCups = 0;
-            state.pendingFreePicks = 0;
-            tournStatusHtml = `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);font-weight:700;">❌ Diemžēl tu izkriti, mēģini vēl!</div>`;
-          }
+        } else if (state.mode === "tournament" || state.mode === "daily") {
+          state.tournRound = 0; state.tournTotalRounds = 0; state.pendingCups = 0; state.pendingFreePicks = 0;
         }
 
-        if (isRoundAdvance) {
-          playNextRoundSound();
-        } else if (isWin) {
-          playWinSound();
-        } else {
-          playLoseSound();
-        }
-
+        if (isRoundAdvance) playNextRoundSound(); else if (isWin) playWinSound(); else playLoseSound();
         updateUI();
-
-        const rewardsHtml = rewards.length > 0
-          ? `<div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);">
-               <div style="font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--ok);margin-bottom:8px;">🎁 Tu vinnēji:</div>
-               <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                 ${rewards.map((r) => `<span class="badge" style="font-size:0.9rem;padding:5px 11px;background:rgba(255,255,255,0.14);">${r}</span>`).join("")}
-               </div>
-             </div>`
-          : `<div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(239,68,68,0.14);border:1px solid var(--err);font-size:0.9rem;">
-               Diemžēl tu izkriti, mēģini vēl!
-             </div>`;
-
-        const timeUpHtml = timeUp
-          ? `<div style="margin-top:8px;color:var(--err);font-weight:600;">⏱️ Laiks beidzās! Atrasti ${state.found.size} no ${state.targets.length} simboliem.</div>`
-          : "";
-
-        $("resultTitle").textContent = isRoundAdvance ? "🎯 Nākamā kārta!" : (isWin ? "🎉 Uzvara!" : "😔 Zaudējums");
-        $("resultBody").innerHTML = `${flagHtml(state.country)} <strong>${state.user}</strong> · ${lvl.name} · <strong>${formatTime(state.elapsedMs)}</strong>${timeUpHtml}${tournStatusHtml}${oppInfo}${rewardsHtml}`;
-        if ($("btnPlayAgain")) {
-          $("btnPlayAgain").textContent = isRoundAdvance ? "➡️ Nākamā kārta" : "Spēlēt vēlreiz";
-        }
+        $("resultTitle").textContent = isRoundAdvance ? tr("nextRoundTitle") : (isWin ? tr("winTitle") : tr("loseTitle"));
+        $("resultBody").innerHTML = `${flagHtml(state.country)} <strong>${state.user === "Viesis" ? tr("guest") : state.user}</strong> · ${lvlName(lvl)} · <strong>${formatTime(state.elapsedMs)}</strong>` +
+          (rewards.length ? `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);"><strong>${tr("wonLabel")}</strong> ${rewards.join(" · ")}</div>` : `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("eliminated")}</div>`);
+        $("btnPlayAgain").textContent = isRoundAdvance ? tr("btnNextRound") : tr("btnPlayAgain");
         openModal("modalResult");
       }
 
       function renderLeaderboard() {
-        const all = [
-          ...PLAYERS,
-          { name: state.user, country: state.country, cups: state.cups, dailyWins: state.dailyWins, xp: state.xp }
-        ];
+        const all = [...PLAYERS, { name: state.user === "Viesis" ? tr("guest") : state.user, country: state.country, cups: state.cups, dailyWins: state.dailyWins, xp: state.xp }];
         const fill = (id, key) => {
-          const el = $(id);
-          if (!el) return;
+          const el = $(id); if (!el) return;
           el.innerHTML = all.slice().sort((a, b) => b[key] - a[key]).slice(0, 10)
             .map((r, i) => `<tr><td>${i + 1}</td><td style="display:flex;align-items:center;gap:6px;">${flagHtml(r.country)} ${r.name}</td><td><strong>${r[key]}</strong></td></tr>`).join("");
         };
-        fill("topCupsBody", "cups");
-        fill("topDailyWinsBody", "dailyWins");
-        fill("topXpBody", "xp");
+        fill("topCupsBody", "cups"); fill("topDailyWinsBody", "dailyWins"); fill("topXpBody", "xp");
         if ($("lbLiveTick")) $("lbLiveTick").textContent = `↻ ${new Date().toLocaleTimeString()}`;
       }
 
@@ -1499,327 +1467,151 @@
         $("codexFreePicksCount").textContent = `🎯 ${state.freePicks}`;
         $("codexProgressLabel").textContent = `${state.unlockedCodex.length} / ${CODEX.length}`;
         $("codexPickBanner").style.display = state.freePicks > 0 ? "block" : "none";
+        const L = state.lang;
         $("codexGrid").innerHTML = CODEX.map((item) => {
           const unlocked = state.unlockedCodex.includes(item.id);
+          const title = item.t[L] || item.t.lv;
+          const era = item.e[L] || item.e.lv;
+          const story = item.s[L] || item.s.lv;
           return `<div class="codex-card ${unlocked ? "unlocked" : ""}" data-cid="${item.id}">
-            <div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${item.glyph}</div><div><strong>${item.title}</strong><div class="level-meta">${item.era}</div></div></div>
-            <p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${unlocked ? item.story : `🔒 ${item.story}`}</p>
+            <div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${item.glyph}</div><div><strong>${title}</strong><div class="level-meta">${era}</div></div></div>
+            <p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${unlocked ? story : `🔒 ${story}`}</p>
           </div>`;
         }).join("");
         $("codexGrid").querySelectorAll("[data-cid]").forEach((card) => {
           card.addEventListener("click", () => {
             const item = CODEX.find((x) => x.id === card.dataset.cid);
             if (!state.unlockedCodex.includes(item.id)) {
-              if (state.freePicks <= 0) { toast("Vispirms uzvari Dienas turnīrā, lai iegūtu 🎯!"); return; }
+              if (state.freePicks <= 0) { toast(tr("needFreePick")); return; }
               state.freePicks--; state.unlockedCodex.push(item.id); updateUI(); renderCodex();
             }
-            $("codexDetailTitle").textContent = item.title;
+            $("codexDetailTitle").textContent = item.t[L] || item.t.lv;
             $("codexDetailGlyph").textContent = item.glyph;
-            $("codexDetailEra").textContent = item.era;
-            $("codexDetailStory").textContent = item.story;
+            $("codexDetailEra").textContent = item.e[L] || item.e.lv;
+            $("codexDetailStory").textContent = item.s[L] || item.s.lv;
             openModal("modalCodexDetail");
           });
         });
       }
 
       function renderDuelList(q = "") {
-        const listEl = $("duelPlayersList");
-        if (!listEl) return;
-        const list = PLAYERS.filter((p) => !q || p.name.toLowerCase().includes(q.toLowerCase()));
-        listEl.innerHTML = list.map((p) => {
+        const listEl = $("duelPlayersList"); if (!listEl) return;
+        listEl.innerHTML = PLAYERS.filter((p) => !q || p.name.toLowerCase().includes(q.toLowerCase())).map((p) => {
           const sel = state.duelOpp?.name === p.name;
           return `<div data-dname="${p.name}" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:${sel ? "rgba(99,102,241,0.22)" : "var(--panel)"};border:1px solid ${sel ? "var(--accent-2)" : "var(--border)"};">
             <span style="display:flex;align-items:center;gap:8px;">${flagHtml(p.country)} <strong>${p.name}</strong></span>
-            <button type="button" class="btn-sm btn-primary" data-dgo="${p.name}">⚔️ Izaicināt</button>
+            <button type="button" class="btn-sm btn-primary" data-dgo="${p.name}">${tr("btnChallenge")}</button>
           </div>`;
         }).join("");
-        listEl.querySelectorAll("[data-dname]").forEach((row) => {
-          row.addEventListener("click", (e) => {
-            if (e.target.closest("button")) return;
-            state.duelOpp = PLAYERS.find((x) => x.name === row.dataset.dname);
-            if ($("duelSelectedOpponent")) $("duelSelectedOpponent").innerHTML = `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}`;
-            renderDuelList($("duelSearchInput")?.value || "");
-          });
-        });
-        listEl.querySelectorAll("[data-dgo]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.duelOpp = PLAYERS.find((x) => x.name === btn.dataset.dgo);
-            closeModal("modalDuel");
-            startGame(Number($("duelLevelSelect")?.value || 0), "duel");
-          });
-        });
+        listEl.querySelectorAll("[data-dname]").forEach((row) => row.addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          state.duelOpp = PLAYERS.find((x) => x.name === row.dataset.dname);
+          $("duelSelectedOpponent").innerHTML = `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}`;
+          renderDuelList($("duelSearchInput")?.value || "");
+        }));
+        listEl.querySelectorAll("[data-dgo]").forEach((btn) => btn.addEventListener("click", () => {
+          state.duelOpp = PLAYERS.find((x) => x.name === btn.dataset.dgo);
+          closeModal("modalDuel"); startGame(Number($("duelLevelSelect")?.value || 0), "duel");
+        }));
       }
 
       function renderFlags(q = "") {
         $("flagPickerGrid").innerHTML = COUNTRIES.filter((c) => !q || c.name.toLowerCase().includes(q.toLowerCase()))
           .map((c) => `<button type="button" class="flag-tile" data-fcode="${c.code}">${flagHtml(c.code)}<span>${c.name}</span></button>`).join("");
-        $("flagPickerGrid").querySelectorAll("[data-fcode]").forEach((b) => {
-          b.addEventListener("click", () => {
-            state.country = b.dataset.fcode;
-            updateUI();
-            if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard();
-            closeModal("modalFlagPicker");
-            const c = COUNTRIES.find((x) => x.code === state.country);
-            toast(`Karogs nomainīts: ${c ? c.flag + " " + c.name : state.country}`);
-          });
-        });
+        $("flagPickerGrid").querySelectorAll("[data-fcode]").forEach((b) => b.addEventListener("click", () => {
+          state.country = b.dataset.fcode; updateUI();
+          if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard();
+          closeModal("modalFlagPicker");
+        }));
       }
 
-      // Bind
+      // Bindings
       document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => {
-        const id = b.dataset.close;
-        closeModal(id);
-        if (id === "modalResult") exitToHome();
+        const id = b.dataset.close; closeModal(id); if (id === "modalResult") exitToHome();
       }));
-      $("btnSoundToggle")?.addEventListener("click", () => {
-        state.soundOn = !state.soundOn;
-        if ($("btnSoundToggle")) $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕";
-        if (state.soundOn) playBeep(660, 0.08, "sine", 0.07);
-        toast(state.soundOn ? "Skaņa ieslēgta" : "Skaņa izslēgta");
-      });
-      $("btnThemeToggle")?.addEventListener("click", () => {
-        document.body.classList.toggle("light");
-        const isLight = document.body.classList.contains("light");
-        if ($("btnThemeToggle")) $("btnThemeToggle").textContent = isLight ? "🌙" : "☀️";
-        toast(isLight ? "Gaišā tēma ieslēgta" : "Tumšā tēma ieslēgta");
-      });
+      $("btnSoundToggle")?.addEventListener("click", () => { state.soundOn = !state.soundOn; $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕"; if (state.soundOn) playBeep(660, 0.08, "sine", 0.07); });
+      $("btnThemeToggle")?.addEventListener("click", () => { document.body.classList.toggle("light"); $("btnThemeToggle").textContent = document.body.classList.contains("light") ? "🌙" : "☀️"; });
       $("btnExitGame")?.addEventListener("click", () => {
-        if (state.running && (state.mode === "tournament" || state.mode === "daily")) {
-          finishGame(true);
-          exitToHome();
-          return;
-        }
-        exitToHome();
-        toast("Izgāji no spēles");
+        if (state.running && (state.mode === "tournament" || state.mode === "daily")) { finishGame(true); exitToHome(); return; }
+        exitToHome(); toast(tr("exited"));
       });
-      $("brandHome")?.addEventListener("click", () => exitToHome());
+      $("brandHome")?.addEventListener("click", exitToHome);
       $("btnOpenLeaderboard")?.addEventListener("click", () => { renderLeaderboard(); openModal("modalLeaderboard"); });
-      $("btnOpenTournament")?.addEventListener("click", () => {
-        if ($("fixedTournLevelSelect") && $("fixedTournLevelSelect").options.length === 0) {
-          $("fixedTournLevelSelect").innerHTML = LEVELS.map((l, i) => `<option value="${i}">${l.name} (${l.size}×${l.size})</option>`).join("");
-        }
-        openModal("modalTournament");
-      });
+      $("btnOpenTournament")?.addEventListener("click", () => openModal("modalTournament"));
       $("btnRegisterDailyTourn")?.addEventListener("click", () => {
-        if (state.xp < 500) { toast("Nepietiek XP (vajag 500 XP)!"); return; }
-        state.xp -= 500;
-        state.pendingCups = 1;
-        state.pendingFreePicks = 1;
-        state.tournRound = 1;
-        state.tournTotalRounds = 3;
-        state.tournTitle = "Dienas turnīrs";
-        updateUI();
-        closeModal("modalTournament");
-        toast("📅 Dienas turnīrs sācies! Kārta 1/3.");
-        startGame(2, "daily");
+        if (state.xp < 500) { toast(tr("needXp")); return; }
+        state.xp -= 500; state.pendingCups = 1; state.pendingFreePicks = 1; state.tournRound = 1; state.tournTotalRounds = 3;
+        updateUI(); closeModal("modalTournament"); startGame(2, "daily");
       });
-      $("btnSimulateDailyWin")?.addEventListener("click", () => {
-        state.dailyWins++;
-        state.cups++;
-        state.freePicks++;
-        playWinSound();
-        updateUI();
-        toast("🏆 Simulēta Dienas uzvara: +1 kauss, +1 🎯 brīvā izvēle!");
-      });
-      document.querySelectorAll("[data-fixed-tourn]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const size = Number(btn.dataset.fixedTourn || 8);
-          const rewardCups = Number(btn.dataset.cups || 1);
-          const costXp = Number(btn.dataset.cost || 0);
-          if (state.xp < costXp) {
-            toast(`Nepietiek XP! Šim turnīram vajag ${costXp} XP.`);
-            return;
-          }
-          const lvlIdx = Number($("fixedTournLevelSelect")?.value || 0);
-          const lvlName = (LEVELS[lvlIdx] || LEVELS[0]).name;
-          const totalRounds = size === 32 ? 5 : size === 16 ? 4 : 3;
-          state.xp -= costXp;
-          state.pendingCups = rewardCups;
-          state.pendingFreePicks = 0;
-          state.tournRound = 1;
-          state.tournTotalRounds = totalRounds;
-          state.tournTitle = `${size} sp. turnīrs`;
-          updateUI();
-          closeModal("modalTournament");
-          toast(`🏆 Turnīrs (${size} sp., ${lvlName}): Kārta 1/${totalRounds}.`);
-          startGame(lvlIdx, "tournament");
-        });
-      });
+      $("btnSimulateDailyWin")?.addEventListener("click", () => { state.dailyWins++; state.cups++; state.freePicks++; playWinSound(); updateUI(); });
+      document.querySelectorAll("[data-fixed-tourn]").forEach((btn) => btn.addEventListener("click", () => {
+        const size = Number(btn.dataset.fixedTourn || 8); const cost = Number(btn.dataset.cost || 0);
+        if (state.xp < cost) { toast(tr("needXp")); return; }
+        state.xp -= cost; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0;
+        state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3;
+        updateUI(); closeModal("modalTournament"); startGame(Number($("fixedTournLevelSelect")?.value || 0), "tournament");
+      }));
+      document.querySelectorAll("[data-timed-tourn]").forEach((btn) => btn.addEventListener("click", () => {
+        const cost = Number(btn.dataset.cost || 0);
+        if (state.xp < cost) { toast(tr("needXp")); return; }
+        state.xp -= cost; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0;
+        updateUI(); closeModal("modalTournament"); startGame(Number($("fixedTournLevelSelect")?.value || 0), "tournament", parseInt(btn.dataset.timedTourn, 10) || 30);
+      }));
       $("btnPlayAgain")?.addEventListener("click", () => {
         closeModal("modalResult");
-        if (state.tournTotalRounds > 0 && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds) {
-          startGame(state.levelIdx, state.mode);
-        } else {
-          startGame(state.levelIdx, "free");
-        }
-      });
-      document.querySelectorAll("[data-timed-tourn]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const kind = btn.dataset.timedTourn;
-          const limitSec = parseInt(kind, 10) || 30;
-          const rewardCups = Number(btn.dataset.cups || 1);
-          const costXp = Number(btn.dataset.cost || 0);
-          if (state.xp < costXp) {
-            toast(`Nepietiek XP! Šim turnīram vajag ${costXp} XP.`);
-            return;
-          }
-          const lvlIdx = Number($("fixedTournLevelSelect")?.value || 0);
-          const lvlName = (LEVELS[lvlIdx] || LEVELS[0]).name;
-          state.xp -= costXp;
-          state.pendingCups = rewardCups;
-          state.pendingFreePicks = 0;
-          updateUI();
-          closeModal("modalTournament");
-          toast(`⏱️ Turnīrs (${kind}, ${lvlName}): -${costXp} XP. Uzvari, lai iegūtu 🏆 +${rewardCups}!`);
-          startGame(lvlIdx, "tournament", limitSec);
-        });
+        if (state.tournTotalRounds > 0 && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds) startGame(state.levelIdx, state.mode);
+        else startGame(state.levelIdx, "free");
       });
       $("btnOpenCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
       $("btnBackToCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
       $("btnOpenShop")?.addEventListener("click", () => { updateUI(); openModal("modalShop"); });
-      document.querySelectorAll("[data-buy-xp]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const amt = Number(btn.dataset.buyXp || 0);
-          state.xp += amt;
-          playCoinSound();
-          updateUI();
-          toast(`+${amt} XP pievienoti (DEMO)!`);
-        });
-      });
-      document.querySelectorAll("[data-buy-bundle]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const kind = btn.dataset.buyBundle;
-          if (kind === "starter") {
-            state.xp += 500;
-            state.cups += 1;
-            toast("🚀 Iesācēja komplekts: +500 XP un +1 🏆 kauss (DEMO)!");
-          } else if (kind === "tournament") {
-            state.xp += 1500;
-            state.cups += 2;
-            toast("⚔️ Turnīra komplekts: +1500 XP un +2 🏆 kausi (DEMO)!");
-          } else if (kind === "hunter") {
-            state.xp += 1000;
-            state.isPro = true;
-            state.proPlanLabel = "6 mēneši (Mednieka komplekts)";
-            toast("👑 Mednieka komplekts: +1000 XP un PRO statistika uz 6 mēnešiem (DEMO)!");
-          }
-          playCoinSound();
-          updateUI();
-        });
-      });
+      document.querySelectorAll("[data-buy-xp]").forEach((btn) => btn.addEventListener("click", () => { state.xp += Number(btn.dataset.buyXp || 0); playCoinSound(); updateUI(); }));
+      document.querySelectorAll("[data-buy-bundle]").forEach((btn) => btn.addEventListener("click", () => {
+        const k = btn.dataset.buyBundle;
+        if (k === "starter") { state.xp += 500; state.cups += 1; }
+        else if (k === "tournament") { state.xp += 1500; state.cups += 2; }
+        else if (k === "hunter") { state.xp += 1000; state.isPro = true; }
+        playCoinSound(); updateUI();
+      }));
       $("btnOpenInvite")?.addEventListener("click", () => {
         const url = window.location.href.split("?")[0] + `?ref=${encodeURIComponent(state.user)}`;
-        if ($("inviteLinkInput")) $("inviteLinkInput").value = url;
-        const msg = encodeURIComponent(`Spēlē Simbolu mednieku! ${url}`);
-        if ($("inviteWhatsApp")) $("inviteWhatsApp").href = `https://wa.me/?text=${msg}`;
-        if ($("inviteTelegram")) $("inviteTelegram").href = `https://t.me/share/url?url=${encodeURIComponent(url)}`;
-        if ($("inviteFacebook")) $("inviteFacebook").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+        $("inviteLinkInput").value = url;
+        $("inviteWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(url)}`;
+        $("inviteTelegram").href = `https://t.me/share/url?url=${encodeURIComponent(url)}`;
+        $("inviteFacebook").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
         openModal("modalInvite");
       });
-      $("btnCopyInvite")?.addEventListener("click", () => { $("inviteLinkInput")?.select(); try { document.execCommand("copy"); } catch {} toast("Uzaicinājuma saite nokopēta!"); });
-      $("btnClaimInviteDemo")?.addEventListener("click", () => { state.xp += 300; updateUI(); toast("+300 XP par uzaicinātu draugu!"); });
+      $("btnCopyInvite")?.addEventListener("click", () => { $("inviteLinkInput").select(); try { document.execCommand("copy"); } catch {} toast(tr("copied")); });
+      $("btnClaimInviteDemo")?.addEventListener("click", () => { state.xp += 300; playCoinSound(); updateUI(); });
       $("btnOpenDuel")?.addEventListener("click", () => {
-        if ($("duelLevelSelect") && $("duelLevelSelect").options.length === 0) {
-          $("duelLevelSelect").innerHTML = LEVELS.map((l, i) => `<option value="${i}">${l.name} (${l.size}×${l.size})</option>`).join("");
-        }
-        if ($("duelSelectedOpponent")) $("duelSelectedOpponent").innerHTML = `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}`;
-        renderDuelList($("duelSearchInput")?.value || "");
-        openModal("modalDuel");
+        $("duelSelectedOpponent").innerHTML = `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}`;
+        renderDuelList($("duelSearchInput")?.value || ""); openModal("modalDuel");
       });
       $("duelSearchInput")?.addEventListener("input", (e) => renderDuelList(e.target.value));
-      $("btnStartDuelNow")?.addEventListener("click", () => {
-        closeModal("modalDuel");
-        startGame(Number($("duelLevelSelect")?.value || 0), "duel");
-      });
+      $("btnStartDuelNow")?.addEventListener("click", () => { closeModal("modalDuel"); startGame(Number($("duelLevelSelect")?.value || 0), "duel"); });
       $("btnCopyDuelLink")?.addEventListener("click", () => {
-        const url = window.location.href.split("?")[0] + `?duel=${encodeURIComponent(state.user)}`;
-        const tmp = document.createElement("input");
-        tmp.value = url;
-        document.body.appendChild(tmp);
-        tmp.select();
-        try { document.execCommand("copy"); } catch {}
-        tmp.remove();
-        toast("Dueļa saite nokopēta!");
+        const tmp = document.createElement("input"); tmp.value = window.location.href.split("?")[0] + `?duel=${encodeURIComponent(state.user)}`;
+        document.body.appendChild(tmp); tmp.select(); try { document.execCommand("copy"); } catch {} tmp.remove(); toast(tr("copied"));
       });
       $("btnOpenStats")?.addEventListener("click", () => { updateUI(); openModal("modalStats"); });
-      document.querySelectorAll("[data-buy-pro]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const plan = btn.dataset.buyPro;
-          const labels = {
-            "1m": "1 mēnesis (0.99 €)",
-            "3m": "3 mēneši (2.49 €)",
-            "1y": "1 gads (6.99 €)"
-          };
-          state.isPro = true;
-          state.proPlanLabel = labels[plan] || "PRO";
-          playCoinSound();
-          updateUI();
-          toast(`✅ PRO statistika aktivizēta: ${state.proPlanLabel} (DEMO)!`);
-        });
-      });
-      $("btnDisablePro")?.addEventListener("click", () => {
-        state.isPro = false;
-        state.proPlanLabel = "";
-        updateUI();
-        toast("PRO izslēgts (DEMO).");
-      });
-      $("btnOpenAuth")?.addEventListener("click", () => {
-        if ($("authNickInput")) $("authNickInput").value = state.user;
-        if ($("accountLangSelect")) $("accountLangSelect").value = state.lang;
-        updateUI();
-        openModal("modalAuth");
-      });
-      $("btnAuthGoogle")?.addEventListener("click", () => {
-        state.authProvider = "Google";
-        state.authEmail = "mednieks.demo@gmail.com";
-        if (state.user === "Viesis") state.user = "GoogleMednieks";
-        if ($("authNickInput")) $("authNickInput").value = state.user;
-        playCoinSound();
-        updateUI();
-        toast("✅ Pieslēdzies ar Google (DEMO)!");
-      });
-      $("btnAuthApple")?.addEventListener("click", () => {
-        state.authProvider = "Apple";
-        state.authEmail = "mednieks.demo@icloud.com";
-        if (state.user === "Viesis") state.user = "AppleMednieks";
-        if ($("authNickInput")) $("authNickInput").value = state.user;
-        playCoinSound();
-        updateUI();
-        toast("✅ Pieslēdzies ar Apple (DEMO)!");
-      });
-      $("btnAuthLogout")?.addEventListener("click", () => {
-        state.authProvider = "";
-        state.authEmail = "";
-        state.user = "Viesis";
-        if ($("authNickInput")) $("authNickInput").value = state.user;
-        updateUI();
-        toast("Izgāji no konta (DEMO).");
-      });
-      $("accountLangSelect")?.addEventListener("change", (e) => {
-        state.lang = e.target.value;
-        applyLang();
-        toast((I18N[state.lang] || I18N.lv).langChanged);
-      });
-      $("btnSaveNick")?.addEventListener("click", () => { state.user = $("authNickInput")?.value.trim() || "Viesis"; updateUI(); closeModal("modalAuth"); toast("Profils saglabāts!"); });
-      $("authCountryLogged")?.addEventListener("change", (e) => {
-        state.country = e.target.value;
-        updateUI();
-        if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard();
-        const c = COUNTRIES.find((x) => x.code === state.country);
-        toast(`Karogs nomainīts: ${c ? c.flag + " " + c.name : state.country}`);
-      });
+      document.querySelectorAll("[data-buy-pro]").forEach((btn) => btn.addEventListener("click", () => { state.isPro = true; playCoinSound(); updateUI(); }));
+      $("btnDisablePro")?.addEventListener("click", () => { state.isPro = false; updateUI(); });
+      $("btnOpenAuth")?.addEventListener("click", () => { $("authNickInput").value = state.user; $("accountLangSelect").value = state.lang; updateUI(); openModal("modalAuth"); });
+      $("btnAuthGoogle")?.addEventListener("click", () => { state.authProvider = "Google"; state.authEmail = "mednieks.demo@gmail.com"; if (state.user === "Viesis") state.user = "GoogleMednieks"; $("authNickInput").value = state.user; playCoinSound(); updateUI(); });
+      $("btnAuthApple")?.addEventListener("click", () => { state.authProvider = "Apple"; state.authEmail = "mednieks.demo@icloud.com"; if (state.user === "Viesis") state.user = "AppleMednieks"; $("authNickInput").value = state.user; playCoinSound(); updateUI(); });
+      $("btnAuthLogout")?.addEventListener("click", () => { state.authProvider = ""; state.authEmail = ""; state.user = "Viesis"; $("authNickInput").value = state.user; updateUI(); });
+      $("accountLangSelect")?.addEventListener("change", (e) => { state.lang = e.target.value; applyLang(); toast(tr("langChanged")); });
+      $("btnSaveNick")?.addEventListener("click", () => { state.user = $("authNickInput").value.trim() || "Viesis"; updateUI(); closeModal("modalAuth"); toast(tr("saved")); });
+      $("authCountryLogged")?.addEventListener("change", (e) => { state.country = e.target.value; updateUI(); if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard(); });
       $("btnQuickCountry")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
       $("btnPickFlagLogged")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
       $("flagSearchInput")?.addEventListener("input", (e) => renderFlags(e.target.value));
+      $("btnStartDaily")?.addEventListener("click", () => { if (state.xp < 500) { toast(tr("needXp")); return; } state.xp -= 500; state.pendingCups = 1; state.pendingFreePicks = 1; state.tournRound = 1; state.tournTotalRounds = 3; updateUI(); startGame(2, "daily"); });
+      $("btnQuickChallenge")?.addEventListener("click", () => startGame(Math.floor(Math.random() * LEVELS.length), "free"));
 
-      // Init
       if ($("authCountryLogged")) $("authCountryLogged").innerHTML = COUNTRIES.map((c) => `<option value="${c.code}">${c.name}</option>`).join("");
       applyLang();
-      renderLevels();
-      updateUI();
-      setInterval(() => {
-        if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard();
-      }, 1000);
+      setInterval(() => { if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard(); }, 1000);
     })();
   </script>
 </body>
