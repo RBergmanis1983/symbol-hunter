@@ -310,9 +310,10 @@
       const img = tr.querySelector("img");
       const expectedSrc = `https://flagcdn.com/${country.code.toLowerCase()}.svg`;
       if (img) {
-        // Ja rindiņā jau ir vairāk nekā viens karoga attēls, noņemam liekos
-        const allImgs = Array.from(tr.querySelectorAll("img.wf-flag-img, img[src*='flagcdn.com']"));
+        // Ja rindiņā jau ir vairāk nekā viens karoga attēls vai emocijzīme, noņemam liekos
+        const allImgs = Array.from(tr.querySelectorAll("img"));
         allImgs.slice(1).forEach((extraImg) => extraImg.remove());
+        tr.querySelectorAll(".flag-emoji").forEach((el) => el.remove());
 
         if (img.getAttribute("src") !== expectedSrc) {
           img.src = expectedSrc;
@@ -433,16 +434,13 @@
         <span style="font-size:12px;line-height:1.2;text-align:center;">${country.name}</span>
       </div>`;
     });
-  }
-
-  // Paslēpj apakšējo "4 KATEGORIJU TOP 10" bloku Top 10 modālī, lai paliek tikai galvenā tabula
+  // Paslēpj virsējo galveno Top 10 tabulu/sarakstu un atstāj tikai "4 KATEGORIJU TOP 10" tabulas
   function hideExtraCategoryTop10() {
-    // Atrodam "4 KATEGORIJU TOP 10" sadaļu un atstājam tikai 4 kategoriju tabulas (katrā līdz 10 ierakstiem).
     const allEls = Array.from(document.querySelectorAll("div, section, article, h2, h3, h4, span"));
     const catHeader = allEls.find((el) => {
       if (el.closest(".modal-backdrop") || el.querySelector(".wf-country-btn")) return false;
-      const text = (el.textContent || "").replace(/\s+/g, " ").trim();
-      return /^4 KATEGORIJU TOP 10\b/i.test(text) && text.length < 180;
+      const text = (el.textContent || "").replace(/\s+/g, " ").trim().toUpperCase();
+      return text.includes("4 KATEGORIJU TOP 10") && text.length < 180;
     });
 
     if (catHeader) {
@@ -452,7 +450,7 @@
         catHeader.parentElement;
       const modal = catHeader.closest(".modal, .modal-content, .dialog, [role='dialog']") || document.body;
 
-      // Paslēpjam virsējo galveno Top 10 tabulu / sarakstu, lai paliek tikai 4 kategoriju tabulas
+      // Paslēpjam virsējo galveno Top 10 tabulu un grūtības cilnes, lai paliek tikai 4 kategoriju tabulas
       if (catSection && modal) {
         modal.querySelectorAll("table, .leaderboard-table, .top10-list, .results-list").forEach((tbl) => {
           if (catSection.contains(tbl)) return;
@@ -466,7 +464,10 @@
 
         let prev = catSection.previousElementSibling;
         while (prev) {
-          if (prev.querySelector("table, tr, li") || /spēlētājs|laiks|kļūdas/i.test(prev.textContent || "")) {
+          if (
+            prev.querySelector("table, tr, li") ||
+            /spēlētājs|laiks|kļūdas|mazajiem|iesācējiem/i.test(prev.textContent || "")
+          ) {
             prev.classList.add("wf-hidden-block");
           }
           prev = prev.previousElementSibling;
