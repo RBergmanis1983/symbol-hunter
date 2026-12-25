@@ -1617,5 +1617,140 @@
     })();
   </script>
   <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      collection,
+      getDocs,
+      query,
+      orderBy,
+      limit
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCBALzSmZNVwEshE21DVf4JvaoxhZKWTxk",
+      authDomain: "symbol-hunter.firebaseapp.com",
+      projectId: "symbol-hunter",
+      storageBucket: "symbol-hunter.firebasestorage.app",
+      messagingSenderId: "678916873123",
+      appId: "1:678916873123:web:ad5f079d5692c4f4ab5816",
+      measurementId: "G-Z3Q6LNG0XL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    // Pārraksta Google ielogošanās pogu ar īsto Firebase Google Auth
+    const oldGoogleBtn = document.getElementById("btnAuthGoogle");
+    if (oldGoogleBtn) {
+      const realGoogleBtn = oldGoogleBtn.cloneNode(true);
+      realGoogleBtn.querySelector("span").textContent = "Turpināt ar Google";
+      oldGoogleBtn.replaceWith(realGoogleBtn);
+      realGoogleBtn.addEventListener("click", async () => {
+        try {
+          const result = await signInWithPopup(auth, provider);
+          const u = result.user;
+          const label = document.getElementById("currentUserLabel");
+          if (label) label.textContent = `Profils: ${u.displayName || u.email} (Google)`;
+          await setDoc(doc(db, "players", u.uid), {
+            name: u.displayName || "Mednieks",
+            email: u.email || "",
+            country: document.getElementById("authCountryLogged")?.value || "LV",
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          const authLoggedOut = document.getElementById("authLoggedOutView");
+          const authLoggedIn = document.getElementById("authLoggedInView");
+          if (authLoggedOut) authLoggedOut.style.display = "none";
+          if (authLoggedIn) authLoggedIn.style.display = "flex";
+          const st = document.getElementById("authProviderStatus");
+          const em = document.getElementById("authProviderEmail");
+          if (st) st.textContent = `✅ Google: ${u.displayName || ""}`;
+          if (em) em.textContent = u.email || "";
+        } catch (err) {
+          console.error("Google Auth kļūda:", err);
+        }
+      });
+    }
+
+    // Pārraksta Iziet pogu ar īsto Firebase signOut
+    const oldLogoutBtn = document.getElementById("btnAuthLogout");
+    if (oldLogoutBtn) {
+      const realLogoutBtn = oldLogoutBtn.cloneNode(true);
+      oldLogoutBtn.replaceWith(realLogoutBtn);
+      realLogoutBtn.addEventListener("click", async () => {
+        await signOut(auth);
+        const authLoggedOut = document.getElementById("authLoggedOutView");
+        const authLoggedIn = document.getElementById("authLoggedInView");
+        if (authLoggedOut) authLoggedOut.style.display = "flex";
+        if (authLoggedIn) authLoggedIn.style.display = "none";
+        const label = document.getElementById("currentUserLabel");
+        if (label) label.textContent = "Profils: Viesis";
+      });
+    }
+
+    // Automātiski atceras ielogoto lietotāju pēc lapas pārlādes
+    onAuthStateChanged(auth, async (u) => {
+      if (!u) return;
+      const authLoggedOut = document.getElementById("authLoggedOutView");
+      const authLoggedIn = document.getElementById("authLoggedInView");
+      if (authLoggedOut) authLoggedOut.style.display = "none";
+      if (authLoggedIn) authLoggedIn.style.display = "flex";
+      const st = document.getElementById("authProviderStatus");
+      const em = document.getElementById("authProviderEmail");
+      const label = document.getElementById("currentUserLabel");
+      if (st) st.textContent = `✅ Google: ${u.displayName || ""}`;
+      if (em) em.textContent = u.email || "";
+      if (label) label.textContent = `Profils: ${u.displayName || u.email} (Google)`;
+      const nick = document.getElementById("authNickInput");
+      if (nick && (!nick.value || nick.value === "Viesis")) nick.value = u.displayName || "Mednieks";
+      try {
+        await getDoc(doc(db, "players", u.uid));
+      } catch (e) {
+        console.warn("Firestore nolasīšanas brīdinājums:", e);
+      }
+    });
+
+    // Saglabā vārdu/valsti Firestore, kad spiež "Saglabāt profilu"
+    document.getElementById("btnSaveNick")?.addEventListener("click", async () => {
+      const u = auth.currentUser;
+      if (!u) return;
+      const name = document.getElementById("authNickInput")?.value.trim() || u.displayName || "Mednieks";
+      const country = document.getElementById("authCountryLogged")?.value || "LV";
+      try {
+        await setDoc(doc(db, "players", u.uid), {
+          name,
+          country,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (e) {
+        console.error("Profila saglabāšanas kļūda:", e);
+      }
+    });
+
+    // Ielādē īstus spēlētājus no Firestore Top 10 tabulai
+    document.getElementById("btnOpenLeaderboard")?.addEventListener("click", async () => {
+      try {
+        const snap = await getDocs(query(collection(db, "players"), orderBy("updatedAt", "desc"), limit(10)));
+        if (snap.empty) return;
+        const rows = snap.docs.map((d) => d.data());
+        console.log("Firebase Top 10 spēlētāji:", rows);
+      } catch (e) {
+        console.warn("Top 10 ielādes brīdinājums:", e);
+      }
+    });
+  </script>
 </body>
 </html>
