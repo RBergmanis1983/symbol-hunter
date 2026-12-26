@@ -124,6 +124,7 @@
       display: inline-flex; align-items: center; gap: 6px;
     }
     button:hover, a.btn-link:hover { transform: translateY(-1px); border-color: var(--accent-2); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
     .btn-primary { background: linear-gradient(135deg, var(--accent), #4f46e5); border-color: transparent; color: #fff; }
     .btn-accent { background: linear-gradient(135deg, #06b6d4, #2563eb); border-color: transparent; color: #fff; }
     .btn-warning { background: linear-gradient(135deg, #f59e0b, #ea580c); border-color: transparent; color: #fff; }
@@ -752,6 +753,7 @@
           btnBackToCodex: "← Atpakaļ uz grāmatu", tournTitle: "⚔️ Turnīri", dailyTournTitle: "Dienas turnīrs",
           dailyTournDesc: "Dalības maksa: 500 XP. Kvalifikācija (14×14, 4 simboli): Top 32 tiek izslēgšanas spēlēs (5 kārtas). 🥇 1. vieta: +2 🎯 & +1 🏆 · 🥈 2. vieta: +1 🎯.",
           btnRegDaily: "Pieteikties Dienas turnīram (500 XP)",
+          dailyAlreadyPlayed: "✅ Šodien jau piedalījies (1x dienā)",
           waitOpponent: "⏳ Gaidi savu pretinieku...", waitNextRound: "Nākamā kārta sāksies pēc:", nextDailyIn: "⏰ Nākamais turnīrs pēc:",
           fixedTournTitle: "Mazie (fiksētie) turnīri",
           fixedTournDesc: "Izvēlies līmeni un dalībnieku skaitu, lai izcīnītu kausus (🏆) vietai Top 10 tabulā.",
@@ -801,6 +803,7 @@
           btnBackToCodex: "← Back to Book", tournTitle: "⚔️ Tournaments", dailyTournTitle: "Daily Tournament",
           dailyTournDesc: "Entry fee: 500 XP. Qualifier (14×14, 4 symbols): Top 32 reach knockouts (5 rounds). 🥇 1st: +2 🎯 & +1 🏆 · 🥈 2nd: +1 🎯.",
           btnRegDaily: "Join Daily Tournament (500 XP)",
+          dailyAlreadyPlayed: "✅ Already played today (1x/day)",
           waitOpponent: "⏳ Waiting for your opponent...", waitNextRound: "Next round starts in:", nextDailyIn: "⏰ Next tournament in:",
           fixedTournTitle: "Small (Fixed) Tournaments",
           fixedTournDesc: "Choose level and player count to win cups (🏆) for the Top 10.",
@@ -850,6 +853,7 @@
           btnBackToCodex: "← Volver al Libro", tournTitle: "⚔️ Torneos", dailyTournTitle: "Torneo diario",
           dailyTournDesc: "Entrada: 500 XP. Clasificación (14×14, 4 símbolos): Top 32 a eliminatorias (5 rondas). 🥇 1.º: +2 🎯 y +1 🏆 · 🥈 2.º: +1 🎯.",
           btnRegDaily: "Entrar al Torneo diario (500 XP)",
+          dailyAlreadyPlayed: "✅ Ya jugaste hoy (1x/día)",
           waitOpponent: "⏳ Esperando a tu oponente...", waitNextRound: "La siguiente ronda comienza en:", nextDailyIn: "⏰ Próximo torneo en:",
           fixedTournTitle: "Torneos pequeños (fijos)",
           fixedTournDesc: "Elige nivel y jugadores para ganar copas (🏆) en el Top 10.",
@@ -899,6 +903,7 @@
           btnBackToCodex: "← Torna al Libro", tournTitle: "⚔️ Tornei", dailyTournTitle: "Torneo giornaliero",
           dailyTournDesc: "Quota: 500 XP. Qualifica (14×14, 4 simboli): Top 32 alle eliminatorie (5 turni). 🥇 1°: +2 🎯 e +1 🏆 · 🥈 2°: +1 🎯.",
           btnRegDaily: "Partecipa al Torneo (500 XP)",
+          dailyAlreadyPlayed: "✅ Già giocato oggi (1x/giorno)",
           waitOpponent: "⏳ In attesa del tuo avversario...", waitNextRound: "Il prossimo turno inizia tra:", nextDailyIn: "⏰ Prossimo torneo tra:",
           fixedTournTitle: "Tornei piccoli (fissi)",
           fixedTournDesc: "Scegli livello e giocatori per vincere coppe (🏆) in Top 10.",
@@ -948,6 +953,7 @@
           btnBackToCodex: "← Zurück zum Buch", tournTitle: "⚔️ Turniere", dailyTournTitle: "Tagesturnier",
           dailyTournDesc: "Einsatz: 500 XP. Qualifikation (14×14, 4 Symbole): Top 32 in K.-o.-Runden (5 Runden). 🥇 1.: +2 🎯 & +1 🏆 · 🥈 2.: +1 🎯.",
           btnRegDaily: "Tagesturnier starten (500 XP)",
+          dailyAlreadyPlayed: "✅ Heute bereits gespielt (1x/Tag)",
           waitOpponent: "⏳ Warte auf deinen Gegner...", waitNextRound: "Die nächste Runde beginnt in:", nextDailyIn: "⏰ Nächstes Turnier in:",
           fixedTournTitle: "Kleine (feste) Turniere",
           fixedTournDesc: "Wähle Level und Spielerzahl für Pokale (🏆) in den Top 10.",
@@ -997,6 +1003,7 @@
           btnBackToCodex: "← Retour au Livre", tournTitle: "⚔️ Tournois", dailyTournTitle: "Tournoi quotidien",
           dailyTournDesc: "Entrée : 500 XP. Qualification (14×14, 4 symboles) : Top 32 en phase finale (5 manches). 🥇 1er : +2 🎯 & +1 🏆 · 🥈 2e : +1 🎯.",
           btnRegDaily: "Rejoindre le Tournoi (500 XP)",
+          dailyAlreadyPlayed: "✅ Déjà joué aujourd'hui (1x/jour)",
           waitOpponent: "⏳ En attente de votre adversaire...", waitNextRound: "La prochaine manche commence dans :", nextDailyIn: "⏰ Prochain tournoi dans :",
           fixedTournTitle: "Petits tournois (fixes)",
           fixedTournDesc: "Choisissez le niveau pour gagner des coupes (🏆) dans le Top 10.",
@@ -1104,7 +1111,9 @@
 
       const state = {
         user: "Viesis", authProvider: "", authEmail: "", country: "LV", lang: "lv", soundOn: true,
-        xp: 600, cups: 0, dailyWins: 0, streak: 0, lastPlayedDate: "", freePicks: 0, unlockedCodex: [],
+        xp: 600, cups: 0, dailyWins: 0, streak: 0, lastPlayedDate: "",
+        dailyPlayedDate: localStorage.getItem("sh_dailyPlayedDate") || "",
+        freePicks: 0, unlockedCodex: [],
         isPro: false, gamesPlayed: 0, totalHits: 0, totalMistakes: 0, totalTimeMs: 0, gamesByLevel: {}, bestByLevel: {},
         levelIdx: 0, mode: "free", running: false, targets: [], found: new Set(), mistakes: 0,
         elapsedMs: 0, startTimeMs: 0, penaltyMs: 0, timeLimitMs: 0, dailyWaitSec: 0, dailyWaitTimerId: 0,
@@ -1112,6 +1121,13 @@
         tournRound: 0, tournTotalRounds: 0, tournTitle: "", duelOpp: PLAYERS[0], activeDuelId: null
       };
       window.__shState = state;
+
+      function todayKey() { return new Date().toISOString().slice(0, 10); }
+      function hasPlayedDailyToday() { return state.dailyPlayedDate === todayKey(); }
+      function markDailyPlayedToday() {
+        state.dailyPlayedDate = todayKey();
+        try { localStorage.setItem("sh_dailyPlayedDate", state.dailyPlayedDate); } catch (_) {}
+      }
 
       function tr(key) { const d = I18N[state.lang] || I18N.lv; return d[key] || I18N.lv[key] || key; }
       function lvlName(lvl) { const d = I18N[state.lang] || I18N.lv; return (d.levels && d.levels[lvl.id]) || lvl.name; }
@@ -1155,7 +1171,7 @@
       }
 
       function applyDailyStreak(rewards) {
-        const today = new Date().toISOString().slice(0, 10);
+        const today = todayKey();
         if (state.lastPlayedDate === today) return;
         const y = new Date(); y.setDate(y.getDate() - 1);
         state.streak = state.lastPlayedDate === y.toISOString().slice(0, 10) ? (state.streak || 0) + 1 : 1;
@@ -1234,6 +1250,21 @@
         const totalClicks = state.totalHits + state.totalMistakes;
         if ($("statsAccuracy")) $("statsAccuracy").textContent = totalClicks > 0 ? `${Math.round((state.totalHits / totalClicks) * 100)}%` : "100%";
         if ($("statsLevelsBody")) $("statsLevelsBody").innerHTML = LEVELS.map((l) => `<tr><td>${lvlName(l)} (${l.size}×${l.size})</td><td>${state.gamesByLevel[l.id] || 0}</td><td><strong>${state.bestByLevel[l.id] ? formatTime(state.bestByLevel[l.id]) : "—"}</strong></td></tr>`).join("");
+        const dailyDone = hasPlayedDailyToday();
+        const regBtn = $("btnRegisterDailyTourn");
+        if (regBtn) {
+          regBtn.disabled = dailyDone;
+          regBtn.style.opacity = dailyDone ? "0.55" : "1";
+          regBtn.style.cursor = dailyDone ? "not-allowed" : "pointer";
+          regBtn.textContent = dailyDone ? tr("dailyAlreadyPlayed") : tr("btnRegDaily");
+        }
+        const startDailyBtn = $("btnStartDaily");
+        if (startDailyBtn) {
+          startDailyBtn.disabled = dailyDone;
+          startDailyBtn.style.opacity = dailyDone ? "0.55" : "1";
+          startDailyBtn.style.cursor = dailyDone ? "not-allowed" : "pointer";
+          startDailyBtn.textContent = dailyDone ? tr("dailyAlreadyPlayed") : tr("btnDailyChallenge");
+        }
         if (typeof window.__shCloudSave === "function") window.__shCloudSave();
       }
       window.__shUpdateUI = updateUI;
@@ -1358,15 +1389,18 @@
               isRoundAdvance = true; state.tournRound++;
               if (state.mode === "daily") startDailyWaitCountdown(Math.max(10, Math.floor((300000 - state.elapsedMs) / 1000)));
             } else {
-              if (state.mode === "daily") { state.dailyWins++; state.pendingCups = 1; state.pendingFreePicks = 2; }
+              if (state.mode === "daily") { state.dailyWins++; state.pendingCups = 1; state.pendingFreePicks = 2; markDailyPlayedToday(); }
               if (state.pendingCups > 0) { state.cups += state.pendingCups; rewards.push(`🏆 +${state.pendingCups}`); }
               if (state.pendingFreePicks > 0) { state.freePicks += state.pendingFreePicks; rewards.push(`🎯 +${state.pendingFreePicks}`); }
               state.tournRound = 0; state.tournTotalRounds = 0; state.pendingCups = 0; state.pendingFreePicks = 0;
             }
           }
         } else if (state.mode === "tournament" || state.mode === "daily") {
-          if (state.mode === "daily" && state.tournRound === state.tournTotalRounds && state.tournTotalRounds > 0) {
-            state.freePicks += 1; rewards.push("🥈 2. vieta (Fināls): 🎯 +1");
+          if (state.mode === "daily") {
+            markDailyPlayedToday();
+            if (state.tournRound === state.tournTotalRounds && state.tournTotalRounds > 0) {
+              state.freePicks += 1; rewards.push("🥈 2. vieta (Fināls): 🎯 +1");
+            }
           }
           state.tournRound = 0; state.tournTotalRounds = 0; state.pendingCups = 0; state.pendingFreePicks = 0;
         }
@@ -1434,7 +1468,13 @@
       $("brandHome")?.addEventListener("click", exitToHome);
       $("btnOpenLeaderboard")?.addEventListener("click", () => { renderLeaderboard(); openModal("modalLeaderboard"); });
       $("btnOpenTournament")?.addEventListener("click", () => { openModal("modalTournament"); if (typeof window.__shFetchDailyTop32 === "function") window.__shFetchDailyTop32(); });
-      $("btnRegisterDailyTourn")?.addEventListener("click", () => { if (state.xp < 500) { toast(tr("needXp")); return; } state.xp -= 500; state.pendingCups = 1; state.pendingFreePicks = 2; state.tournRound = 1; state.tournTotalRounds = 5; updateUI(); closeModal("modalTournament"); startGame(4, "daily"); });
+      $("btnRegisterDailyTourn")?.addEventListener("click", () => {
+        if (hasPlayedDailyToday()) { toast(tr("dailyAlreadyPlayed")); return; }
+        if (state.xp < 500) { toast(tr("needXp")); return; }
+        state.xp -= 500; state.pendingCups = 1; state.pendingFreePicks = 2; state.tournRound = 1; state.tournTotalRounds = 5;
+        markDailyPlayedToday();
+        updateUI(); closeModal("modalTournament"); startGame(4, "daily");
+      });
       $("btnPlayNextDailyRound")?.addEventListener("click", () => { closeModal("modalTournament"); startGame(4, "daily"); });
       document.querySelectorAll("[data-fixed-tourn]").forEach((btn) => btn.addEventListener("click", () => { const size = Number(btn.dataset.fixedTourn || 8); const cost = Number(btn.dataset.cost || 0); if (state.xp < cost) { toast(tr("needXp")); return; } state.xp -= cost; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3; updateUI(); closeModal("modalTournament"); startGame(Number($("fixedTournLevelSelect")?.value || 0), "tournament"); }));
       document.querySelectorAll("[data-timed-tourn]").forEach((btn) => btn.addEventListener("click", () => { const cost = Number(btn.dataset.cost || 0); if (state.xp < cost) { toast(tr("needXp")); return; } state.xp -= cost; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; updateUI(); closeModal("modalTournament"); startGame(Number($("fixedTournLevelSelect")?.value || 0), "tournament", parseInt(btn.dataset.timedTourn, 10) || 30); }));
@@ -1461,7 +1501,13 @@
       $("btnQuickCountry")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
       $("btnPickFlagLogged")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
       $("flagSearchInput")?.addEventListener("input", (e) => renderFlags(e.target.value));
-      $("btnStartDaily")?.addEventListener("click", () => { if (state.xp < 500) { toast(tr("needXp")); return; } state.xp -= 500; state.pendingCups = 1; state.pendingFreePicks = 2; state.tournRound = 1; state.tournTotalRounds = 5; updateUI(); startGame(4, "daily"); });
+      $("btnStartDaily")?.addEventListener("click", () => {
+        if (hasPlayedDailyToday()) { toast(tr("dailyAlreadyPlayed")); return; }
+        if (state.xp < 500) { toast(tr("needXp")); return; }
+        state.xp -= 500; state.pendingCups = 1; state.pendingFreePicks = 2; state.tournRound = 1; state.tournTotalRounds = 5;
+        markDailyPlayedToday();
+        updateUI(); startGame(4, "daily");
+      });
       $("btnQuickChallenge")?.addEventListener("click", () => startGame(Math.floor(Math.random() * LEVELS.length), "free"));
 
       if ($("authCountryLogged")) $("authCountryLogged").innerHTML = COUNTRIES.map((c) => `<option value="${c.code}">${c.name}</option>`).join("");
@@ -1502,7 +1548,9 @@
             name: s.user && s.user !== "Viesis" ? s.user : (u.displayName || "Mednieks"),
             email: u.email || "", country: s.country || "LV", xp: Number(s.xp || 0),
             cups: Number(s.cups || 0), dailyWins: Number(s.dailyWins || 0), streak: Number(s.streak || 0),
-            lastPlayedDate: String(s.lastPlayedDate || ""), freePicks: Number(s.freePicks || 0),
+            lastPlayedDate: String(s.lastPlayedDate || ""),
+            dailyPlayedDate: String(s.dailyPlayedDate || ""),
+            freePicks: Number(s.freePicks || 0),
             unlockedCodex: Array.isArray(s.unlockedCodex) ? s.unlockedCodex : [],
             gamesPlayed: Number(s.gamesPlayed || 0), totalMistakes: Number(s.totalMistakes || 0),
             updatedAt: new Date().toISOString()
@@ -1520,6 +1568,10 @@
           if (d.name) s.user = d.name; if (d.country) s.country = d.country;
           if (typeof d.xp === "number") s.xp = d.xp; if (typeof d.cups === "number") s.cups = d.cups;
           if (typeof d.dailyWins === "number") s.dailyWins = d.dailyWins; if (typeof d.streak === "number") s.streak = d.streak;
+          if (typeof d.dailyPlayedDate === "string") {
+            s.dailyPlayedDate = d.dailyPlayedDate;
+            try { localStorage.setItem("sh_dailyPlayedDate", d.dailyPlayedDate); } catch (_) {}
+          }
           if (typeof d.freePicks === "number") s.freePicks = d.freePicks;
           if (Array.isArray(d.unlockedCodex)) s.unlockedCodex = d.unlockedCodex;
         } else { s.user = u.displayName || "Mednieks"; }
