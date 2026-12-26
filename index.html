@@ -460,9 +460,9 @@
 
       <div class="tourn-card tourn-card-daily" style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
-          <div class="tourn-heading tourn-heading-daily" data-i18n="dailyTournTitle">🏅 Dienas turnīrs</div>
+          <div class="tourn-heading tourn-heading-daily" data-i18n="dailyTournTitle">🏅 Dienas turnīrs (4h cikls)</div>
           <div style="text-align:right;">
-            <span class="level-meta" data-i18n="nextDailyIn">⏰ Nākamais turnīrs pēc:</span>
+            <span class="level-meta" data-i18n="nextDailyIn">⏰ Nākamais 4h logs pēc:</span>
             <strong id="dailyNextTimer" style="font-variant-numeric:tabular-nums;color:var(--accent-2);margin-left:4px;">--:--:--</strong>
           </div>
         </div>
@@ -480,7 +480,7 @@
         </div>
         <div id="dailyTop32Wrap" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--border);display:none;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-            <div class="retention-title">🏅 Šodienas Top 32 kvalifikācija (14×14)</div>
+            <div class="retention-title">🏅 Šī 4h loga Top 32 kvalifikācija (14×14)</div>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
               <span class="badge" id="dailySimRankBadge">66 dalībnieki</span>
               <button type="button" class="btn-sm" id="btnSimulateDaily66">🎲 Simulēt 65 spēlētājus (2–4 min)</button>
@@ -505,7 +505,7 @@
       </div>
 
       <div class="tourn-card tourn-card-timed" style="margin-top:14px;">
-        <div class="tourn-heading tourn-heading-timed" data-i18n="timedTournTitle">⏱️ Turnīri uz atskaites laiku (sekundēs)</div>
+        <div class="tourn-heading tourn-heading-timed" data-i18n="timedTournTitle">⏱️ Spēles uz atskaites laiku (sekundēs)</div>
         <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);" data-i18n="timedTournDesc">Atskaite sākas tikai spēles laikā.</p>
         <div class="form-row" style="margin-bottom:12px;">
           <label for="timedTournLevelSelect" data-i18n="lblLevel">Grūtības pakāpe (līmenis)</label>
@@ -546,7 +546,7 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
         <div class="match-card"><strong data-i18n="bStarter">🚀 Iesācēja komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+500 XP · +1 🏆</div><button class="btn-sm btn-accent" data-buy-bundle="starter">1.49 €</button></div>
         <div class="match-card"><strong data-i18n="bTourn">⚔️ Turnīra komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+1500 XP · +2 🏆</div><button class="btn-sm btn-primary" data-buy-bundle="tournament">2.99 €</button></div>
-        <div class="match-card" style="border-color:var(--warn);"><strong data-i18n="bHunter">👑 Mednieka komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+1000 XP · PRO (6m)</div><button type="button" class="btn-sm btn-warning" data-buy-bundle="hunter">6.99 €</button></div>
+        <div class="match-card" style="border-color:var(--warn);"><strong data-i18n="bHunter">👑 Mednieka komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+1000 XP · PRO (6m)</div><button class="btn-sm btn-warning" data-buy-bundle="hunter">6.99 €</button></div>
       </div>
     </div>
   </div>
@@ -692,22 +692,22 @@
           cupsHint: "🎯 atver simbolu grāmatā", heroTitle: "Izvēlies grūtības pakāpi",
           heroSub: "Katrs meklējamais simbols režģī ir tieši vienu reizi. Kļūda = +2.0s sods.",
           btnDailyChallenge: "📅 Dienas izaicinājums (500 XP)", btnQuickChallenge: "⚡ Ātrais izaicinājums",
-          dailyAlreadyPlayed: "✅ Šodien jau piedalījies (1x dienā)",
+          dailyAlreadyPlayed: "✅ Šajā 4h logā jau piedalījies",
           lblBoard: "Laukums", lblSymbols: "Simboli", autoLabel: "auto", lblReward: "Balva", noRisk: "bez riska",
           btnPlay: "Spēlēt", hudFoundLabel: "Atrasts", hudMistakesLabel: "Kļūdas", btnExit: "✖ Iziet",
           lbTitle: "🏆 Top 10 rezultāti", lbCups: "1. 🏆 Kausi", lbDailyWins: "2. 🏆 Dienas uzvaras", lbXp: "3. ✨ XP punkti (↻ 1s)",
           thPlayer: "Spēlētājs", codexTitle: "📖 Simbolu grāmata",
           codexPickBanner: "🎯 Tev ir brīva izvēle! Spied uz jebkura slēgta simbola, lai to atvērtu un izlasītu leģendu.",
-          btnBackToCodex: "← Atpakaļ uz grāmatu", tournTitle: "⚔️ Turnīri", dailyTournTitle: "🏅 Dienas turnīrs",
+          btnBackToCodex: "← Atpakaļ uz grāmatu", tournTitle: "⚔️ Turnīri", dailyTournTitle: "🏅 Dienas turnīrs (4h cikls)",
           dailyTournDesc: "Dalības maksa: 500 XP. Kvalifikācija (14×14, 4 simboli): Top 32 tiek izslēgšanas spēlēs (5 kārtas). 🥇 1. vieta: +2 🎯 & +1 🏆 · 🥈 2. vieta: +1 🎯.",
           btnRegDaily: "Pieteikties Dienas turnīram (500 XP)",
-          waitOpponent: "⏳ Gaidi savu pretinieku...", waitNextRound: "Nākamā kārta sāksies pēc:", nextDailyIn: "⏰ Nākamais turnīrs pēc:",
+          waitOpponent: "⏳ Gaidi savu pretinieku...", waitNextRound: "Nākamā kārta sāksies pēc:", nextDailyIn: "⏰ Nākamais 4h logs pēc:",
           fixedTournTitle: "🏆 Mazie (fiksētie) turnīri",
           fixedTournDesc: "Izvēlies līmeni un dalībnieku skaitu, lai izcīnītu kausus (🏆) vietai Top 10 tabulā.",
           lblLevel: "Grūtības pakāpe (līmenis)", t8Players: "8 spēlētāji", t8Meta: "3 kārtas · 100 XP · 🏆 +1",
           t16Players: "16 spēlētāji", t16Meta: "4 kārtas · 200 XP · 🏆 +1", t32Players: "32 spēlētāji", t32Meta: "5 kārtas · 350 XP · 🏆 +2",
           btnPlay100: "Spēlēt (100 XP)", btnPlay200: "Spēlēt (200 XP)", btnPlay350: "Spēlēt (350 XP)",
-          timedTournTitle: "⏱️ Turnīri uz atskaites laiku (sekundēs)", timedTournDesc: "Atskaite sākas tikai spēles laikā.",
+          timedTournTitle: "⏱️ Spēles uz atskaites laiku (sekundēs)", timedTournDesc: "Atskaite sākas tikai spēles laikā.",
           btnJoin150: "Piedalīties (150 XP)", btnJoin250: "Piedalīties (250 XP)", btnJoin400: "Piedalīties (400 XP)",
           shopTitle: "🛒 Veikals (DEMO)", shopProTitle: "📊 PRO statistika", plan1m: "1 mēnesis", plan30d: "Pilnā statistika (30 dienas)",
           plan3m: "3 mēneši", plan90d: "Pilnā statistika (90 dienas)", plan1y: "1 gads", plan365d: "Pilnā statistika (365 dienas)",
@@ -731,14 +731,14 @@
           eliminated: "❌ Diemžēl tu izkriti, mēģini vēl!", wonLabel: "🎁 Tu vinnēji:",
           langChanged: "Valoda nomainīta uz LV", needXp: "Nepietiek XP!", saved: "Profils saglabāts!",
           copied: "Nokopēts!", exited: "Izgāji no spēles", needFreePick: "Vispirms uzvari Dienas turnīrā, lai iegūtu 🎯!",
-          dailyOnceMsg: "Dienas turnīrā var piedalīties tikai 1 reizi dienā!",
+          dailyOnceMsg: "Šajā 4h logā jau piedalījies! Gaidi nākamo 4h ciklu.",
           levels: { mazajiem: "Mazajiem", iesacejiem: "Iesācējiem", petniekiem: "Pētniekiem", videjais: "Vidējais", meistars: "Meistars", eksperts: "Eksperts" }
         },
-        en: { appTitle: "Symbol Hunter", profilePrefix: "Profile:", guest: "Guest", winTitle: "Victory!", loseTitle: "Defeat", nextRoundTitle: "Next Round!", eliminated: "Eliminated!", wonLabel: "Won:", langChanged: "Language: EN", needXp: "Not enough XP!", saved: "Saved!", copied: "Copied!", exited: "Exited", needFreePick: "Win a Daily Tournament first!", dailyOnceMsg: "Once per day!", levels: { mazajiem: "Kids", iesacejiem: "Beginner", petniekiem: "Explorer", videjais: "Medium", meistars: "Master", eksperts: "Expert" } },
-        es: { appTitle: "Cazador de Símbolos", profilePrefix: "Perfil:", guest: "Invitado", winTitle: "¡Victoria!", loseTitle: "Derrota", nextRoundTitle: "¡Siguiente ronda!", eliminated: "Eliminado!", wonLabel: "Ganaste:", langChanged: "Idioma: ES", needXp: "¡Sin XP!", saved: "¡Guardado!", copied: "¡Copiado!", exited: "Saliste", needFreePick: "¡Gana un Torneo!", dailyOnceMsg: "¡1x al día!", levels: { mazajiem: "Niños", iesacejiem: "Principiante", petniekiem: "Explorador", videjais: "Medio", meistars: "Maestro", eksperts: "Experto" } },
-        it: { appTitle: "Cacciatore di Simboli", profilePrefix: "Profilo:", guest: "Ospite", winTitle: "Vittoria!", loseTitle: "Sconfitta", nextRoundTitle: "Round successivo!", eliminated: "Eliminato!", wonLabel: "Vinto:", langChanged: "Lingua: IT", needXp: "XP insufficienti!", saved: "Salvato!", copied: "Copiato!", exited: "Uscito", needFreePick: "Vinci un Torneo!", dailyOnceMsg: "1x al giorno!", levels: { mazajiem: "Bambini", iesacejiem: "Principiante", petniekiem: "Esploratore", videjais: "Medio", meistars: "Maestro", eksperts: "Esperto" } },
-        de: { appTitle: "Symboljäger", profilePrefix: "Profil:", guest: "Gast", winTitle: "Sieg!", loseTitle: "Niederlage", nextRoundTitle: "Nächste Runde!", eliminated: "Ausgeschieden!", wonLabel: "Gewonnen:", langChanged: "Sprache: DE", needXp: "Nicht genug XP!", saved: "Gespeichert!", copied: "Kopiert!", exited: "Beendet", needFreePick: "Gewinne ein Turnier!", dailyOnceMsg: "1x pro Tag!", levels: { mazajiem: "Kinder", iesacejiem: "Anfänger", petniekiem: "Entdecker", videjais: "Mittel", meistars: "Meister", eksperts: "Experte" } },
-        fr: { appTitle: "Chasseur de Symboles", profilePrefix: "Profil :", guest: "Invité", winTitle: "Victoire !", loseTitle: "Défaite", nextRoundTitle: "Tour suivant !", eliminated: "Éliminé !", wonLabel: "Gagné :", langChanged: "Langue : FR", needXp: "Pas assez d'XP !", saved: "Enregistré !", copied: "Copié !", exited: "Quitté", needFreePick: "Gagnez un Tournoi !", dailyOnceMsg: "1x par jour !", levels: { mazajiem: "Enfants", iesacejiem: "Débutant", petniekiem: "Explorateur", videjais: "Moyen", meistars: "Maître", eksperts: "Expert" } }
+        en: { appTitle: "Symbol Hunter", profilePrefix: "Profile:", guest: "Guest", timedTournTitle: "⏱️ Timed games (in seconds)", winTitle: "Victory!", loseTitle: "Defeat", nextRoundTitle: "Next Round!", eliminated: "Eliminated!", wonLabel: "Won:", langChanged: "Language: EN", needXp: "Not enough XP!", saved: "Saved!", copied: "Copied!", exited: "Exited", needFreePick: "Win a Daily Tournament first!", dailyOnceMsg: "Already played in this 4h window!", levels: { mazajiem: "Kids", iesacejiem: "Beginner", petniekiem: "Explorer", videjais: "Medium", meistars: "Master", eksperts: "Expert" } },
+        es: { appTitle: "Cazador de Símbolos", profilePrefix: "Perfil:", guest: "Invitado", timedTournTitle: "⏱️ Juegos por tiempo (en segundos)", winTitle: "¡Victoria!", loseTitle: "Derrota", nextRoundTitle: "¡Siguiente ronda!", eliminated: "Eliminado!", wonLabel: "Ganaste:", langChanged: "Idioma: ES", needXp: "¡Sin XP!", saved: "¡Guardado!", copied: "¡Copiado!", exited: "Saliste", needFreePick: "¡Gana un Torneo!", dailyOnceMsg: "¡Ya jugaste en este ciclo de 4h!", levels: { mazajiem: "Niños", iesacejiem: "Principiante", petniekiem: "Explorador", videjais: "Medio", meistars: "Maestro", eksperts: "Experto" } },
+        it: { appTitle: "Cacciatore di Simboli", profilePrefix: "Profilo:", guest: "Ospite", timedTournTitle: "⏱️ Giochi a tempo (in secondi)", winTitle: "Vittoria!", loseTitle: "Sconfitta", nextRoundTitle: "Round successivo!", eliminated: "Eliminato!", wonLabel: "Vinto:", langChanged: "Lingua: IT", needXp: "XP insufficienti!", saved: "Salvato!", copied: "Copiato!", exited: "Uscito", needFreePick: "Vinci un Torneo!", dailyOnceMsg: "Hai già giocato in questo ciclo di 4h!", levels: { mazajiem: "Bambini", iesacejiem: "Principiante", petniekiem: "Esploratore", videjais: "Medio", meistars: "Maestro", eksperts: "Esperto" } },
+        de: { appTitle: "Symboljäger", profilePrefix: "Profil:", guest: "Gast", timedTournTitle: "⏱️ Zeitspiele (in Sekunden)", winTitle: "Sieg!", loseTitle: "Niederlage", nextRoundTitle: "Nächste Runde!", eliminated: "Ausgeschieden!", wonLabel: "Gewonnen:", langChanged: "Sprache: DE", needXp: "Nicht genug XP!", saved: "Gespeichert!", copied: "Kopiert!", exited: "Beendet", needFreePick: "Gewinne ein Turnier!", dailyOnceMsg: "Bereits in diesem 4h-Zyklus gespielt!", levels: { mazajiem: "Kinder", iesacejiem: "Anfänger", petniekiem: "Entdecker", videjais: "Mittel", meistars: "Meister", eksperts: "Experte" } },
+        fr: { appTitle: "Chasseur de Symboles", profilePrefix: "Profil :", guest: "Invité", timedTournTitle: "⏱️ Jeux chronométrés (en secondes)", winTitle: "Victoire !", loseTitle: "Défaite", nextRoundTitle: "Tour suivant !", eliminated: "Éliminé !", wonLabel: "Gagné :", langChanged: "Langue : FR", needXp: "Pas assez d'XP !", saved: "Enregistré !", copied: "Copié !", exited: "Quitté", needFreePick: "Gagnez un Tournoi !", dailyOnceMsg: "Déjà joué dans ce cycle de 4h !", levels: { mazajiem: "Enfants", iesacejiem: "Débutant", petniekiem: "Explorateur", videjais: "Moyen", meistars: "Maître", eksperts: "Expert" } }
       };
 
       const COUNTRIES = [
@@ -767,28 +767,59 @@
         "🐺","🦊","🐉","🦅","🐬","🦁","🦄","🐢","🐙","🐝","🐞","🌵"
       ];
 
+      const ERAS = {
+        egypt: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
+        war: { lv: "Kara laiks", en: "Wartime", es: "Tiempo de guerra", it: "Tempo di guerra", de: "Kriegszeit", fr: "Temps de guerre" },
+        runes: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
+        cosmos: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" },
+        baltic: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos bálticos", it: "Segni baltici", de: "Baltische Zeichen", fr: "Signes baltes" }
+      };
+
       const CODEX = [
-        { id: "ankh", glyph: "☥", t: { lv: "Anh", en: "Ankh" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Nīlas senākā leģenda vēsta, ka Anh bija atslēga uz mūžīgo dzīvību.", en: "Key to eternal life." } },
-        { id: "eye_horus", glyph: "𓂀", t: { lv: "Udjat", en: "Eye of Horus" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Udjat redz cauri jebkurai tumsai un meliem.", en: "Sees through darkness." } },
-        { id: "scarab", glyph: "🪲", t: { lv: "Skarabejs", en: "Scarab" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Atdzimšanas un jauna sākuma talismans.", en: "Talisman of rebirth." } },
-        { id: "cartouche", glyph: "𓍹", t: { lv: "Kartuša", en: "Cartouche" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Mistiska virve, kas noslēdza valdnieka vārdu.", en: "Seals a ruler's name." } },
-        { id: "signal", glyph: "📡", t: { lv: "Signāls", en: "Signal" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Šifrēti impulsi — signāls, ka neviens nav viens.", en: "Encrypted pulses." } },
-        { id: "deaddrop", glyph: "🗝️", t: { lv: "Slēptuve", en: "Dead Drop" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Tur izlūki atstāja slepenus ziņojumus.", en: "Secret messages." } },
-        { id: "semaphore", glyph: "🚩", t: { lv: "Semafors", en: "Semaphore" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Signālisti ar karogiem pārraidīja pavēles.", en: "Orders with flags." } },
-        { id: "compass", glyph: "🧭", t: { lv: "Kompass", en: "Compass" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Uzticamības simbols, kas parāda ceļu mājās.", en: "Points the way home." } },
-        { id: "algiz", glyph: "ᛉ", t: { lv: "Algiz", en: "Algiz" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Modināja iekšējo sargu pret briesmām.", en: "Inner guardian." } },
-        { id: "valknut", glyph: "🔺", t: { lv: "Valknuts", en: "Valknut" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Prāta drosmes un likteņa pieņemšanas zīme.", en: "Courage and fate." } },
-        { id: "astro", glyph: "☀️", t: { lv: "Astrolabija", en: "Astrolabe" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Zvaigžņu dārgakmens ceļam mājās.", en: "Jewel of the stars." } },
-        { id: "seal", glyph: "🔏", t: { lv: "Vaska zīmogs", en: "Wax Seal" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Kamēr zīmogs vesels, patiesība neskarta.", en: "Keeps truth intact." } },
-        { id: "milkyway", glyph: "🌌", t: { lv: "Piena ceļš", en: "Milky Way" }, e: { lv: "Kosmoss", en: "Cosmos" }, s: { lv: "Bezgalīga zvaigžņu karte klusumā.", en: "Endless star map." } },
-        { id: "comet", glyph: "☄️", t: { lv: "Komēta", en: "Comet" }, e: { lv: "Kosmoss", en: "Cosmos" }, s: { lv: "Vēstnese par lielām pārmaiņām.", en: "Announces change." } },
-        { id: "planet", glyph: "🪐", t: { lv: "Saturns", en: "Saturn" }, e: { lv: "Kosmoss", en: "Cosmos" }, s: { lv: "Pacietības un disciplīnas simbols.", en: "Patience and discipline." } },
-        { id: "telescope", glyph: "🔭", t: { lv: "Teleskops", en: "Telescope" }, e: { lv: "Kosmoss", en: "Cosmos" }, s: { lv: "Zinātkāres zīme — tumsa nav tukša.", en: "Curiosity in darkness." } },
-        { id: "auseklis", glyph: `<img src="./auseklis.png" alt="Auseklis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'✦',style:'font-size:1.9rem;'}))">`, t: { lv: "Auseklis", en: "Auseklis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs" }, s: { lv: "Rīta zvaigznes zīme — gaismas uzvara pār tumsu.", en: "Morning star." } },
-        { id: "jumis", glyph: `<img src="./jumis.png" alt="Jumis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🌾',style:'font-size:1.9rem;'}))">`, t: { lv: "Jumis", en: "Jumis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs" }, s: { lv: "Auglības un pārticības simbols.", en: "Abundance." } },
-        { id: "zalktis", glyph: `<img src="./zalktis.png" alt="Zalktis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'〰️',style:'font-size:1.9rem;'}))">`, t: { lv: "Zalktis", en: "Zalktis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs" }, s: { lv: "Gudrības un mājas sarga zīme.", en: "Wisdom." } },
-        { id: "laima", glyph: `<img src="./laima.png" alt="Laimas slotiņa" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'❖',style:'font-size:1.9rem;'}))">`, t: { lv: "Laimas slotiņa", en: "Laima's Broom" }, e: { lv: "Baltu zīmes", en: "Baltic Signs" }, s: { lv: "Slauka prom nelaimes un nes veiksmi.", en: "Sweeps away misfortune." } }
+        { id: "ankh", era: "egypt", glyph: "☥", t: { lv: "Anh", en: "Ankh", es: "Anj", it: "Ankh", de: "Anch", fr: "Ânkh" }, s: { lv: "Dzīvības atslēga, kas savieno Zemi ar Debesīm.", en: "Key of life connecting Earth and Sky.", es: "Llave de la vida que une la Tierra y el Cielo.", it: "Chiave della vita che unisce Terra e Cielo.", de: "Schlüssel des Lebens zwischen Erde und Himmel.", fr: "Clé de vie unissant la Terre et le Ciel." }, l: { lv: "Nīlas senākā leģenda vēsta, ka dievs Osīriss atstāja Anh kā neredzamu atslēgu pie mūžīgās upes vārtiem. Priesteri ticēja, ka tas, kurš spēj ieraudzīt šo zīmi klusumā pirms saullēkta, saņem ne tikai ilgāku dzīvi, bet arī skaidru prātu grūtākajos likteņa krustceļos.", en: "The oldest legend of the Nile says Osiris left the Ankh as an invisible key at the gates of the eternal river. Priests believed that whoever noticed this sign before dawn gained a clear mind at life's hardest crossroads.", es: "La leyenda más antigua del Nilo cuenta que Osiris dejó el Anj como una llave invisible en las puertas del río eterno.", it: "La più antica leggenda del Nilo narra che Osiride lasciò l'Ankh come chiave invisibile alle porte del fiume eterno.", de: "Die älteste Legende des Nils besagt, dass Osiris das Anch als unsichtbaren Schlüssel an den Toren des ewigen Flusses hinterließ.", fr: "La plus ancienne légende du Nil raconte qu'Osiris laissa l'Ânkh comme une clé invisible aux portes du fleuve éternel." } },
+        { id: "eye_horus", era: "egypt", glyph: "𓂀", t: { lv: "Udjat", en: "Eye of Horus", es: "Ojo de Horus", it: "Occhio di Horus", de: "Horusauge", fr: "Œil d'Horus" }, s: { lv: "Hora acs — aizsardzības, modrības un dziedināšanas zīme.", en: "Eye of Horus — protection, vigilance, and healing.", es: "Ojo de Horus: protección, vigilancia y sanación.", it: "Occhio di Horus: protezione, vigilanza e guarigione.", de: "Horusauge – Schutz, Wachsamkeit und Heilung.", fr: "Œil d'Horus : protection, vigilance et guérison." }, l: { lv: "Pēc senā ēģiptiešu mīta Hora acs tika salauzta cīņā par taisnību, bet gudrais dievs Tots to atjaunoja no sešām gaismas daļām. Jūrnieki Nīlas deltā to zīmēja uz laivu priekšgaliem, ticot, ka kuģis pats sajutīs sēkļus un vētras.", en: "In ancient Egyptian myth, the Eye of Horus was shattered in a battle for justice, yet Thoth restored it from six fragments of light.", es: "Según el mito egipcio, el Ojo de Horus fue restaurado por Thot con seis partes de luz.", it: "Nel mito egizio l'Occhio di Horus fu ricomposto da Thoth con sei frammenti di luce.", de: "Nach ägyptischem Mythos setzte Thot das Horusauge aus sechs Lichtteilen wieder zusammen.", fr: "Selon le mythe égyptien, l'Œil d'Horus fut restauré par Thot." } },
+        { id: "scarab", era: "egypt", glyph: "🪲", t: { lv: "Skarabejs", en: "Scarab", es: "Escarabajo", it: "Scarabeo", de: "Skarabäus", fr: "Scarabée" }, s: { lv: "Atdzimšanas, saules un jauna sākuma talismans.", en: "Talisman of rebirth, sun, and new beginnings.", es: "Talismán del renacimiento, el sol y los nuevos comienzos.", it: "Talismano di rinascita, sole e nuovi inizi.", de: "Talisman der Wiedergeburt, Sonne und Neuanfänge.", fr: "Talisman de renaissance, du soleil et des nouveaux départs." }, l: { lv: "Senajā Ēģiptē cilvēki vēroja, kā mazā vabole pa tuksneša smiltīm veļ apaļu lodi, un salīdzināja to ar rīta saules ceļu pāri debesīm. Tā radās mīts par debesu skarabeju Heprī, kurš katru rītu no tumsas izveļ jaunu dienu.", en: "Ancient Egyptians likened the beetle rolling a sphere across desert sand to the morning sun crossing the sky.", es: "Los egipcios compararon el escarabajo que hace rodar una esfera con el sol matutino.", it: "Gli antichi egizi paragonarono il coleottero al sole del mattino.", de: "Die alten Ägypter verglichen den Mistkäfer mit der Morgensonne.", fr: "Les Égyptiens comparaient le scarabée au soleil du matin." } },
+        { id: "cartouche", era: "egypt", glyph: "𓍹", t: { lv: "Kartuša", en: "Cartouche", es: "Cartucho", it: "Cartiglio", de: "Kartusche", fr: "Cartouche" }, s: { lv: "Mistiska virve, kas sargā valdnieka vārdu.", en: "Mystic rope sealing a ruler's name.", es: "Cuerda mística que protege el nombre del gobernante.", it: "Corda mistica che custodisce il nome del sovrano.", de: "Mystisches Seil, das den Namen eines Herrschers schützt.", fr: "Corde mystique scellant le nom d'un souverain." }, l: { lv: "Stāsta, ka pirmo kartušu izveidojis akmeņkalis Tēbās, kurš apvilka valdnieka vārdam apkārt noslēgtu virvi ar mezglu — bez sākuma un bez beigām. Kamēr vārds ir kartušā, neviens laika vējš nevar to izdzēst.", en: "A stonemason in Thebes encircled his ruler's name with an unbroken rope tied in a knot — a seal time itself could not break.", es: "Un cantero en Tebas rodeó el nombre de su gobernante con una cuerda cerrada sin principio ni fin.", it: "Uno scalpellino di Tebe circondò il nome del sovrano con una corda annodata senza inizio né fine.", de: "Ein Steinmetz in Theben umgab den Namen seines Herrschers mit einem geschlossenen Seil ohne Anfang und Ende.", fr: "Un tailleur de pierre de Thèbes entoura le nom de son souverain d'une corde nouée sans début ni fin." } },
+        { id: "signal", era: "war", glyph: "📡", t: { lv: "Signāls", en: "Signal", es: "Señal", it: "Segnale", de: "Signal", fr: "Signal" }, s: { lv: "Šifrēti impulsi naktī — cerības un sakaru zīme.", en: "Encrypted night pulses — a sign of hope.", es: "Pulsos cifrados en la noche: señal de esperanza.", it: "Impulsi cifrati nella notte: segno di speranza.", de: "Verschlüsselte Nachtimpulse – ein Zeichen der Hoffnung.", fr: "Impulsions chiffrées dans la nuit : signe d'espoir." }, l: { lv: "Vētras naktī vientuļš bākas radists trīs stundas bez pārtraukuma sūtīja vienādu morzes ritmu. Rītausmā caur miglu atskanēja atbilde no pazudušā kuģa — kamēr raida kaut viens, neviens nav pilnībā viens.", en: "A lone lighthouse keeper transmitted Morse code for three hours during a storm until a lost ship finally replied.", es: "Un operador de faro transmitió en morse durante tres horas hasta que un barco perdido respondió.", it: "Un radiotelegrafista del faro inviò segnale Morse per tre ore finché una nave dispersa rispose.", de: "Ein einsamer Leuchtturmwärter sendete drei Stunden lang Morsezeichen, bis ein Schiff antwortete.", fr: "Un gardien de phare transmit en Morse pendant trois heures jusqu'à la réponse d'un navire." } },
+        { id: "deaddrop", era: "war", glyph: "🗝️", t: { lv: "Slēptuve", en: "Dead Drop", es: "Buzón secreto", it: "Nascondiglio", de: "Toter Briefkasten", fr: "Boîte morte" }, s: { lv: "Slepena vieta uzticamiem ziņojumiem.", en: "Secret spot for trusted messages.", es: "Lugar secreto para mensajes de confianza.", it: "Luogo segreto per messaggi fidati.", de: "Geheimer Ort für vertrauliche Botschaften.", fr: "Lieu secret pour les messages de confiance." }, l: { lv: "Kāda veca pilsētas leģenda stāsta par senu ozolu parka malā, kur zem saknes gulēja metāla kārbiņa ar misiņa atslēgu. Divi ziņneši tā arī nesatikās, taču viņu klusā vienošanās izglāba veselu ciematu.", en: "Two couriers never met face to face, yet messages left beside a hollow oak saved an entire village.", es: "Dos mensajeros nunca se vieron, pero su confianza salvó a todo un pueblo.", it: "Due corrieri non si incontrarono mai, ma salvarono un intero villaggio.", de: "Zwei Boten trafen sich nie, retteten aber still ein ganzes Dorf.", fr: "Deux messagers ne se rencontrèrent jamais, mais sauvèrent tout un village." } },
+        { id: "semaphore", era: "war", glyph: "🚩", t: { lv: "Semafors", en: "Semaphore", es: "Semáforo", it: "Semaforo", de: "Semaphor", fr: "Sémaphore" }, s: { lv: "Karogu valoda pāri torņiem un pakalniem.", en: "Flag language across towers and hills.", es: "Lenguaje de banderas entre torres y colinas.", it: "Linguaggio delle bandiere tra torri e colline.", de: "Flaggensprache über Türme und Hügel.", fr: "Langage des drapeaux entre tours et collines." }, l: { lv: "Pirms telegrāfa un radio ātrākā ziņa lidoja pa gaisu ar sarkanbaltiem karogiem. Kalnu torņu sargi pārraidīja ziņas no krasta līdz galvaspilsētai mazāk nekā stundas laikā.", en: "Before radio, red-and-white flags relayed messages from coast to capital in under an hour.", es: "Antes de la radio, los vigías transmitían noticias con banderas en menos de una hora.", it: "Prima della radio, le vedette trasmettevano notizie con bandiere in meno di un'ora.", de: "Vor dem Funk übermittelten Turmwächter Nachrichten mit Flaggen in weniger als einer Stunde.", fr: "Avant la radio, les messages voyageaient par drapeaux en moins d'une heure." } },
+        { id: "compass", era: "war", glyph: "🧭", t: { lv: "Kompass", en: "Compass", es: "Brújula", it: "Bussola", de: "Kompass", fr: "Boussole" }, s: { lv: "Adata, kas vienmēr atrod ceļu uz mājām.", en: "The needle that always finds home.", es: "La aguja que siempre encuentra el camino a casa.", it: "L'ago che ritrova sempre la via di casa.", de: "Die Nadel, die immer nach Hause findet.", fr: "L'aiguille qui retrouve toujours le chemin du retour." }, l: { lv: "Vecs jūras kapteinis teica: „Vētra var salauzt mastu, bet mazā tērauda adata nekad nedomā padoties.” Biezā miglā bez zvaigznēm tieši uzticēšanās kompasam izveda kuģi atpakaļ dzimtajā ostā.", en: "In thick fog with no stars, steady trust in the small steel needle guided the ship straight home.", es: "Entre la niebla sin estrellas, la brújula llevó el barco de vuelta a puerto.", it: "Nella nebbia fitta, la bussola ricondusse la nave al porto sicuro.", de: "Im dichten Nebel führte der Kompass das Schiff sicher zurück.", fr: "Dans le brouillard épais, la boussole guida le navire jusqu'au port." } },
+        { id: "algiz", era: "runes", glyph: "ᛉ", t: { lv: "Algiz", en: "Algiz", es: "Algiz", it: "Algiz", de: "Algiz", fr: "Algiz" }, s: { lv: "Ziemeļu aizsardzības un modrības rūna.", en: "Northern rune of protection and vigilance.", es: "Runa nórdica de protección y vigilancia.", it: "Runa nordica di protezione e vigilanza.", de: "Nordische Rune des Schutzes und der Wachsamkeit.", fr: "Rune nordique de protection et de vigilance." }, l: { lv: "Ziemeļu teikās Algiz tiek saistīta ar savvaļas alni, kurš dziļā mežā pamana briesmas ilgi pirms tās pienāk tuvu. Senie ceļinieki to iegreba spieķī, lai pamodinātu iekšējo mieru un modrību.", en: "Algiz recalls the elk that senses danger deep in the forest long before it arrives.", es: "Algiz recuerda al alce que presiente el peligro mucho antes de que llegue.", it: "Algiz ricorda l'alce che avverte il pericolo nel bosco molto prima che arrivi.", de: "Algiz erinnert an den Elch, der Gefahren tief im Wald früh erkennt.", fr: "Algiz évoque l'élan qui sent le danger bien avant qu'il n'approche." } },
+        { id: "valknut", era: "runes", glyph: "🔺", t: { lv: "Valknuts", en: "Valknut", es: "Valknut", it: "Valknut", de: "Valknut", fr: "Valknut" }, s: { lv: "Trīs savīti trijstūri — drosmes un likteņa zīme.", en: "Three interlocked triangles of courage and fate.", es: "Tres triángulos entrelazados de valor y destino.", it: "Tre triangoli intrecciati di coraggio e destino.", de: "Drei verschlungene Dreiecke für Mut und Schicksal.", fr: "Trois triangles entrelacés de courage et de destin." }, l: { lv: "Akmenī cirstos ziemeļu pieminekļos redzami trīs savīti trijstūri — deviņi stūri, kas simbolizē deviņas mītiskās pasaules. Valknuts atgādina: kad nebaidies no nezināmā, bailes zaudē savu spēku.", en: "Three interlocked triangles form nine points for the nine mythic worlds — courage strips fear of its hold.", es: "Tres triángulos entrelazados forman nueve puntas por los nueve mundos míticos.", it: "Tre triangoli intrecciati formano nove punte come i nove mondi mitici.", de: "Drei verschlungene Dreiecke bilden neun Spitzen für die neun mythischen Welten.", fr: "Trois triangles entrelacés forment neuf pointes pour les neuf mondes mythiques." } },
+        { id: "astro", era: "runes", glyph: "☀️", t: { lv: "Astrolabija", en: "Astrolabe", es: "Astrolabio", it: "Astrolabio", de: "Astrolabium", fr: "Astrolabe" }, s: { lv: "Zvaigžņu mērītājs ceļam pāri nezināmajam.", en: "Star-measurer for crossing the unknown.", es: "Medidor de estrellas para cruzar lo desconocido.", it: "Misuratore di stelle per attraversare l'ignoto.", de: "Sternenmesser für die Reise durch das Unbekannte.", fr: "Mesureur d'étoiles pour traverser l'inconnu." }, l: { lv: "Viduslaiku astronomi astrolabiju sauca par „zvaigžņu dārgakmeni”. Ar plānu misiņa disku viņi spēja pateikt stundu naktī un attālumu līdz mājām.", en: "Medieval astronomers called the astrolabe a 'jewel of the stars.'", es: "Los astrónomos medievales llamaban al astrolabio la 'joya de las estrellas'.", it: "Gli astronomi medievali chiamavano l'astrolabio il 'gioiello delle stelle'.", de: "Mittelalterliche Astronomen nannten das Astrolabium das 'Juwel der Sterne'.", fr: "Les astronomes médiévaux appelaient l'astrolabe le 'joyau des étoiles'." } },
+        { id: "seal", era: "runes", glyph: "🔏", t: { lv: "Vaska zīmogs", en: "Wax Seal", es: "Sello de cera", it: "Sigillo di ceralacca", de: "Wachssiegel", fr: "Sceau de cire" }, s: { lv: "Goda un patiesības apliecinājums vēstulēm.", en: "Pledge of honor and truth on letters.", es: "Símbolo de honor y verdad en las cartas.", it: "Pegno d'onore e verità sulle lettere.", de: "Zeichen von Ehre und Wahrheit auf Briefen.", fr: "Gage d'honneur et de vérité sur les lettres." }, l: { lv: "Senāk viens sarkans vaska nospiedums bija vērtīgāks par veselu lapu solījumu. Neskarts zīmogs nozīmēja, ka rakstītie vārdi ir patiesi.", en: "An unbroken red wax seal meant the message arrived untouched and true.", es: "Un sello de cera roja intacto garantizaba que el mensaje había viajado seguro.", it: "Un sigillo di ceralacca intatto garantiva che le parole giungevano vere.", de: "Ein unversehrtes rotes Wachssiegel garantierte Wahrheit und Vertrauen.", fr: "Un sceau de cire rouge intact garantissait que les mots étaient vrais." } },
+        { id: "milkyway", era: "cosmos", glyph: "🌌", t: { lv: "Piena ceļš", en: "Milky Way", es: "Vía Láctea", it: "Via Lattea", de: "Milchstraße", fr: "Voie lactée" }, s: { lv: "Bezgalīga zvaigžņu karte nakts klusumā.", en: "Endless map of stars in night silence.", es: "Mapa infinito de estrellas en el silencio nocturno.", it: "Mappa infinita di stelle nel silenzio notturno.", de: "Endlose Sternenkarte in der Stille der Nacht.", fr: "Carte infinie d'étoiles dans le silence nocturne." }, l: { lv: "Latviešu un ziemeļu tautu teikās Piena ceļu sauca par Putnu ceļu — spožu tiltu pāri debesīm, pa kuru rudenī gājputni lido uz silto zemi.", en: "In Baltic folklore, the Milky Way was called the Birds' Path across the night sky.", es: "En el folclore báltico, la Vía Láctea era el Camino de las Aves.", it: "Nel folclore baltico la Via Lattea era il Sentiero degli Uccelli.", de: "In baltischer Sage hieß die Milchstraße der Vogelweg.", fr: "Dans le folklore balte, la Voie lactée était le Chemin des Oiseaux." } },
+        { id: "comet", era: "cosmos", glyph: "☄️", t: { lv: "Komēta", en: "Comet", es: "Cometa", it: "Cometa", de: "Komet", fr: "Comète" }, s: { lv: "Reti redzama debesu vēstnese par pārmaiņām.", en: "Rare celestial messenger of change.", es: "Rara mensajera celeste de cambios.", it: "Rara messaggera celeste di cambiamento.", de: "Seltener Himmelsbote des Wandels.", fr: "Rare messagère céleste du changement." }, l: { lv: "Sena hronika vēsta, ka viena īpaši spoža komēta likusi diviem strīdīgiem ciemiem nolikt ieročus un kopā vērot debesis līdz rītam.", en: "Two rival towns laid down their arms just to watch a bright comet cross the sky together.", es: "Dos pueblos rivales depusieron las armas para contemplar juntos un cometa brillante.", it: "Due villaggi rivali deposero le armi per osservare insieme una cometa luminosa.", de: "Zwei Dörfer legten die Waffen nieder, um gemeinsam einen hellen Kometen zu bestaunen.", fr: "Deux villages rivaux déposèrent les armes pour contempler ensemble une comète." } },
+        { id: "planet", era: "cosmos", glyph: "🪐", t: { lv: "Saturns", en: "Saturn", es: "Saturno", it: "Saturno", de: "Saturn", fr: "Saturne" }, s: { lv: "Pacietības, kārtības un disciplīnas simbols.", en: "Symbol of patience, order, and discipline.", es: "Símbolo de paciencia, orden y disciplina.", it: "Simbolo di pazienza, ordine e disciplina.", de: "Symbol für Geduld, Ordnung und Disziplin.", fr: "Symbole de patience, d'ordre et de discipline." }, l: { lv: "Saturna gredzeni sastāv no miljoniem sīku ledus un akmens gabalu, kas kustas ideālā saskaņā.", en: "Saturn's rings move in timeless harmony — a symbol of patience and balance.", es: "Los anillos de Saturno simbolizan paciencia y equilibrio.", it: "Gli anelli di Saturno simboleggiano pazienza ed equilibrio.", de: "Saturns Ringe sind ein zeitloses Symbol für Geduld und Balance.", fr: "Les anneaux de Saturne symbolisent patience et équilibre." } },
+        { id: "telescope", era: "cosmos", glyph: "🔭", t: { lv: "Teleskops", en: "Telescope", es: "Telescopio", it: "Telescopio", de: "Teleskop", fr: "Télescope" }, s: { lv: "Zinātkāres zīme, kas atver neredzētu Visumu.", en: "Sign of curiosity revealing unseen worlds.", es: "Signo de curiosidad que revela mundos ocultos.", it: "Segno di curiosità che svela mondi invisibili.", de: "Zeichen der Neugier, das verborgene Welten öffnet.", fr: "Signe de curiosité révélant des mondes invisibles." }, l: { lv: "Leģenda vēsta, ka kāds māceklis nejauši pacēlis divas lēcas vienu aiz otras un ieraudzījis tālo torni pavisam tuvu.", en: "An apprentice held two glass lenses in line and saw a distant tower leap close enough to touch.", es: "Un aprendiz alineó dos lentes y vio una torre lejana muy cerca.", it: "Un apprendista allineò due lenti e vide un campanile lontano vicino.", de: "Ein Lehrling hielt zwei Linsen hintereinander und sah einen fernen Turm ganz nah.", fr: "Un apprenti aligna deux lentilles et vit un clocher lointain tout proche." } },
+        { id: "auseklis", era: "baltic", glyph: `<img src="./auseklis.png" alt="Auseklis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','✦')">`, t: { lv: "Auseklis", en: "Auseklis", es: "Auseklis", it: "Auseklis", de: "Auseklis", fr: "Auseklis" }, s: { lv: "Rīta zvaigznes zīme — gaismas uzvara pār tumsu.", en: "Morning star — light conquering darkness.", es: "Estrella de la mañana: la luz venciendo a la oscuridad.", it: "Stella del mattino: la luce che vince le tenebre.", de: "Morgenstern – das Licht besiegt die Dunkelheit.", fr: "Étoile du matin : la lumière vainquant les ténèbres." }, l: { lv: "Latviešu tautasdziesmās Auseklis ir stāsts par neuzvaramo gaismu. Kad tumsa noslēpa sauli aiz deviņiem dzelzs vārtiem, astoņstarainais Auseklis atslēdza ceļu un izveda rītu atpakaļ debesīs.", en: "In Latvian folk songs, Auseklis tells of unconquerable light bringing dawn back to the sky.", es: "En las canciones populares letonas, Auseklis devuelve el alba al cielo.", it: "Nei canti popolari lettoni, Auseklis riporta l'alba nel cielo.", de: "In lettischen Volksliedern steht Auseklis für unbesiegbares Licht.", fr: "Dans les chants lettons, Auseklis incarne la lumière invincible." } },
+        { id: "jumis", era: "baltic", glyph: `<img src="./jumis.png" alt="Jumis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','🌾')">`, t: { lv: "Jumis", en: "Jumis", es: "Jumis", it: "Jumis", de: "Jumis", fr: "Jumis" }, s: { lv: "Auglības, pārticības un dubultspēka simbols.", en: "Symbol of abundance and double strength.", es: "Símbolo de abundancia y doble fuerza.", it: "Simbolo di abbondanza e doppia forza.", de: "Symbol für Fülle und doppelte Kraft.", fr: "Symbole d'abondance et de double force." }, l: { lv: "Kad rudenī laukos pļāva rudzus, saimnieki uzmanīgi meklēja divas kopā saaugušas vārpas — Jumi. To ienesa klētī un pakāra pie sijas, lai nākamajā gadā maize nekad nebeigtos un saime dzīvotu saticībā.", en: "Latvian farmers searched for two joined ears of grain — Jumis — and hung it in the granary for abundance.", es: "En Letonia se buscaban dos espigas unidas llamadas Jumis para la abundancia.", it: "In Letonia si cercavano due spighe unite dette Jumis per l'abbondanza.", de: "Bei der Ernte suchte man zwei zusammengewachsene Ähren – Jumis – für Fülle.", fr: "À la moisson, on cherchait deux épis soudés appelés Jumis pour l'abondance." } },
+        { id: "zalktis", era: "baltic", glyph: `<img src="./zalktis.png" alt="Zalktis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','〰️')">`, t: { lv: "Zalktis", en: "Zalktis", es: "Zalktis", it: "Zalktis", de: "Zalktis", fr: "Zalktis" }, s: { lv: "Gudrības, dzīvības spēka un mājas sarga zīme.", en: "Sign of wisdom and guarding the home.", es: "Signo de sabiduría y protección del hogar.", it: "Segno di saggezza e protezione della casa.", de: "Zeichen der Weisheit und des Hausschutzes.", fr: "Signe de sagesse et de protection du foyer." }, l: { lv: "Senlatviešu mājās zalktis bija godāts mājas sargs, kas glabā dziļas zināšanas par dabu un zālītēm.", en: "In old Latvian homesteads, the grass snake (Zalktis) was honored as a quiet guardian of the home.", es: "En los hogares letones, Zalktis era honrada como guardiana y símbolo de sabiduría.", it: "Nelle case lettoni Zalktis era venerata come custode del focolare.", de: "Auf lettischen Höfen galt Zalktis als geachteter Hauswächter voller Weisheit.", fr: "Dans les foyers lettons, Zalktis était honorée comme gardienne de la maison." } },
+        { id: "laima", era: "baltic", glyph: `<img src="./laima.png" alt="Laimas slotiņa" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','❖')">`, t: { lv: "Laimas slotiņa", en: "Laima's Broom", es: "Escoba de Laima", it: "Scopa di Laima", de: "Laimas Besen", fr: "Balai de Laima" }, s: { lv: "Slauka prom nelaimes un nes labu likteni.", en: "Sweeps away misfortune and brings good fate.", es: "Barre la desdicha y atrae buena fortuna.", it: "Spazza via la sfortuna e porta buon destino.", de: "Fegt Unglück fort und bringt gutes Schicksal.", fr: "Balaie le malheur et apporte la bonne fortune." }, l: { lv: "Likteņa dieviete Laima naktī apstaigā lauku sētas, un viņas slotiņa klusi aizslauka prom dusmas, bailes un neveiksmes.", en: "Destiny goddess Laima walks past homesteads at night, sweeping away misfortune.", es: "La diosa Laima barre la ira y el miedo para atraer la buena suerte.", it: "La dea Laima spazza via rabbia e paura per accogliere fortuna.", de: "Die Schicksalsgöttin Laima fegt Ärger, Angst und Pech fort.", fr: "La déesse Laima balaie la colère, la peur et la malchance." } }
       ];
+
+      const MELODIES = {
+        ankh: [293.66, 349.23, 440.0, 587.33, 523.25, 440.0],
+        eye_horus: [329.63, 392.0, 493.88, 659.25, 587.33, 493.88],
+        scarab: [261.63, 329.63, 392.0, 523.25, 659.25, 783.99],
+        cartouche: [311.13, 369.99, 466.16, 622.25, 554.37, 466.16],
+        signal: [440.0, 554.37, 659.25, 880.0, 659.25, 880.0],
+        deaddrop: [349.23, 415.3, 523.25, 698.46, 523.25, 415.3],
+        semaphore: [392.0, 493.88, 587.33, 783.99, 659.25, 587.33],
+        compass: [415.3, 523.25, 622.25, 830.61, 622.25, 523.25],
+        algiz: [220.0, 261.63, 329.63, 440.0, 554.37, 440.0],
+        valknut: [246.94, 293.66, 369.99, 493.88, 369.99, 293.66],
+        astro: [277.18, 349.23, 415.3, 554.37, 698.46, 554.37],
+        seal: [233.08, 293.66, 349.23, 466.16, 587.33, 466.16],
+        milkyway: [523.25, 659.25, 783.99, 987.77, 1174.66, 987.77],
+        comet: [587.33, 739.99, 880.0, 1046.5, 1318.51, 1046.5],
+        planet: [466.16, 587.33, 698.46, 932.33, 698.46, 587.33],
+        telescope: [493.88, 622.25, 739.99, 987.77, 1174.66, 739.99],
+        auseklis: [523.25, 587.33, 659.25, 783.99, 1046.5, 783.99],
+        jumis: [392.0, 440.0, 493.88, 587.33, 783.99, 587.33],
+        zalktis: [329.63, 392.0, 440.0, 554.37, 659.25, 554.37],
+        laima: [440.0, 493.88, 587.33, 739.99, 880.0, 739.99]
+      };
 
       const LEVELS = [
         { id: "mazajiem", size: 6, targets: 3, name: "Mazajiem", xp: 10 },
@@ -801,7 +832,14 @@
 
       const KNOCKOUT_STAGES = ["Kvalifikācija", "1/16 fināls", "1/8 fināls", "Ceturtdaļfināls", "Fināls"];
       const LOCAL_KEY = "symbol_hunter_state_v1";
+      const codexPlayedOnce = new Set();
+
       function todayStr() { return new Date().toISOString().slice(0, 10); }
+      function currentDailySlotKey() {
+        const now = new Date();
+        const slot = Math.floor(now.getHours() / 4);
+        return `${todayStr()}_H${slot}`;
+      }
 
       const state = {
         user: "Viesis", authProvider: "", authEmail: "", country: "LV", lang: "lv", soundOn: true,
@@ -859,7 +897,7 @@
 
       function tr(key) { const d = I18N[state.lang] || I18N.lv; return d[key] || I18N.lv[key] || key; }
       function lvlName(lvl) { const d = I18N[state.lang] || I18N.lv; return (d.levels && d.levels[lvl.id]) || lvl.name; }
-      function hasPlayedDailyToday() { return state.dailyPlayedDate === todayStr(); }
+      function hasPlayedDailyToday() { return state.dailyPlayedDate === currentDailySlotKey(); }
       function getKnockoutStageName(roundNum) { return KNOCKOUT_STAGES[Math.max(0, Math.min(KNOCKOUT_STAGES.length - 1, (Number(roundNum) || 1) - 1))]; }
 
       let audioCtx = null;
@@ -894,14 +932,33 @@
         state.soundOn = true;
         if ($("btnSoundToggle")) $("btnSoundToggle").textContent = "🔔";
         const ctx = ensureAudioReady();
-        const melodies = {
-          auseklis: [523.25, 659.25, 783.99, 1046.5],
-          jumis: [392.0, 493.88, 587.33, 783.99],
-          zalktis: [329.63, 440.0, 554.37, 659.25],
-          laima: [440.0, 587.33, 739.99, 880.0]
+        const notes = MELODIES[symbolId] || [493.88, 659.25, 783.99, 987.77];
+        const runNotes = () => {
+          notes.forEach((freq, idx) => {
+            setTimeout(() => {
+              if (!ctx) return;
+              try {
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const over = ctx.createOscillator();
+                const gain = ctx.createGain();
+                const overGain = ctx.createGain();
+                const dur = idx === notes.length - 1 ? 0.9 : 0.36;
+                osc.type = idx % 2 === 0 ? "sine" : "triangle";
+                osc.frequency.setValueAtTime(freq, now);
+                over.type = "sine";
+                over.frequency.setValueAtTime(freq * 1.5, now);
+                overGain.gain.setValueAtTime(0.035, now);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.14, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+                osc.connect(gain); over.connect(overGain); overGain.connect(gain); gain.connect(ctx.destination);
+                osc.start(now); over.start(now);
+                osc.stop(now + dur + 0.05); over.stop(now + dur + 0.05);
+              } catch (_) {}
+            }, idx * 200);
+          });
         };
-        const notes = melodies[symbolId] || [493.88, 659.25, 783.99, 987.77];
-        const runNotes = () => notes.forEach((freq, idx) => setTimeout(() => playBeep(freq, idx === notes.length - 1 ? 0.65 : 0.32, idx % 2 === 0 ? "sine" : "triangle", 0.16), idx * 210));
         if (ctx && ctx.state === "suspended") ctx.resume().then(runNotes).catch(runNotes); else runNotes();
       }
 
@@ -1032,12 +1089,21 @@
 
       function updateNextDailyTimer() {
         const el = $("dailyNextTimer"); if (!el) return;
-        const now = new Date(); const next = new Date(now); next.setHours(24, 0, 0, 0);
+        const now = new Date();
+        const nextHour = (Math.floor(now.getHours() / 4) + 1) * 4;
+        const next = new Date(now);
+        next.setMinutes(0, 0, 0);
+        if (nextHour >= 24) {
+          next.setDate(next.getDate() + 1);
+          next.setHours(0, 0, 0, 0);
+        } else {
+          next.setHours(nextHour, 0, 0, 0);
+        }
         const diff = Math.max(0, Math.floor((next - now) / 1000));
         el.textContent = `${String(Math.floor(diff / 3600)).padStart(2, "0")}:${String(Math.floor((diff % 3600) / 60)).padStart(2, "0")}:${String(diff % 60).padStart(2, "0")}`;
+        updateDailyButtons();
       }
 
-      // Veido un saglabā kārtas dalībnieku tabulu (1. kārta = 66 dalībnieki, 2–5 = 32/16/8/4)
       function buildRoundStandings(roundNum, myTimeMs, isTimedOut = false) {
         const r = Math.max(1, Math.min(5, Number(roundNum) || 1));
         const totalSize = r === 1 ? 66 : r === 2 ? 32 : r === 3 ? 16 : r === 4 ? 8 : 4;
@@ -1051,7 +1117,7 @@
             bots.push({
               name: `${base.name}#${i}`,
               country: base.country,
-              timeMs: 120000 + Math.floor(Math.random() * 120001), // 2:00 - 4:00
+              timeMs: 120000 + Math.floor(Math.random() * 120001),
               isMe: false,
               timedOut: false
             });
@@ -1270,9 +1336,13 @@
         $("codexFreePicksCount").textContent = `🎯 ${state.freePicks}`;
         $("codexProgressLabel").textContent = `${state.unlockedCodex.length} / ${CODEX.length}`;
         $("codexPickBanner").style.display = state.freePicks > 0 ? "block" : "none";
-        const L = state.lang === "en" ? "en" : "lv";
+        const L = I18N[state.lang] ? state.lang : "lv";
         const erasOrder = []; const groups = new Map();
-        CODEX.forEach((item) => { const era = item.e[L] || item.e.lv; if (!groups.has(era)) { groups.set(era, []); erasOrder.push(era); } groups.get(era).push(item); });
+        CODEX.forEach((item) => {
+          const eraName = (ERAS[item.era] && (ERAS[item.era][L] || ERAS[item.era].lv)) || item.era;
+          if (!groups.has(eraName)) { groups.set(eraName, []); erasOrder.push(eraName); }
+          groups.get(eraName).push(item);
+        });
         $("codexGrid").style.display = "block";
         $("codexGrid").innerHTML = erasOrder.map((era) => {
           const items = groups.get(era); const unlockedCount = items.filter((x) => state.unlockedCodex.includes(x.id)).length;
@@ -1282,9 +1352,18 @@
         $("codexGrid").querySelectorAll("[data-cid]").forEach((card) => card.addEventListener("click", () => {
           const item = CODEX.find((x) => x.id === card.dataset.cid);
           if (!state.unlockedCodex.includes(item.id)) { if (state.freePicks <= 0) { toast(tr("needFreePick")); return; } state.freePicks--; state.unlockedCodex.push(item.id); updateUI(); renderCodex(); }
-          $("codexDetailTitle").textContent = item.t[L] || item.t.lv; $("codexDetailGlyph").innerHTML = item.glyph;
-          $("codexDetailEra").textContent = item.e[L] || item.e.lv; $("codexDetailStory").innerHTML = `<em style="font-size:1.02rem;color:var(--text);">„${item.s[L] || item.s.lv}”</em>`;
-          activeCodexMusicId = item.id; playLegendMusic(item.id); openModal("modalCodexDetail");
+          const eraName = (ERAS[item.era] && (ERAS[item.era][L] || ERAS[item.era].lv)) || item.era;
+          const fullStory = (item.l && (item.l[L] || item.l.lv)) || (item.s[L] || item.s.lv);
+          $("codexDetailTitle").textContent = item.t[L] || item.t.lv;
+          $("codexDetailGlyph").innerHTML = item.glyph;
+          $("codexDetailEra").textContent = eraName;
+          $("codexDetailStory").innerHTML = `<em style="font-size:1.02rem;color:var(--text);">„${fullStory}”</em>`;
+          activeCodexMusicId = item.id;
+          if (!codexPlayedOnce.has(item.id)) {
+            codexPlayedOnce.add(item.id);
+            playLegendMusic(item.id);
+          }
+          openModal("modalCodexDetail");
         }));
       }
 
@@ -1303,7 +1382,7 @@
       function startDailyTournament() {
         if (hasPlayedDailyToday()) { toast(tr("dailyOnceMsg")); return; }
         if (state.xp < 500) { toast(tr("needXp")); return; }
-        state.xp -= 500; state.dailyPlayedDate = todayStr(); state.roundStandingsCache = {};
+        state.xp -= 500; state.dailyPlayedDate = currentDailySlotKey(); state.roundStandingsCache = {};
         state.pendingCups = 1; state.pendingFreePicks = 2; state.tournRound = 1; state.tournTotalRounds = 5;
         updateUI(); closeModal("modalTournament"); startGame(4, "daily");
       }
