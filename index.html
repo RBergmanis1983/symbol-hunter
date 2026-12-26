@@ -203,6 +203,35 @@
     .cell.found { background: rgba(16, 185, 129, 0.35); border-color: var(--ok); }
     .cell.wrong { background: rgba(239, 68, 68, 0.42); border-color: var(--err); }
 
+    .float-plus {
+      position: fixed;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #34d399;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      z-index: 3000;
+      animation: floatUp 0.75s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(1.25); }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 3000;
+      animation: confettiFall 1.8s linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(8px);
       display: none; place-items: center; padding: 16px; z-index: 1000;
@@ -363,7 +392,7 @@
         <h3 data-i18n="codexTitle">📖 Simbolu grāmata</h3>
         <div style="display:flex;gap:8px;align-items:center;">
           <span class="badge" id="codexFreePicksCount">🎯 0</span>
-          <span class="badge" id="codexProgressLabel">0 / 12</span>
+          <span class="badge" id="codexProgressLabel">0 / 20</span>
           <button class="btn-sm" data-close="modalCodex">✕</button>
         </div>
       </div>
@@ -773,22 +802,506 @@
           langChanged: "Language changed to EN", needXp: "Not enough XP!", saved: "Profile saved!",
           copied: "Copied!", exited: "Exited game", needFreePick: "Win a Daily Tournament first to earn 🎯!",
           levels: { mazajiem: "Kids", iesacejiem: "Beginner", petniekiem: "Explorer", videjais: "Medium", meistars: "Master", eksperts: "Expert" }
+        },
+        es: {
+          appTitle: "Cazador de Símbolos", profilePrefix: "Perfil:", guest: "Invitado",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnCodex: "📖 Libro", btnShop: "🛒 Tienda",
+          btnInvite: "👥 Invitar", btnDuel: "⚔️ Duelo", btnStats: "📊 Estadísticas", btnAccount: "👤 Cuenta",
+          flagsBtn: "Banderas", rankTitle: "Rango y XP", rankBeginner: "Principiante", rankFast: "Cazador Rápido",
+          streakTitle: "Racha diaria", entryFee: "Entrada: 500 XP", cupsTitle: "Copas y elección libre",
+          cupsHint: "🎯 abre en el Libro", heroTitle: "Elige dificultad",
+          heroSub: "Cada símbolo objetivo aparece una vez. Error = +2.0s de penalización.",
+          btnDailyChallenge: "📅 Reto diario (500 XP)", btnQuickChallenge: "⚡ Reto rápido",
+          lblBoard: "Tablero", lblSymbols: "Símbolos", autoLabel: "auto", lblReward: "Premio", noRisk: "sin riesgo",
+          btnPlay: "Jugar", hudFoundLabel: "Hallados", hudMistakesLabel: "Errores", btnExit: "✖ Salir",
+          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Copas", lbDailyWins: "2. 🏆 Victorias diarias", lbXp: "3. ✨ Puntos XP (↻ 1s)",
+          thPlayer: "Jugador", codexTitle: "📖 Libro de Símbolos",
+          codexPickBanner: "🎯 ¡Tienes una elección libre! Pulsa un símbolo bloqueado para leer su leyenda.",
+          btnBackToCodex: "← Volver al Libro", tournTitle: "⚔️ Torneos", dailyTournTitle: "Torneo diario",
+          dailyTournDesc: "Entrada: 500 XP. Ganar da +1 🎯 elección libre en el Libro.",
+          btnRegDaily: "Entrar al Torneo diario (500 XP)", btnSimDaily: "🏆 Sim. victoria diaria",
+          fixedTournTitle: "Torneos pequeños (fijos)",
+          fixedTournDesc: "Elige nivel y jugadores para ganar copas (🏆) en el Top 10.",
+          lblLevel: "Nivel de dificultad", t8Players: "8 jugadores", t8Meta: "3 rondas · 100 XP · 🏆 +1",
+          t16Players: "16 jugadores", t16Meta: "4 rondas · 200 XP · 🏆 +1", t32Players: "32 jugadores", t32Meta: "5 rondas · 350 XP · 🏆 +2",
+          btnPlay100: "Jugar (100 XP)", btnPlay200: "Jugar (200 XP)", btnPlay350: "Jugar (350 XP)",
+          timedTournTitle: "Torneos contrarreloj (segundos)", timedTournDesc: "El tiempo corre solo al jugar.",
+          btnJoin150: "Entrar (150 XP)", btnJoin250: "Entrar (250 XP)", btnJoin400: "Entrar (400 XP)",
+          shopTitle: "🛒 Tienda (DEMO)", shopProTitle: "📊 Estadísticas PRO", plan1m: "1 mes", plan30d: "Estadísticas (30 días)",
+          plan3m: "3 meses", plan90d: "Estadísticas (90 días)", plan1y: "1 año", plan365d: "Estadísticas (365 días)",
+          shopXpTitle: "✨ Fichas XP", xp500Desc: "Entrada rápida al Torneo diario", xp1000Desc: "~24% mejor por XP", xp2500Desc: "Pack grande para jugadores activos",
+          shopBundlesTitle: "🎁 Paquetes", bStarter: "🚀 Pack Inicial", bTourn: "⚔️ Pack Torneo", bHunter: "👑 Pack Cazador",
+          btnPlayAgain: "Jugar de nuevo", btnNextRound: "➡️ Siguiente ronda", btnClose: "Cerrar",
+          inviteTitle: "👥 Invitar amigo", inviteDesc: "Comparte el enlace y gana +300 XP (DEMO).",
+          lblInviteLink: "Tu enlace de invitación", btnCopyLink: "📋 Copiar enlace", btnClaimInvite: "🎁 Recibir +300 XP (DEMO)",
+          duelTitle: "⚔️ Duelo 1v1", lblSelectedOpp: "Rival seleccionado", lblSearchOpp: "Buscar rival",
+          phName: "Escribe un nombre...", btnStartDuel: "⚔️ Iniciar duelo", btnCopyDuel: "📋 Copiar enlace", btnChallenge: "⚔️ Retar",
+          statsTitle: "📊 Estadísticas PRO", proLockedTitle: "🔒 Análisis PRO bloqueado",
+          proLockedDesc: "Desbloquea historial y gráficos de reacción (DEMO).",
+          stGames: "Partidas", stMistakes: "Errores totales", stAvg: "Tiempo medio", stAcc: "Precisión",
+          stBestByLvl: "Mejores tiempos por nivel", thLvl: "Nivel", thGames: "Partidas", thBest: "Mejor tiempo",
+          btnLockPro: "Bloquear PRO (DEMO)", authTitle: "👤 Cuenta y ajustes", authQuickTitle: "Acceso rápido",
+          btnGoogle: "Continuar con Google", btnLogout: "Salir",
+          lblNick: "Nombre", lblCountry: "País", lblLang: "Idioma", btnSaveProfile: "💾 Guardar perfil",
+          flagTitle: "🌍 Elige país", phSearchCountry: "Buscar país...",
+          winTitle: "🎉 ¡Victoria!", loseTitle: "😔 Derrota", nextRoundTitle: "🎯 ¡Siguiente ronda!",
+          eliminated: "❌ Has sido eliminado, ¡inténtalo de nuevo!", wonLabel: "🎁 Ganaste:",
+          langChanged: "Idioma cambiado a ES", needXp: "¡No tienes suficiente XP!", saved: "¡Perfil guardado!",
+          copied: "¡Copiado!", exited: "Saliste del juego", needFreePick: "¡Gana un Torneo diario para obtener 🎯!",
+          levels: { mazajiem: "Niños", iesacejiem: "Principiante", petniekiem: "Explorador", videjais: "Medio", meistars: "Maestro", eksperts: "Experto" }
+        },
+        it: {
+          appTitle: "Cacciatore di Simboli", profilePrefix: "Profilo:", guest: "Ospite",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnCodex: "📖 Libro", btnShop: "🛒 Negozio",
+          btnInvite: "👥 Invita", btnDuel: "⚔️ Duello", btnStats: "📊 Statistiche", btnAccount: "👤 Account",
+          flagsBtn: "Bandiere", rankTitle: "Grado e XP", rankBeginner: "Principiante", rankFast: "Cacciatore Veloce",
+          streakTitle: "Serie giornaliera", entryFee: "Quota: 500 XP", cupsTitle: "Coppe e scelta libera",
+          cupsHint: "🎯 apre nel Libro", heroTitle: "Scegli difficoltà",
+          heroSub: "Ogni simbolo appare una sola volta. Errore = +2.0s di penalità.",
+          btnDailyChallenge: "📅 Sfida giornaliera (500 XP)", btnQuickChallenge: "⚡ Sfida rapida",
+          lblBoard: "Griglia", lblSymbols: "Simboli", autoLabel: "auto", lblReward: "Premio", noRisk: "senza rischi",
+          btnPlay: "Gioca", hudFoundLabel: "Trovati", hudMistakesLabel: "Errori", btnExit: "✖ Esci",
+          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Coppe", lbDailyWins: "2. 🏆 Vittorie giornaliere", lbXp: "3. ✨ Punti XP (↻ 1s)",
+          thPlayer: "Giocatore", codexTitle: "📖 Libro dei Simboli",
+          codexPickBanner: "🎯 Hai una scelta libera! Tocca un simbolo bloccato per leggere la sua leggenda.",
+          btnBackToCodex: "← Torna al Libro", tournTitle: "⚔️ Tornei", dailyTournTitle: "Torneo giornaliero",
+          dailyTournDesc: "Quota: 500 XP. La vittoria dà +1 🎯 scelta libera nel Libro.",
+          btnRegDaily: "Partecipa al Torneo (500 XP)", btnSimDaily: "🏆 Sim. vittoria giornaliera",
+          fixedTournTitle: "Tornei piccoli (fissi)",
+          fixedTournDesc: "Scegli livello e giocatori per vincere coppe (🏆) in Top 10.",
+          lblLevel: "Livello", t8Players: "8 giocatori", t8Meta: "3 round · 100 XP · 🏆 +1",
+          t16Players: "16 giocatori", t16Meta: "4 round · 200 XP · 🏆 +1", t32Players: "32 giocatori", t32Meta: "5 round · 350 XP · 🏆 +2",
+          btnPlay100: "Gioca (100 XP)", btnPlay200: "Gioca (200 XP)", btnPlay350: "Gioca (350 XP)",
+          timedTournTitle: "Tornei a tempo (secondi)", timedTournDesc: "Il timer parte solo durante la partita.",
+          btnJoin150: "Partecipa (150 XP)", btnJoin250: "Partecipa (250 XP)", btnJoin400: "Partecipa (400 XP)",
+          shopTitle: "🛒 Negozio (DEMO)", shopProTitle: "📊 Statistiche PRO", plan1m: "1 mese", plan30d: "Statistiche (30 giorni)",
+          plan3m: "3 mesi", plan90d: "Statistiche (90 giorni)", plan1y: "1 anno", plan365d: "Statistiche (365 giorni)",
+          shopXpTitle: "✨ Gettoni XP", xp500Desc: "Accesso rapido al Torneo", xp1000Desc: "~24% più conveniente", xp2500Desc: "Pacchetto grande",
+          shopBundlesTitle: "🎁 Pacchetti", bStarter: "🚀 Pack Iniziale", bTourn: "⚔️ Pack Torneo", bHunter: "👑 Pack Cacciatore",
+          btnPlayAgain: "Gioca ancora", btnNextRound: "➡️ Round successivo", btnClose: "Chiudi",
+          inviteTitle: "👥 Invita un amico", inviteDesc: "Condividi il link e ottieni +300 XP (DEMO).",
+          lblInviteLink: "Il tuo link d'invito", btnCopyLink: "📋 Copia link", btnClaimInvite: "🎁 Ottieni +300 XP (DEMO)",
+          duelTitle: "⚔️ Duello 1v1", lblSelectedOpp: "Avversario", lblSearchOpp: "Cerca avversario",
+          phName: "Inserisci nome...", btnStartDuel: "⚔️ Inizia duello", btnCopyDuel: "📋 Copia link", btnChallenge: "⚔️ Sfida",
+          statsTitle: "📊 Statistiche PRO", proLockedTitle: "🔒 Analisi PRO bloccata",
+          proLockedDesc: "Sblocca cronologia e grafici di reazione (DEMO).",
+          stGames: "Partite", stMistakes: "Errori totali", stAvg: "Tempo medio", stAcc: "Precisione",
+          stBestByLvl: "Migliori tempi per livello", thLvl: "Livello", thGames: "Partite", thBest: "Miglior tempo",
+          btnLockPro: "Blocca PRO (DEMO)", authTitle: "👤 Account e impostazioni", authQuickTitle: "Accesso rapido",
+          btnGoogle: "Continua con Google", btnLogout: "Esci",
+          lblNick: "Nome", lblCountry: "Paese", lblLang: "Lingua", btnSaveProfile: "💾 Salva profilo",
+          flagTitle: "🌍 Scegli paese", phSearchCountry: "Cerca paese...",
+          winTitle: "🎉 Vittoria!", loseTitle: "😔 Sconfitta", nextRoundTitle: "🎯 Prossimo round!",
+          eliminated: "❌ Sei stato eliminato, riprova!", wonLabel: "🎁 Hai vinto:",
+          langChanged: "Lingua cambiata in IT", needXp: "XP insufficienti!", saved: "Profilo salvato!",
+          copied: "Copiato!", exited: "Uscito dal gioco", needFreePick: "Vinci un Torneo giornaliero per ottenere 🎯!",
+          levels: { mazajiem: "Bambini", iesacejiem: "Principiante", petniekiem: "Esploratore", videjais: "Medio", meistars: "Maestro", eksperts: "Esperto" }
+        },
+        de: {
+          appTitle: "Symboljäger", profilePrefix: "Profil:", guest: "Gast",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnier", btnCodex: "📖 Symbolbuch", btnShop: "🛒 Shop",
+          btnInvite: "👥 Einladen", btnDuel: "⚔️ Duell", btnStats: "📊 Statistik", btnAccount: "👤 Konto",
+          flagsBtn: "Flaggen", rankTitle: "Rang & XP", rankBeginner: "Anfänger", rankFast: "Schneller Jäger",
+          streakTitle: "Tägliche Serie", entryFee: "Einsatz: 500 XP", cupsTitle: "Pokale & freie Wahl",
+          cupsHint: "🎯 öffnet im Buch", heroTitle: "Schwierigkeit wählen",
+          heroSub: "Jedes Zielsymbol erscheint genau einmal. Fehler = +2,0s Strafe.",
+          btnDailyChallenge: "📅 Tagesherausforderung (500 XP)", btnQuickChallenge: "⚡ Schnellstart",
+          lblBoard: "Feld", lblSymbols: "Symbole", autoLabel: "auto", lblReward: "Belohnung", noRisk: "kein Risiko",
+          btnPlay: "Spielen", hudFoundLabel: "Gefunden", hudMistakesLabel: "Fehler", btnExit: "✖ Beenden",
+          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Pokale", lbDailyWins: "2. 🏆 Tagessiege", lbXp: "3. ✨ XP-Punkte (↻ 1s)",
+          thPlayer: "Spieler", codexTitle: "📖 Symbolbuch",
+          codexPickBanner: "🎯 Du hast eine freie Wahl! Tippe auf ein gesperrtes Symbol.",
+          btnBackToCodex: "← Zurück zum Buch", tournTitle: "⚔️ Turniere", dailyTournTitle: "Tagesturnier",
+          dailyTournDesc: "Einsatz: 500 XP. Ein Sieg gibt +1 🎯 freie Wahl im Buch.",
+          btnRegDaily: "Tagesturnier starten (500 XP)", btnSimDaily: "🏆 Tagessieg sim.",
+          fixedTournTitle: "Kleine (feste) Turniere",
+          fixedTournDesc: "Wähle Level und Spielerzahl für Pokale (🏆) in den Top 10.",
+          lblLevel: "Schwierigkeitsgrad", t8Players: "8 Spieler", t8Meta: "3 Runden · 100 XP · 🏆 +1",
+          t16Players: "16 Spieler", t16Meta: "4 Runden · 200 XP · 🏆 +1", t32Players: "32 Spieler", t32Meta: "5 Runden · 350 XP · 🏆 +2",
+          btnPlay100: "Spielen (100 XP)", btnPlay200: "Spielen (200 XP)", btnPlay350: "Spielen (350 XP)",
+          timedTournTitle: "Zeitturniere (Sekunden)", timedTournDesc: "Der Timer läuft nur im Spiel.",
+          btnJoin150: "Beitreten (150 XP)", btnJoin250: "Beitreten (250 XP)", btnJoin400: "Beitreten (400 XP)",
+          shopTitle: "🛒 Shop (DEMO)", shopProTitle: "📊 PRO-Statistik", plan1m: "1 Monat", plan30d: "Statistik (30 Tage)",
+          plan3m: "3 Monate", plan90d: "Statistik (90 Tage)", plan1y: "1 Jahr", plan365d: "Statistik (365 Tage)",
+          shopXpTitle: "✨ XP-Pakete", xp500Desc: "Schnellstart ins Tagesturnier", xp1000Desc: "~24% günstiger pro XP", xp2500Desc: "Großes Paket",
+          shopBundlesTitle: "🎁 Bundles", bStarter: "🚀 Starter-Paket", bTourn: "⚔️ Turnier-Paket", bHunter: "👑 Jäger-Paket",
+          btnPlayAgain: "Nochmal spielen", btnNextRound: "➡️ Nächste Runde", btnClose: "Schließen",
+          inviteTitle: "👥 Freund einladen", inviteDesc: "Link teilen und +300 XP erhalten (DEMO).",
+          lblInviteLink: "Dein Einladungslink", btnCopyLink: "📋 Link kopieren", btnClaimInvite: "🎁 +300 XP abholen (DEMO)",
+          duelTitle: "⚔️ 1v1-Duell", lblSelectedOpp: "Gegner", lblSearchOpp: "Gegner suchen",
+          phName: "Name eingeben...", btnStartDuel: "⚔️ Duell starten", btnCopyDuel: "📋 Link kopieren", btnChallenge: "⚔️ Fordern",
+          statsTitle: "📊 Statistik & PRO", proLockedTitle: "🔒 PRO-Analyse gesperrt",
+          proLockedDesc: "Detaillierten Verlauf und Diagramme freischalten (DEMO).",
+          stGames: "Spiele", stMistakes: "Fehler gesamt", stAvg: "Ø Zeit", stAcc: "Genauigkeit",
+          stBestByLvl: "Bestzeiten pro Level", thLvl: "Level", thGames: "Spiele", thBest: "Bestzeit",
+          btnLockPro: "PRO sperren (DEMO)", authTitle: "👤 Konto & Einstellungen", authQuickTitle: "Schnellanmeldung",
+          btnGoogle: "Mit Google fortfahren", btnLogout: "Abmelden",
+          lblNick: "Spielername", lblCountry: "Land", lblLang: "Sprache", btnSaveProfile: "💾 Profil speichern",
+          flagTitle: "🌍 Land wählen", phSearchCountry: "Land suchen...",
+          winTitle: "🎉 Sieg!", loseTitle: "😔 Niederlage", nextRoundTitle: "🎯 Nächste Runde!",
+          eliminated: "❌ Ausgeschieden, versuch es nochmal!", wonLabel: "🎁 Du hast gewonnen:",
+          langChanged: "Sprache auf DE geändert", needXp: "Nicht genug XP!", saved: "Profil gespeichert!",
+          copied: "Kopiert!", exited: "Spiel beendet", needFreePick: "Gewinne ein Tagesturnier für 🎯!",
+          levels: { mazajiem: "Kinder", iesacejiem: "Anfänger", petniekiem: "Entdecker", videjais: "Mittel", meistars: "Meister", eksperts: "Experte" }
+        },
+        fr: {
+          appTitle: "Chasseur de Symboles", profilePrefix: "Profil :", guest: "Invité",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournoi", btnCodex: "📖 Livre", btnShop: "🛒 Boutique",
+          btnInvite: "👥 Inviter", btnDuel: "⚔️ Duel", btnStats: "📊 Stats", btnAccount: "👤 Compte",
+          flagsBtn: "Drapeaux", rankTitle: "Rang & XP", rankBeginner: "Débutant", rankFast: "Chasseur Rapide",
+          streakTitle: "Série quotidienne", entryFee: "Entrée : 500 XP", cupsTitle: "Coupes & choix libre",
+          cupsHint: "🎯 ouvre le Livre", heroTitle: "Choisir la difficulté",
+          heroSub: "Chaque symbole cible apparaît une fois. Erreur = +2,0s de pénalité.",
+          btnDailyChallenge: "📅 Défi quotidien (500 XP)", btnQuickChallenge: "⚡ Défi rapide",
+          lblBoard: "Grille", lblSymbols: "Symboles", autoLabel: "auto", lblReward: "Récompense", noRisk: "sans risque",
+          btnPlay: "Jouer", hudFoundLabel: "Trouvés", hudMistakesLabel: "Erreurs", btnExit: "✖ Quitter",
+          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Coupes", lbDailyWins: "2. 🏆 Victoires du jour", lbXp: "3. ✨ Points XP (↻ 1s)",
+          thPlayer: "Joueur", codexTitle: "📖 Livre des Symboles",
+          codexPickBanner: "🎯 Vous avez un choix libre ! Touchez un symbole verrouillé.",
+          btnBackToCodex: "← Retour au Livre", tournTitle: "⚔️ Tournois", dailyTournTitle: "Tournoi quotidien",
+          dailyTournDesc: "Entrée : 500 XP. Une victoire donne +1 🎯 choix libre.",
+          btnRegDaily: "Rejoindre le Tournoi (500 XP)", btnSimDaily: "🏆 Sim. victoire",
+          fixedTournTitle: "Petits tournois (fixes)",
+          fixedTournDesc: "Choisissez le niveau pour gagner des coupes (🏆) dans le Top 10.",
+          lblLevel: "Niveau", t8Players: "8 joueurs", t8Meta: "3 tours · 100 XP · 🏆 +1",
+          t16Players: "16 joueurs", t16Meta: "4 tours · 200 XP · 🏆 +1", t32Players: "32 joueurs", t32Meta: "5 tours · 350 XP · 🏆 +2",
+          btnPlay100: "Jouer (100 XP)", btnPlay200: "Jouer (200 XP)", btnPlay350: "Jouer (350 XP)",
+          timedTournTitle: "Tournois chronométrés (secondes)", timedTournDesc: "Le chrono tourne uniquement en jeu.",
+          btnJoin150: "Participer (150 XP)", btnJoin250: "Participer (250 XP)", btnJoin400: "Participer (400 XP)",
+          shopTitle: "🛒 Boutique (DEMO)", shopProTitle: "📊 Stats PRO", plan1m: "1 mois", plan30d: "Stats (30 jours)",
+          plan3m: "3 mois", plan90d: "Stats (90 jours)", plan1y: "1 an", plan365d: "Stats (365 jours)",
+          shopXpTitle: "✨ Jetons XP", xp500Desc: "Accès rapide au tournoi", xp1000Desc: "~24% plus avantageux", xp2500Desc: "Grand pack",
+          shopBundlesTitle: "🎁 Packs", bStarter: "🚀 Pack Débutant", bTourn: "⚔️ Pack Tournoi", bHunter: "👑 Pack Chasseur",
+          btnPlayAgain: "Rejouer", btnNextRound: "➡️ Tour suivant", btnClose: "Fermer",
+          inviteTitle: "👥 Inviter un ami", inviteDesc: "Partagez le lien et gagnez +300 XP (DEMO).",
+          lblInviteLink: "Votre lien d'invitation", btnCopyLink: "📋 Copier le lien", btnClaimInvite: "🎁 +300 XP (DEMO)",
+          duelTitle: "⚔️ Duel 1v1", lblSelectedOpp: "Adversaire", lblSearchOpp: "Chercher un adversaire",
+          phName: "Entrez un nom...", btnStartDuel: "⚔️ Lancer le duel", btnCopyDuel: "📋 Copier le lien", btnChallenge: "⚔️ Défier",
+          statsTitle: "📊 Stats & PRO", proLockedTitle: "🔒 Analyse PRO verrouillée",
+          proLockedDesc: "Débloquez l'historique et les graphiques (DEMO).",
+          stGames: "Parties", stMistakes: "Erreurs totales", stAvg: "Temps moyen", stAcc: "Précision",
+          stBestByLvl: "Meilleurs temps par niveau", thLvl: "Niveau", thGames: "Parties", thBest: "Meilleur temps",
+          btnLockPro: "Verrouiller PRO (DEMO)", authTitle: "👤 Compte et paramètres", authQuickTitle: "Connexion rapide",
+          btnGoogle: "Continuer avec Google", btnLogout: "Déconnexion",
+          lblNick: "Nom", lblCountry: "Pays", lblLang: "Langue", btnSaveProfile: "💾 Enregistrer",
+          flagTitle: "🌍 Choisir un pays", phSearchCountry: "Chercher un pays...",
+          winTitle: "🎉 Victoire !", loseTitle: "😔 Défaite", nextRoundTitle: "🎯 Tour suivant !",
+          eliminated: "❌ Éliminé, réessayez !", wonLabel: "🎁 Vous avez gagné :",
+          langChanged: "Langue changée en FR", needXp: "Pas assez d'XP !", saved: "Profil enregistré !",
+          copied: "Copié !", exited: "Quitté le jeu", needFreePick: "Gagnez un Tournoi quotidien pour obtenir 🎯 !",
+          levels: { mazajiem: "Enfants", iesacejiem: "Débutant", petniekiem: "Explorateur", videjais: "Moyen", meistars: "Maître", eksperts: "Expert" }
         }
       };
 
+      const COUNTRIES = [
+        { code: "LV", name: "Latvija", flag: "🇱🇻" },
+        { code: "LT", name: "Lietuva", flag: "🇱🇹" },
+        { code: "EE", name: "Igaunija", flag: "🇪🇪" },
+        { code: "GB", name: "Apvienotā Karaliste", flag: "🇬🇧" },
+        { code: "DE", name: "Vācija", flag: "🇩🇪" },
+        { code: "FR", name: "Francija", flag: "🇫🇷" },
+        { code: "ES", name: "Spānija", flag: "🇪🇸" },
+        { code: "IT", name: "Itālija", flag: "🇮🇹" },
+        { code: "PL", name: "Polija", flag: "🇵🇱" },
+        { code: "SE", name: "Zviedrija", flag: "🇸🇪" },
+        { code: "FI", name: "Somija", flag: "🇫🇮" },
+        { code: "NO", name: "Norvēģija", flag: "🇳🇴" },
+        { code: "US", name: "ASV", flag: "🇺🇸" },
+        { code: "UA", name: "Ukraina", flag: "🇺🇦" }
+      ];
+
+      const PLAYERS = [
+        { name: "Anna_LV", country: "LV", cups: 14, dailyWins: 4, xp: 3420 },
+        { name: "Mārtiņš", country: "LV", cups: 11, dailyWins: 3, xp: 2890 },
+        { name: "Lukas", country: "LT", cups: 9, dailyWins: 2, xp: 2450 },
+        { name: "Katri", country: "EE", cups: 8, dailyWins: 2, xp: 2110 },
+        { name: "Elena", country: "ES", cups: 7, dailyWins: 1, xp: 1840 },
+        { name: "Marco", country: "IT", cups: 6, dailyWins: 1, xp: 1620 },
+        { name: "Hannah", country: "DE", cups: 5, dailyWins: 1, xp: 1490 },
+        { name: "Chloe", country: "FR", cups: 4, dailyWins: 0, xp: 1180 },
+        { name: "Oskar", country: "SE", cups: 3, dailyWins: 0, xp: 940 }
+      ];
+
+      const EMOJIS = [
+        "⭐","🔥","💎","🍀","🌙","⚡","🎯","🏆","👑","🎵","🚀","🛸",
+        "🧩","🎲","🔑","🧭","🪐","☄️","🌋","🌊","❄️","🌈","🦋","🦉",
+        "🐺","🦊","🐉","🦅","🐬","🦁","🦄","🐢","🐙","🐝","🐞","🌵",
+        "🌻","🍎","🍒","🍋","🍉","🍇","🍓","🍍","🍄","🎨","🎭","🎪",
+        "⚓","⛵","✈️","🚂","🏎️","🚲","🕰️","🔔","🎁","🎈","💡","🔋",
+        "🧲","🔮","🧪","🧬","🔭","🔬","📚","📖","✏️","📌","📎","✂️",
+        "🛡️","⚔️","🏹","🪄","💍","💰","🪙","🧱","⚙️","🛠️","🪓","🧰"
+      ];
+
       const CODEX = [
-        { id: "ankh", glyph: "☥", t: { lv: "Anh", en: "Ankh" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Senās Ēģiptes dzīvības un svētības simbols, ko nesa faraoni un dievi.", en: "Ancient Egyptian symbol of life and blessing carried by pharaohs and gods." } },
-        { id: "eye_horus", glyph: "𓂀", t: { lv: "Udjat", en: "Eye of Horus" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Aizsardzības un skaidras redzes zīme, kas pasargā no ļaunuma.", en: "A mark of protection and clear vision guarding against evil." } },
-        { id: "scarab", glyph: "🪲", t: { lv: "Skarabejs", en: "Scarab" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Atdzimšanas un saules ceļa simbols.", en: "A symbol of rebirth and the journey of the sun." } },
-        { id: "cartouche", glyph: "𓍹", t: { lv: "Kartuša", en: "Cartouche" }, e: { lv: "Ēģipte", en: "Egypt" }, s: { lv: "Karaliskais zīmogs, kurā ierakstīja valdnieka vārdu.", en: "A royal seal enclosing the sacred name of a ruler." } },
-        { id: "signal", glyph: "📡", t: { lv: "Signāls", en: "Signal" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Šifrēta radiopārraide, kas nodeva svarīgas ziņas pāri frontei.", en: "An encrypted radio broadcast carrying vital messages across the front." } },
-        { id: "deaddrop", glyph: "🗝️", t: { lv: "Slēptuve", en: "Dead Drop" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Slepena atzīme ziņojumu apmaiņai bez tikšanās.", en: "A secret mark for exchanging intelligence without meeting in person." } },
-        { id: "semaphore", glyph: "🚩", t: { lv: "Semafors", en: "Semaphore" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Karogu signālu kods saziņai starp kuģiem.", en: "A flag signaling code used for communication between ships." } },
-        { id: "compass", glyph: "🧭", t: { lv: "Kompass", en: "Compass" }, e: { lv: "Kara laiks", en: "Wartime" }, s: { lv: "Navigācijas atslēga naktī un miglā.", en: "The key to navigation through darkness and fog." } },
-        { id: "algiz", glyph: "ᛉ", t: { lv: "Algiz", en: "Algiz" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Aizsardzības un modrības rūna.", en: "A rune of protection and vigilance." } },
-        { id: "valknut", glyph: "🔺", t: { lv: "Valknuts", en: "Valknut" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Trīskāršais mezgls — drosmes zīme.", en: "The triple knot — a mark of courage." } },
-        { id: "astro", glyph: "☀️", t: { lv: "Astrolabija", en: "Astrolabe" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Saules leņķa mērs ceļotājiem.", en: "An instrument measuring the sun's angle for travelers." } },
-        { id: "seal", glyph: "🔏", t: { lv: "Vaska zīmogs", en: "Wax Seal" }, e: { lv: "Rūnas", en: "Runes" }, s: { lv: "Vēstules integritātes apliecinājums.", en: "A proof of a letter's integrity and authenticity." } }
+        // --- 1. Ēģipte ---
+        {
+          id: "ankh", glyph: "☥",
+          t: { lv: "Anh", en: "Ankh", es: "Anj", it: "Ankh", de: "Anch", fr: "Ankh" },
+          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
+          s: {
+            lv: "Nīlas senākā leģenda vēsta, ka Anh bija atslēga uz mūžīgo dzīvību, kuru dievi turēja pie faraonu lūpām brīdī, kad viņu dvēseles šķērsoja robežu starp pasaulēm.",
+            en: "The key to eternal life held by the gods at the lips of pharaohs as their souls crossed between worlds.",
+            es: "La llave de la vida eterna sostenida por los dioses ante los faraones al cruzar entre mundos.",
+            it: "La chiave della vita eterna tenuta dagli dei per i faraoni al passaggio tra i mondi.",
+            de: "Der Schlüssel zum ewigen Leben, den die Götter den Pharaonen beim Übergang zwischen den Welten reichten.",
+            fr: "La clé de la vie éternelle tenue par les dieux pour les pharaons traversant les mondes."
+          }
+        },
+        {
+          id: "eye_horus", glyph: "𓂀",
+          t: { lv: "Udjat", en: "Eye of Horus", es: "Ojo de Horus", it: "Occhio di Horus", de: "Horusauge", fr: "Œil d'Horus" },
+          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
+          s: {
+            lv: "Kad debesu dievs Hors cīņā zaudēja aci, gudrības dievs Tots to atjaunoja no mēness gaismas. Udjat redz cauri jebkurai tumsai un meliem.",
+            en: "Restored by Thoth from moonlight, the Eye of Horus sees through darkness and protects against deceit.",
+            es: "Restaurado por Tot con luz de luna, el Ojo de Horus ve a través de la oscuridad.",
+            it: "Ripristinato da Thoth con luce lunare, l'Occhio di Horus vede oltre l'oscurità.",
+            de: "Von Thoth aus Mondlicht wiederhergestellt, durchdringt das Horusauge jede Dunkelheit.",
+            fr: "Restauré par Thot avec la lumière lunaire, l'Œil d'Horus perce l'obscurité."
+          }
+        },
+        {
+          id: "scarab", glyph: "🪲",
+          t: { lv: "Skarabejs", en: "Scarab", es: "Escarabajo", it: "Scarabeo", de: "Skarabäus", fr: "Scarabée" },
+          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
+          s: {
+            lv: "Senie ēģiptieši ticēja, ka debesu skarabejs katru rītu veļ saules bumbu pāri apvārsnim — atdzimšanas un jauna sākuma talismans.",
+            en: "Ancient Egyptians believed a celestial scarab rolled the sun across the horizon each dawn — a talisman of rebirth.",
+            es: "Símbolo de renacimiento: un escarabajo celestial hacía rodar el sol cada amanecer.",
+            it: "Talismano di rinascita: uno scarabeo celeste faceva rotolare il sole ogni mattina.",
+            de: "Talisman der Wiedergeburt: Ein Himmelsskarabäus rollte die Sonne jeden Morgen über den Horizont.",
+            fr: "Talisman de renaissance : un scarabée céleste faisait rouler le soleil chaque matin."
+          }
+        },
+        {
+          id: "cartouche", glyph: "𓍹",
+          t: { lv: "Kartuša", en: "Cartouche", es: "Cartucho", it: "Cartiglio", de: "Kartusche", fr: "Cartouche" },
+          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
+          s: {
+            lv: "Mistiska virve ar mezglu, kas noslēdza valdnieka vārdu no ļauniem gariem. Kamēr to spēj izlasīt, valdnieka gars dzīvo.",
+            en: "A mystical rope knot sealing a ruler's name from evil spirits; as long as it is read, their spirit lives on.",
+            es: "Un lazo místico que protegía el nombre del gobernante de los malos espíritus.",
+            it: "Un nodo mistico che proteggeva il nome del sovrano dagli spiriti maligni.",
+            de: "Ein mystisches Seil, das den Namen des Herrschers vor bösen Geistern schützte.",
+            fr: "Une corde mystique scellant le nom du souverain contre les mauvais esprits."
+          }
+        },
+
+        // --- 2. Kara laiks ---
+        {
+          id: "signal", glyph: "📡",
+          t: { lv: "Signāls", en: "Signal", es: "Señal", it: "Segnale", de: "Signal", fr: "Signal" },
+          e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" },
+          s: {
+            lv: "Pirms izšķirošajām naktīm frontē radiotelegrafisti sūtīja šifrētus impulsus — signālu, ka neviens nav palicis viens.",
+            en: "Encrypted radio pulses sent across the front before decisive nights — a sign that no one was alone.",
+            es: "Pulsos cifrados enviados por radio en el frente: señal de que nadie estaba solo.",
+            it: "Impulsi radio cifrati inviati al fronte: segno che nessuno era rimasto solo.",
+            de: "Verschlüsselte Funkimpulse an der Front — ein Zeichen, dass niemand allein war.",
+            fr: "Impulsions radio chiffrées envoyées sur le front : signe que personne n'était seul."
+          }
+        },
+        {
+          id: "deaddrop", glyph: "🗝️",
+          t: { lv: "Slēptuve", en: "Dead Drop", es: "Escondite", it: "Nascondiglio", de: "Toter Briefkasten", fr: "Boîte morte" },
+          e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" },
+          s: {
+            lv: "Vecā akmens siena vai vaļīgs ķieģelis zem tilta — tur izlūki atstāja ziņojumus tiem, kurus nekad nedrīkstēja satikt vaigā.",
+            en: "A loose brick or hollow tree where scouts left secret messages for allies they could never meet face to face.",
+            es: "Un lugar secreto donde los espías dejaban mensajes sin encontrarse cara a cara.",
+            it: "Un luogo segreto dove gli agenti lasciavano messaggi senza incontrarsi di persona.",
+            de: "Ein geheimer Ort, an dem Kundschafter Nachrichten ohne direktes Treffen hinterließen.",
+            fr: "Un lieu secret où les éclaireurs laissaient des messages sans se rencontrer."
+          }
+        },
+        {
+          id: "semaphore", glyph: "🚩",
+          t: { lv: "Semafors", en: "Semaphore", es: "Semáforo", it: "Semaforo", de: "Semaphor", fr: "Sémaphore" },
+          e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" },
+          s: {
+            lv: "Kad migla apslēpa kuģu apvārsni un radio klusēja, signālisti ar diviem karogiem pārraidīja pavēles pāri vētrainajai jūrai.",
+            en: "When fog hid the horizon and radios fell silent, signalmen used two flags to relay orders across stormy seas.",
+            es: "Cuando la niebla ocultaba el horizonte, los señaleros transmitían órdenes con dos banderas.",
+            it: "Quando la nebbia copriva l'orizzonte, i segnalatori usavano due bandiere sul mare in tempesta.",
+            de: "Wenn Nebel den Horizont verbarg, übermittelten Signalisten Befehle mit zwei Flaggen.",
+            fr: "Quand le brouillard cachait l'horizon, les signaleurs transmettaient les ordres avec deux drapeaux."
+          }
+        },
+        {
+          id: "compass", glyph: "🧭",
+          t: { lv: "Kompass", en: "Compass", es: "Brújula", it: "Bussola", de: "Kompass", fr: "Boussole" },
+          e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" },
+          s: {
+            lv: "Jūrnieki ticēja, ka misiņa kompass ir uzticamības simbols, kas vienmēr parāda ceļu mājās, pat kad viss apkārt griežas.",
+            en: "Sailors believed a brass compass was a symbol of trust that always points the way home through any storm.",
+            es: "Símbolo de confianza que siempre muestra el camino a casa en medio de la tormenta.",
+            it: "Simbolo di fiducia che indica sempre la strada di casa attraverso ogni tempesta.",
+            de: "Ein Zeichen des Vertrauens, das in jedem Sturm den Weg nach Hause zeigt.",
+            fr: "Symbole de confiance indiquant toujours le chemin du retour dans la tempête."
+          }
+        },
+
+        // --- 3. Rūnas ---
+        {
+          id: "algiz", glyph: "ᛉ",
+          t: { lv: "Algiz", en: "Algiz", es: "Algiz", it: "Algiz", de: "Algiz", fr: "Algiz" },
+          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
+          s: {
+            lv: "Ziemeļu sāgās šo rūnu iegreba vairogos un māju durvju stabos, jo tā modināja iekšējo sargu — spēju sajust briesmas laikus.",
+            en: "Carved into shields and doorposts in northern sagas to awaken the inner guardian and sense danger early.",
+            es: "Tallada en escudos y puertas para despertar al guardián interior y sentir el peligro.",
+            it: "Incisa su scudi e porte per risvegliare il guardiano interiore contro il pericolo.",
+            de: "In Schilde und Türpfosten geritzt, um den inneren Wächter gegen Gefahren zu wecken.",
+            fr: "Gravée sur les boucliers pour éveiller le gardien intérieur face au danger."
+          }
+        },
+        {
+          id: "valknut", glyph: "🔺",
+          t: { lv: "Valknuts", en: "Valknut", es: "Valknut", it: "Valknut", de: "Valknut", fr: "Valknut" },
+          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
+          s: {
+            lv: "Trīs savijušies trijstūri — prāta drosmes un likteņa pieņemšanas zīme tiem, kuri nebaidās no nezināmā.",
+            en: "Three interlocked triangles symbolizing courage of mind and acceptance of fate for those who fear not the unknown.",
+            es: "Tres triángulos entrelazados que simbolizan coraje mental ante lo desconocido.",
+            it: "Tre triangoli intrecciati simbolo di coraggio mentale davanti all'ignoto.",
+            de: "Drei verschlungene Dreiecke als Zeichen von Mut und Schicksalsannahme.",
+            fr: "Trois triangles entrelacés symbolisant le courage d'esprit face à l'inconnu."
+          }
+        },
+        {
+          id: "astro", glyph: "☀️",
+          t: { lv: "Astrolabija", en: "Astrolabe", es: "Astrolabio", it: "Astrolabio", de: "Astrolabium", fr: "Astrolabe" },
+          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
+          s: {
+            lv: "Viduslaiku astronomi astrolabiju dēvēja par 'zvaigžņu dārgakmeni', ar kuru noteica nakts stundu un ceļu mājās.",
+            en: "Called the 'jewel of the stars' by medieval astronomers to measure the sky and find the way home.",
+            es: "Llamada la 'joya de las estrellas' para medir el cielo y orientarse en el viaje.",
+            it: "Chiamata il 'gioiello delle stelle' per misurare il cielo e orientarsi.",
+            de: "Das 'Juwel der Sterne', mit dem Astronomen die Stunde der Nacht und den Weg bestimmten.",
+            fr: "Appelée le 'joyau des étoiles' pour mesurer le ciel et retrouver sa route."
+          }
+        },
+        {
+          id: "seal", glyph: "🔏",
+          t: { lv: "Vaska zīmogs", en: "Wax Seal", es: "Sello de cera", it: "Sigillo di ceralacca", de: "Wachssiegel", fr: "Sceau de cire" },
+          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
+          s: {
+            lv: "Karaliskās vēstules aizvēra ar sarkanu vasku. Kamēr zīmogs bija vesels, patiesība iekšā bija neskarta.",
+            en: "Royal letters were sealed in red wax; as long as the seal stayed intact, the truth inside remained untouched.",
+            es: "Las cartas reales se cerraban con cera roja para proteger intacta la verdad.",
+            it: "Le lettere reali venivano sigillate con ceralacca rossa per custodire la verità.",
+            de: "Königliche Briefe wurden mit rotem Wachs versiegelt, um die Wahrheit zu wahren.",
+            fr: "Les lettres royales étaient scellées à la cire rouge pour préserver la vérité."
+          }
+        },
+
+        // --- 4. Kosmoss ---
+        {
+          id: "milkyway", glyph: "🌌",
+          t: { lv: "Piena ceļš", en: "Milky Way", es: "Vía Láctea", it: "Via Lattea", de: "Milchstraße", fr: "Voie lactée" },
+          e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" },
+          s: {
+            lv: "Putnu ceļš jeb Sudraba upe, pa kuru gājputni lido uz siltajām zemēm — bezgalīga zvaigžņu karte, ko lasa klusumā.",
+            en: "The Silver River across the night sky — an endless star map read only in silence.",
+            es: "El Río de Plata en el cielo nocturno: un mapa estelar infinito que se lee en silencio.",
+            it: "Il Fiume d'Argento nel cielo notturno: una mappa stellare infinita.",
+            de: "Der Silberfluss am Nachthimmel — eine endlose Sternenkarte für stille Nächte.",
+            fr: "La Rivière d'Argent dans le ciel nocturne : une carte stellaire infinie."
+          }
+        },
+        {
+          id: "comet", glyph: "☄️",
+          t: { lv: "Komēta", en: "Comet", es: "Cometa", it: "Cometa", de: "Komet", fr: "Comète" },
+          e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" },
+          s: {
+            lv: "Zvaigzne ar garu, mirdzošu asti — vēstnese, kas paziņoja par lielām pārmaiņām, jaunu laikmetu vai negaidītu uzvaru.",
+            en: "A blazing messenger with a luminous tail announcing great change, a new era, or sudden victory.",
+            es: "Un mensajero brillante que anunciaba grandes cambios o una victoria inesperada.",
+            it: "Una messaggera luminosa che annunciava grandi cambiamenti o una vittoria.",
+            de: "Ein leuchtender Bote großer Veränderungen oder eines unerwarteten Sieges.",
+            fr: "Une messagère lumineuse annonçant de grands changements ou une victoire."
+          }
+        },
+        {
+          id: "planet", glyph: "🪐",
+          t: { lv: "Saturns", en: "Saturn", es: "Saturno", it: "Saturno", de: "Saturn", fr: "Saturne" },
+          e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" },
+          s: {
+            lv: "Varenie gredzeni kā laika kronis — pacietības un disciplīnas simbols: viss rūpīgi darītais iegūst mūžīgu vērtību.",
+            en: "Crowned by mighty rings of time, Saturn symbolizes patience and discipline that create lasting value.",
+            es: "Coronado por anillos de tiempo, Saturno simboliza paciencia y disciplina.",
+            it: "Incoronato da anelli di tempo, Saturno simboleggia pazienza e disciplina.",
+            de: "Gekrönt von mächtigen Ringen steht Saturn für Geduld und Disziplin.",
+            fr: "Couronné d'anneaux, Saturne symbolise la patience et la discipline."
+          }
+        },
+        {
+          id: "telescope", glyph: "🔭",
+          t: { lv: "Teleskops", en: "Telescope", es: "Telescopio", it: "Telescopio", de: "Teleskop", fr: "Télescope" },
+          e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" },
+          s: {
+            lv: "Zinātkāres zīme — kad pirmais teleskops pacēlās pret debesīm, cilvēce saprata, ka tumsa nemaz nav tukša.",
+            en: "A mark of curiosity: when the first telescope rose skyward, humanity discovered the darkness was never empty.",
+            es: "Signo de curiosidad: al mirar el cielo descubrimos que la oscuridad no está vacía.",
+            it: "Segno di curiosità: guardando il cielo abbiamo scoperto che il buio non è vuoto.",
+            de: "Ein Zeichen der Neugier: Das erste Teleskop zeigte, dass die Dunkelheit nicht leer ist.",
+            fr: "Signe de curiosité : le premier télescope a révélé que la nuit n'est jamais vide."
+          }
+        },
+
+        // --- 5. Baltu zīmes ---
+        {
+          id: "auseklis", glyph: `<img src="./auseklis.png" alt="Auseklis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'✦',style:'font-size:1.9rem;'}))">`,
+          t: { lv: "Auseklis", en: "Auseklis", es: "Auseklis", it: "Auseklis", de: "Auseklis", fr: "Auseklis" },
+          e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" },
+          s: {
+            lv: "Rīta zvaigznes zīme — gaismas uzvara pār tumsu un spēks jaunai dienai.",
+            en: "The morning star sign — victory of light over darkness and protection.",
+            es: "La estrella de la mañana: victoria de la luz sobre la oscuridad.",
+            it: "La stella del mattino: vittoria della luce sulle tenebre.",
+            de: "Der Morgenstern — Sieg des Lichts über die Dunkelheit und Schutz.",
+            fr: "L'étoile du matin — victoire de la lumière sur les ténèbres."
+          }
+        },
+        {
+          id: "jumis", glyph: `<img src="./jumis.png" alt="Jumis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🌾',style:'font-size:1.9rem;'}))">`,
+          t: { lv: "Jumis", en: "Jumis", es: "Jumis", it: "Jumis", de: "Jumis", fr: "Jumis" },
+          e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" },
+          s: {
+            lv: "Auglības, pārticības un ražas svētības simbols, kurā dzīvo zemes spēks.",
+            en: "A traditional symbol of fertility, abundance, and harvest blessing.",
+            es: "Símbolo tradicional de fertilidad, abundancia y bendición de la cosecha.",
+            it: "Simbolo tradizionale di fertilità, abbondanza e buon raccolto.",
+            de: "Ein traditionelles Symbol für Fruchtbarkeit, Fülle und Erntesegen.",
+            fr: "Symbole traditionnel de fertilité, d'abondance et de bénédiction des récoltes."
+          }
+        },
+        {
+          id: "zalktis", glyph: `<img src="./zalktis.png" alt="Zalktis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'〰️',style:'font-size:1.9rem;'}))">`,
+          t: { lv: "Zalktis", en: "Zalktis", es: "Zalktis", it: "Zalktis", de: "Zalktis", fr: "Zalktis" },
+          e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" },
+          s: {
+            lv: "Gudrības, dziedināšanas un mājas sarga zīme — īstais ceļš ne vienmēr ir taisns.",
+            en: "A mark of wisdom, vital energy, and guardian of the home.",
+            es: "Signo de sabiduría, energía vital y guardián del hogar.",
+            it: "Segno di saggezza, energia vitale e custode della casa.",
+            de: "Ein Zeichen der Weisheit, Lebensenergie und des Hausschutzes.",
+            fr: "Signe de sagesse, d'énergie vitale et gardien du foyer."
+          }
+        },
+        {
+          id: "laima", glyph: `<img src="./laima.png" alt="Laimas slotiņa" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'❖',style:'font-size:1.9rem;'}))">`,
+          t: { lv: "Laimas slotiņa", en: "Laima's Broom", es: "Escoba de Laima", it: "Scopa di Laima", de: "Laimas Besen", fr: "Balai de Laima" },
+          e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" },
+          s: {
+            lv: "Laimas zīme, kas slauka prom nelaimes un atgādina par skaidrām domām.",
+            en: "A sign of fortune that sweeps away misfortune and brings luck.",
+            es: "Signo de fortuna que barre la mala suerte y trae éxito.",
+            it: "Segno di fortuna che spazza via la sfortuna e porta bene.",
+            de: "Ein Glückszeichen, das Unglück wegfegt und Glück bringt.",
+            fr: "Signe de fortune qui balaie le malheur et porte chance."
+          }
+        }
       ];
 
       const LEVELS = [
@@ -800,63 +1313,263 @@
         { id: "eksperts", size: 16, targets: 5, name: "Eksperts", xp: 30 }
       ];
 
-      const EMOJIS = ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🦄","🐧","🐥","🦋","🐝","🐞","🐙","🐳","🐬","🍓","🍒","🍉","🍍","🍑","🍌","🍏","🧁","🍩","🍪","🍦","🍭","🍫","🎈","🎁","🧸","🚂","🚀","🌈","☀️","⭐","🌙","❤️","💛","💚","💙","💜","💖","👑","🪄","🎨","🎵","⚽","🧩","🎲","🍀","🌸","🌻","🌺","🦉","🎯","🔥","💎","⚡","🧭","🏆","🔔","🍋","🍇","🥝","🥥","🥑","🥕","🌽","🥦","🍄","🥨","🧀","🛸","🛰️","🪐","🌍","🌕","☄️","🔭","👽","🤖","☕","🍕","🍔","🍟","🌮","🍣","🦈","🐊","🐘","🦒"];
-
-      const COUNTRIES = [
-        { code: "LV", flag: "🇱🇻", name: "Latvija" }, { code: "LT", flag: "🇱🇹", name: "Lietuva" }, { code: "EE", flag: "🇪🇪", name: "Igaunija" },
-        { code: "DE", flag: "🇩🇪", name: "Vācija" }, { code: "FR", flag: "🇫🇷", name: "Francija" }, { code: "ES", flag: "🇪🇸", name: "Spānija" },
-        { code: "IT", flag: "🇮🇹", name: "Itālija" }, { code: "GB", flag: "🇬🇧", name: "Apvienotā Karaliste" }, { code: "US", flag: "🇺🇸", name: "ASV" },
-        { code: "SE", flag: "🇸🇪", name: "Zviedrija" }, { code: "NO", flag: "🇳🇴", name: "Norvēģija" }, { code: "FI", flag: "🇫🇮", name: "Somija" },
-        { code: "DK", flag: "🇩🇰", name: "Dānija" }, { code: "PL", flag: "🇵🇱", name: "Polija" }, { code: "UA", flag: "🇺🇦", name: "Ukraina" },
-        { code: "JP", flag: "🇯🇵", name: "Japāna" }, { code: "CA", flag: "🇨🇦", name: "Kanāda" }, { code: "AU", flag: "🇦🇺", name: "Austrālija" }
-      ];
-      COUNTRIES.sort((a, b) => a.name.localeCompare(b.name, "lv"));
-
-      const PLAYERS = [
-        { name: "Anete_R", country: "LV", cups: 7, dailyWins: 4, xp: 6420 },
-        { name: "Kenji", country: "JP", cups: 6, dailyWins: 3, xp: 5180 },
-        { name: "Māris", country: "EE", cups: 5, dailyWins: 2, xp: 3890 },
-        { name: "Laura", country: "SE", cups: 4, dailyWins: 2, xp: 2750 },
-        { name: "Roberts", country: "NO", cups: 3, dailyWins: 1, xp: 1920 },
-        { name: "Dace", country: "FI", cups: 2, dailyWins: 1, xp: 1340 }
-      ];
-
       const state = {
-        user: "Viesis", authProvider: "", authEmail: "", country: "LV", lang: "lv", xp: 600, streak: 0, cups: 0, dailyWins: 0,
-        freePicks: 1, unlockedCodex: [], gamesPlayed: 0, totalMistakes: 0, totalTimeMs: 0, totalHits: 0,
-        bestByLevel: {}, gamesByLevel: {}, isPro: false, proPlanLabel: "", soundOn: true,
-        levelIdx: 0, mode: "free", pendingCups: 0, pendingFreePicks: 0,
-        tournRound: 0, tournTotalRounds: 0, tournTitle: "",
-        targets: [], found: new Set(), mistakes: 0,
-        elapsedMs: 0, timeLimitMs: 0, lastBeepSec: -1, running: false, rafId: null, lastFrame: 0,
-        duelOpp: PLAYERS[0], activeDuelId: null
+        user: "Viesis",
+        authProvider: "",
+        authEmail: "",
+        country: "LV",
+        lang: "lv",
+        soundOn: true,
+        xp: 600,
+        cups: 0,
+        dailyWins: 0,
+        streak: 0,
+        lastPlayedDate: "",
+        freePicks: 99,
+        unlockedCodex: CODEX.map((c) => c.id),
+        isPro: false,
+        gamesPlayed: 0,
+        totalHits: 0,
+        totalMistakes: 0,
+        totalTimeMs: 0,
+        gamesByLevel: {},
+        bestByLevel: {},
+        levelIdx: 0,
+        mode: "free",
+        running: false,
+        targets: [],
+        found: new Set(),
+        mistakes: 0,
+        elapsedMs: 0,
+        timeLimitMs: 0,
+        lastFrame: 0,
+        lastBeepSec: -1,
+        rafId: 0,
+        pendingCups: 0,
+        pendingFreePicks: 0,
+        tournRound: 0,
+        tournTotalRounds: 0,
+        tournTitle: "",
+        duelOpp: PLAYERS[0],
+        activeDuelId: null
       };
       window.__shState = state;
-      window.__shRemotePlayers = [];
 
-      const tr = (key) => (I18N[state.lang] || I18N.lv)[key] || I18N.lv[key] || key;
-      const lvlName = (l) => ((I18N[state.lang] || I18N.lv).levels || {})[l.id] || l.name;
+      function tr(key) {
+        const d = I18N[state.lang] || I18N.lv;
+        return d[key] || I18N.lv[key] || key;
+      }
+      function lvlName(lvl) {
+        const d = I18N[state.lang] || I18N.lv;
+        return (d.levels && d.levels[lvl.id]) || lvl.name;
+      }
 
       let audioCtx = null;
-      function playBeep(freq = 880, duration = 0.08, type = "sine", vol = 0.08) {
+      function playBeep(freq = 440, dur = 0.09, type = "sine", vol = 0.08) {
         if (!state.soundOn) return;
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = type;
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-          osc.connect(gain); gain.connect(audioCtx.destination);
-          osc.start(); osc.stop(audioCtx.currentTime + duration);
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
         } catch (_) {}
       }
-      function playWinSound() { [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => setTimeout(() => playBeep(n, i === 3 ? 0.36 : 0.14, "triangle", 0.09), i * 110)); }
-      function playLoseSound() { [392, 349.23, 293.66, 220].forEach((n, i) => setTimeout(() => playBeep(n, i === 3 ? 0.38 : 0.16, "sawtooth", 0.06), i * 130)); }
-      function playNextRoundSound() { [587.33, 783.99, 987.77].forEach((n, i) => setTimeout(() => playBeep(n, i === 2 ? 0.28 : 0.11, "triangle", 0.09), i * 95)); }
-      function playCoinSound() { playBeep(987.77, 0.08, "sine", 0.08); setTimeout(() => playBeep(1318.51, 0.18, "sine", 0.08), 80); }
+      function playWinSound() {
+        playBeep(523.25, 0.12, "triangle", 0.09);
+        setTimeout(() => playBeep(659.25, 0.12, "triangle", 0.09), 90);
+        setTimeout(() => playBeep(783.99, 0.22, "triangle", 0.1), 180);
+      }
+      function playLoseSound() {
+        playBeep(261.63, 0.18, "sawtooth", 0.06);
+        setTimeout(() => playBeep(196.0, 0.26, "sawtooth", 0.06), 140);
+      }
+      function playCoinSound() {
+        playBeep(987.77, 0.08, "sine", 0.08);
+        setTimeout(() => playBeep(1318.51, 0.16, "sine", 0.08), 70);
+      }
+      function playNextRoundSound() {
+        playBeep(587.33, 0.1, "triangle", 0.08);
+        setTimeout(() => playBeep(880.0, 0.18, "triangle", 0.09), 90);
+      }
+
+      function playLegendMusic(symbolId) {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+
+          // Katram no 20 simboliem sava unikāla melodija, viļņa forma un temps
+          const tracks = {
+            // --- 1. Ēģipte ---
+            ankh: {
+              wave: "triangle", over: "sine", vol: 0.085,
+              notes: [{ f: 293.66, t: 0.00, d: 0.7 }, { f: 311.13, t: 0.35, d: 0.6 }, { f: 369.99, t: 0.70, d: 0.7 }, { f: 440.00, t: 1.15, d: 1.2 }]
+            },
+            eye_horus: {
+              wave: "sine", over: "triangle", vol: 0.08,
+              notes: [{ f: 440.00, t: 0.00, d: 0.5 }, { f: 415.30, t: 0.28, d: 0.5 }, { f: 349.23, t: 0.56, d: 0.6 }, { f: 329.63, t: 0.90, d: 0.9 }, { f: 440.00, t: 1.40, d: 1.1 }]
+            },
+            scarab: {
+              wave: "triangle", over: "square", vol: 0.06,
+              notes: [{ f: 220.00, t: 0.00, d: 0.3 }, { f: 261.63, t: 0.20, d: 0.3 }, { f: 293.66, t: 0.40, d: 0.35 }, { f: 329.63, t: 0.65, d: 0.4 }, { f: 392.00, t: 0.95, d: 0.8 }]
+            },
+            cartouche: {
+              wave: "sine", over: "sine", vol: 0.09,
+              notes: [{ f: 196.00, t: 0.00, d: 0.9 }, { f: 293.66, t: 0.30, d: 0.9 }, { f: 369.99, t: 0.65, d: 1.0 }, { f: 392.00, t: 1.10, d: 1.3 }]
+            },
+
+            // --- 2. Kara laiks ---
+            signal: {
+              wave: "square", over: "sine", vol: 0.045,
+              notes: [{ f: 880.00, t: 0.00, d: 0.09 }, { f: 880.00, t: 0.14, d: 0.09 }, { f: 880.00, t: 0.28, d: 0.26 }, { f: 659.25, t: 0.65, d: 0.12 }, { f: 880.00, t: 0.85, d: 0.45 }]
+            },
+            deaddrop: {
+              wave: "sawtooth", over: "triangle", vol: 0.045,
+              notes: [{ f: 146.83, t: 0.00, d: 0.4 }, { f: 155.56, t: 0.32, d: 0.4 }, { f: 138.59, t: 0.66, d: 0.5 }, { f: 146.83, t: 1.05, d: 0.9 }]
+            },
+            semaphore: {
+              wave: "triangle", over: "sawtooth", vol: 0.055,
+              notes: [{ f: 261.63, t: 0.00, d: 0.18 }, { f: 329.63, t: 0.22, d: 0.18 }, { f: 392.00, t: 0.44, d: 0.18 }, { f: 523.25, t: 0.66, d: 0.45 }, { f: 392.00, t: 1.05, d: 0.4 }]
+            },
+            compass: {
+              wave: "sine", over: "triangle", vol: 0.08,
+              notes: [{ f: 329.63, t: 0.00, d: 0.45 }, { f: 392.00, t: 0.30, d: 0.45 }, { f: 493.88, t: 0.60, d: 0.5 }, { f: 587.33, t: 0.92, d: 0.9 }]
+            },
+
+            // --- 3. Rūnas ---
+            algiz: {
+              wave: "triangle", over: "sawtooth", vol: 0.06,
+              notes: [{ f: 130.81, t: 0.00, d: 0.9 }, { f: 196.00, t: 0.35, d: 0.9 }, { f: 261.63, t: 0.75, d: 1.1 }, { f: 311.13, t: 1.20, d: 1.2 }]
+            },
+            valknut: {
+              wave: "sawtooth", over: "sine", vol: 0.05,
+              notes: [{ f: 110.00, t: 0.00, d: 0.6 }, { f: 164.81, t: 0.28, d: 0.6 }, { f: 220.00, t: 0.56, d: 0.7 }, { f: 196.00, t: 0.95, d: 1.0 }]
+            },
+            astro: {
+              wave: "sine", over: "triangle", vol: 0.085,
+              notes: [{ f: 392.00, t: 0.00, d: 0.6 }, { f: 493.88, t: 0.28, d: 0.6 }, { f: 587.33, t: 0.56, d: 0.65 }, { f: 739.99, t: 0.88, d: 1.0 }]
+            },
+            seal: {
+              wave: "triangle", over: "sine", vol: 0.08,
+              notes: [{ f: 174.61, t: 0.00, d: 0.5 }, { f: 220.00, t: 0.25, d: 0.5 }, { f: 261.63, t: 0.52, d: 0.6 }, { f: 349.23, t: 0.82, d: 1.1 }]
+            },
+
+            // --- 4. Kosmoss ---
+            milkyway: {
+              wave: "sine", over: "sine", vol: 0.075,
+              notes: [{ f: 523.25, t: 0.00, d: 1.3 }, { f: 659.25, t: 0.28, d: 1.3 }, { f: 783.99, t: 0.58, d: 1.4 }, { f: 1046.50, t: 0.95, d: 1.5 }]
+            },
+            comet: {
+              wave: "triangle", over: "sine", vol: 0.075,
+              notes: [{ f: 1174.66, t: 0.00, d: 0.22 }, { f: 987.77, t: 0.14, d: 0.22 }, { f: 783.99, t: 0.28, d: 0.25 }, { f: 659.25, t: 0.44, d: 0.3 }, { f: 523.25, t: 0.64, d: 0.9 }]
+            },
+            planet: {
+              wave: "sine", over: "triangle", vol: 0.085,
+              notes: [{ f: 146.83, t: 0.00, d: 1.4 }, { f: 220.00, t: 0.35, d: 1.4 }, { f: 329.63, t: 0.72, d: 1.4 }, { f: 440.00, t: 1.10, d: 1.5 }]
+            },
+            telescope: {
+              wave: "sine", over: "sine", vol: 0.08,
+              notes: [{ f: 440.00, t: 0.00, d: 0.35 }, { f: 554.37, t: 0.24, d: 0.35 }, { f: 659.25, t: 0.48, d: 0.4 }, { f: 880.00, t: 0.74, d: 0.9 }]
+            },
+
+            // --- 5. Baltu zīmes ---
+            auseklis: {
+              wave: "sine", over: "triangle", vol: 0.085,
+              notes: [{ f: 493.88, t: 0.00, d: 0.55 }, { f: 659.25, t: 0.26, d: 0.6 }, { f: 783.99, t: 0.56, d: 0.55 }, { f: 987.77, t: 0.90, d: 1.2 }]
+            },
+            jumis: {
+              wave: "triangle", over: "sine", vol: 0.085,
+              notes: [{ f: 293.66, t: 0.00, d: 0.45 }, { f: 369.99, t: 0.24, d: 0.45 }, { f: 440.00, t: 0.48, d: 0.5 }, { f: 587.33, t: 0.78, d: 0.6 }, { f: 440.00, t: 1.15, d: 0.9 }]
+            },
+            zalktis: {
+              wave: "sine", over: "triangle", vol: 0.08,
+              notes: [{ f: 329.63, t: 0.00, d: 0.35 }, { f: 392.00, t: 0.22, d: 0.35 }, { f: 349.23, t: 0.44, d: 0.35 }, { f: 440.00, t: 0.66, d: 0.4 }, { f: 392.00, t: 0.92, d: 0.85 }]
+            },
+            laima: {
+              wave: "sine", over: "sine", vol: 0.085,
+              notes: [{ f: 587.33, t: 0.00, d: 0.28 }, { f: 659.25, t: 0.20, d: 0.28 }, { f: 783.99, t: 0.40, d: 0.32 }, { f: 880.00, t: 0.62, d: 0.45 }, { f: 1174.66, t: 0.92, d: 1.1 }]
+            }
+          };
+
+          const track = tracks[symbolId] || tracks.auseklis;
+          track.notes.forEach(({ f, t, d }) => {
+            const osc = audioCtx.createOscillator();
+            const over = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = track.wave;
+            over.type = track.over;
+            osc.frequency.setValueAtTime(f, now + t);
+            over.frequency.setValueAtTime(f * 2, now + t);
+            gain.gain.setValueAtTime(0.0001, now + t);
+            gain.gain.linearRampToValueAtTime(track.vol, now + t + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + t + d);
+            osc.connect(gain);
+            over.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + t);
+            over.start(now + t);
+            osc.stop(now + t + d + 0.05);
+            over.stop(now + t + d + 0.05);
+          });
+        } catch (_) {}
+      }
+
+      function spawnFloatPlus(el, text) {
+        const rect = el.getBoundingClientRect();
+        const span = document.createElement("span");
+        span.className = "float-plus";
+        span.textContent = text;
+        span.style.left = `${rect.left + rect.width / 2}px`;
+        span.style.top = `${rect.top}px`;
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 800);
+      }
+
+      function spawnConfetti() {
+        const colors = ["#6366f1", "#22d3ee", "#10b981", "#f59e0b", "#f472b6", "#fde047"];
+        for (let i = 0; i < 38; i++) {
+          const p = document.createElement("div");
+          p.className = "confetti-piece";
+          p.style.left = `${Math.random() * 100}vw`;
+          p.style.background = colors[i % colors.length];
+          p.style.animationDelay = `${Math.random() * 0.25}s`;
+          p.style.animationDuration = `${1.3 + Math.random() * 0.9}s`;
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 2500);
+        }
+      }
+
+      function applyDailyStreak(rewards) {
+        const today = new Date().toISOString().slice(0, 10);
+        if (state.lastPlayedDate === today) return;
+        const y = new Date();
+        y.setDate(y.getDate() - 1);
+        const yesterday = y.toISOString().slice(0, 10);
+        state.streak = state.lastPlayedDate === yesterday ? (state.streak || 0) + 1 : 1;
+        state.lastPlayedDate = today;
+
+        state.xp += 25;
+        rewards.push(`🔥 ${tr("streakTitle")} (${state.streak}d): +25 XP`);
+        if (state.streak % 3 === 0) {
+          state.xp += 100;
+          rewards.push("🔥 3d: +100 XP");
+        }
+        if (state.streak % 30 === 0) {
+          state.freePicks += 1;
+          rewards.push("🎯 30d: +1");
+        }
+      }
 
       function fitBoardToScreen(size) {
         const board = $("gridBoard"); const wrap = $("boardWrap");
@@ -908,6 +1621,7 @@
         renderLevels();
         updateUI();
         if ($("modalCodex")?.classList.contains("open")) renderCodex();
+        if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard();
       }
 
       function toast(msg) {
@@ -1051,6 +1765,7 @@
             const sym = cell.dataset.sym;
             if (state.targets.includes(sym) && !state.found.has(sym)) {
               state.found.add(sym); state.totalHits++; cell.classList.add("found");
+              spawnFloatPlus(cell, "+1 ✨");
               playBeep(784, 0.08, "sine", 0.08);
               $("targetsBar").querySelector(`[data-tsym="${sym}"]`)?.classList.add("found");
               $("hudFound").textContent = `${state.found.size} / ${state.targets.length}`;
@@ -1099,6 +1814,10 @@
         state.gamesByLevel[lvl.id] = (state.gamesByLevel[lvl.id] || 0) + 1;
         if (isWin && (!state.bestByLevel[lvl.id] || state.elapsedMs < state.bestByLevel[lvl.id])) state.bestByLevel[lvl.id] = state.elapsedMs;
 
+        if (isWin) {
+          applyDailyStreak(rewards);
+        }
+
         if (state.mode === "duel" && state.activeDuelId && typeof window.__shSubmitDuelResult === "function") {
           duelExtraHtml = await window.__shSubmitDuelResult(state.activeDuelId, Math.round(state.elapsedMs));
           if (isWin) { state.xp += 50; rewards.push("✨ +50 XP (Online duelis)"); }
@@ -1118,7 +1837,7 @@
           state.tournRound = 0; state.tournTotalRounds = 0; state.pendingCups = 0; state.pendingFreePicks = 0;
         }
 
-        if (isRoundAdvance) playNextRoundSound(); else if (isWin) playWinSound(); else playLoseSound();
+        if (isRoundAdvance) playNextRoundSound(); else if (isWin) { playWinSound(); spawnConfetti(); } else playLoseSound();
         updateUI();
         $("resultTitle").textContent = isRoundAdvance ? tr("nextRoundTitle") : (isWin ? tr("winTitle") : tr("loseTitle"));
         $("resultBody").innerHTML = `${flagHtml(state.country)} <strong>${state.user === "Viesis" ? tr("guest") : state.user}</strong> · ${lvlName(lvl)} · <strong>${formatTime(state.elapsedMs)}</strong>` +
@@ -1151,16 +1870,46 @@
         $("codexProgressLabel").textContent = `${state.unlockedCodex.length} / ${CODEX.length}`;
         $("codexPickBanner").style.display = state.freePicks > 0 ? "block" : "none";
         const L = state.lang;
-        $("codexGrid").innerHTML = CODEX.map((item) => {
-          const unlocked = state.unlockedCodex.includes(item.id);
-          const title = item.t[L] || item.t.lv;
+
+        const erasOrder = [];
+        const groups = new Map();
+        CODEX.forEach((item) => {
           const era = item.e[L] || item.e.lv;
-          const story = item.s[L] || item.s.lv;
-          return `<div class="codex-card ${unlocked ? "unlocked" : ""}" data-cid="${item.id}">
-            <div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${item.glyph}</div><div><strong>${title}</strong><div class="level-meta">${era}</div></div></div>
-            <p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${unlocked ? story : `🔒 ${story}`}</p>
-          </div>`;
+          if (!groups.has(era)) {
+            groups.set(era, []);
+            erasOrder.push(era);
+          }
+          groups.get(era).push(item);
+        });
+
+        $("codexGrid").style.display = "block";
+        $("codexGrid").innerHTML = erasOrder.map((era) => {
+          const items = groups.get(era);
+          const unlockedCount = items.filter((x) => state.unlockedCodex.includes(x.id)).length;
+          return `
+            <div style="margin-bottom:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">
+                <strong style="font-size:0.95rem;letter-spacing:0.02em;">${era}</strong>
+                <span class="badge">${unlockedCount} / ${items.length}</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+                ${items.map((item) => {
+                  const unlocked = state.unlockedCodex.includes(item.id);
+                  const title = item.t[L] || item.t.lv;
+                  const story = item.s[L] || item.s.lv;
+                  return `<div class="codex-card ${unlocked ? "unlocked" : ""}" data-cid="${item.id}">
+                    <div style="display:flex;gap:10px;align-items:center;">
+                      <div class="codex-symbol">${item.glyph}</div>
+                      <div><strong>${title}</strong><div class="level-meta">${era}</div></div>
+                    </div>
+                    <p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${story}</p>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+          `;
         }).join("");
+
         $("codexGrid").querySelectorAll("[data-cid]").forEach((card) => {
           card.addEventListener("click", () => {
             const item = CODEX.find((x) => x.id === card.dataset.cid);
@@ -1169,9 +1918,11 @@
               state.freePicks--; state.unlockedCodex.push(item.id); updateUI(); renderCodex();
             }
             $("codexDetailTitle").textContent = item.t[L] || item.t.lv;
-            $("codexDetailGlyph").textContent = item.glyph;
+            $("codexDetailGlyph").innerHTML = item.glyph;
+            $("codexDetailGlyph").style.boxShadow = "0 0 28px rgba(251, 191, 36, 0.45), inset 0 0 18px rgba(99, 102, 241, 0.35)";
             $("codexDetailEra").textContent = item.e[L] || item.e.lv;
-            $("codexDetailStory").textContent = item.s[L] || item.s.lv;
+            $("codexDetailStory").innerHTML = `<em style="font-size:1.02rem;color:var(--text);">„${item.s[L] || item.s.lv}”</em>`;
+            playLegendMusic(item.id);
             openModal("modalCodexDetail");
           });
         });
@@ -1343,6 +2094,7 @@
             cups: Number(s.cups || 0),
             dailyWins: Number(s.dailyWins || 0),
             streak: Number(s.streak || 0),
+            lastPlayedDate: String(s.lastPlayedDate || ""),
             freePicks: Number(s.freePicks || 0),
             unlockedCodex: Array.isArray(s.unlockedCodex) ? s.unlockedCodex : [],
             gamesPlayed: Number(s.gamesPlayed || 0),
@@ -1415,6 +2167,7 @@
           if (typeof d.cups === "number") s.cups = d.cups;
           if (typeof d.dailyWins === "number") s.dailyWins = d.dailyWins;
           if (typeof d.streak === "number") s.streak = d.streak;
+          if (typeof d.lastPlayedDate === "string") s.lastPlayedDate = d.lastPlayedDate;
           if (typeof d.freePicks === "number") s.freePicks = d.freePicks;
           if (Array.isArray(d.unlockedCodex)) s.unlockedCodex = d.unlockedCodex;
           if (typeof d.gamesPlayed === "number") s.gamesPlayed = d.gamesPlayed;
