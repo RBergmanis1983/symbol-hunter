@@ -420,11 +420,28 @@
     <div class="modal">
       <div class="modal-head"><h3 data-i18n="tournTitle">⚔️ Turnīri</h3><button class="btn-sm" data-close="modalTournament">✕</button></div>
       <div class="retention-box" style="margin-bottom:12px;">
-        <div class="retention-title" data-i18n="dailyTournTitle">Dienas turnīrs</div>
-        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);" data-i18n="dailyTournDesc">Dalības maksa: 500 XP. Uzvara dod +1 🎯 brīvo izvēli Simbolu grāmatai.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+          <div class="retention-title" data-i18n="dailyTournTitle">Dienas turnīrs</div>
+          <div style="text-align:right;">
+            <span class="level-meta" data-i18n="nextDailyIn">⏰ Nākamais turnīrs pēc:</span>
+            <strong id="dailyNextTimer" style="font-variant-numeric:tabular-nums;color:var(--accent-2);margin-left:4px;">--:--:--</strong>
+          </div>
+        </div>
+        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);" data-i18n="dailyTournDesc">Dalības maksa: 500 XP. Kvalifikācija (16×16, 5 simboli): Top 32 tiek izslēgšanas spēlēs (5 kārtas). 🥇 1. vieta: +2 🎯 & +1 🏆 · 🥈 2. vieta: +1 🎯.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button class="btn-accent" id="btnRegisterDailyTourn" data-i18n="btnRegDaily">Pieteikties Dienas turnīram (500 XP)</button>
-          <button class="btn-warning" id="btnSimulateDailyWin" data-i18n="btnSimDaily">🏆 Sim. Dienas uzvaru</button>
+          <button class="btn-primary" id="btnPlayNextDailyRound" style="display:none;" data-i18n="btnNextRound">➡️ Nākamā kārta</button>
+        </div>
+        <div id="dailyWaitBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(99,102,241,0.16);border:1px solid var(--accent-2);align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <strong data-i18n="waitOpponent">⏳ Gaidi savu pretinieku...</strong>
+            <div class="level-meta" data-i18n="waitNextRound">Nākamā kārta sāksies pēc:</div>
+          </div>
+          <strong id="dailyWaitTimer" style="font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--warn);">05:00</strong>
+        </div>
+        <div id="dailyTop32Wrap" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--border);display:none;">
+          <div class="retention-title" style="margin-bottom:6px;">🏅 Šodienas Top 32 kvalifikācija (16×16)</div>
+          <table style="font-size:0.84rem;"><thead><tr><th>#</th><th data-i18n="thPlayer">Spēlētājs</th><th>⏱️</th></tr></thead><tbody id="dailyTop32Body"></tbody></table>
         </div>
       </div>
 
@@ -727,8 +744,9 @@
           thPlayer: "Spēlētājs", codexTitle: "📖 Simbolu grāmata",
           codexPickBanner: "🎯 Tev ir brīva izvēle! Spied uz jebkura slēgta simbola, lai to atvērtu un izlasītu leģendu.",
           btnBackToCodex: "← Atpakaļ uz grāmatu", tournTitle: "⚔️ Turnīri", dailyTournTitle: "Dienas turnīrs",
-          dailyTournDesc: "Dalības maksa: 500 XP. Uzvara dod +1 🎯 brīvo izvēli Simbolu grāmatai.",
-          btnRegDaily: "Pieteikties Dienas turnīram (500 XP)", btnSimDaily: "🏆 Sim. Dienas uzvaru",
+          dailyTournDesc: "Dalības maksa: 500 XP. Kvalifikācija (16×16, 5 simboli): Top 32 tiek izslēgšanas spēlēs (5 kārtas). 🥇 1. vieta: +2 🎯 & +1 🏆 · 🥈 2. vieta: +1 🎯.",
+          btnRegDaily: "Pieteikties Dienas turnīram (500 XP)",
+          waitOpponent: "⏳ Gaidi savu pretinieku...", waitNextRound: "Nākamā kārta sāksies pēc:", nextDailyIn: "⏰ Nākamais turnīrs pēc:",
           fixedTournTitle: "Mazie (fiksētie) turnīri",
           fixedTournDesc: "Izvēlies līmeni un dalībnieku skaitu, lai izcīnītu kausus (🏆) vietai Top 10 tabulā.",
           lblLevel: "Grūtības pakāpe", t8Players: "8 spēlētāji", t8Meta: "3 kārtas · 100 XP · 🏆 +1",
@@ -775,8 +793,9 @@
           thPlayer: "Player", codexTitle: "📖 Symbol Book",
           codexPickBanner: "🎯 You have a free pick! Tap any locked symbol to unlock it and read its legend.",
           btnBackToCodex: "← Back to Book", tournTitle: "⚔️ Tournaments", dailyTournTitle: "Daily Tournament",
-          dailyTournDesc: "Entry fee: 500 XP. Winning awards +1 🎯 free pick for the Symbol Book.",
-          btnRegDaily: "Join Daily Tournament (500 XP)", btnSimDaily: "🏆 Sim. Daily Win",
+          dailyTournDesc: "Entry fee: 500 XP. Qualifier (16×16, 5 symbols): Top 32 reach knockouts (5 rounds). 🥇 1st: +2 🎯 & +1 🏆 · 🥈 2nd: +1 🎯.",
+          btnRegDaily: "Join Daily Tournament (500 XP)",
+          waitOpponent: "⏳ Waiting for your opponent...", waitNextRound: "Next round starts in:", nextDailyIn: "⏰ Next tournament in:",
           fixedTournTitle: "Small (Fixed) Tournaments",
           fixedTournDesc: "Choose level and player count to win cups (🏆) for the Top 10.",
           lblLevel: "Difficulty Level", t8Players: "8 Players", t8Meta: "3 rounds · 100 XP · 🏆 +1",
@@ -823,8 +842,9 @@
           thPlayer: "Jugador", codexTitle: "📖 Libro de Símbolos",
           codexPickBanner: "🎯 ¡Tienes una elección libre! Pulsa un símbolo bloqueado para leer su leyenda.",
           btnBackToCodex: "← Volver al Libro", tournTitle: "⚔️ Torneos", dailyTournTitle: "Torneo diario",
-          dailyTournDesc: "Entrada: 500 XP. Ganar da +1 🎯 elección libre en el Libro.",
-          btnRegDaily: "Entrar al Torneo diario (500 XP)", btnSimDaily: "🏆 Sim. victoria diaria",
+          dailyTournDesc: "Entrada: 500 XP. Clasificación (16×16, 5 símbolos): Top 32 a eliminatorias (5 rondas). 🥇 1.º: +2 🎯 y +1 🏆 · 🥈 2.º: +1 🎯.",
+          btnRegDaily: "Entrar al Torneo diario (500 XP)",
+          waitOpponent: "⏳ Esperando a tu oponente...", waitNextRound: "La siguiente ronda comienza en:", nextDailyIn: "⏰ Próximo torneo en:",
           fixedTournTitle: "Torneos pequeños (fijos)",
           fixedTournDesc: "Elige nivel y jugadores para ganar copas (🏆) en el Top 10.",
           lblLevel: "Nivel de dificultad", t8Players: "8 jugadores", t8Meta: "3 rondas · 100 XP · 🏆 +1",
@@ -871,8 +891,9 @@
           thPlayer: "Giocatore", codexTitle: "📖 Libro dei Simboli",
           codexPickBanner: "🎯 Hai una scelta libera! Tocca un simbolo bloccato per leggere la sua leggenda.",
           btnBackToCodex: "← Torna al Libro", tournTitle: "⚔️ Tornei", dailyTournTitle: "Torneo giornaliero",
-          dailyTournDesc: "Quota: 500 XP. La vittoria dà +1 🎯 scelta libera nel Libro.",
-          btnRegDaily: "Partecipa al Torneo (500 XP)", btnSimDaily: "🏆 Sim. vittoria giornaliera",
+          dailyTournDesc: "Quota: 500 XP. Qualifica (16×16, 5 simboli): Top 32 alle eliminatorie (5 turni). 🥇 1°: +2 🎯 e +1 🏆 · 🥈 2°: +1 🎯.",
+          btnRegDaily: "Partecipa al Torneo (500 XP)",
+          waitOpponent: "⏳ In attesa del tuo avversario...", waitNextRound: "Il prossimo turno inizia tra:", nextDailyIn: "⏰ Prossimo torneo tra:",
           fixedTournTitle: "Tornei piccoli (fissi)",
           fixedTournDesc: "Scegli livello e giocatori per vincere coppe (🏆) in Top 10.",
           lblLevel: "Livello", t8Players: "8 giocatori", t8Meta: "3 round · 100 XP · 🏆 +1",
@@ -919,8 +940,9 @@
           thPlayer: "Spieler", codexTitle: "📖 Symbolbuch",
           codexPickBanner: "🎯 Du hast eine freie Wahl! Tippe auf ein gesperrtes Symbol.",
           btnBackToCodex: "← Zurück zum Buch", tournTitle: "⚔️ Turniere", dailyTournTitle: "Tagesturnier",
-          dailyTournDesc: "Einsatz: 500 XP. Ein Sieg gibt +1 🎯 freie Wahl im Buch.",
-          btnRegDaily: "Tagesturnier starten (500 XP)", btnSimDaily: "🏆 Tagessieg sim.",
+          dailyTournDesc: "Einsatz: 500 XP. Qualifikation (16×16, 5 Symbole): Top 32 in K.-o.-Runden (5 Runden). 🥇 1.: +2 🎯 & +1 🏆 · 🥈 2.: +1 🎯.",
+          btnRegDaily: "Tagesturnier starten (500 XP)",
+          waitOpponent: "⏳ Warte auf deinen Gegner...", waitNextRound: "Die nächste Runde beginnt in:", nextDailyIn: "⏰ Nächstes Turnier in:",
           fixedTournTitle: "Kleine (feste) Turniere",
           fixedTournDesc: "Wähle Level und Spielerzahl für Pokale (🏆) in den Top 10.",
           lblLevel: "Schwierigkeitsgrad", t8Players: "8 Spieler", t8Meta: "3 Runden · 100 XP · 🏆 +1",
@@ -967,8 +989,9 @@
           thPlayer: "Joueur", codexTitle: "📖 Livre des Symboles",
           codexPickBanner: "🎯 Vous avez un choix libre ! Touchez un symbole verrouillé.",
           btnBackToCodex: "← Retour au Livre", tournTitle: "⚔️ Tournois", dailyTournTitle: "Tournoi quotidien",
-          dailyTournDesc: "Entrée : 500 XP. Une victoire donne +1 🎯 choix libre.",
-          btnRegDaily: "Rejoindre le Tournoi (500 XP)", btnSimDaily: "🏆 Sim. victoire",
+          dailyTournDesc: "Entrée : 500 XP. Qualification (16×16, 5 symboles) : Top 32 en phase finale (5 manches). 🥇 1er : +2 🎯 & +1 🏆 · 🥈 2e : +1 🎯.",
+          btnRegDaily: "Rejoindre le Tournoi (500 XP)",
+          waitOpponent: "⏳ En attente de votre adversaire...", waitNextRound: "La prochaine manche commence dans :", nextDailyIn: "⏰ Prochain tournoi dans :",
           fixedTournTitle: "Petits tournois (fixes)",
           fixedTournDesc: "Choisissez le niveau pour gagner des coupes (🏆) dans le Top 10.",
           lblLevel: "Niveau", t8Players: "8 joueurs", t8Meta: "3 tours · 100 XP · 🏆 +1",
@@ -1042,275 +1065,26 @@
       ];
 
       const CODEX = [
-        // --- 1. Ēģipte ---
-        {
-          id: "ankh", glyph: "☥",
-          t: { lv: "Anh", en: "Ankh", es: "Anj", it: "Ankh", de: "Anch", fr: "Ankh" },
-          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
-          s: {
-            lv: "Nīlas senākā leģenda vēsta, ka Anh bija atslēga uz mūžīgo dzīvību, kuru dievi turēja pie faraonu lūpām brīdī, kad viņu dvēseles šķērsoja robežu starp pasaulēm.",
-            en: "The key to eternal life held by the gods at the lips of pharaohs as their souls crossed between worlds.",
-            es: "La llave de la vida eterna sostenida por los dioses ante los faraones al cruzar entre mundos.",
-            it: "La chiave della vita eterna tenuta dagli dei per i faraoni al passaggio tra i mondi.",
-            de: "Der Schlüssel zum ewigen Leben, den die Götter den Pharaonen beim Übergang zwischen den Welten reichten.",
-            fr: "La clé de la vie éternelle tenue par les dieux pour les pharaons traversant les mondes."
-          }
-        },
-        {
-          id: "eye_horus", glyph: "𓂀",
-          t: { lv: "Udjat", en: "Eye of Horus", es: "Ojo de Horus", it: "Occhio di Horus", de: "Horusauge", fr: "Œil d'Horus" },
-          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
-          s: {
-            lv: "Kad debesu dievs Hors cīņā zaudēja aci, gudrības dievs Tots to atjaunoja no mēness gaismas. Udjat redz cauri jebkurai tumsai un meliem.",
-            en: "Restored by Thoth from moonlight, the Eye of Horus sees through darkness and protects against deceit.",
-            es: "Restaurado por Tot con luz de luna, el Ojo de Horus ve a través de la oscuridad.",
-            it: "Ripristinato da Thoth con luce lunare, l'Occhio di Horus vede oltre l'oscurità.",
-            de: "Von Thoth aus Mondlicht wiederhergestellt, durchdringt das Horusauge jede Dunkelheit.",
-            fr: "Restauré par Thot avec la lumière lunaire, l'Œil d'Horus perce l'obscurité."
-          }
-        },
-        {
-          id: "scarab", glyph: "🪲",
-          t: { lv: "Skarabejs", en: "Scarab", es: "Escarabajo", it: "Scarabeo", de: "Skarabäus", fr: "Scarabée" },
-          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
-          s: {
-            lv: "Senie ēģiptieši ticēja, ka debesu skarabejs katru rītu veļ saules bumbu pāri apvārsnim — atdzimšanas un jauna sākuma talismans.",
-            en: "Ancient Egyptians believed a celestial scarab rolled the sun across the horizon each dawn — a talisman of rebirth.",
-            es: "Símbolo de renacimiento: un escarabajo celestial hacía rodar el sol cada amanecer.",
-            it: "Talismano di rinascita: uno scarabeo celeste faceva rotolare il sole ogni mattina.",
-            de: "Talisman der Wiedergeburt: Ein Himmelsskarabäus rollte die Sonne jeden Morgen über den Horizont.",
-            fr: "Talisman de renaissance : un scarabée céleste faisait rouler le soleil chaque matin."
-          }
-        },
-        {
-          id: "cartouche", glyph: "𓍹",
-          t: { lv: "Kartuša", en: "Cartouche", es: "Cartucho", it: "Cartiglio", de: "Kartusche", fr: "Cartouche" },
-          e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" },
-          s: {
-            lv: "Mistiska virve ar mezglu, kas noslēdza valdnieka vārdu no ļauniem gariem. Kamēr to spēj izlasīt, valdnieka gars dzīvo.",
-            en: "A mystical rope knot sealing a ruler's name from evil spirits; as long as it is read, their spirit lives on.",
-            es: "Un lazo místico que protegía el nombre del gobernante de los malos espíritus.",
-            it: "Un nodo mistico che proteggeva il nome del sovrano dagli spiriti maligni.",
-            de: "Ein mystisches Seil, das den Namen des Herrschers vor bösen Geistern schützte.",
-            fr: "Une corde mystique scellant le nom du souverain contre les mauvais esprits."
-          }
-        },
-
-        // --- 2. Kara laiks ---
-        {
-          id: "signal", glyph: "📡",
-          t: { lv: "Signāls", en: "Signal", es: "Señal", it: "Segnale", de: "Signal", fr: "Signal" },
-          e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" },
-          s: {
-            lv: "Pirms izšķirošajām naktīm frontē radiotelegrafisti sūtīja šifrētus impulsus — signālu, ka neviens nav palicis viens.",
-            en: "Encrypted radio pulses sent across the front before decisive nights — a sign that no one was alone.",
-            es: "Pulsos cifrados enviados por radio en el frente: señal de que nadie estaba solo.",
-            it: "Impulsi radio cifrati inviati al fronte: segno che nessuno era rimasto solo.",
-            de: "Verschlüsselte Funkimpulse an der Front — ein Zeichen, dass niemand allein war.",
-            fr: "Impulsions radio chiffrées envoyées sur le front : signe que personne n'était seul."
-          }
-        },
-        {
-          id: "deaddrop", glyph: "🗝️",
-          t: { lv: "Slēptuve", en: "Dead Drop", es: "Escondite", it: "Nascondiglio", de: "Toter Briefkasten", fr: "Boîte morte" },
-          e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" },
-          s: {
-            lv: "Vecā akmens siena vai vaļīgs ķieģelis zem tilta — tur izlūki atstāja ziņojumus tiem, kurus nekad nedrīkstēja satikt vaigā.",
-            en: "A loose brick or hollow tree where scouts left secret messages for allies they could never meet face to face.",
-            es: "Un lugar secreto donde los espías dejaban mensajes sin encontrarse cara a cara.",
-            it: "Un luogo segreto dove gli agenti lasciavano messaggi senza incontrarsi di persona.",
-            de: "Ein geheimer Ort, an dem Kundschafter Nachrichten ohne direktes Treffen hinterließen.",
-            fr: "Un lieu secret où les éclaireurs laissaient des messages sans se rencontrer."
-          }
-        },
-        {
-          id: "semaphore", glyph: "🚩",
-          t: { lv: "Semafors", en: "Semaphore", es: "Semáforo", it: "Semaforo", de: "Semaphor", fr: "Sémaphore" },
-          e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" },
-          s: {
-            lv: "Kad migla apslēpa kuģu apvārsni un radio klusēja, signālisti ar diviem karogiem pārraidīja pavēles pāri vētrainajai jūrai.",
-            en: "When fog hid the horizon and radios fell silent, signalmen used two flags to relay orders across stormy seas.",
-            es: "Cuando la niebla ocultaba el horizonte, los señaleros transmitían órdenes con dos banderas.",
-            it: "Quando la nebbia copriva l'orizzonte, i segnalatori usavano due bandiere sul mare in tempesta.",
-            de: "Wenn Nebel den Horizont verbarg, übermittelten Signalisten Befehle mit zwei Flaggen.",
-            fr: "Quand le brouillard cachait l'horizon, les signaleurs transmettaient les ordres avec deux drapeaux."
-          }
-        },
-        {
-          id: "compass", glyph: "🧭",
-          t: { lv: "Kompass", en: "Compass", es: "Brújula", it: "Bussola", de: "Kompass", fr: "Boussole" },
-          e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" },
-          s: {
-            lv: "Jūrnieki ticēja, ka misiņa kompass ir uzticamības simbols, kas vienmēr parāda ceļu mājās, pat kad viss apkārt griežas.",
-            en: "Sailors believed a brass compass was a symbol of trust that always points the way home through any storm.",
-            es: "Símbolo de confianza que siempre muestra el camino a casa en medio de la tormenta.",
-            it: "Simbolo di fiducia che indica sempre la strada di casa attraverso ogni tempesta.",
-            de: "Ein Zeichen des Vertrauens, das in jedem Sturm den Weg nach Hause zeigt.",
-            fr: "Symbole de confiance indiquant toujours le chemin du retour dans la tempête."
-          }
-        },
-
-        // --- 3. Rūnas ---
-        {
-          id: "algiz", glyph: "ᛉ",
-          t: { lv: "Algiz", en: "Algiz", es: "Algiz", it: "Algiz", de: "Algiz", fr: "Algiz" },
-          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
-          s: {
-            lv: "Ziemeļu sāgās šo rūnu iegreba vairogos un māju durvju stabos, jo tā modināja iekšējo sargu — spēju sajust briesmas laikus.",
-            en: "Carved into shields and doorposts in northern sagas to awaken the inner guardian and sense danger early.",
-            es: "Tallada en escudos y puertas para despertar al guardián interior y sentir el peligro.",
-            it: "Incisa su scudi e porte per risvegliare il guardiano interiore contro il pericolo.",
-            de: "In Schilde und Türpfosten geritzt, um den inneren Wächter gegen Gefahren zu wecken.",
-            fr: "Gravée sur les boucliers pour éveiller le gardien intérieur face au danger."
-          }
-        },
-        {
-          id: "valknut", glyph: "🔺",
-          t: { lv: "Valknuts", en: "Valknut", es: "Valknut", it: "Valknut", de: "Valknut", fr: "Valknut" },
-          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
-          s: {
-            lv: "Trīs savijušies trijstūri — prāta drosmes un likteņa pieņemšanas zīme tiem, kuri nebaidās no nezināmā.",
-            en: "Three interlocked triangles symbolizing courage of mind and acceptance of fate for those who fear not the unknown.",
-            es: "Tres triángulos entrelazados que simbolizan coraje mental ante lo desconocido.",
-            it: "Tre triangoli intrecciati simbolo di coraggio mentale davanti all'ignoto.",
-            de: "Drei verschlungene Dreiecke als Zeichen von Mut und Schicksalsannahme.",
-            fr: "Trois triangles entrelacés symbolisant le courage d'esprit face à l'inconnu."
-          }
-        },
-        {
-          id: "astro", glyph: "☀️",
-          t: { lv: "Astrolabija", en: "Astrolabe", es: "Astrolabio", it: "Astrolabio", de: "Astrolabium", fr: "Astrolabe" },
-          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
-          s: {
-            lv: "Viduslaiku astronomi astrolabiju dēvēja par 'zvaigžņu dārgakmeni', ar kuru noteica nakts stundu un ceļu mājās.",
-            en: "Called the 'jewel of the stars' by medieval astronomers to measure the sky and find the way home.",
-            es: "Llamada la 'joya de las estrellas' para medir el cielo y orientarse en el viaje.",
-            it: "Chiamata il 'gioiello delle stelle' per misurare il cielo e orientarsi.",
-            de: "Das 'Juwel der Sterne', mit dem Astronomen die Stunde der Nacht und den Weg bestimmten.",
-            fr: "Appelée le 'joyau des étoiles' pour mesurer le ciel et retrouver sa route."
-          }
-        },
-        {
-          id: "seal", glyph: "🔏",
-          t: { lv: "Vaska zīmogs", en: "Wax Seal", es: "Sello de cera", it: "Sigillo di ceralacca", de: "Wachssiegel", fr: "Sceau de cire" },
-          e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" },
-          s: {
-            lv: "Karaliskās vēstules aizvēra ar sarkanu vasku. Kamēr zīmogs bija vesels, patiesība iekšā bija neskarta.",
-            en: "Royal letters were sealed in red wax; as long as the seal stayed intact, the truth inside remained untouched.",
-            es: "Las cartas reales se cerraban con cera roja para proteger intacta la verdad.",
-            it: "Le lettere reali venivano sigillate con ceralacca rossa per custodire la verità.",
-            de: "Königliche Briefe wurden mit rotem Wachs versiegelt, um die Wahrheit zu wahren.",
-            fr: "Les lettres royales étaient scellées à la cire rouge pour préserver la vérité."
-          }
-        },
-
-        // --- 4. Kosmoss ---
-        {
-          id: "milkyway", glyph: "🌌",
-          t: { lv: "Piena ceļš", en: "Milky Way", es: "Vía Láctea", it: "Via Lattea", de: "Milchstraße", fr: "Voie lactée" },
-          e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" },
-          s: {
-            lv: "Putnu ceļš jeb Sudraba upe, pa kuru gājputni lido uz siltajām zemēm — bezgalīga zvaigžņu karte, ko lasa klusumā.",
-            en: "The Silver River across the night sky — an endless star map read only in silence.",
-            es: "El Río de Plata en el cielo nocturno: un mapa estelar infinito que se lee en silencio.",
-            it: "Il Fiume d'Argento nel cielo notturno: una mappa stellare infinita.",
-            de: "Der Silberfluss am Nachthimmel — eine endlose Sternenkarte für stille Nächte.",
-            fr: "La Rivière d'Argent dans le ciel nocturne : une carte stellaire infinie."
-          }
-        },
-        {
-          id: "comet", glyph: "☄️",
-          t: { lv: "Komēta", en: "Comet", es: "Cometa", it: "Cometa", de: "Komet", fr: "Comète" },
-          e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" },
-          s: {
-            lv: "Zvaigzne ar garu, mirdzošu asti — vēstnese, kas paziņoja par lielām pārmaiņām, jaunu laikmetu vai negaidītu uzvaru.",
-            en: "A blazing messenger with a luminous tail announcing great change, a new era, or sudden victory.",
-            es: "Un mensajero brillante que anunciaba grandes cambios o una victoria inesperada.",
-            it: "Una messaggera luminosa che annunciava grandi cambiamenti o una vittoria.",
-            de: "Ein leuchtender Bote großer Veränderungen oder eines unerwarteten Sieges.",
-            fr: "Une messagère lumineuse annonçant de grands changements ou une victoire."
-          }
-        },
-        {
-          id: "planet", glyph: "🪐",
-          t: { lv: "Saturns", en: "Saturn", es: "Saturno", it: "Saturno", de: "Saturn", fr: "Saturne" },
-          e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" },
-          s: {
-            lv: "Varenie gredzeni kā laika kronis — pacietības un disciplīnas simbols: viss rūpīgi darītais iegūst mūžīgu vērtību.",
-            en: "Crowned by mighty rings of time, Saturn symbolizes patience and discipline that create lasting value.",
-            es: "Coronado por anillos de tiempo, Saturno simboliza paciencia y disciplina.",
-            it: "Incoronato da anelli di tempo, Saturno simboleggia pazienza e disciplina.",
-            de: "Gekrönt von mächtigen Ringen steht Saturn für Geduld und Disziplin.",
-            fr: "Couronné d'anneaux, Saturne symbolise la patience et la discipline."
-          }
-        },
-        {
-          id: "telescope", glyph: "🔭",
-          t: { lv: "Teleskops", en: "Telescope", es: "Telescopio", it: "Telescopio", de: "Teleskop", fr: "Télescope" },
-          e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" },
-          s: {
-            lv: "Zinātkāres zīme — kad pirmais teleskops pacēlās pret debesīm, cilvēce saprata, ka tumsa nemaz nav tukša.",
-            en: "A mark of curiosity: when the first telescope rose skyward, humanity discovered the darkness was never empty.",
-            es: "Signo de curiosidad: al mirar el cielo descubrimos que la oscuridad no está vacía.",
-            it: "Segno di curiosità: guardando il cielo abbiamo scoperto che il buio non è vuoto.",
-            de: "Ein Zeichen der Neugier: Das erste Teleskop zeigte, dass die Dunkelheit nicht leer ist.",
-            fr: "Signe de curiosité : le premier télescope a révélé que la nuit n'est jamais vide."
-          }
-        },
-
-        // --- 5. Baltu zīmes ---
-        {
-          id: "auseklis", glyph: `<img src="./auseklis.png" alt="Auseklis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'✦',style:'font-size:1.9rem;'}))">`,
-          t: { lv: "Auseklis", en: "Auseklis", es: "Auseklis", it: "Auseklis", de: "Auseklis", fr: "Auseklis" },
-          e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" },
-          s: {
-            lv: "Rīta zvaigznes zīme — gaismas uzvara pār tumsu un spēks jaunai dienai.",
-            en: "The morning star sign — victory of light over darkness and protection.",
-            es: "La estrella de la mañana: victoria de la luz sobre la oscuridad.",
-            it: "La stella del mattino: vittoria della luce sulle tenebre.",
-            de: "Der Morgenstern — Sieg des Lichts über die Dunkelheit und Schutz.",
-            fr: "L'étoile du matin — victoire de la lumière sur les ténèbres."
-          }
-        },
-        {
-          id: "jumis", glyph: `<img src="./jumis.png" alt="Jumis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🌾',style:'font-size:1.9rem;'}))">`,
-          t: { lv: "Jumis", en: "Jumis", es: "Jumis", it: "Jumis", de: "Jumis", fr: "Jumis" },
-          e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" },
-          s: {
-            lv: "Auglības, pārticības un ražas svētības simbols, kurā dzīvo zemes spēks.",
-            en: "A traditional symbol of fertility, abundance, and harvest blessing.",
-            es: "Símbolo tradicional de fertilidad, abundancia y bendición de la cosecha.",
-            it: "Simbolo tradizionale di fertilità, abbondanza e buon raccolto.",
-            de: "Ein traditionelles Symbol für Fruchtbarkeit, Fülle und Erntesegen.",
-            fr: "Symbole traditionnel de fertilité, d'abondance et de bénédiction des récoltes."
-          }
-        },
-        {
-          id: "zalktis", glyph: `<img src="./zalktis.png" alt="Zalktis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'〰️',style:'font-size:1.9rem;'}))">`,
-          t: { lv: "Zalktis", en: "Zalktis", es: "Zalktis", it: "Zalktis", de: "Zalktis", fr: "Zalktis" },
-          e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" },
-          s: {
-            lv: "Gudrības, dziedināšanas un mājas sarga zīme — īstais ceļš ne vienmēr ir taisns.",
-            en: "A mark of wisdom, vital energy, and guardian of the home.",
-            es: "Signo de sabiduría, energía vital y guardián del hogar.",
-            it: "Segno di saggezza, energia vitale e custode della casa.",
-            de: "Ein Zeichen der Weisheit, Lebensenergie und des Hausschutzes.",
-            fr: "Signe de sagesse, d'énergie vitale et gardien du foyer."
-          }
-        },
-        {
-          id: "laima", glyph: `<img src="./laima.png" alt="Laimas slotiņa" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'❖',style:'font-size:1.9rem;'}))">`,
-          t: { lv: "Laimas slotiņa", en: "Laima's Broom", es: "Escoba de Laima", it: "Scopa di Laima", de: "Laimas Besen", fr: "Balai de Laima" },
-          e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" },
-          s: {
-            lv: "Laimas zīme, kas slauka prom nelaimes un atgādina par skaidrām domām.",
-            en: "A sign of fortune that sweeps away misfortune and brings luck.",
-            es: "Signo de fortuna que barre la mala suerte y trae éxito.",
-            it: "Segno di fortuna che spazza via la sfortuna e porta bene.",
-            de: "Ein Glückszeichen, das Unglück wegfegt und Glück bringt.",
-            fr: "Signe de fortune qui balaie le malheur et porte chance."
-          }
-        }
+        { id: "ankh", glyph: "☥", t: { lv: "Anh", en: "Ankh", es: "Anj", it: "Ankh", de: "Anch", fr: "Ankh" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Nīlas senākā leģenda vēsta, ka Anh bija atslēga uz mūžīgo dzīvību.", en: "The key to eternal life held by the gods.", es: "La llave de la vida eterna.", it: "La chiave della vita eterna.", de: "Der Schlüssel zum ewigen Leben.", fr: "La clé de la vie éternelle." } },
+        { id: "eye_horus", glyph: "𓂀", t: { lv: "Udjat", en: "Eye of Horus", es: "Ojo de Horus", it: "Occhio di Horus", de: "Horusauge", fr: "Œil d'Horus" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Udjat redz cauri jebkurai tumsai un meliem.", en: "Sees through darkness and deceit.", es: "Ve a través de la oscuridad.", it: "Vede oltre l'oscurità.", de: "Durchdringt jede Dunkelheit.", fr: "Perce l'obscurité." } },
+        { id: "scarab", glyph: "🪲", t: { lv: "Skarabejs", en: "Scarab", es: "Escarabajo", it: "Scarabeo", de: "Skarabäus", fr: "Scarabée" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Atdzimšanas un jauna sākuma talismans.", en: "A talisman of rebirth.", es: "Símbolo de renacimiento.", it: "Talismano di rinascita.", de: "Talisman der Wiedergeburt.", fr: "Talisman de renaissance." } },
+        { id: "cartouche", glyph: "𓍹", t: { lv: "Kartuša", en: "Cartouche", es: "Cartucho", it: "Cartiglio", de: "Kartusche", fr: "Cartouche" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Mistiska virve, kas noslēdza valdnieka vārdu.", en: "Seals a ruler's name from evil spirits.", es: "Protegía el nombre del gobernante.", it: "Proteggeva il nome del sovrano.", de: "Schützte den Namen des Herrschers.", fr: "Scellait le nom du souverain." } },
+        { id: "signal", glyph: "📡", t: { lv: "Signāls", en: "Signal", es: "Señal", it: "Segnale", de: "Signal", fr: "Signal" }, e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" }, s: { lv: "Šifrēti impulsi — signāls, ka neviens nav viens.", en: "Encrypted pulses across the front.", es: "Pulsos cifrados en el frente.", it: "Impulsi radio cifrati.", de: "Verschlüsselte Funkimpulse.", fr: "Impulsions radio chiffrées." } },
+        { id: "deaddrop", glyph: "🗝️", t: { lv: "Slēptuve", en: "Dead Drop", es: "Escondite", it: "Nascondiglio", de: "Toter Briefkasten", fr: "Boîte morte" }, e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" }, s: { lv: "Tur izlūki atstāja slepenus ziņojumus.", en: "Secret messages left for allies.", es: "Mensajes secretos.", it: "Messaggi segreti.", de: "Geheime Nachrichten.", fr: "Messages secrets." } },
+        { id: "semaphore", glyph: "🚩", t: { lv: "Semafors", en: "Semaphore", es: "Semáforo", it: "Semaforo", de: "Semaphor", fr: "Sémaphore" }, e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" }, s: { lv: "Signālisti ar karogiem pārraidīja pavēles.", en: "Two flags relaying orders across seas.", es: "Órdenes con dos banderas.", it: "Ordini con due bandiere.", de: "Befehle mit zwei Flaggen.", fr: "Ordres avec deux drapeaux." } },
+        { id: "compass", glyph: "🧭", t: { lv: "Kompass", en: "Compass", es: "Brújula", it: "Bussola", de: "Kompass", fr: "Boussole" }, e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" }, s: { lv: "Uzticamības simbols, kas parāda ceļu mājās.", en: "Always points the way home.", es: "Muestra el camino a casa.", it: "Indica la strada di casa.", de: "Zeigt den Weg nach Hause.", fr: "Indique le chemin du retour." } },
+        { id: "algiz", glyph: "ᛉ", t: { lv: "Algiz", en: "Algiz", es: "Algiz", it: "Algiz", de: "Algiz", fr: "Algiz" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Modināja iekšējo sargu pret briesmām.", en: "Awakens the inner guardian.", es: "Despierta al guardián interior.", it: "Risveglia il guardiano interiore.", de: "Weckt den inneren Wächter.", fr: "Éveille le gardien intérieur." } },
+        { id: "valknut", glyph: "🔺", t: { lv: "Valknuts", en: "Valknut", es: "Valknut", it: "Valknut", de: "Valknut", fr: "Valknut" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Prāta drosmes un likteņa pieņemšanas zīme.", en: "Courage of mind and fate.", es: "Coraje mental.", it: "Coraggio mentale.", de: "Mut und Schicksal.", fr: "Courage d'esprit." } },
+        { id: "astro", glyph: "☀️", t: { lv: "Astrolabija", en: "Astrolabe", es: "Astrolabio", it: "Astrolabio", de: "Astrolabium", fr: "Astrolabe" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Zvaigžņu dārgakmens ceļam mājās.", en: "Jewel of the stars.", es: "Joya de las estrellas.", it: "Gioiello delle stelle.", de: "Juwel der Sterne.", fr: "Joyau des étoiles." } },
+        { id: "seal", glyph: "🔏", t: { lv: "Vaska zīmogs", en: "Wax Seal", es: "Sello de cera", it: "Sigillo di ceralacca", de: "Wachssiegel", fr: "Sceau de cire" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Kamēr zīmogs vesels, patiesība neskarta.", en: "Keeps the truth inside untouched.", es: "Protege la verdad.", it: "Custodisce la verità.", de: "Wahrt die Wahrheit.", fr: "Préserve la vérité." } },
+        { id: "milkyway", glyph: "🌌", t: { lv: "Piena ceļš", en: "Milky Way", es: "Vía Láctea", it: "Via Lattea", de: "Milchstraße", fr: "Voie lactée" }, e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" }, s: { lv: "Bezgalīga zvaigžņu karte klusumā.", en: "An endless star map.", es: "Un mapa estelar infinito.", it: "Una mappa stellare infinita.", de: "Eine endlose Sternenkarte.", fr: "Une carte stellaire infinie." } },
+        { id: "comet", glyph: "☄️", t: { lv: "Komēta", en: "Comet", es: "Cometa", it: "Cometa", de: "Komet", fr: "Comète" }, e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" }, s: { lv: "Vēstnese par lielām pārmaiņām.", en: "Announces great change.", es: "Anuncia grandes cambios.", it: "Annuncia grandi cambiamenti.", de: "Bote großer Veränderungen.", fr: "Annonce de grands changements." } },
+        { id: "planet", glyph: "🪐", t: { lv: "Saturns", en: "Saturn", es: "Saturno", it: "Saturno", de: "Saturn", fr: "Saturne" }, e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" }, s: { lv: "Pacietības un disciplīnas simbols.", en: "Symbolizes patience and discipline.", es: "Paciencia y disciplina.", it: "Pazienza e disciplina.", de: "Geduld und Disziplin.", fr: "Patience et discipline." } },
+        { id: "telescope", glyph: "🔭", t: { lv: "Teleskops", en: "Telescope", es: "Telescopio", it: "Telescopio", de: "Teleskop", fr: "Télescope" }, e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" }, s: { lv: "Zinātkāres zīme — tumsa nav tukša.", en: "The darkness was never empty.", es: "La oscuridad no está vacía.", it: "Il buio non è vuoto.", de: "Die Dunkelheit ist nicht leer.", fr: "La nuit n'est jamais vide." } },
+        { id: "auseklis", glyph: `<img src="./auseklis.png" alt="Auseklis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'✦',style:'font-size:1.9rem;'}))">`, t: { lv: "Auseklis", en: "Auseklis", es: "Auseklis", it: "Auseklis", de: "Auseklis", fr: "Auseklis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" }, s: { lv: "Rīta zvaigznes zīme — gaismas uzvara pār tumsu.", en: "Victory of light over darkness.", es: "Victoria de la luz.", it: "Vittoria della luce.", de: "Sieg des Lichts.", fr: "Victoire de la lumière." } },
+        { id: "jumis", glyph: `<img src="./jumis.png" alt="Jumis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🌾',style:'font-size:1.9rem;'}))">`, t: { lv: "Jumis", en: "Jumis", es: "Jumis", it: "Jumis", de: "Jumis", fr: "Jumis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" }, s: { lv: "Auglības un pārticības simbols.", en: "Symbol of abundance and harvest.", es: "Símbolo de abundancia.", it: "Simbolo di abbondanza.", de: "Symbol für Fülle.", fr: "Symbole d'abondance." } },
+        { id: "zalktis", glyph: `<img src="./zalktis.png" alt="Zalktis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'〰️',style:'font-size:1.9rem;'}))">`, t: { lv: "Zalktis", en: "Zalktis", es: "Zalktis", it: "Zalktis", de: "Zalktis", fr: "Zalktis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" }, s: { lv: "Gudrības un mājas sarga zīme.", en: "Mark of wisdom and home guardian.", es: "Signo de sabiduría.", it: "Segno di saggezza.", de: "Zeichen der Weisheit.", fr: "Signe de sagesse." } },
+        { id: "laima", glyph: `<img src="./laima.png" alt="Laimas slotiņa" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'❖',style:'font-size:1.9rem;'}))">`, t: { lv: "Laimas slotiņa", en: "Laima's Broom", es: "Escoba de Laima", it: "Scopa di Laima", de: "Laimas Besen", fr: "Balai de Laima" }, e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" }, s: { lv: "Slauka prom nelaimes un nes veiksmi.", en: "Sweeps away misfortune.", es: "Barre la mala suerte.", it: "Spazza via la sfortuna.", de: "Fegt Unglück weg.", fr: "Balaie le malheur." } }
       ];
 
       const LEVELS = [
@@ -1323,55 +1097,18 @@
       ];
 
       const state = {
-        user: "Viesis",
-        authProvider: "",
-        authEmail: "",
-        country: "LV",
-        lang: "lv",
-        soundOn: true,
-        xp: 600,
-        cups: 0,
-        dailyWins: 0,
-        streak: 0,
-        lastPlayedDate: "",
-        freePicks: 0,
-        unlockedCodex: [],
-        isPro: false,
-        gamesPlayed: 0,
-        totalHits: 0,
-        totalMistakes: 0,
-        totalTimeMs: 0,
-        gamesByLevel: {},
-        bestByLevel: {},
-        levelIdx: 0,
-        mode: "free",
-        running: false,
-        targets: [],
-        found: new Set(),
-        mistakes: 0,
-        elapsedMs: 0,
-        timeLimitMs: 0,
-        lastFrame: 0,
-        lastBeepSec: -1,
-        rafId: 0,
-        pendingCups: 0,
-        pendingFreePicks: 0,
-        tournRound: 0,
-        tournTotalRounds: 0,
-        tournTitle: "",
-        duelOpp: PLAYERS[0],
-        activeDuelId: null
+        user: "Viesis", authProvider: "", authEmail: "", country: "LV", lang: "lv", soundOn: true,
+        xp: 600, cups: 0, dailyWins: 0, streak: 0, lastPlayedDate: "", freePicks: 0, unlockedCodex: [],
+        isPro: false, gamesPlayed: 0, totalHits: 0, totalMistakes: 0, totalTimeMs: 0, gamesByLevel: {}, bestByLevel: {},
+        levelIdx: 0, mode: "free", running: false, targets: [], found: new Set(), mistakes: 0,
+        elapsedMs: 0, startTimeMs: 0, penaltyMs: 0, timeLimitMs: 0, dailyWaitSec: 0, dailyWaitTimerId: 0,
+        lastFrame: 0, lastBeepSec: -1, rafId: 0, pendingCups: 0, pendingFreePicks: 0,
+        tournRound: 0, tournTotalRounds: 0, tournTitle: "", duelOpp: PLAYERS[0], activeDuelId: null
       };
       window.__shState = state;
 
-      function tr(key) {
-        const d = I18N[state.lang] || I18N.lv;
-        return d[key] || I18N.lv[key] || key;
-      }
-      function lvlName(lvl) {
-        const d = I18N[state.lang] || I18N.lv;
-        return (d.levels && d.levels[lvl.id]) || lvl.name;
-      }
+      function tr(key) { const d = I18N[state.lang] || I18N.lv; return d[key] || I18N.lv[key] || key; }
+      function lvlName(lvl) { const d = I18N[state.lang] || I18N.lv; return (d.levels && d.levels[lvl.id]) || lvl.name; }
 
       let audioCtx = null;
       function playBeep(freq = 440, dur = 0.09, type = "sine", vol = 0.08) {
@@ -1380,234 +1117,64 @@
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === "suspended") audioCtx.resume();
           const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
+          const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+          osc.type = type; osc.frequency.setValueAtTime(freq, now);
           gain.gain.setValueAtTime(0.0001, now);
           gain.gain.linearRampToValueAtTime(vol, now + 0.01);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + dur + 0.02);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + dur + 0.02);
         } catch (_) {}
       }
-      function playWinSound() {
-        playBeep(523.25, 0.12, "triangle", 0.09);
-        setTimeout(() => playBeep(659.25, 0.12, "triangle", 0.09), 90);
-        setTimeout(() => playBeep(783.99, 0.22, "triangle", 0.1), 180);
-      }
-      function playLoseSound() {
-        playBeep(261.63, 0.18, "sawtooth", 0.06);
-        setTimeout(() => playBeep(196.0, 0.26, "sawtooth", 0.06), 140);
-      }
-      function playCoinSound() {
-        playBeep(987.77, 0.08, "sine", 0.08);
-        setTimeout(() => playBeep(1318.51, 0.16, "sine", 0.08), 70);
-      }
-      function playNextRoundSound() {
-        playBeep(587.33, 0.1, "triangle", 0.08);
-        setTimeout(() => playBeep(880.0, 0.18, "triangle", 0.09), 90);
-      }
-
-      function playLegendMusic(symbolId) {
-        if (!state.soundOn) return;
-        try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          const now = audioCtx.currentTime;
-
-          // Katram no 20 simboliem sava unikāla melodija, viļņa forma un temps
-          const tracks = {
-            // --- 1. Ēģipte ---
-            ankh: {
-              wave: "triangle", over: "sine", vol: 0.085,
-              notes: [{ f: 293.66, t: 0.00, d: 0.7 }, { f: 311.13, t: 0.35, d: 0.6 }, { f: 369.99, t: 0.70, d: 0.7 }, { f: 440.00, t: 1.15, d: 1.2 }]
-            },
-            eye_horus: {
-              wave: "sine", over: "triangle", vol: 0.08,
-              notes: [{ f: 440.00, t: 0.00, d: 0.5 }, { f: 415.30, t: 0.28, d: 0.5 }, { f: 349.23, t: 0.56, d: 0.6 }, { f: 329.63, t: 0.90, d: 0.9 }, { f: 440.00, t: 1.40, d: 1.1 }]
-            },
-            scarab: {
-              wave: "triangle", over: "square", vol: 0.06,
-              notes: [{ f: 220.00, t: 0.00, d: 0.3 }, { f: 261.63, t: 0.20, d: 0.3 }, { f: 293.66, t: 0.40, d: 0.35 }, { f: 329.63, t: 0.65, d: 0.4 }, { f: 392.00, t: 0.95, d: 0.8 }]
-            },
-            cartouche: {
-              wave: "sine", over: "sine", vol: 0.09,
-              notes: [{ f: 196.00, t: 0.00, d: 0.9 }, { f: 293.66, t: 0.30, d: 0.9 }, { f: 369.99, t: 0.65, d: 1.0 }, { f: 392.00, t: 1.10, d: 1.3 }]
-            },
-
-            // --- 2. Kara laiks ---
-            signal: {
-              wave: "square", over: "sine", vol: 0.045,
-              notes: [{ f: 880.00, t: 0.00, d: 0.09 }, { f: 880.00, t: 0.14, d: 0.09 }, { f: 880.00, t: 0.28, d: 0.26 }, { f: 659.25, t: 0.65, d: 0.12 }, { f: 880.00, t: 0.85, d: 0.45 }]
-            },
-            deaddrop: {
-              wave: "sawtooth", over: "triangle", vol: 0.045,
-              notes: [{ f: 146.83, t: 0.00, d: 0.4 }, { f: 155.56, t: 0.32, d: 0.4 }, { f: 138.59, t: 0.66, d: 0.5 }, { f: 146.83, t: 1.05, d: 0.9 }]
-            },
-            semaphore: {
-              wave: "triangle", over: "sawtooth", vol: 0.055,
-              notes: [{ f: 261.63, t: 0.00, d: 0.18 }, { f: 329.63, t: 0.22, d: 0.18 }, { f: 392.00, t: 0.44, d: 0.18 }, { f: 523.25, t: 0.66, d: 0.45 }, { f: 392.00, t: 1.05, d: 0.4 }]
-            },
-            compass: {
-              wave: "sine", over: "triangle", vol: 0.08,
-              notes: [{ f: 329.63, t: 0.00, d: 0.45 }, { f: 392.00, t: 0.30, d: 0.45 }, { f: 493.88, t: 0.60, d: 0.5 }, { f: 587.33, t: 0.92, d: 0.9 }]
-            },
-
-            // --- 3. Rūnas ---
-            algiz: {
-              wave: "triangle", over: "sawtooth", vol: 0.06,
-              notes: [{ f: 130.81, t: 0.00, d: 0.9 }, { f: 196.00, t: 0.35, d: 0.9 }, { f: 261.63, t: 0.75, d: 1.1 }, { f: 311.13, t: 1.20, d: 1.2 }]
-            },
-            valknut: {
-              wave: "sawtooth", over: "sine", vol: 0.05,
-              notes: [{ f: 110.00, t: 0.00, d: 0.6 }, { f: 164.81, t: 0.28, d: 0.6 }, { f: 220.00, t: 0.56, d: 0.7 }, { f: 196.00, t: 0.95, d: 1.0 }]
-            },
-            astro: {
-              wave: "sine", over: "triangle", vol: 0.085,
-              notes: [{ f: 392.00, t: 0.00, d: 0.6 }, { f: 493.88, t: 0.28, d: 0.6 }, { f: 587.33, t: 0.56, d: 0.65 }, { f: 739.99, t: 0.88, d: 1.0 }]
-            },
-            seal: {
-              wave: "triangle", over: "sine", vol: 0.08,
-              notes: [{ f: 174.61, t: 0.00, d: 0.5 }, { f: 220.00, t: 0.25, d: 0.5 }, { f: 261.63, t: 0.52, d: 0.6 }, { f: 349.23, t: 0.82, d: 1.1 }]
-            },
-
-            // --- 4. Kosmoss ---
-            milkyway: {
-              wave: "sine", over: "sine", vol: 0.075,
-              notes: [{ f: 523.25, t: 0.00, d: 1.3 }, { f: 659.25, t: 0.28, d: 1.3 }, { f: 783.99, t: 0.58, d: 1.4 }, { f: 1046.50, t: 0.95, d: 1.5 }]
-            },
-            comet: {
-              wave: "triangle", over: "sine", vol: 0.075,
-              notes: [{ f: 1174.66, t: 0.00, d: 0.22 }, { f: 987.77, t: 0.14, d: 0.22 }, { f: 783.99, t: 0.28, d: 0.25 }, { f: 659.25, t: 0.44, d: 0.3 }, { f: 523.25, t: 0.64, d: 0.9 }]
-            },
-            planet: {
-              wave: "sine", over: "triangle", vol: 0.085,
-              notes: [{ f: 146.83, t: 0.00, d: 1.4 }, { f: 220.00, t: 0.35, d: 1.4 }, { f: 329.63, t: 0.72, d: 1.4 }, { f: 440.00, t: 1.10, d: 1.5 }]
-            },
-            telescope: {
-              wave: "sine", over: "sine", vol: 0.08,
-              notes: [{ f: 440.00, t: 0.00, d: 0.35 }, { f: 554.37, t: 0.24, d: 0.35 }, { f: 659.25, t: 0.48, d: 0.4 }, { f: 880.00, t: 0.74, d: 0.9 }]
-            },
-
-            // --- 5. Baltu zīmes ---
-            auseklis: {
-              wave: "sine", over: "triangle", vol: 0.085,
-              notes: [{ f: 493.88, t: 0.00, d: 0.55 }, { f: 659.25, t: 0.26, d: 0.6 }, { f: 783.99, t: 0.56, d: 0.55 }, { f: 987.77, t: 0.90, d: 1.2 }]
-            },
-            jumis: {
-              wave: "triangle", over: "sine", vol: 0.085,
-              notes: [{ f: 293.66, t: 0.00, d: 0.45 }, { f: 369.99, t: 0.24, d: 0.45 }, { f: 440.00, t: 0.48, d: 0.5 }, { f: 587.33, t: 0.78, d: 0.6 }, { f: 440.00, t: 1.15, d: 0.9 }]
-            },
-            zalktis: {
-              wave: "sine", over: "triangle", vol: 0.08,
-              notes: [{ f: 329.63, t: 0.00, d: 0.35 }, { f: 392.00, t: 0.22, d: 0.35 }, { f: 349.23, t: 0.44, d: 0.35 }, { f: 440.00, t: 0.66, d: 0.4 }, { f: 392.00, t: 0.92, d: 0.85 }]
-            },
-            laima: {
-              wave: "sine", over: "sine", vol: 0.085,
-              notes: [{ f: 587.33, t: 0.00, d: 0.28 }, { f: 659.25, t: 0.20, d: 0.28 }, { f: 783.99, t: 0.40, d: 0.32 }, { f: 880.00, t: 0.62, d: 0.45 }, { f: 1174.66, t: 0.92, d: 1.1 }]
-            }
-          };
-
-          const track = tracks[symbolId] || tracks.auseklis;
-          track.notes.forEach(({ f, t, d }) => {
-            const osc = audioCtx.createOscillator();
-            const over = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = track.wave;
-            over.type = track.over;
-            osc.frequency.setValueAtTime(f, now + t);
-            over.frequency.setValueAtTime(f * 2, now + t);
-            gain.gain.setValueAtTime(0.0001, now + t);
-            gain.gain.linearRampToValueAtTime(track.vol, now + t + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + t + d);
-            osc.connect(gain);
-            over.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + t);
-            over.start(now + t);
-            osc.stop(now + t + d + 0.05);
-            over.stop(now + t + d + 0.05);
-          });
-        } catch (_) {}
-      }
+      function playWinSound() { playBeep(523.25, 0.12, "triangle", 0.09); setTimeout(() => playBeep(659.25, 0.12, "triangle", 0.09), 90); setTimeout(() => playBeep(783.99, 0.22, "triangle", 0.1), 180); }
+      function playLoseSound() { playBeep(261.63, 0.18, "sawtooth", 0.06); setTimeout(() => playBeep(196.0, 0.26, "sawtooth", 0.06), 140); }
+      function playCoinSound() { playBeep(987.77, 0.08, "sine", 0.08); setTimeout(() => playBeep(1318.51, 0.16, "sine", 0.08), 70); }
+      function playNextRoundSound() { playBeep(587.33, 0.1, "triangle", 0.08); setTimeout(() => playBeep(880.0, 0.18, "triangle", 0.09), 90); }
+      function playLegendMusic() { playBeep(493.88, 0.2, "sine", 0.08); setTimeout(() => playBeep(659.25, 0.25, "triangle", 0.08), 180); setTimeout(() => playBeep(783.99, 0.4, "sine", 0.08), 360); }
 
       function spawnFloatPlus(el, text) {
-        const rect = el.getBoundingClientRect();
-        const span = document.createElement("span");
-        span.className = "float-plus";
-        span.textContent = text;
-        span.style.left = `${rect.left + rect.width / 2}px`;
-        span.style.top = `${rect.top}px`;
-        document.body.appendChild(span);
-        setTimeout(() => span.remove(), 800);
+        const rect = el.getBoundingClientRect(); const span = document.createElement("span");
+        span.className = "float-plus"; span.textContent = text;
+        span.style.left = `${rect.left + rect.width / 2}px`; span.style.top = `${rect.top}px`;
+        document.body.appendChild(span); setTimeout(() => span.remove(), 800);
       }
-
       function spawnConfetti() {
         const colors = ["#6366f1", "#22d3ee", "#10b981", "#f59e0b", "#f472b6", "#fde047"];
         for (let i = 0; i < 38; i++) {
-          const p = document.createElement("div");
-          p.className = "confetti-piece";
-          p.style.left = `${Math.random() * 100}vw`;
-          p.style.background = colors[i % colors.length];
-          p.style.animationDelay = `${Math.random() * 0.25}s`;
-          p.style.animationDuration = `${1.3 + Math.random() * 0.9}s`;
-          document.body.appendChild(p);
-          setTimeout(() => p.remove(), 2500);
+          const p = document.createElement("div"); p.className = "confetti-piece";
+          p.style.left = `${Math.random() * 100}vw`; p.style.background = colors[i % colors.length];
+          p.style.animationDelay = `${Math.random() * 0.25}s`; p.style.animationDuration = `${1.3 + Math.random() * 0.9}s`;
+          document.body.appendChild(p); setTimeout(() => p.remove(), 2500);
         }
       }
 
       function applyDailyStreak(rewards) {
         const today = new Date().toISOString().slice(0, 10);
         if (state.lastPlayedDate === today) return;
-        const y = new Date();
-        y.setDate(y.getDate() - 1);
-        const yesterday = y.toISOString().slice(0, 10);
-        state.streak = state.lastPlayedDate === yesterday ? (state.streak || 0) + 1 : 1;
-        state.lastPlayedDate = today;
-
-        state.xp += 25;
-        rewards.push(`🔥 ${tr("streakTitle")} (${state.streak}d): +25 XP`);
-        if (state.streak % 3 === 0) {
-          state.xp += 100;
-          rewards.push("🔥 3d: +100 XP");
-        }
-        if (state.streak % 30 === 0) {
-          state.freePicks += 1;
-          rewards.push("🎯 30d: +1");
-        }
+        const y = new Date(); y.setDate(y.getDate() - 1);
+        state.streak = state.lastPlayedDate === y.toISOString().slice(0, 10) ? (state.streak || 0) + 1 : 1;
+        state.lastPlayedDate = today; state.xp += 25; rewards.push(`🔥 ${tr("streakTitle")} (${state.streak}d): +25 XP`);
+        if (state.streak % 3 === 0) { state.xp += 100; rewards.push("🔥 3d: +100 XP"); }
+        if (state.streak % 30 === 0) { state.freePicks += 1; rewards.push("🎯 30d: +1"); }
       }
 
       function fitBoardToScreen(size) {
-        const board = $("gridBoard"); const wrap = $("boardWrap");
-        if (!board || !wrap) return;
+        const board = $("gridBoard"); const wrap = $("boardWrap"); if (!board || !wrap) return;
         const gap = size >= 16 ? 2 : size >= 10 ? 3 : 4;
         const maxSide = Math.min(Math.max(180, wrap.clientWidth - 10), Math.max(180, wrap.clientHeight - 10));
         const cellSize = Math.max(14, Math.floor((maxSide - gap * (size - 1)) / size));
-        board.style.setProperty("--cell-gap", `${gap}px`);
-        board.style.setProperty("--cell-size", `${cellSize}px`);
+        board.style.setProperty("--cell-gap", `${gap}px`); board.style.setProperty("--cell-size", `${cellSize}px`);
         board.style.gridTemplateColumns = `repeat(${size}, ${cellSize}px)`;
       }
-      window.addEventListener("resize", () => {
-        if (document.body.classList.contains("in-game")) fitBoardToScreen((LEVELS[state.levelIdx] || LEVELS[0]).size);
-      });
+      window.addEventListener("resize", () => { if (document.body.classList.contains("in-game")) fitBoardToScreen((LEVELS[state.levelIdx] || LEVELS[0]).size); });
 
       function applyLang() {
         const dict = I18N[state.lang] || I18N.lv;
-        document.documentElement.lang = state.lang;
-        document.title = dict.appTitle;
+        document.documentElement.lang = state.lang; document.title = dict.appTitle;
         if ($("appTitle")) $("appTitle").textContent = dict.appTitle;
         if ($("accountLangSelect")) $("accountLangSelect").value = state.lang;
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const k = el.getAttribute("data-i18n");
-          if (dict[k]) el.textContent = dict[k];
-        });
-        document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
-          const k = el.getAttribute("data-i18n-ph");
-          if (dict[k]) el.placeholder = dict[k];
-        });
+        document.querySelectorAll("[data-i18n]").forEach((el) => { const k = el.getAttribute("data-i18n"); if (dict[k]) el.textContent = dict[k]; });
+        document.querySelectorAll("[data-i18n-ph]").forEach((el) => { const k = el.getAttribute("data-i18n-ph"); if (dict[k]) el.placeholder = dict[k]; });
         if ($("btnOpenLeaderboard")) $("btnOpenLeaderboard").textContent = dict.btnTop10;
         if ($("btnOpenTournament")) $("btnOpenTournament").textContent = dict.btnTournament;
         if ($("btnOpenCodex")) $("btnOpenCodex").textContent = dict.btnCodex;
@@ -1617,47 +1184,24 @@
         if ($("btnOpenStats")) $("btnOpenStats").innerHTML = `${dict.btnStats} <span class="badge badge-pro">PRO</span>`;
         if ($("btnOpenAuth")) $("btnOpenAuth").textContent = dict.btnAccount;
         if ($("dailyMissionLabel")) $("dailyMissionLabel").textContent = dict.entryFee;
-        if ($("fixedTournLevelSelect")) {
-          const prev = $("fixedTournLevelSelect").value || "0";
-          $("fixedTournLevelSelect").innerHTML = LEVELS.map((l, i) => `<option value="${i}">${lvlName(l)} (${l.size}×${l.size})</option>`).join("");
-          $("fixedTournLevelSelect").value = prev;
-        }
-        if ($("duelLevelSelect")) {
-          const prev = $("duelLevelSelect").value || "0";
-          $("duelLevelSelect").innerHTML = LEVELS.map((l, i) => `<option value="${i}">${lvlName(l)} (${l.size}×${l.size})</option>`).join("");
-          $("duelLevelSelect").value = prev;
-        }
-        renderLevels();
-        updateUI();
+        if ($("fixedTournLevelSelect")) { const prev = $("fixedTournLevelSelect").value || "0"; $("fixedTournLevelSelect").innerHTML = LEVELS.map((l, i) => `<option value="${i}">${lvlName(l)} (${l.size}×${l.size})</option>`).join(""); $("fixedTournLevelSelect").value = prev; }
+        if ($("duelLevelSelect")) { const prev = $("duelLevelSelect").value || "0"; $("duelLevelSelect").innerHTML = LEVELS.map((l, i) => `<option value="${i}">${lvlName(l)} (${l.size}×${l.size})</option>`).join(""); $("duelLevelSelect").value = prev; }
+        renderLevels(); updateUI();
         if ($("modalCodex")?.classList.contains("open")) renderCodex();
         if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard();
       }
 
-      function toast(msg) {
-        const el = $("toast"); if (!el) return;
-        el.textContent = msg; el.classList.add("show");
-        clearTimeout(toast._t);
-        toast._t = setTimeout(() => el.classList.remove("show"), 2600);
-      }
+      function toast(msg) { const el = $("toast"); if (!el) return; el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
       window.__shToast = toast;
-
-      function openModal(id) {
-        document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
-        $(id)?.classList.add("open");
-      }
+      function openModal(id) { document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open")); $(id)?.classList.add("open"); }
       function closeModal(id) { $(id)?.classList.remove("open"); }
-      function formatTime(ms) {
-        const c = Math.max(0, Math.floor(ms));
-        return `${String(Math.floor(c / 60000)).padStart(2, "0")}:${String(Math.floor((c % 60000) / 1000)).padStart(2, "0")}.${String(c % 1000).padStart(3, "0")}`;
-      }
+      function formatTime(ms) { const c = Math.max(0, Math.floor(ms)); return `${String(Math.floor(c / 60000)).padStart(2, "0")}:${String(Math.floor((c % 60000) / 1000)).padStart(2, "0")}.${String(c % 1000).padStart(3, "0")}`; }
       window.__shFormatTime = formatTime;
 
       function flagHtml(code) {
         const c = COUNTRIES.find((x) => x.code === code) || COUNTRIES[0];
         const iso = String((c && c.code) || code || "LV").trim().toLowerCase();
-        const name = c ? c.name : code;
-        const fallback = c ? c.flag : "🏳️";
-        return `<span class="flag-badge" title="${name}" aria-label="${name}" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:16px;vertical-align:middle;"><img class="wf-flag-img" src="https://flagcdn.com/${iso}.svg" alt="${name}" style="width:24px;height:16px;border-radius:3px;object-fit:cover;display:block;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${fallback}',style:'font-size:1.05rem;line-height:1;'}))"></span>`;
+        return `<span class="flag-badge" title="${c.name}"><img class="wf-flag-img" src="https://flagcdn.com/${iso}.svg" alt="${c.name}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${c.flag}',style:'font-size:1.05rem;line-height:1;'}))"></span>`;
       }
 
       function updateUI() {
@@ -1683,12 +1227,7 @@
         if ($("statsAvgTime")) $("statsAvgTime").textContent = state.gamesPlayed > 0 ? formatTime(state.totalTimeMs / state.gamesPlayed) : "00:00.000";
         const totalClicks = state.totalHits + state.totalMistakes;
         if ($("statsAccuracy")) $("statsAccuracy").textContent = totalClicks > 0 ? `${Math.round((state.totalHits / totalClicks) * 100)}%` : "100%";
-        if ($("statsLevelsBody")) {
-          $("statsLevelsBody").innerHTML = LEVELS.map((l) => {
-            const best = state.bestByLevel[l.id]; const cnt = state.gamesByLevel[l.id] || 0;
-            return `<tr><td>${lvlName(l)} (${l.size}×${l.size})</td><td>${cnt}</td><td><strong>${best ? formatTime(best) : "—"}</strong></td></tr>`;
-          }).join("");
-        }
+        if ($("statsLevelsBody")) $("statsLevelsBody").innerHTML = LEVELS.map((l) => `<tr><td>${lvlName(l)} (${l.size}×${l.size})</td><td>${state.gamesByLevel[l.id] || 0}</td><td><strong>${state.bestByLevel[l.id] ? formatTime(state.bestByLevel[l.id]) : "—"}</strong></td></tr>`).join("");
         if (typeof window.__shCloudSave === "function") window.__shCloudSave();
       }
       window.__shUpdateUI = updateUI;
@@ -1699,45 +1238,35 @@
       function renderLevels() {
         const sizes = [4, 6, 8, 10, 12, 14, 16, 18];
         $("levelsGrid").innerHTML = LEVELS.map((l, i) => {
-          l.targets = getTargetsForSize(l.size);
-          l.xp = getXpForSize(l.size);
-          return `
-          <div class="level-card">
-            <div>
-              <div class="level-top"><span class="level-name">${lvlName(l)}</span><span class="badge">${l.size}×${l.size}</span></div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-                <label class="level-meta" style="display:flex;flex-direction:column;gap:4px;">
-                  ${tr("lblBoard")}
-                  <select data-lvl-size="${i}" style="padding:6px 8px;font-size:0.84rem;">
-                    ${sizes.map((s) => `<option value="${s}" ${s === l.size ? "selected" : ""}>${s}×${s}</option>`).join("")}
-                  </select>
-                </label>
-                <div class="level-meta" style="display:flex;flex-direction:column;gap:4px;">
-                  ${tr("lblSymbols")}
-                  <div style="padding:6px 8px;font-size:0.84rem;border-radius:12px;border:1px solid var(--border);background:var(--panel);font-weight:700;">
-                    ${l.targets} (${tr("autoLabel")})
-                  </div>
-                </div>
-              </div>
-              <div class="level-meta" style="margin-top:8px;">${tr("lblReward")}: <strong>+${l.xp} XP</strong> (${tr("noRisk")})</div>
-            </div>
-            <button class="btn-primary" data-lvl="${i}">${tr("btnPlay")}</button>
-          </div>`;
+          l.targets = getTargetsForSize(l.size); l.xp = getXpForSize(l.size);
+          return `<div class="level-card"><div><div class="level-top"><span class="level-name">${lvlName(l)}</span><span class="badge">${l.size}×${l.size}</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+            <label class="level-meta" style="display:flex;flex-direction:column;gap:4px;">${tr("lblBoard")}<select data-lvl-size="${i}" style="padding:6px 8px;font-size:0.84rem;">${sizes.map((s) => `<option value="${s}" ${s === l.size ? "selected" : ""}>${s}×${s}</option>`).join("")}</select></label>
+            <div class="level-meta" style="display:flex;flex-direction:column;gap:4px;">${tr("lblSymbols")}<div style="padding:6px 8px;font-size:0.84rem;border-radius:12px;border:1px solid var(--border);background:var(--panel);font-weight:700;">${l.targets} (${tr("autoLabel")})</div></div>
+          </div><div class="level-meta" style="margin-top:8px;">${tr("lblReward")}: <strong>+${l.xp} XP</strong> (${tr("noRisk")})</div></div>
+          <button class="btn-primary" data-lvl="${i}">${tr("btnPlay")}</button></div>`;
         }).join("");
-        $("levelsGrid").querySelectorAll("[data-lvl-size]").forEach((sel) => {
-          sel.addEventListener("change", () => {
-            const idx = Number(sel.dataset.lvlSize); const ns = Number(sel.value);
-            LEVELS[idx].size = ns; LEVELS[idx].targets = getTargetsForSize(ns); LEVELS[idx].xp = getXpForSize(ns);
-            renderLevels();
-          });
-        });
+        $("levelsGrid").querySelectorAll("[data-lvl-size]").forEach((sel) => sel.addEventListener("change", () => { const idx = Number(sel.dataset.lvlSize); const ns = Number(sel.value); LEVELS[idx].size = ns; LEVELS[idx].targets = getTargetsForSize(ns); LEVELS[idx].xp = getXpForSize(ns); renderLevels(); }));
         $("levelsGrid").querySelectorAll("[data-lvl]").forEach((b) => b.addEventListener("click", () => startGame(Number(b.dataset.lvl), "free")));
       }
 
-      function shuffle(arr) {
-        const a = arr.slice();
-        for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-        return a;
+      function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+      function startDailyWaitCountdown(seconds = 300) {
+        if (state.dailyWaitTimerId) clearInterval(state.dailyWaitTimerId);
+        state.dailyWaitSec = Math.max(0, seconds);
+        const box = $("dailyWaitBox"); const timer = $("dailyWaitTimer"); const nextBtn = $("btnPlayNextDailyRound");
+        if (box) box.style.display = "flex"; if (nextBtn) nextBtn.style.display = "inline-flex";
+        const render = () => { if (timer) timer.textContent = `${String(Math.floor(state.dailyWaitSec / 60)).padStart(2, "0")}:${String(state.dailyWaitSec % 60).padStart(2, "0")}`; };
+        render();
+        state.dailyWaitTimerId = setInterval(() => { state.dailyWaitSec = Math.max(0, state.dailyWaitSec - 1); render(); if (state.dailyWaitSec === 0) { clearInterval(state.dailyWaitTimerId); state.dailyWaitTimerId = 0; } }, 1000);
+      }
+
+      function updateNextDailyTimer() {
+        const el = $("dailyNextTimer"); if (!el) return;
+        const now = new Date(); const next = new Date(now); next.setHours(24, 0, 0, 0);
+        const diff = Math.max(0, Math.floor((next - now) / 1000));
+        el.textContent = `${String(Math.floor(diff / 3600)).padStart(2, "0")}:${String(Math.floor((diff % 3600) / 60)).padStart(2, "0")}:${String(diff % 60).padStart(2, "0")}`;
       }
 
       function startGame(idx, mode = "free", timeLimitSec = 0) {
@@ -1745,56 +1274,49 @@
         state.levelIdx = idx; state.mode = mode; state.found = new Set(); state.mistakes = 0; state.elapsedMs = 0;
         if (mode !== "tournament" && mode !== "daily") { state.pendingCups = 0; state.pendingFreePicks = 0; state.tournRound = 0; state.tournTotalRounds = 0; state.tournTitle = ""; }
         if (mode !== "duel") state.activeDuelId = null;
-        state.timeLimitMs = timeLimitSec > 0 ? timeLimitSec * 1000 : 0;
-        state.lastBeepSec = -1; state.running = true; state.lastFrame = performance.now();
+        state.timeLimitMs = timeLimitSec > 0 ? timeLimitSec * 1000 : ((mode === "tournament" || mode === "daily" || mode === "duel") ? 300000 : 0);
+        state.startTimeMs = Date.now(); state.penaltyMs = 0;
+        if (state.dailyWaitTimerId) { clearInterval(state.dailyWaitTimerId); state.dailyWaitTimerId = 0; }
+        if ($("dailyWaitBox")) $("dailyWaitBox").style.display = "none";
+        if ($("btnPlayNextDailyRound")) $("btnPlayNextDailyRound").style.display = "none";
+        state.lastBeepSec = -1; state.running = true;
 
-        const pool = shuffle(EMOJIS);
-        state.targets = pool.slice(0, lvl.targets);
-        const total = lvl.size * lvl.size;
-        const fillers = pool.slice(lvl.targets);
-        const cells = state.targets.slice();
+        const pool = shuffle(EMOJIS); state.targets = pool.slice(0, lvl.targets);
+        const total = lvl.size * lvl.size; const fillers = pool.slice(lvl.targets); const cells = state.targets.slice();
         while (cells.length < total) cells.push(fillers[Math.floor(Math.random() * fillers.length)]);
         const boardData = shuffle(cells);
 
-        document.body.classList.add("in-game");
-        $("homeView").style.display = "none";
-        $("gameView").style.display = "flex";
+        document.body.classList.add("in-game"); $("homeView").style.display = "none"; $("gameView").style.display = "flex";
         $("hudModeLabel").textContent = mode === "duel" ? `⚔️ ${state.activeDuelId ? "Online Duelis" : (state.duelOpp?.name || "")}` : `${lvlName(lvl)} · ${lvl.size}×${lvl.size}`;
-        $("hudFound").textContent = `0 / ${state.targets.length}`;
-        $("hudMistakes").textContent = "0";
+        $("hudFound").textContent = `0 / ${state.targets.length}`; $("hudMistakes").textContent = "0";
         $("hudTimer").textContent = formatTime(state.timeLimitMs > 0 ? state.timeLimitMs : 0);
         $("targetsBar").innerHTML = state.targets.map((sym) => `<span class="target-chip" data-tsym="${sym}">${sym}</span>`).join("");
 
-        const board = $("gridBoard");
-        board.innerHTML = boardData.map((sym) => `<button type="button" class="cell" data-sym="${sym}">${sym}</button>`).join("");
+        const board = $("gridBoard"); board.innerHTML = boardData.map((sym) => `<button type="button" class="cell" data-sym="${sym}">${sym}</button>`).join("");
         requestAnimationFrame(() => fitBoardToScreen(lvl.size));
         board.querySelectorAll(".cell").forEach((cell) => {
           cell.addEventListener("click", () => {
             if (!state.running || cell.classList.contains("found")) return;
             const sym = cell.dataset.sym;
             if (state.targets.includes(sym) && !state.found.has(sym)) {
-              state.found.add(sym); state.totalHits++; cell.classList.add("found");
-              spawnFloatPlus(cell, "+1 ✨");
-              playBeep(784, 0.08, "sine", 0.08);
+              state.found.add(sym); state.totalHits++; cell.classList.add("found"); spawnFloatPlus(cell, "+1 ✨"); playBeep(784, 0.08, "sine", 0.08);
               $("targetsBar").querySelector(`[data-tsym="${sym}"]`)?.classList.add("found");
               $("hudFound").textContent = `${state.found.size} / ${state.targets.length}`;
               if (state.found.size === state.targets.length) finishGame(false);
             } else {
-              state.mistakes++; state.totalMistakes++; state.elapsedMs += 2000; cell.classList.add("wrong");
-              playBeep(220, 0.14, "sawtooth", 0.07);
-              setTimeout(() => cell.classList.remove("wrong"), 320);
+              state.mistakes++; state.totalMistakes++; state.penaltyMs += 2000; cell.classList.add("wrong");
+              playBeep(220, 0.14, "sawtooth", 0.07); setTimeout(() => cell.classList.remove("wrong"), 320);
               $("hudMistakes").textContent = String(state.mistakes);
             }
           });
         });
 
         cancelAnimationFrame(state.rafId);
-        const tick = (now) => {
+        const tick = () => {
           if (!state.running) return;
-          state.elapsedMs += now - state.lastFrame; state.lastFrame = now;
+          state.elapsedMs = Math.max(0, (Date.now() - state.startTimeMs) + state.penaltyMs);
           if (state.timeLimitMs > 0) {
-            const left = Math.max(0, state.timeLimitMs - state.elapsedMs);
-            $("hudTimer").textContent = formatTime(left);
+            const left = Math.max(0, state.timeLimitMs - state.elapsedMs); $("hudTimer").textContent = formatTime(left);
             const leftSec = Math.ceil(left / 1000);
             if (leftSec <= 5 && leftSec > 0 && leftSec !== state.lastBeepSec) { state.lastBeepSec = leftSec; playBeep(leftSec === 1 ? 1046 : 660, 0.07, "square", 0.06); }
             if (left <= 0) { finishGame(true); return; }
@@ -1805,44 +1327,41 @@
       }
       window.__shStartGame = startGame;
 
-      function exitToHome() {
-        document.body.classList.remove("in-game");
-        state.running = false; cancelAnimationFrame(state.rafId);
-        $("gameView").style.display = "none"; $("homeView").style.display = "block";
-      }
+      function exitToHome() { document.body.classList.remove("in-game"); state.running = false; cancelAnimationFrame(state.rafId); $("gameView").style.display = "none"; $("homeView").style.display = "block"; }
 
       async function finishGame(timeUp = false) {
         state.running = false; cancelAnimationFrame(state.rafId);
-        const lvl = LEVELS[state.levelIdx] || LEVELS[0];
-        const rewards = [];
-        let isWin = !timeUp && state.found.size === state.targets.length;
-        let isRoundAdvance = false;
-        let duelExtraHtml = "";
-
+        const lvl = LEVELS[state.levelIdx] || LEVELS[0]; const rewards = [];
+        let isWin = !timeUp && state.found.size === state.targets.length; let isRoundAdvance = false; let duelExtraHtml = "";
         state.gamesPlayed++; state.totalTimeMs += state.elapsedMs;
         state.gamesByLevel[lvl.id] = (state.gamesByLevel[lvl.id] || 0) + 1;
         if (isWin && (!state.bestByLevel[lvl.id] || state.elapsedMs < state.bestByLevel[lvl.id])) state.bestByLevel[lvl.id] = state.elapsedMs;
-
-        if (isWin) {
-          applyDailyStreak(rewards);
-        }
+        if (isWin) applyDailyStreak(rewards);
 
         if (state.mode === "duel" && state.activeDuelId && typeof window.__shSubmitDuelResult === "function") {
           duelExtraHtml = await window.__shSubmitDuelResult(state.activeDuelId, Math.round(state.elapsedMs));
           if (isWin) { state.xp += 50; rewards.push("✨ +50 XP (Online duelis)"); }
         } else if (isWin) {
+          if (state.mode === "daily" && state.tournRound === 1 && typeof window.__shSubmitDailyEntry === "function") {
+            window.__shSubmitDailyEntry(Math.round(state.elapsedMs));
+          }
           const earnedXp = getXpForSize(lvl.size); state.xp += earnedXp; rewards.push(`✨ +${earnedXp} XP`);
           if (state.mistakes === 0) { state.xp += 10; rewards.push("✨ +10 XP"); }
           if ((state.mode === "tournament" || state.mode === "daily") && state.tournTotalRounds > 0) {
-            if (state.tournRound < state.tournTotalRounds) { isRoundAdvance = true; state.tournRound++; }
-            else {
-              if (state.mode === "daily") state.dailyWins++;
+            if (state.tournRound < state.tournTotalRounds) {
+              isRoundAdvance = true; state.tournRound++;
+              if (state.mode === "daily") startDailyWaitCountdown(Math.max(10, Math.floor((300000 - state.elapsedMs) / 1000)));
+            } else {
+              if (state.mode === "daily") { state.dailyWins++; state.pendingCups = 1; state.pendingFreePicks = 2; }
               if (state.pendingCups > 0) { state.cups += state.pendingCups; rewards.push(`🏆 +${state.pendingCups}`); }
               if (state.pendingFreePicks > 0) { state.freePicks += state.pendingFreePicks; rewards.push(`🎯 +${state.pendingFreePicks}`); }
               state.tournRound = 0; state.tournTotalRounds = 0; state.pendingCups = 0; state.pendingFreePicks = 0;
             }
           }
         } else if (state.mode === "tournament" || state.mode === "daily") {
+          if (state.mode === "daily" && state.tournRound === state.tournTotalRounds && state.tournTotalRounds > 0) {
+            state.freePicks += 1; rewards.push("🥈 2. vieta (Fināls): 🎯 +1");
+          }
           state.tournRound = 0; state.tournTotalRounds = 0; state.pendingCups = 0; state.pendingFreePicks = 0;
         }
 
@@ -1850,8 +1369,7 @@
         updateUI();
         $("resultTitle").textContent = isRoundAdvance ? tr("nextRoundTitle") : (isWin ? tr("winTitle") : tr("loseTitle"));
         $("resultBody").innerHTML = `${flagHtml(state.country)} <strong>${state.user === "Viesis" ? tr("guest") : state.user}</strong> · ${lvlName(lvl)} · <strong>${formatTime(state.elapsedMs)}</strong>` +
-          duelExtraHtml +
-          (rewards.length ? `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);"><strong>${tr("wonLabel")}</strong> ${rewards.join(" · ")}</div>` : `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("eliminated")}</div>`);
+          duelExtraHtml + (rewards.length ? `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);"><strong>${tr("wonLabel")}</strong> ${rewards.join(" · ")}</div>` : `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("eliminated")}</div>`);
         $("btnPlayAgain").textContent = isRoundAdvance ? tr("btnNextRound") : tr("btnPlayAgain");
         openModal("modalResult");
       }
@@ -1864,11 +1382,7 @@
         remote.forEach((p) => { if (p && p.name) byName.set(p.name, { name: p.name, country: p.country || "LV", cups: Number(p.cups || 0), dailyWins: Number(p.dailyWins || 0), xp: Number(p.xp || 0) }); });
         byName.set(myName, { name: myName, country: state.country, cups: state.cups, dailyWins: state.dailyWins, xp: state.xp });
         const all = Array.from(byName.values());
-        const fill = (id, key) => {
-          const el = $(id); if (!el) return;
-          el.innerHTML = all.slice().sort((a, b) => b[key] - a[key]).slice(0, 10)
-            .map((r, i) => `<tr><td>${i + 1}</td><td style="display:flex;align-items:center;gap:6px;">${flagHtml(r.country)} ${r.name}</td><td><strong>${r[key]}</strong></td></tr>`).join("");
-        };
+        const fill = (id, key) => { const el = $(id); if (!el) return; el.innerHTML = all.slice().sort((a, b) => b[key] - a[key]).slice(0, 10).map((r, i) => `<tr><td>${i + 1}</td><td style="display:flex;align-items:center;gap:6px;">${flagHtml(r.country)} ${r.name}</td><td><strong>${r[key]}</strong></td></tr>`).join(""); };
         fill("topCupsBody", "cups"); fill("topDailyWinsBody", "dailyWins"); fill("topXpBody", "xp");
         if ($("lbLiveTick")) $("lbLiveTick").textContent = `↻ ${new Date().toLocaleTimeString()}`;
       }
@@ -1878,175 +1392,59 @@
         $("codexFreePicksCount").textContent = `🎯 ${state.freePicks}`;
         $("codexProgressLabel").textContent = `${state.unlockedCodex.length} / ${CODEX.length}`;
         $("codexPickBanner").style.display = state.freePicks > 0 ? "block" : "none";
-        const L = state.lang;
-
-        const erasOrder = [];
-        const groups = new Map();
-        CODEX.forEach((item) => {
-          const era = item.e[L] || item.e.lv;
-          if (!groups.has(era)) {
-            groups.set(era, []);
-            erasOrder.push(era);
-          }
-          groups.get(era).push(item);
-        });
-
+        const L = state.lang; const erasOrder = []; const groups = new Map();
+        CODEX.forEach((item) => { const era = item.e[L] || item.e.lv; if (!groups.has(era)) { groups.set(era, []); erasOrder.push(era); } groups.get(era).push(item); });
         $("codexGrid").style.display = "block";
         $("codexGrid").innerHTML = erasOrder.map((era) => {
-          const items = groups.get(era);
-          const unlockedCount = items.filter((x) => state.unlockedCodex.includes(x.id)).length;
-          return `
-            <div style="margin-bottom:18px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">
-                <strong style="font-size:0.95rem;letter-spacing:0.02em;">${era}</strong>
-                <span class="badge">${unlockedCount} / ${items.length}</span>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
-                ${items.map((item) => {
-                  const unlocked = state.unlockedCodex.includes(item.id);
-                  const title = item.t[L] || item.t.lv;
-                  const story = item.s[L] || item.s.lv;
-                  return `<div class="codex-card ${unlocked ? "unlocked" : ""}" data-cid="${item.id}">
-                    <div style="display:flex;gap:10px;align-items:center;">
-                      <div class="codex-symbol">${item.glyph}</div>
-                      <div><strong>${title}</strong><div class="level-meta">${era}</div></div>
-                    </div>
-                    <p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${story}</p>
-                  </div>`;
-                }).join("")}
-              </div>
-            </div>
-          `;
+          const items = groups.get(era); const unlockedCount = items.filter((x) => state.unlockedCodex.includes(x.id)).length;
+          return `<div style="margin-bottom:18px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);"><strong style="font-size:0.95rem;">${era}</strong><span class="badge">${unlockedCount} / ${items.length}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">${items.map((item) => `<div class="codex-card ${state.unlockedCodex.includes(item.id) ? "unlocked" : ""}" data-cid="${item.id}"><div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${item.glyph}</div><div><strong>${item.t[L] || item.t.lv}</strong><div class="level-meta">${era}</div></div></div><p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${item.s[L] || item.s.lv}</p></div>`).join("")}</div></div>`;
         }).join("");
-
-        $("codexGrid").querySelectorAll("[data-cid]").forEach((card) => {
-          card.addEventListener("click", () => {
-            const item = CODEX.find((x) => x.id === card.dataset.cid);
-            if (!state.unlockedCodex.includes(item.id)) {
-              if (state.freePicks <= 0) { toast(tr("needFreePick")); return; }
-              state.freePicks--; state.unlockedCodex.push(item.id); updateUI(); renderCodex();
-            }
-            $("codexDetailTitle").textContent = item.t[L] || item.t.lv;
-            $("codexDetailGlyph").innerHTML = item.glyph;
-            $("codexDetailGlyph").style.boxShadow = "0 0 28px rgba(251, 191, 36, 0.45), inset 0 0 18px rgba(99, 102, 241, 0.35)";
-            $("codexDetailEra").textContent = item.e[L] || item.e.lv;
-            $("codexDetailStory").innerHTML = `<em style="font-size:1.02rem;color:var(--text);">„${item.s[L] || item.s.lv}”</em>`;
-            playLegendMusic(item.id);
-            openModal("modalCodexDetail");
-          });
-        });
+        $("codexGrid").querySelectorAll("[data-cid]").forEach((card) => card.addEventListener("click", () => {
+          const item = CODEX.find((x) => x.id === card.dataset.cid);
+          if (!state.unlockedCodex.includes(item.id)) { if (state.freePicks <= 0) { toast(tr("needFreePick")); return; } state.freePicks--; state.unlockedCodex.push(item.id); updateUI(); renderCodex(); }
+          $("codexDetailTitle").textContent = item.t[L] || item.t.lv; $("codexDetailGlyph").innerHTML = item.glyph;
+          $("codexDetailEra").textContent = item.e[L] || item.e.lv; $("codexDetailStory").innerHTML = `<em style="font-size:1.02rem;color:var(--text);">„${item.s[L] || item.s.lv}”</em>`;
+          playLegendMusic(); openModal("modalCodexDetail");
+        }));
       }
 
       function renderDuelList(q = "") {
         const listEl = $("duelPlayersList"); if (!listEl) return;
-        listEl.innerHTML = PLAYERS.filter((p) => !q || p.name.toLowerCase().includes(q.toLowerCase())).map((p) => {
-          const sel = state.duelOpp?.name === p.name;
-          return `<div data-dname="${p.name}" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:${sel ? "rgba(99,102,241,0.22)" : "var(--panel)"};border:1px solid ${sel ? "var(--accent-2)" : "var(--border)"};">
-            <span style="display:flex;align-items:center;gap:8px;">${flagHtml(p.country)} <strong>${p.name}</strong></span>
-            <button type="button" class="btn-sm btn-primary" data-dgo="${p.name}">${tr("btnChallenge")}</button>
-          </div>`;
-        }).join("");
-        listEl.querySelectorAll("[data-dname]").forEach((row) => row.addEventListener("click", (e) => {
-          if (e.target.closest("button")) return;
-          state.duelOpp = PLAYERS.find((x) => x.name === row.dataset.dname);
-          $("duelSelectedOpponent").innerHTML = `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}`;
-          renderDuelList($("duelSearchInput")?.value || "");
-        }));
-        listEl.querySelectorAll("[data-dgo]").forEach((btn) => btn.addEventListener("click", () => {
-          state.duelOpp = PLAYERS.find((x) => x.name === btn.dataset.dgo);
-          closeModal("modalDuel"); startGame(Number($("duelLevelSelect")?.value || 0), "duel");
-        }));
+        listEl.innerHTML = PLAYERS.filter((p) => !q || p.name.toLowerCase().includes(q.toLowerCase())).map((p) => `<div data-dname="${p.name}" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:${state.duelOpp?.name === p.name ? "rgba(99,102,241,0.22)" : "var(--panel)"};border:1px solid ${state.duelOpp?.name === p.name ? "var(--accent-2)" : "var(--border)"};"><span style="display:flex;align-items:center;gap:8px;">${flagHtml(p.country)} <strong>${p.name}</strong></span><button type="button" class="btn-sm btn-primary" data-dgo="${p.name}">${tr("btnChallenge")}</button></div>`).join("");
+        listEl.querySelectorAll("[data-dname]").forEach((row) => row.addEventListener("click", (e) => { if (e.target.closest("button")) return; state.duelOpp = PLAYERS.find((x) => x.name === row.dataset.dname); $("duelSelectedOpponent").innerHTML = `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}`; renderDuelList($("duelSearchInput")?.value || ""); }));
+        listEl.querySelectorAll("[data-dgo]").forEach((btn) => btn.addEventListener("click", () => { state.duelOpp = PLAYERS.find((x) => x.name === btn.dataset.dgo); closeModal("modalDuel"); startGame(Number($("duelLevelSelect")?.value || 0), "duel"); }));
       }
 
       function renderFlags(q = "") {
-        $("flagPickerGrid").innerHTML = COUNTRIES.filter((c) => !q || c.name.toLowerCase().includes(q.toLowerCase()))
-          .map((c) => `<button type="button" class="flag-tile" data-fcode="${c.code}">${flagHtml(c.code)}<span>${c.name}</span></button>`).join("");
-        $("flagPickerGrid").querySelectorAll("[data-fcode]").forEach((b) => b.addEventListener("click", () => {
-          state.country = b.dataset.fcode; updateUI();
-          if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard();
-          closeModal("modalFlagPicker");
-        }));
+        $("flagPickerGrid").innerHTML = COUNTRIES.filter((c) => !q || c.name.toLowerCase().includes(q.toLowerCase())).map((c) => `<button type="button" class="flag-tile" data-fcode="${c.code}">${flagHtml(c.code)}<span>${c.name}</span></button>`).join("");
+        $("flagPickerGrid").querySelectorAll("[data-fcode]").forEach((b) => b.addEventListener("click", () => { state.country = b.dataset.fcode; updateUI(); if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard(); closeModal("modalFlagPicker"); }));
       }
 
-      // Bindings
-      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => {
-        const id = b.dataset.close; closeModal(id); if (id === "modalResult") exitToHome();
-      }));
+      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => { const id = b.dataset.close; closeModal(id); if (id === "modalResult") exitToHome(); }));
       $("btnSoundToggle")?.addEventListener("click", () => { state.soundOn = !state.soundOn; $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕"; if (state.soundOn) playBeep(660, 0.08, "sine", 0.07); });
       $("btnThemeToggle")?.addEventListener("click", () => { document.body.classList.toggle("light"); $("btnThemeToggle").textContent = document.body.classList.contains("light") ? "🌙" : "☀️"; });
-      $("btnExitGame")?.addEventListener("click", () => {
-        if (state.running && (state.mode === "tournament" || state.mode === "daily")) { finishGame(true); exitToHome(); return; }
-        exitToHome(); toast(tr("exited"));
-      });
+      $("btnExitGame")?.addEventListener("click", () => { if (state.running && (state.mode === "tournament" || state.mode === "daily")) { finishGame(true); exitToHome(); return; } exitToHome(); toast(tr("exited")); });
       $("brandHome")?.addEventListener("click", exitToHome);
       $("btnOpenLeaderboard")?.addEventListener("click", () => { renderLeaderboard(); openModal("modalLeaderboard"); });
-      $("btnOpenTournament")?.addEventListener("click", () => openModal("modalTournament"));
-      $("btnRegisterDailyTourn")?.addEventListener("click", () => {
-        if (state.xp < 500) { toast(tr("needXp")); return; }
-        state.xp -= 500; state.pendingCups = 1; state.pendingFreePicks = 1; state.tournRound = 1; state.tournTotalRounds = 3;
-        updateUI(); closeModal("modalTournament"); startGame(2, "daily");
-      });
-      $("btnSimulateDailyWin")?.addEventListener("click", () => { state.dailyWins++; state.cups++; state.freePicks++; playWinSound(); updateUI(); });
-      document.querySelectorAll("[data-fixed-tourn]").forEach((btn) => btn.addEventListener("click", () => {
-        const size = Number(btn.dataset.fixedTourn || 8); const cost = Number(btn.dataset.cost || 0);
-        if (state.xp < cost) { toast(tr("needXp")); return; }
-        state.xp -= cost; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0;
-        state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3;
-        updateUI(); closeModal("modalTournament"); startGame(Number($("fixedTournLevelSelect")?.value || 0), "tournament");
-      }));
-      document.querySelectorAll("[data-timed-tourn]").forEach((btn) => btn.addEventListener("click", () => {
-        const cost = Number(btn.dataset.cost || 0);
-        if (state.xp < cost) { toast(tr("needXp")); return; }
-        state.xp -= cost; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0;
-        updateUI(); closeModal("modalTournament"); startGame(Number($("fixedTournLevelSelect")?.value || 0), "tournament", parseInt(btn.dataset.timedTourn, 10) || 30);
-      }));
-      $("btnPlayAgain")?.addEventListener("click", () => {
-        closeModal("modalResult");
-        if (state.tournTotalRounds > 0 && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds) startGame(state.levelIdx, state.mode);
-        else startGame(state.levelIdx, "free");
-      });
+      $("btnOpenTournament")?.addEventListener("click", () => { openModal("modalTournament"); if (typeof window.__shFetchDailyTop32 === "function") window.__shFetchDailyTop32(); });
+      $("btnRegisterDailyTourn")?.addEventListener("click", () => { if (state.xp < 500) { toast(tr("needXp")); return; } state.xp -= 500; state.pendingCups = 1; state.pendingFreePicks = 2; state.tournRound = 1; state.tournTotalRounds = 5; updateUI(); closeModal("modalTournament"); startGame(5, "daily"); });
+      $("btnPlayNextDailyRound")?.addEventListener("click", () => { closeModal("modalTournament"); startGame(5, "daily"); });
+      document.querySelectorAll("[data-fixed-tourn]").forEach((btn) => btn.addEventListener("click", () => { const size = Number(btn.dataset.fixedTourn || 8); const cost = Number(btn.dataset.cost || 0); if (state.xp < cost) { toast(tr("needXp")); return; } state.xp -= cost; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3; updateUI(); closeModal("modalTournament"); startGame(Number($("fixedTournLevelSelect")?.value || 0), "tournament"); }));
+      document.querySelectorAll("[data-timed-tourn]").forEach((btn) => btn.addEventListener("click", () => { const cost = Number(btn.dataset.cost || 0); if (state.xp < cost) { toast(tr("needXp")); return; } state.xp -= cost; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; updateUI(); closeModal("modalTournament"); startGame(Number($("fixedTournLevelSelect")?.value || 0), "tournament", parseInt(btn.dataset.timedTourn, 10) || 30); }));
+      $("btnPlayAgain")?.addEventListener("click", () => { closeModal("modalResult"); if (state.tournTotalRounds > 0 && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds) startGame(state.levelIdx, state.mode); else startGame(state.levelIdx, "free"); });
       $("btnOpenCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
       $("btnBackToCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
       $("btnOpenShop")?.addEventListener("click", () => { updateUI(); openModal("modalShop"); });
       document.querySelectorAll("[data-buy-xp]").forEach((btn) => btn.addEventListener("click", () => { state.xp += Number(btn.dataset.buyXp || 0); playCoinSound(); updateUI(); }));
-      document.querySelectorAll("[data-buy-bundle]").forEach((btn) => btn.addEventListener("click", () => {
-        const k = btn.dataset.buyBundle;
-        if (k === "starter") { state.xp += 500; state.cups += 1; }
-        else if (k === "tournament") { state.xp += 1500; state.cups += 2; }
-        else if (k === "hunter") { state.xp += 1000; state.isPro = true; }
-        playCoinSound(); updateUI();
-      }));
-      $("btnOpenInvite")?.addEventListener("click", () => {
-        const url = window.location.href.split("?")[0] + `?ref=${encodeURIComponent(state.user)}`;
-        $("inviteLinkInput").value = url;
-        $("inviteWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(url)}`;
-        $("inviteTelegram").href = `https://t.me/share/url?url=${encodeURIComponent(url)}`;
-        $("inviteFacebook").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-        openModal("modalInvite");
-      });
+      document.querySelectorAll("[data-buy-bundle]").forEach((btn) => btn.addEventListener("click", () => { const k = btn.dataset.buyBundle; if (k === "starter") { state.xp += 500; state.cups += 1; } else if (k === "tournament") { state.xp += 1500; state.cups += 2; } else if (k === "hunter") { state.xp += 1000; state.isPro = true; } playCoinSound(); updateUI(); }));
+      $("btnOpenInvite")?.addEventListener("click", () => { const url = window.location.href.split("?")[0] + `?ref=${encodeURIComponent(state.user)}`; $("inviteLinkInput").value = url; $("inviteWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(url)}`; $("inviteTelegram").href = `https://t.me/share/url?url=${encodeURIComponent(url)}`; $("inviteFacebook").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`; openModal("modalInvite"); });
       $("btnCopyInvite")?.addEventListener("click", () => { $("inviteLinkInput").select(); try { document.execCommand("copy"); } catch {} toast(tr("copied")); });
       $("btnClaimInviteDemo")?.addEventListener("click", () => { state.xp += 300; playCoinSound(); updateUI(); });
-      $("btnOpenDuel")?.addEventListener("click", () => {
-        $("duelSelectedOpponent").innerHTML = `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}`;
-        renderDuelList($("duelSearchInput")?.value || ""); openModal("modalDuel");
-      });
+      $("btnOpenDuel")?.addEventListener("click", () => { $("duelSelectedOpponent").innerHTML = `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}`; renderDuelList($("duelSearchInput")?.value || ""); openModal("modalDuel"); });
       $("duelSearchInput")?.addEventListener("input", (e) => renderDuelList(e.target.value));
       $("btnStartDuelNow")?.addEventListener("click", () => { closeModal("modalDuel"); startGame(Number($("duelLevelSelect")?.value || 0), "duel"); });
-      $("btnCopyDuelLink")?.addEventListener("click", async () => {
-        if (typeof window.__shCreateOnlineDuel === "function") {
-          const id = await window.__shCreateOnlineDuel(Number($("duelLevelSelect")?.value || 0));
-          if (id) {
-            const url = window.location.href.split("?")[0] + `?duel=${encodeURIComponent(id)}`;
-            try { await navigator.clipboard.writeText(url); } catch {}
-            const status = $("duelRoomStatus");
-            if (status) { status.style.display = "block"; status.innerHTML = `✅ Tiešsaistes duelis izveidots! Saite nokopēta: <strong>${url}</strong>`; }
-            toast("Tiešsaistes dueļa saite nokopēta!");
-            return;
-          }
-        }
-        const tmp = document.createElement("input"); tmp.value = window.location.href.split("?")[0] + `?duel=${encodeURIComponent(state.user)}`;
-        document.body.appendChild(tmp); tmp.select(); try { document.execCommand("copy"); } catch {} tmp.remove(); toast(tr("copied"));
-      });
+      $("btnCopyDuelLink")?.addEventListener("click", async () => { const tmp = document.createElement("input"); tmp.value = window.location.href.split("?")[0] + `?duel=${encodeURIComponent(state.user)}`; document.body.appendChild(tmp); tmp.select(); try { document.execCommand("copy"); } catch {} tmp.remove(); toast(tr("copied")); });
       $("btnOpenStats")?.addEventListener("click", () => { updateUI(); openModal("modalStats"); });
       document.querySelectorAll("[data-buy-pro]").forEach((btn) => btn.addEventListener("click", () => { state.isPro = true; playCoinSound(); updateUI(); }));
       $("btnDisablePro")?.addEventListener("click", () => { state.isPro = false; updateUI(); });
@@ -2057,15 +1455,16 @@
       $("btnQuickCountry")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
       $("btnPickFlagLogged")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
       $("flagSearchInput")?.addEventListener("input", (e) => renderFlags(e.target.value));
-      $("btnStartDaily")?.addEventListener("click", () => { if (state.xp < 500) { toast(tr("needXp")); return; } state.xp -= 500; state.pendingCups = 1; state.pendingFreePicks = 1; state.tournRound = 1; state.tournTotalRounds = 3; updateUI(); startGame(2, "daily"); });
+      $("btnStartDaily")?.addEventListener("click", () => { if (state.xp < 500) { toast(tr("needXp")); return; } state.xp -= 500; state.pendingCups = 1; state.pendingFreePicks = 2; state.tournRound = 1; state.tournTotalRounds = 5; updateUI(); startGame(5, "daily"); });
       $("btnQuickChallenge")?.addEventListener("click", () => startGame(Math.floor(Math.random() * LEVELS.length), "free"));
 
       if ($("authCountryLogged")) $("authCountryLogged").innerHTML = COUNTRIES.map((c) => `<option value="${c.code}">${c.name}</option>`).join("");
       applyLang();
+      updateNextDailyTimer();
+      setInterval(updateNextDailyTimer, 1000);
       setInterval(() => { if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard(); }, 1000);
     })();
   </script>
-  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -2085,168 +1484,93 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
-    let saveTimer = null;
-    let isLoadingCloud = false;
+    let saveTimer = null; let isLoadingCloud = false;
 
     window.__shCloudSave = () => {
-      const u = auth.currentUser;
-      const s = window.__shState;
+      const u = auth.currentUser; const s = window.__shState;
       if (!u || !s || isLoadingCloud) return;
       clearTimeout(saveTimer);
       saveTimer = setTimeout(async () => {
         try {
           await setDoc(doc(db, "players", u.uid), {
             name: s.user && s.user !== "Viesis" ? s.user : (u.displayName || "Mednieks"),
-            email: u.email || "",
-            country: s.country || "LV",
-            xp: Number(s.xp || 0),
-            cups: Number(s.cups || 0),
-            dailyWins: Number(s.dailyWins || 0),
-            streak: Number(s.streak || 0),
-            lastPlayedDate: String(s.lastPlayedDate || ""),
-            freePicks: Number(s.freePicks || 0),
+            email: u.email || "", country: s.country || "LV", xp: Number(s.xp || 0),
+            cups: Number(s.cups || 0), dailyWins: Number(s.dailyWins || 0), streak: Number(s.streak || 0),
+            lastPlayedDate: String(s.lastPlayedDate || ""), freePicks: Number(s.freePicks || 0),
             unlockedCodex: Array.isArray(s.unlockedCodex) ? s.unlockedCodex : [],
-            gamesPlayed: Number(s.gamesPlayed || 0),
-            totalMistakes: Number(s.totalMistakes || 0),
+            gamesPlayed: Number(s.gamesPlayed || 0), totalMistakes: Number(s.totalMistakes || 0),
             updatedAt: new Date().toISOString()
           }, { merge: true });
         } catch (e) { console.warn("Cloud save error:", e); }
       }, 400);
     };
 
-    window.__shCreateOnlineDuel = async (levelIdx) => {
-      const u = auth.currentUser;
-      const s = window.__shState;
-      if (!u || !s) {
-        if (typeof window.__shToast === "function") window.__shToast("Lai izveidotu tiešsaistes dueli, vispirms pieslēdzies ar Google!");
-        return null;
-      }
-      const duelId = "d-" + Math.random().toString(36).slice(2, 9);
-      try {
-        await setDoc(doc(db, "duels", duelId), {
-          id: duelId,
-          levelIdx: Number(levelIdx || 0),
-          creatorUid: u.uid,
-          creatorName: s.user || u.displayName || "Mednieks",
-          results: {},
-          createdAt: new Date().toISOString()
-        });
-        s.activeDuelId = duelId;
-        return duelId;
-      } catch (e) {
-        console.warn("Create duel error:", e);
-        return null;
-      }
-    };
-
-    window.__shSubmitDuelResult = async (duelId, timeMs) => {
-      const u = auth.currentUser;
-      const s = window.__shState;
-      if (!u || !s || !duelId) return "";
-      try {
-        const ref = doc(db, "duels", duelId);
-        const snap = await getDoc(ref);
-        const existing = snap.exists() ? (snap.data().results || {}) : {};
-        existing[u.uid] = { name: s.user || u.displayName || "Mednieks", timeMs: Number(timeMs) };
-        await setDoc(ref, { results: existing }, { merge: true });
-
-        const rows = Object.values(existing).sort((a, b) => a.timeMs - b.timeMs);
-        const fmt = window.__shFormatTime || ((x) => `${(x/1000).toFixed(2)}s`);
-        return `<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(34,211,238,0.14);border:1px solid var(--accent-2);font-size:0.88rem;">
-          <strong>⚔️ Tiešsaistes dueļa rezultāti:</strong><br/>
-          ${rows.map((r, i) => `${i === 0 ? "🏆 " : ""}${r.name}: <strong>${fmt(r.timeMs)}</strong>`).join("<br/>")}
-        </div>`;
-      } catch (e) {
-        console.warn("Submit duel error:", e);
-        return "";
-      }
-    };
-
     async function loadCloudProfile(u) {
-      const s = window.__shState;
-      if (!u || !s) return;
-      isLoadingCloud = true;
+      const s = window.__shState; if (!u || !s) return; isLoadingCloud = true;
       try {
         const snap = await getDoc(doc(db, "players", u.uid));
         if (snap.exists()) {
           const d = snap.data();
-          if (d.name) s.user = d.name;
-          if (d.country) s.country = d.country;
-          if (typeof d.xp === "number") s.xp = d.xp;
-          if (typeof d.cups === "number") s.cups = d.cups;
-          if (typeof d.dailyWins === "number") s.dailyWins = d.dailyWins;
-          if (typeof d.streak === "number") s.streak = d.streak;
-          if (typeof d.lastPlayedDate === "string") s.lastPlayedDate = d.lastPlayedDate;
+          if (d.name) s.user = d.name; if (d.country) s.country = d.country;
+          if (typeof d.xp === "number") s.xp = d.xp; if (typeof d.cups === "number") s.cups = d.cups;
+          if (typeof d.dailyWins === "number") s.dailyWins = d.dailyWins; if (typeof d.streak === "number") s.streak = d.streak;
           if (typeof d.freePicks === "number") s.freePicks = d.freePicks;
           if (Array.isArray(d.unlockedCodex)) s.unlockedCodex = d.unlockedCodex;
-          if (typeof d.gamesPlayed === "number") s.gamesPlayed = d.gamesPlayed;
-          if (typeof d.totalMistakes === "number") s.totalMistakes = d.totalMistakes;
-        } else {
-          s.user = u.displayName || "Mednieks";
-        }
-        s.authProvider = "Google";
-        s.authEmail = u.email || "";
-        const nick = document.getElementById("authNickInput");
-        if (nick) nick.value = s.user;
+        } else { s.user = u.displayName || "Mednieks"; }
+        s.authProvider = "Google"; s.authEmail = u.email || "";
       } catch (e) { console.warn("Cloud load error:", e); }
-      finally {
-        isLoadingCloud = false;
-        if (typeof window.__shUpdateUI === "function") window.__shUpdateUI();
-        window.__shCloudSave();
-      }
+      finally { isLoadingCloud = false; if (typeof window.__shUpdateUI === "function") window.__shUpdateUI(); }
     }
 
     const oldGoogleBtn = document.getElementById("btnAuthGoogle");
     if (oldGoogleBtn) {
-      const realGoogleBtn = oldGoogleBtn.cloneNode(true);
-      oldGoogleBtn.replaceWith(realGoogleBtn);
-      realGoogleBtn.addEventListener("click", async () => {
-        try {
-          const result = await signInWithPopup(auth, provider);
-          await loadCloudProfile(result.user);
-        } catch (err) { console.error("Google Auth kļūda:", err); }
-      });
+      const realGoogleBtn = oldGoogleBtn.cloneNode(true); oldGoogleBtn.replaceWith(realGoogleBtn);
+      realGoogleBtn.addEventListener("click", async () => { try { const result = await signInWithPopup(auth, provider); await loadCloudProfile(result.user); } catch (err) { console.error(err); } });
     }
-
     const oldLogoutBtn = document.getElementById("btnAuthLogout");
     if (oldLogoutBtn) {
-      const realLogoutBtn = oldLogoutBtn.cloneNode(true);
-      oldLogoutBtn.replaceWith(realLogoutBtn);
-      realLogoutBtn.addEventListener("click", async () => {
-        await signOut(auth);
-        const s = window.__shState;
-        if (s) { s.authProvider = ""; s.authEmail = ""; s.user = "Viesis"; }
-        if (typeof window.__shUpdateUI === "function") window.__shUpdateUI();
-      });
+      const realLogoutBtn = oldLogoutBtn.cloneNode(true); oldLogoutBtn.replaceWith(realLogoutBtn);
+      realLogoutBtn.addEventListener("click", async () => { await signOut(auth); const s = window.__shState; if (s) { s.authProvider = ""; s.authEmail = ""; s.user = "Viesis"; } if (typeof window.__shUpdateUI === "function") window.__shUpdateUI(); });
     }
-
-    onAuthStateChanged(auth, async (u) => {
-      if (u) {
-        await loadCloudProfile(u);
-        const params = new URLSearchParams(window.location.search);
-        const duelId = params.get("duel");
-        if (duelId && window.__shState) {
-          try {
-            const snap = await getDoc(doc(db, "duels", duelId));
-            if (snap.exists()) {
-              window.__shState.activeDuelId = duelId;
-              if (typeof window.__shStartGame === "function") window.__shStartGame(Number(snap.data().levelIdx || 0), "duel");
-            }
-          } catch (_) {}
-        }
-      }
-    });
-
-    async function fetchTop10FromCloud() {
+    onAuthStateChanged(auth, async (u) => { if (u) await loadCloudProfile(u); });
+    document.getElementById("btnOpenLeaderboard")?.addEventListener("click", async () => {
       try {
         const snap = await getDocs(query(collection(db, "players"), orderBy("xp", "desc"), limit(10)));
-        if (!snap.empty) {
-          window.__shRemotePlayers = snap.docs.map((d) => d.data());
-          if (typeof window.__shRenderLeaderboard === "function") window.__shRenderLeaderboard();
-        }
-      } catch (e) { console.warn("Top 10 ielādes brīdinājums:", e); }
-    }
-    document.getElementById("btnOpenLeaderboard")?.addEventListener("click", fetchTop10FromCloud);
+        if (!snap.empty) { window.__shRemotePlayers = snap.docs.map((d) => d.data()); if (typeof window.__shRenderLeaderboard === "function") window.__shRenderLeaderboard(); }
+      } catch (e) { console.warn(e); }
+    });
+
+    window.__shSubmitDailyEntry = async (timeMs) => {
+      const u = auth.currentUser; const s = window.__shState;
+      if (!u || !s) return;
+      const day = new Date().toISOString().slice(0, 10);
+      try {
+        await setDoc(doc(db, "daily_tournaments", day, "entries", u.uid), {
+          name: s.user && s.user !== "Viesis" ? s.user : (u.displayName || "Mednieks"),
+          country: s.country || "LV",
+          timeMs: Number(timeMs),
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        if (typeof window.__shFetchDailyTop32 === "function") window.__shFetchDailyTop32();
+      } catch (e) { console.warn("Daily entry save error:", e); }
+    };
+
+    window.__shFetchDailyTop32 = async () => {
+      const wrap = document.getElementById("dailyTop32Wrap");
+      const body = document.getElementById("dailyTop32Body");
+      if (!wrap || !body) return;
+      const day = new Date().toISOString().slice(0, 10);
+      try {
+        const snap = await getDocs(query(collection(db, "daily_tournaments", day, "entries"), orderBy("timeMs", "asc"), limit(32)));
+        if (snap.empty) { wrap.style.display = "none"; return; }
+        const fmt = window.__shFormatTime || ((x) => `${(x / 1000).toFixed(3)}s`);
+        body.innerHTML = snap.docs.map((d, i) => {
+          const r = d.data();
+          return `<tr><td>${i + 1}</td><td>${r.name || "Mednieks"} (${r.country || "LV"})</td><td><strong>${fmt(Number(r.timeMs || 0))}</strong></td></tr>`;
+        }).join("");
+        wrap.style.display = "block";
+      } catch (e) { console.warn("Daily Top 32 fetch error:", e); }
+    };
   </script>
 </body>
 </html>
