@@ -535,15 +535,15 @@
       </div>
       <div class="retention-title" style="margin-bottom:8px;" data-i18n="shopXpTitle">✨ XP žetoni</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px;">
-        <div class="match-card"><strong>500 XP</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp500Desc">Ātrā ieeja Dienas turnīrā</div><button class="btn-sm btn-warning" data-buy-xp="500">0.99 €</button></div>
-        <div class="match-card"><strong>1000 XP</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp1000Desc">~24% izdevīgāk par 1 XP</div><button class="btn-sm btn-primary" data-buy-xp="1000">1.50 €</button></div>
-        <div class="match-card"><strong>2500 XP</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp2500Desc">Lielā paka aktīviem spēlētājiem</div><button class="btn-sm btn-accent" data-buy-xp="2500">2.99 €</button></div>
+        <div class="match-card"><strong>500 XP</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp500Desc">Ātrā ieeja Dienas turnīrā</div><button type="button" class="btn-sm btn-warning" data-buy-xp="500">0.99 €</button></div>
+        <div class="match-card"><strong>1000 XP</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp1000Desc">~24% izdevīgāk par 1 XP</div><button type="button" class="btn-sm btn-primary" data-buy-xp="1000">1.50 €</button></div>
+        <div class="match-card"><strong>2500 XP</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp2500Desc">Lielā paka aktīviem spēlētājiem</div><button type="button" class="btn-sm btn-accent" data-buy-xp="2500">2.99 €</button></div>
       </div>
       <div class="retention-title" style="margin-bottom:8px;" data-i18n="shopBundlesTitle">🎁 Izdevīgie komplekti</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
-        <div class="match-card"><strong data-i18n="bStarter">🚀 Iesācēja komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+500 XP · +1 🏆</div><button class="btn-sm btn-accent" data-buy-bundle="starter">1.49 €</button></div>
-        <div class="match-card"><strong data-i18n="bTourn">⚔️ Turnīra komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+1500 XP · +2 🏆</div><button class="btn-sm btn-primary" data-buy-bundle="tournament">2.99 €</button></div>
-        <div class="match-card" style="border-color:var(--warn);"><strong data-i18n="bHunter">👑 Mednieka komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+1000 XP · PRO (6m)</div><button class="btn-sm btn-warning" data-buy-bundle="hunter">6.99 €</button></div>
+        <div class="match-card"><strong data-i18n="bStarter">🚀 Iesācēja komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+500 XP · +1 🏆</div><button type="button" class="btn-sm btn-accent" data-buy-bundle="starter">1.49 €</button></div>
+        <div class="match-card"><strong data-i18n="bTourn">⚔️ Turnīra komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+1500 XP · +2 🏆</div><button type="button" class="btn-sm btn-primary" data-buy-bundle="tournament">2.99 €</button></div>
+        <div class="match-card" style="border-color:var(--warn);"><strong data-i18n="bHunter">👑 Mednieka komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+1000 XP · PRO (6m)</div><button type="button" class="btn-sm btn-warning" data-buy-bundle="hunter">6.99 €</button></div>
       </div>
     </div>
   </div>
@@ -1520,6 +1520,123 @@
       setInterval(updateNextDailyTimer, 1000);
       setInterval(() => { if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard(); }, 1000);
     })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCBALzSmZNVwEshE21DVf4JvaoxhZKWTxk",
+      authDomain: "symbol-hunter.firebaseapp.com",
+      projectId: "symbol-hunter",
+      storageBucket: "symbol-hunter.firebasestorage.app",
+      messagingSenderId: "678916873123",
+      appId: "1:678916873123:web:ad5f079d5692c4f4ab5816",
+      measurementId: "G-Z3Q6LNG0XL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const $ = (id) => document.getElementById(id);
+
+    async function syncPlayerToFirestore(user) {
+      if (!user || !window.__shState) return;
+      const s = window.__shState;
+      const ref = doc(db, "players", user.uid);
+      try {
+        await setDoc(ref, {
+          name: s.user || user.displayName || "Viesis",
+          email: user.email || "",
+          country: s.country || "LV",
+          xp: Number(s.xp || 0),
+          cups: Number(s.cups || 0),
+          dailyWins: Number(s.dailyWins || 0),
+          freePicks: Number(s.freePicks || 0),
+          streak: Number(s.streak || 0),
+          gamesPlayed: Number(s.gamesPlayed || 0),
+          totalMistakes: Number(s.totalMistakes || 0),
+          unlockedCodex: Array.isArray(s.unlockedCodex) ? s.unlockedCodex : [],
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (err) {
+        console.warn("Firestore sync kļūda:", err);
+      }
+    }
+
+    async function loadPlayerFromFirestore(user) {
+      if (!user || !window.__shState) return;
+      const s = window.__shState;
+      const ref = doc(db, "players", user.uid);
+      try {
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const d = snap.data();
+          if (d.name) s.user = d.name;
+          if (d.country) s.country = d.country;
+          if (typeof d.xp === "number") s.xp = d.xp;
+          if (typeof d.cups === "number") s.cups = d.cups;
+          if (typeof d.dailyWins === "number") s.dailyWins = d.dailyWins;
+          if (typeof d.freePicks === "number") s.freePicks = d.freePicks;
+          if (typeof d.streak === "number") s.streak = d.streak;
+          if (typeof d.gamesPlayed === "number") s.gamesPlayed = d.gamesPlayed;
+          if (typeof d.totalMistakes === "number") s.totalMistakes = d.totalMistakes;
+          if (Array.isArray(d.unlockedCodex)) s.unlockedCodex = d.unlockedCodex;
+        } else {
+          if (user.displayName) s.user = user.displayName;
+          await syncPlayerToFirestore(user);
+        }
+        if ($("currentUserLabel")) $("currentUserLabel").textContent = `Profils: ${s.user}`;
+        if ($("rankLabel")) $("rankLabel").textContent = `${s.xp >= 500 ? "Ātrais Mednieks" : "Iesācējs"} · ${s.xp} XP`;
+        if ($("cupsSummaryLabel")) $("cupsSummaryLabel").textContent = `🏆 ${s.cups} · 🎯 ${s.freePicks}`;
+        if ($("streakLabel")) $("streakLabel").textContent = `🔥 ${s.streak}`;
+      } catch (err) {
+        console.warn("Firestore ielādes kļūda:", err);
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      const loggedOut = $("authLoggedOutView");
+      const loggedIn = $("authLoggedInView");
+      if (user) {
+        if (loggedOut) loggedOut.style.display = "none";
+        if (loggedIn) loggedIn.style.display = "flex";
+        if ($("authProviderStatus")) $("authProviderStatus").textContent = user.displayName || "Google lietotājs";
+        if ($("authProviderEmail")) $("authProviderEmail").textContent = user.email || "";
+        if (window.__shState) {
+          window.__shState.authProvider = "google";
+          window.__shState.authEmail = user.email || "";
+        }
+        await loadPlayerFromFirestore(user);
+      } else {
+        if (loggedOut) loggedOut.style.display = "flex";
+        if (loggedIn) loggedIn.style.display = "none";
+      }
+    });
+
+    $("btnAuthGoogle")?.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.warn("Google login kļūda:", err);
+      }
+    });
+
+    $("btnAuthLogout")?.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+      } catch (err) {
+        console.warn("Logout kļūda:", err);
+      }
+    });
+
+    $("btnSaveNick")?.addEventListener("click", () => {
+      if (auth.currentUser) syncPlayerToFirestore(auth.currentUser);
+    });
   </script>
 </body>
 </html>
