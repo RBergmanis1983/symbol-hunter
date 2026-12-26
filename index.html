@@ -1209,7 +1209,30 @@
         $("codexProgressLabel").textContent = `${state.unlockedCodex.length} / ${CODEX.length}`;
         $("codexPickBanner").style.display = state.freePicks > 0 ? "block" : "none";
         const L = state.lang;
-        $("codexGrid").innerHTML = CODEX.map((item) => `<div class="codex-card ${state.unlockedCodex.includes(item.id) ? "unlocked" : ""}" data-cid="${item.id}"><div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${item.glyph}</div><div><strong>${item.t[L] || item.t.lv}</strong><div class="level-meta">${item.e[L] || item.e.lv}</div></div></div><p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${item.s[L] || item.s.lv}</p></div>`).join("");
+        const erasOrder = [];
+        const groups = new Map();
+        CODEX.forEach((item) => {
+          const era = item.e[L] || item.e.lv;
+          if (!groups.has(era)) {
+            groups.set(era, []);
+            erasOrder.push(era);
+          }
+          groups.get(era).push(item);
+        });
+        $("codexGrid").style.display = "block";
+        $("codexGrid").innerHTML = erasOrder.map((era) => {
+          const items = groups.get(era);
+          const unlockedCount = items.filter((x) => state.unlockedCodex.includes(x.id)).length;
+          return `<div style="margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">
+              <strong style="font-size:0.95rem;">${era}</strong>
+              <span class="badge">${unlockedCount} / ${items.length}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+              ${items.map((item) => `<div class="codex-card ${state.unlockedCodex.includes(item.id) ? "unlocked" : ""}" data-cid="${item.id}"><div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${item.glyph}</div><div><strong>${item.t[L] || item.t.lv}</strong><div class="level-meta">${era}</div></div></div><p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${item.s[L] || item.s.lv}</p></div>`).join("")}
+            </div>
+          </div>`;
+        }).join("");
         $("codexGrid").querySelectorAll("[data-cid]").forEach((card) => card.addEventListener("click", () => {
           const item = CODEX.find((x) => x.id === card.dataset.cid);
           if (!state.unlockedCodex.includes(item.id)) { if (state.freePicks <= 0) { toast(tr("needFreePick")); return; } state.freePicks--; state.unlockedCodex.push(item.id); updateUI(); renderCodex(); }
