@@ -438,6 +438,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button class="btn-accent" id="btnRegisterDailyTourn" data-i18n="btnRegDaily">Pieteikties Dienas turnīram (500 XP)</button>
           <button class="btn-primary" id="btnPlayNextDailyRound" style="display:none;" data-i18n="btnNextRound">➡️ Nākamā kārta</button>
+          <span class="badge" id="dailyRoundBadge" style="display:none;"></span>
         </div>
         <div id="dailyWaitBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(99,102,241,0.16);border:1px solid var(--accent-2);align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <div>
@@ -1265,6 +1266,19 @@
           startDailyBtn.style.cursor = dailyDone ? "not-allowed" : "pointer";
           startDailyBtn.textContent = dailyDone ? tr("dailyAlreadyPlayed") : tr("btnDailyChallenge");
         }
+        const canAdvanceDaily = state.mode === "daily" && state.tournTotalRounds > 0 && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds;
+        const nextBtn = $("btnPlayNextDailyRound");
+        if (nextBtn) nextBtn.style.display = canAdvanceDaily ? "inline-flex" : "none";
+        const roundBadge = $("dailyRoundBadge");
+        if (roundBadge) {
+          if (canAdvanceDaily) {
+            roundBadge.textContent = `⚔️ ${state.tournRound} / ${state.tournTotalRounds}`;
+            roundBadge.style.display = "inline-flex";
+          } else {
+            roundBadge.style.display = "none";
+          }
+        }
+        if (!canAdvanceDaily && $("dailyWaitBox")) $("dailyWaitBox").style.display = "none";
         if (typeof window.__shCloudSave === "function") window.__shCloudSave();
       }
       window.__shUpdateUI = updateUI;
@@ -1292,7 +1306,13 @@
       function startDailyWaitCountdown(seconds = 300) {
         if (state.dailyWaitTimerId) clearInterval(state.dailyWaitTimerId);
         state.dailyWaitSec = Math.max(0, seconds);
+        const canAdvanceDaily = state.mode === "daily" && state.tournTotalRounds > 0 && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds;
         const box = $("dailyWaitBox"); const timer = $("dailyWaitTimer"); const nextBtn = $("btnPlayNextDailyRound");
+        if (!canAdvanceDaily) {
+          if (box) box.style.display = "none";
+          if (nextBtn) nextBtn.style.display = "none";
+          return;
+        }
         if (box) box.style.display = "flex"; if (nextBtn) nextBtn.style.display = "inline-flex";
         const render = () => { if (timer) timer.textContent = `${String(Math.floor(state.dailyWaitSec / 60)).padStart(2, "0")}:${String(state.dailyWaitSec % 60).padStart(2, "0")}`; };
         render();
@@ -1467,7 +1487,7 @@
       $("btnExitGame")?.addEventListener("click", () => { if (state.running && (state.mode === "tournament" || state.mode === "daily")) { finishGame(true); exitToHome(); return; } exitToHome(); toast(tr("exited")); });
       $("brandHome")?.addEventListener("click", exitToHome);
       $("btnOpenLeaderboard")?.addEventListener("click", () => { renderLeaderboard(); openModal("modalLeaderboard"); });
-      $("btnOpenTournament")?.addEventListener("click", () => { openModal("modalTournament"); if (typeof window.__shFetchDailyTop32 === "function") window.__shFetchDailyTop32(); });
+      $("btnOpenTournament")?.addEventListener("click", () => { updateUI(); openModal("modalTournament"); if (typeof window.__shFetchDailyTop32 === "function") window.__shFetchDailyTop32(); });
       $("btnRegisterDailyTourn")?.addEventListener("click", () => {
         if (hasPlayedDailyToday()) { toast(tr("dailyAlreadyPlayed")); return; }
         if (state.xp < 500) { toast(tr("needXp")); return; }
