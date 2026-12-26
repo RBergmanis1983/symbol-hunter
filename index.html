@@ -421,7 +421,10 @@
         <div id="codexDetailGlyph" style="font-size:3.2rem;width:82px;height:82px;border-radius:18px;display:grid;place-items:center;background:var(--panel-strong);border:1px solid var(--border);overflow:hidden;"></div>
         <div><div class="badge" id="codexDetailEra"></div><p id="codexDetailStory" style="margin:10px 0 0;color:var(--text-muted);line-height:1.5;"></p></div>
       </div>
-      <button class="btn-primary" id="btnBackToCodex" data-i18n="btnBackToCodex">← Atpakaļ uz grāmatu</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-accent" id="btnReplayLegendMusic" type="button">🎵 Atskaņot melodiju</button>
+        <button class="btn-primary" id="btnBackToCodex" data-i18n="btnBackToCodex">← Atpakaļ uz grāmatu</button>
+      </div>
     </div>
   </div>
 
@@ -850,6 +853,8 @@
         tournRound: 0, tournTotalRounds: 0, tournTitle: "", duelOpp: PLAYERS[0], activeDuelId: null
       };
 
+      let activeCodexMusicId = "";
+
       const TOURN_STAGES = {
         lv: ["1/16 fināls (Top 32)", "1/8 fināls (Top 16)", "Ceturtdaļfināls (Top 8)", "Pusfināls (Top 4)", "Fināls"],
         en: ["Round of 32", "Round of 16", "Quarter-final", "Semi-final", "Final"]
@@ -889,19 +894,28 @@
       function hasPlayedDailyToday() { return state.dailyPlayedDate === todayStr(); }
 
       let audioCtx = null;
-      function playBeep(freq = 440, dur = 0.09, type = "sine", vol = 0.08) {
-        if (!state.soundOn) return;
+      function ensureAudioReady() {
+        if (!state.soundOn) return null;
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === "suspended") audioCtx.resume();
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+      function playBeep(freq = 440, dur = 0.09, type = "sine", vol = 0.08) {
+        const ctx = ensureAudioReady();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator(); const gain = ctx.createGain();
           osc.type = type; osc.frequency.setValueAtTime(freq, now);
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(vol, now + 0.01);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.015);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-          osc.connect(gain); gain.connect(audioCtx.destination);
-          osc.start(now); osc.stop(now + dur + 0.02);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + dur + 0.03);
         } catch (_) {}
       }
       function playWinSound() { playBeep(523.25, 0.12, "triangle", 0.09); setTimeout(() => playBeep(659.25, 0.12, "triangle", 0.09), 90); setTimeout(() => playBeep(783.99, 0.22, "triangle", 0.1), 180); }
@@ -909,15 +923,42 @@
       function playCoinSound() { playBeep(987.77, 0.08, "sine", 0.08); setTimeout(() => playBeep(1318.51, 0.16, "sine", 0.08), 70); }
       function playNextRoundSound() { playBeep(587.33, 0.1, "triangle", 0.08); setTimeout(() => playBeep(880.0, 0.18, "triangle", 0.09), 90); }
       function playLegendMusic(symbolId = "") {
+        state.soundOn = true;
+        if ($("btnSoundToggle")) $("btnSoundToggle").textContent = "🔔";
+        const ctx = ensureAudioReady();
         const melodies = {
-          ankh: [293.66, 440.0, 587.33], eye_horus: [329.63, 493.88, 659.25], scarab: [261.63, 392.0, 523.25], cartouche: [311.13, 466.16, 622.25],
-          signal: [440.0, 554.37, 659.25], deaddrop: [349.23, 523.25, 698.46], semaphore: [392.0, 587.33, 783.99], compass: [415.3, 622.25, 830.61],
-          algiz: [220.0, 329.63, 440.0], valknut: [246.94, 369.99, 493.88], astro: [277.18, 415.3, 554.37], seal: [233.08, 349.23, 466.16],
-          milkyway: [523.25, 659.25, 987.77], comet: [587.33, 783.99, 1046.5], planet: [466.16, 698.46, 932.33], telescope: [493.88, 739.99, 987.77],
-          auseklis: [523.25, 659.25, 783.99, 1046.5], jumis: [392.0, 493.88, 587.33, 783.99], zalktis: [329.63, 440.0, 554.37, 659.25], laima: [440.0, 587.33, 739.99, 880.0]
+          ankh: [293.66, 440.0, 587.33, 440.0],
+          eye_horus: [329.63, 493.88, 659.25, 587.33],
+          scarab: [261.63, 392.0, 523.25, 659.25],
+          cartouche: [311.13, 466.16, 622.25, 466.16],
+          signal: [440.0, 554.37, 659.25, 880.0],
+          deaddrop: [349.23, 523.25, 698.46, 523.25],
+          semaphore: [392.0, 587.33, 783.99, 659.25],
+          compass: [415.3, 622.25, 830.61, 622.25],
+          algiz: [220.0, 329.63, 440.0, 554.37],
+          valknut: [246.94, 369.99, 493.88, 369.99],
+          astro: [277.18, 415.3, 554.37, 698.46],
+          seal: [233.08, 349.23, 466.16, 587.33],
+          milkyway: [523.25, 659.25, 987.77, 783.99],
+          comet: [587.33, 783.99, 1046.5, 880.0],
+          planet: [466.16, 698.46, 932.33, 698.46],
+          telescope: [493.88, 739.99, 987.77, 739.99],
+          auseklis: [523.25, 659.25, 783.99, 1046.5],
+          jumis: [392.0, 493.88, 587.33, 783.99],
+          zalktis: [329.63, 440.0, 554.37, 659.25],
+          laima: [440.0, 587.33, 739.99, 880.0]
         };
-        const notes = melodies[symbolId] || [493.88, 659.25, 783.99];
-        notes.forEach((freq, idx) => setTimeout(() => playBeep(freq, idx === notes.length - 1 ? 0.45 : 0.22, idx % 2 === 0 ? "sine" : "triangle", 0.085), idx * 170));
+        const notes = melodies[symbolId] || [493.88, 659.25, 783.99, 987.77];
+        const runNotes = () => {
+          notes.forEach((freq, idx) => {
+            setTimeout(() => playBeep(freq, idx === notes.length - 1 ? 0.65 : 0.32, idx % 2 === 0 ? "sine" : "triangle", 0.16), idx * 210);
+          });
+        };
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume().then(runNotes).catch(runNotes);
+        } else {
+          runNotes();
+        }
       }
 
       function spawnFloatPlus(el, text) {
@@ -1222,9 +1263,13 @@
         $("codexGrid").querySelectorAll("[data-cid]").forEach((card) => card.addEventListener("click", () => {
           const item = CODEX.find((x) => x.id === card.dataset.cid);
           if (!state.unlockedCodex.includes(item.id)) { if (state.freePicks <= 0) { toast(tr("needFreePick")); return; } state.freePicks--; state.unlockedCodex.push(item.id); updateUI(); renderCodex(); }
-          $("codexDetailTitle").textContent = item.t[L] || item.t.lv; $("codexDetailGlyph").innerHTML = item.glyph;
-          $("codexDetailEra").textContent = item.e[L] || item.e.lv; $("codexDetailStory").innerHTML = `<em style="font-size:1.02rem;color:var(--text);">„${item.s[L] || item.s.lv}”</em>`;
-          playLegendMusic(item.id); openModal("modalCodexDetail");
+          $("codexDetailTitle").textContent = item.t[L] || item.t.lv;
+          $("codexDetailGlyph").innerHTML = item.glyph;
+          $("codexDetailEra").textContent = item.e[L] || item.e.lv;
+          $("codexDetailStory").innerHTML = `<em style="font-size:1.02rem;color:var(--text);">„${item.s[L] || item.s.lv}”</em>`;
+          activeCodexMusicId = item.id;
+          playLegendMusic(item.id);
+          openModal("modalCodexDetail");
         }));
       }
 
@@ -1261,6 +1306,7 @@
       $("btnPlayAgain")?.addEventListener("click", () => { closeModal("modalResult"); if (state.tournTotalRounds > 0 && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds) startGame(state.levelIdx, state.mode); else startGame(state.levelIdx, "free"); });
       $("btnOpenCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
       $("btnBackToCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
+      $("btnReplayLegendMusic")?.addEventListener("click", () => { if (activeCodexMusicId) playLegendMusic(activeCodexMusicId); });
       $("btnOpenShop")?.addEventListener("click", () => { updateUI(); openModal("modalShop"); });
       document.querySelectorAll("[data-buy-xp]").forEach((btn) => btn.addEventListener("click", () => { state.xp += Number(btn.dataset.buyXp || 0); playCoinSound(); updateUI(); }));
       document.querySelectorAll("[data-buy-bundle]").forEach((btn) => btn.addEventListener("click", () => { const k = btn.dataset.buyBundle; if (k === "starter") { state.xp += 500; state.cups += 1; } else if (k === "tournament") { state.xp += 1500; state.cups += 2; } else if (k === "hunter") { state.xp += 1000; state.isPro = true; } playCoinSound(); updateUI(); }));
