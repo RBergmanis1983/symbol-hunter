@@ -6,7 +6,7 @@
   <title>Simbolu mednieks</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-1: #0b1020;
@@ -100,9 +100,7 @@
       box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
       overflow: hidden;
     }
-    .brand-logo img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 800; }
     .brand p { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
 
@@ -160,33 +158,13 @@
 
     /* Turnīru vizuālais izcēlums */
     .tourn-card {
-      padding: 16px 18px;
-      border-radius: 18px;
-      background: var(--panel-strong);
-      border: 1px solid var(--border);
-      border-left-width: 6px;
+      padding: 16px 18px; border-radius: 18px;
+      background: var(--panel-strong); border: 1px solid var(--border); border-left-width: 6px;
     }
-    .tourn-card-daily {
-      border-left-color: #f59e0b;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(234, 88, 12, 0.06));
-    }
-    .tourn-card-fixed {
-      border-left-color: #6366f1;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(79, 70, 229, 0.05));
-    }
-    .tourn-card-timed {
-      border-left-color: #06b6d4;
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(37, 99, 235, 0.05));
-    }
-    .tourn-heading {
-      font-size: 1.05rem;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .tourn-card-daily { border-left-color: #f59e0b; background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(234, 88, 12, 0.06)); }
+    .tourn-card-fixed { border-left-color: #6366f1; background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(79, 70, 229, 0.05)); }
+    .tourn-card-timed { border-left-color: #06b6d4; background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(37, 99, 235, 0.05)); }
+    .tourn-heading { font-size: 1.05rem; font-weight: 900; letter-spacing: 0.03em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
     .tourn-heading-daily { color: #fbbf24; }
     .tourn-heading-fixed { color: #a5b4fc; }
     .tourn-heading-timed { color: #67e8f9; }
@@ -245,13 +223,8 @@
     .cell.wrong { background: rgba(239, 68, 68, 0.42); border-color: var(--err); }
 
     .float-plus {
-      position: fixed;
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: #34d399;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-      pointer-events: none;
-      z-index: 3000;
+      position: fixed; font-weight: 800; font-size: 1.25rem; color: #34d399;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65); pointer-events: none; z-index: 3000;
       animation: floatUp 0.75s ease-out forwards;
     }
     @keyframes floatUp {
@@ -259,14 +232,8 @@
       100% { opacity: 0; transform: translate(-50%, -44px) scale(1.25); }
     }
     .confetti-piece {
-      position: fixed;
-      top: -12px;
-      width: 9px;
-      height: 14px;
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 3000;
-      animation: confettiFall 1.8s linear forwards;
+      position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 2px;
+      pointer-events: none; z-index: 3000; animation: confettiFall 1.8s linear forwards;
     }
     @keyframes confettiFall {
       0% { transform: translateY(0) rotate(0deg); opacity: 1; }
@@ -556,59 +523,23 @@
 
       <div class="retention-title" style="margin-bottom:8px;" data-i18n="shopProTitle">📊 PRO statistika</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px;">
-        <div class="match-card">
-          <strong data-i18n="plan1m">1 mēnesis</strong>
-          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="plan30d">Pilnā statistika (30 dienas)</div>
-          <button type="button" class="btn-sm btn-accent" data-buy-pro="1m">0.99 €</button>
-        </div>
-        <div class="match-card">
-          <strong data-i18n="plan3m">3 mēneši</strong>
-          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="plan90d">Pilnā statistika (90 dienas)</div>
-          <button type="button" class="btn-sm btn-primary" data-buy-pro="3m">2.49 €</button>
-        </div>
-        <div class="match-card" style="border-color:var(--warn);">
-          <strong data-i18n="plan1y">1 gads</strong>
-          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="plan365d">Pilnā statistika (365 dienas)</div>
-          <button type="button" class="btn-sm btn-warning" data-buy-pro="1y">6.99 €</button>
-        </div>
+        <div class="match-card"><strong data-i18n="plan1m">1 mēnesis</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="plan30d">Pilnā statistika (30 dienas)</div><button type="button" class="btn-sm btn-accent" data-buy-pro="1m">0.99 €</button></div>
+        <div class="match-card"><strong data-i18n="plan3m">3 mēneši</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="plan90d">Pilnā statistika (90 dienas)</div><button type="button" class="btn-sm btn-primary" data-buy-pro="3m">2.49 €</button></div>
+        <div class="match-card" style="border-color:var(--warn);"><strong data-i18n="plan1y">1 gads</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="plan365d">Pilnā statistika (365 dienas)</div><button type="button" class="btn-sm btn-warning" data-buy-pro="1y">6.99 €</button></div>
       </div>
 
       <div class="retention-title" style="margin-bottom:8px;" data-i18n="shopXpTitle">✨ XP žetoni</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px;">
-        <div class="match-card">
-          <strong>500 XP</strong>
-          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp500Desc">Ātrā ieeja Dienas turnīrā</div>
-          <button class="btn-sm btn-warning" data-buy-xp="500">0.99 €</button>
-        </div>
-        <div class="match-card">
-          <strong>1000 XP</strong>
-          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp1000Desc">~24% izdevīgāk par 1 XP</div>
-          <button class="btn-sm btn-primary" data-buy-xp="1000">1.50 €</button>
-        </div>
-        <div class="match-card">
-          <strong>2500 XP</strong>
-          <div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp2500Desc">Lielā paka aktīviem spēlētājiem</div>
-          <button class="btn-sm btn-accent" data-buy-xp="2500">2.99 €</button>
-        </div>
+        <div class="match-card"><strong>500 XP</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp500Desc">Ātrā ieeja Dienas turnīrā</div><button class="btn-sm btn-warning" data-buy-xp="500">0.99 €</button></div>
+        <div class="match-card"><strong>1000 XP</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp1000Desc">~24% izdevīgāk par 1 XP</div><button class="btn-sm btn-primary" data-buy-xp="1000">1.50 €</button></div>
+        <div class="match-card"><strong>2500 XP</strong><div class="level-meta" style="margin:4px 0 10px;" data-i18n="xp2500Desc">Lielā paka aktīviem spēlētājiem</div><button class="btn-sm btn-accent" data-buy-xp="2500">2.99 €</button></div>
       </div>
 
       <div class="retention-title" style="margin-bottom:8px;" data-i18n="shopBundlesTitle">🎁 Izdevīgie komplekti</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
-        <div class="match-card">
-          <strong data-i18n="bStarter">🚀 Iesācēja komplekts</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">+500 XP · +1 🏆</div>
-          <button class="btn-sm btn-accent" data-buy-bundle="starter">1.49 €</button>
-        </div>
-        <div class="match-card">
-          <strong data-i18n="bTourn">⚔️ Turnīra komplekts</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">+1500 XP · +2 🏆</div>
-          <button class="btn-sm btn-primary" data-buy-bundle="tournament">2.99 €</button>
-        </div>
-        <div class="match-card" style="border-color:var(--warn);">
-          <strong data-i18n="bHunter">👑 Mednieka komplekts</strong>
-          <div class="level-meta" style="margin:4px 0 10px;">+1000 XP · PRO (6m)</div>
-          <button type="button" class="btn-sm btn-warning" data-buy-bundle="hunter">6.99 €</button>
-        </div>
+        <div class="match-card"><strong data-i18n="bStarter">🚀 Iesācēja komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+500 XP · +1 🏆</div><button class="btn-sm btn-accent" data-buy-bundle="starter">1.49 €</button></div>
+        <div class="match-card"><strong data-i18n="bTourn">⚔️ Turnīra komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+1500 XP · +2 🏆</div><button class="btn-sm btn-primary" data-buy-bundle="tournament">2.99 €</button></div>
+        <div class="match-card" style="border-color:var(--warn);"><strong data-i18n="bHunter">👑 Mednieka komplekts</strong><div class="level-meta" style="margin:4px 0 10px;">+1000 XP · PRO (6m)</div><button type="button" class="btn-sm btn-warning" data-buy-bundle="hunter">6.99 €</button></div>
       </div>
     </div>
   </div>
@@ -630,10 +561,7 @@
     <div class="modal">
       <div class="modal-head"><h3 data-i18n="inviteTitle">👥 Uzaicināt draugu</h3><button class="btn-sm" data-close="modalInvite">✕</button></div>
       <p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;" data-i18n="inviteDesc">Kopīgo saiti ar draugu un saņem +300 XP bonusu (DEMO).</p>
-      <div class="form-row">
-        <label for="inviteLinkInput" data-i18n="lblInviteLink">Tava uzaicinājuma saite</label>
-        <input id="inviteLinkInput" type="text" readonly />
-      </div>
+      <div class="form-row"><label for="inviteLinkInput" data-i18n="lblInviteLink">Tava uzaicinājuma saite</label><input id="inviteLinkInput" type="text" readonly /></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
         <button type="button" class="btn-primary" id="btnCopyInvite" data-i18n="btnCopyLink">📋 Kopēt saiti</button>
         <a class="btn-link btn-accent" id="inviteWhatsApp" target="_blank" rel="noopener">WhatsApp</a>
@@ -648,18 +576,9 @@
   <div class="modal-backdrop" id="modalDuel">
     <div class="modal">
       <div class="modal-head"><h3 data-i18n="duelTitle">⚔️ Duelis 1 pret 1</h3><button class="btn-sm" data-close="modalDuel">✕</button></div>
-      <div class="form-row">
-        <label for="duelLevelSelect" data-i18n="lblLevel">Grūtības pakāpe (līmenis)</label>
-        <select id="duelLevelSelect"></select>
-      </div>
-      <div class="retention-box" style="margin-bottom:12px;">
-        <div class="retention-title" data-i18n="lblSelectedOpp">Izvēlētais pretinieks</div>
-        <div id="duelSelectedOpponent" style="display:flex;align-items:center;gap:8px;font-weight:700;margin-top:4px;"></div>
-      </div>
-      <div class="form-row">
-        <label for="duelSearchInput" data-i18n="lblSearchOpp">Meklēt pretinieku</label>
-        <input id="duelSearchInput" type="text" data-i18n-ph="phName" placeholder="Ievadi vārdu..." />
-      </div>
+      <div class="form-row"><label for="duelLevelSelect" data-i18n="lblLevel">Grūtības pakāpe (līmenis)</label><select id="duelLevelSelect"></select></div>
+      <div class="retention-box" style="margin-bottom:12px;"><div class="retention-title" data-i18n="lblSelectedOpp">Izvēlētais pretinieks</div><div id="duelSelectedOpponent" style="display:flex;align-items:center;gap:8px;font-weight:700;margin-top:4px;"></div></div>
+      <div class="form-row"><label for="duelSearchInput" data-i18n="lblSearchOpp">Meklēt pretinieku</label><input id="duelSearchInput" type="text" data-i18n-ph="phName" placeholder="Ievadi vārdu..." /></div>
       <div id="duelPlayersList" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;margin-bottom:12px;"></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button type="button" class="btn-primary" id="btnStartDuelNow" data-i18n="btnStartDuel">⚔️ Sākt dueli</button>
@@ -673,13 +592,9 @@
   <div class="modal-backdrop" id="modalStats">
     <div class="modal">
       <div class="modal-head">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h3 data-i18n="statsTitle">📊 Statistika & PRO</h3>
-          <span class="badge" id="proPlanActiveBadge" style="display:none;"></span>
-        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><h3 data-i18n="statsTitle">📊 Statistika & PRO</h3><span class="badge" id="proPlanActiveBadge" style="display:none;"></span></div>
         <button class="btn-sm" data-close="modalStats">✕</button>
       </div>
-
       <div id="statsLockedView">
         <div class="retention-box" style="margin-bottom:14px;">
           <div class="retention-title" data-i18n="proLockedTitle">🔒 PRO analītika ir aizslēgta</div>
@@ -691,7 +606,6 @@
           </div>
         </div>
       </div>
-
       <div id="statsUnlockedView" style="display:none;">
         <div class="top4-grid" style="margin-bottom:12px;">
           <div class="match-card"><div class="retention-title" data-i18n="stGames">Nospēlētās spēles</div><strong id="statsGamesCount" style="font-size:1.3rem;">0</strong></div>
@@ -712,49 +626,33 @@
   <div class="modal-backdrop" id="modalAuth">
     <div class="modal">
       <div class="modal-head"><h3 data-i18n="authTitle">👤 Konts un iestatījumi</h3><button class="btn-sm" data-close="modalAuth">✕</button></div>
-
       <div id="authSocialBox" class="retention-box" style="margin-bottom:14px;">
         <div class="retention-title" style="margin-bottom:8px;" data-i18n="authQuickTitle">Ātrā pieslēgšanās</div>
         <div id="authLoggedOutView" style="display:flex;flex-direction:column;gap:8px;">
           <button type="button" class="btn-primary" id="btnAuthGoogle" style="justify-content:center;background:#ffffff;color:#0f172a;border-color:rgba(148,163,184,0.5);">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/></svg>
             <span data-i18n="btnGoogle">Turpināt ar Google</span>
           </button>
         </div>
         <div id="authLoggedInView" style="display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-          <div>
-            <div style="font-weight:700;" id="authProviderStatus">Pieslēdzies</div>
-            <div class="level-meta" id="authProviderEmail">demo@example.com</div>
-          </div>
+          <div><div style="font-weight:700;" id="authProviderStatus">Pieslēdzies</div><div class="level-meta" id="authProviderEmail">demo@example.com</div></div>
           <button type="button" class="btn-sm btn-danger" id="btnAuthLogout" data-i18n="btnLogout">Iziet</button>
         </div>
       </div>
-
-      <div class="form-row">
-        <label for="authNickInput" data-i18n="lblNick">Spēlētāja vārds</label>
-        <input id="authNickInput" type="text" data-i18n-ph="phName" placeholder="Ievadi vārdu..." />
-      </div>
+      <div class="form-row"><label for="authNickInput" data-i18n="lblNick">Spēlētāja vārds</label><input id="authNickInput" type="text" data-i18n-ph="phName" placeholder="Ievadi vārdu..." /></div>
       <div class="form-row">
         <label for="authCountryLogged" data-i18n="lblCountry">Valsts</label>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <select id="authCountryLogged" style="flex:1;"></select>
-          <button type="button" class="btn-sm" id="btnPickFlagLogged">🌍 Karogi</button>
-        </div>
+        <div style="display:flex;gap:8px;align-items:center;"><select id="authCountryLogged" style="flex:1;"></select><button type="button" class="btn-sm" id="btnPickFlagLogged">🌍 Karogi</button></div>
       </div>
       <div class="form-row">
         <label for="accountLangSelect" data-i18n="lblLang">Valoda</label>
         <select id="accountLangSelect">
-          <option value="lv">Latviešu (LV)</option>
-          <option value="en">English (EN)</option>
-          <option value="es">Español (ES)</option>
-          <option value="it">Italiano (IT)</option>
-          <option value="de">Deutsch (DE)</option>
-          <option value="fr">Français (FR)</option>
+          <option value="lv">Latviešu (LV)</option><option value="en">English (EN)</option><option value="es">Español (ES)</option>
+          <option value="it">Italiano (IT)</option><option value="de">Deutsch (DE)</option><option value="fr">Français (FR)</option>
         </select>
       </div>
       <button type="button" class="btn-primary" id="btnSaveNick" data-i18n="btnSaveProfile">💾 Saglabāt profilu</button>
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);text-align:center;">
-        <a href="./privacy.html" target="_blank" rel="noopener" class="level-meta" style="text-decoration:underline;" data-i18n="privacyLink">🔒 Privātuma politika / Privacy Policy</a>
+        <a href="./privacy.html" target="_blank" rel="noopener" class="level-meta" style="text-decoration:underline;" data-i18n="privacyLink">🔒 Privātuma politika</a>
       </div>
     </div>
   </div>
@@ -763,9 +661,7 @@
   <div class="modal-backdrop" id="modalFlagPicker">
     <div class="modal">
       <div class="modal-head"><h3 data-i18n="flagTitle">🌍 Izvēlies valsti</h3><button class="btn-sm" data-close="modalFlagPicker">✕</button></div>
-      <div class="form-row">
-        <input id="flagSearchInput" type="text" data-i18n-ph="phSearchCountry" placeholder="Meklēt valsti..." />
-      </div>
+      <div class="form-row"><input id="flagSearchInput" type="text" data-i18n-ph="phSearchCountry" placeholder="Meklēt valsti..." /></div>
       <div class="flag-picker-grid" id="flagPickerGrid"></div>
     </div>
   </div>
@@ -878,228 +774,17 @@
           copied: "Copied!", exited: "Exited game", needFreePick: "Win a Daily Tournament first to earn 🎯!",
           dailyOnceMsg: "Daily Tournament is limited to 1 entry per day!",
           levels: { mazajiem: "Kids", iesacejiem: "Beginner", petniekiem: "Explorer", videjais: "Medium", meistars: "Master", eksperts: "Expert" }
-        },
-        es: {
-          appTitle: "Cazador de Símbolos", profilePrefix: "Perfil:", guest: "Invitado",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnCodex: "📖 Libro", btnShop: "🛒 Tienda",
-          btnInvite: "👥 Invitar", btnDuel: "⚔️ Duelo", btnStats: "📊 Estadísticas", btnAccount: "👤 Cuenta",
-          flagsBtn: "Banderas", rankTitle: "Rango y XP", rankBeginner: "Principiante", rankFast: "Cazador Rápido",
-          streakTitle: "Racha diaria", entryFee: "Entrada: 500 XP", cupsTitle: "Copas y elección libre",
-          cupsHint: "🎯 abre en el Libro", heroTitle: "Elige dificultad",
-          heroSub: "Cada símbolo objetivo aparece una vez. Error = +2.0s de penalización.",
-          btnDailyChallenge: "📅 Reto diario (500 XP)", btnQuickChallenge: "⚡ Reto rápido",
-          dailyAlreadyPlayed: "✅ Ya jugaste hoy (1x/día)",
-          lblBoard: "Tablero", lblSymbols: "Símbolos", autoLabel: "auto", lblReward: "Premio", noRisk: "sin riesgo",
-          btnPlay: "Jugar", hudFoundLabel: "Hallados", hudMistakesLabel: "Errores", btnExit: "✖ Salir",
-          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Copas", lbDailyWins: "2. 🏆 Victorias diarias", lbXp: "3. ✨ Puntos XP (↻ 1s)",
-          thPlayer: "Jugador", codexTitle: "📖 Libro de Símbolos",
-          codexPickBanner: "🎯 ¡Tienes una elección libre! Pulsa un símbolo bloqueado para leer su leyenda.",
-          btnBackToCodex: "← Volver al Libro", tournTitle: "⚔️ Torneos", dailyTournTitle: "🏅 Torneo diario",
-          dailyTournDesc: "Entrada: 500 XP. Clasificación (14×14, 4 símbolos): Top 32 a eliminatorias (5 rondas). 🥇 1.º: +2 🎯 y +1 🏆 · 🥈 2.º: +1 🎯.",
-          btnRegDaily: "Entrar al Torneo diario (500 XP)",
-          waitOpponent: "⏳ Esperando a tu oponente...", waitNextRound: "La siguiente ronda comienza en:", nextDailyIn: "⏰ Próximo torneo en:",
-          fixedTournTitle: "🏆 Torneos pequeños (fijos)",
-          fixedTournDesc: "Elige nivel y jugadores para ganar copas (🏆) en el Top 10.",
-          lblLevel: "Nivel de dificultad", t8Players: "8 jugadores", t8Meta: "3 rondas · 100 XP · 🏆 +1",
-          t16Players: "16 jugadores", t16Meta: "4 rondas · 200 XP · 🏆 +1", t32Players: "32 jugadores", t32Meta: "5 rondas · 350 XP · 🏆 +2",
-          btnPlay100: "Jugar (100 XP)", btnPlay200: "Jugar (200 XP)", btnPlay350: "Jugar (350 XP)",
-          timedTournTitle: "⏱️ Torneos contrarreloj (segundos)", timedTournDesc: "El tiempo corre solo al jugar.",
-          btnJoin150: "Entrar (150 XP)", btnJoin250: "Entrar (250 XP)", btnJoin400: "Entrar (400 XP)",
-          shopTitle: "🛒 Tienda (DEMO)", shopProTitle: "📊 Estadísticas PRO", plan1m: "1 mes", plan30d: "Estadísticas (30 días)",
-          plan3m: "3 meses", plan90d: "Estadísticas (90 días)", plan1y: "1 año", plan365d: "Estadísticas (365 días)",
-          shopXpTitle: "✨ Fichas XP", xp500Desc: "Entrada rápida al Torneo diario", xp1000Desc: "~24% mejor por XP", xp2500Desc: "Pack grande para jugadores activos",
-          shopBundlesTitle: "🎁 Paquetes", bStarter: "🚀 Pack Inicial", bTourn: "⚔️ Pack Torneo", bHunter: "👑 Pack Cazador",
-          btnPlayAgain: "Jugar de nuevo", btnNextRound: "➡️ Siguiente ronda", btnClose: "Cerrar",
-          inviteTitle: "👥 Invitar amigo", inviteDesc: "Comparte el enlace y gana +300 XP (DEMO).",
-          lblInviteLink: "Tu enlace de invitación", btnCopyLink: "📋 Copiar enlace", btnClaimInvite: "🎁 Recibir +300 XP (DEMO)",
-          duelTitle: "⚔️ Duelo 1v1", lblSelectedOpp: "Rival seleccionado", lblSearchOpp: "Buscar rival",
-          phName: "Escribe un nombre...", btnStartDuel: "⚔️ Iniciar duelo", btnCopyDuel: "📋 Copiar enlace", btnChallenge: "⚔️ Retar",
-          statsTitle: "📊 Estadísticas PRO", proLockedTitle: "🔒 Análisis PRO bloqueado",
-          proLockedDesc: "Desbloquea historial y gráficos de reacción (DEMO).",
-          stGames: "Partidas", stMistakes: "Errores totales", stAvg: "Tiempo medio", stAcc: "Precisión",
-          stBestByLvl: "Mejores tiempos por nivel", thLvl: "Nivel", thGames: "Partidas", thBest: "Mejor tiempo",
-          btnLockPro: "Bloquear PRO (DEMO)", authTitle: "👤 Cuenta y ajustes", authQuickTitle: "Acceso rápido",
-          btnGoogle: "Continuar con Google", btnLogout: "Salir",
-          lblNick: "Nombre", lblCountry: "País", lblLang: "Idioma", btnSaveProfile: "💾 Guardar perfil",
-          privacyLink: "🔒 Política de privacidad",
-          flagTitle: "🌍 Elige país", phSearchCountry: "Buscar país...",
-          winTitle: "🎉 ¡Victoria!", loseTitle: "😔 Derrota", nextRoundTitle: "🎯 ¡Siguiente ronda!",
-          eliminated: "❌ Has sido eliminado, ¡inténtalo de nuevo!", wonLabel: "🎁 Ganaste:",
-          langChanged: "Idioma cambiado a ES", needXp: "¡No tienes suficiente XP!", saved: "¡Perfil guardado!",
-          copied: "¡Copiado!", exited: "Saliste del juego", needFreePick: "¡Gana un Torneo diario para obtener 🎯!",
-          dailyOnceMsg: "¡Solo 1 participación al día en el Torneo diario!",
-          levels: { mazajiem: "Niños", iesacejiem: "Principiante", petniekiem: "Explorador", videjais: "Medio", meistars: "Maestro", eksperts: "Experto" }
-        },
-        it: {
-          appTitle: "Cacciatore di Simboli", profilePrefix: "Profilo:", guest: "Ospite",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnCodex: "📖 Libro", btnShop: "🛒 Negozio",
-          btnInvite: "👥 Invita", btnDuel: "⚔️ Duello", btnStats: "📊 Statistiche", btnAccount: "👤 Account",
-          flagsBtn: "Bandiere", rankTitle: "Grado e XP", rankBeginner: "Principiante", rankFast: "Cacciatore Veloce",
-          streakTitle: "Serie giornaliera", entryFee: "Quota: 500 XP", cupsTitle: "Coppe e scelta libera",
-          cupsHint: "🎯 apre nel Libro", heroTitle: "Scegli difficoltà",
-          heroSub: "Ogni simbolo appare una sola volta. Errore = +2.0s di penalità.",
-          btnDailyChallenge: "📅 Sfida giornaliera (500 XP)", btnQuickChallenge: "⚡ Sfida rapida",
-          dailyAlreadyPlayed: "✅ Già giocato oggi (1x/giorno)",
-          lblBoard: "Griglia", lblSymbols: "Simboli", autoLabel: "auto", lblReward: "Premio", noRisk: "senza rischi",
-          btnPlay: "Gioca", hudFoundLabel: "Trovati", hudMistakesLabel: "Errori", btnExit: "✖ Esci",
-          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Coppe", lbDailyWins: "2. 🏆 Vittorie giornaliere", lbXp: "3. ✨ Punti XP (↻ 1s)",
-          thPlayer: "Giocatore", codexTitle: "📖 Libro dei Simboli",
-          codexPickBanner: "🎯 Hai una scelta libera! Tocca un simbolo bloccato per leggere la sua leggenda.",
-          btnBackToCodex: "← Torna al Libro", tournTitle: "⚔️ Tornei", dailyTournTitle: "🏅 Torneo giornaliero",
-          dailyTournDesc: "Quota: 500 XP. Qualifica (14×14, 4 simboli): Top 32 alle eliminatorie (5 turni). 🥇 1°: +2 🎯 e +1 🏆 · 🥈 2°: +1 🎯.",
-          btnRegDaily: "Partecipa al Torneo (500 XP)",
-          waitOpponent: "⏳ In attesa del tuo avversario...", waitNextRound: "Il prossimo turno inizia tra:", nextDailyIn: "⏰ Prossimo torneo tra:",
-          fixedTournTitle: "🏆 Tornei piccoli (fissi)",
-          fixedTournDesc: "Scegli livello e giocatori per vincere coppe (🏆) in Top 10.",
-          lblLevel: "Livello di difficoltà", t8Players: "8 giocatori", t8Meta: "3 round · 100 XP · 🏆 +1",
-          t16Players: "16 giocatori", t16Meta: "4 round · 200 XP · 🏆 +1", t32Players: "32 giocatori", t32Meta: "5 round · 350 XP · 🏆 +2",
-          btnPlay100: "Gioca (100 XP)", btnPlay200: "Gioca (200 XP)", btnPlay350: "Gioca (350 XP)",
-          timedTournTitle: "⏱️ Tornei a tempo (secondi)", timedTournDesc: "Il timer parte solo durante la partita.",
-          btnJoin150: "Partecipa (150 XP)", btnJoin250: "Partecipa (250 XP)", btnJoin400: "Partecipa (400 XP)",
-          shopTitle: "🛒 Negozio (DEMO)", shopProTitle: "📊 Statistiche PRO", plan1m: "1 mese", plan30d: "Statistiche (30 giorni)",
-          plan3m: "3 mesi", plan90d: "Statistiche (90 giorni)", plan1y: "1 anno", plan365d: "Statistiche (365 giorni)",
-          shopXpTitle: "✨ Gettoni XP", xp500Desc: "Accesso rapido al Torneo", xp1000Desc: "~24% più conveniente", xp2500Desc: "Pacchetto grande",
-          shopBundlesTitle: "🎁 Pacchetti", bStarter: "🚀 Pack Iniziale", bTourn: "⚔️ Pack Torneo", bHunter: "👑 Pack Cacciatore",
-          btnPlayAgain: "Gioca ancora", btnNextRound: "➡️ Round successivo", btnClose: "Chiudi",
-          inviteTitle: "👥 Invita un amico", inviteDesc: "Condividi il link e ottieni +300 XP (DEMO).",
-          lblInviteLink: "Il tuo link d'invito", btnCopyLink: "📋 Copia link", btnClaimInvite: "🎁 Ottieni +300 XP (DEMO)",
-          duelTitle: "⚔️ Duello 1v1", lblSelectedOpp: "Avversario", lblSearchOpp: "Cerca avversario",
-          phName: "Inserisci nome...", btnStartDuel: "⚔️ Inizia duello", btnCopyDuel: "📋 Copia link", btnChallenge: "⚔️ Sfida",
-          statsTitle: "📊 Statistiche PRO", proLockedTitle: "🔒 Analisi PRO bloccata",
-          proLockedDesc: "Sblocca cronologia e grafici di reazione (DEMO).",
-          stGames: "Partite", stMistakes: "Errori totali", stAvg: "Tempo medio", stAcc: "Precisione",
-          stBestByLvl: "Migliori tempi per livello", thLvl: "Livello", thGames: "Partite", thBest: "Miglior tempo",
-          btnLockPro: "Blocca PRO (DEMO)", authTitle: "👤 Account e impostazioni", authQuickTitle: "Accesso rapido",
-          btnGoogle: "Continua con Google", btnLogout: "Esci",
-          lblNick: "Nome", lblCountry: "Paese", lblLang: "Lingua", btnSaveProfile: "💾 Salva profilo",
-          privacyLink: "🔒 Informativa sulla privacy",
-          flagTitle: "🌍 Scegli paese", phSearchCountry: "Cerca paese...",
-          winTitle: "🎉 Vittoria!", loseTitle: "😔 Sconfitta", nextRoundTitle: "🎯 Prossimo round!",
-          eliminated: "❌ Sei stato eliminato, riprova!", wonLabel: "🎁 Hai vinto:",
-          langChanged: "Lingua cambiata in IT", needXp: "XP insufficienti!", saved: "Profilo salvato!",
-          copied: "Copiato!", exited: "Uscito dal gioco", needFreePick: "Vinci un Torneo giornaliero per ottenere 🎯!",
-          dailyOnceMsg: "Solo 1 partecipazione al giorno nel Torneo giornaliero!",
-          levels: { mazajiem: "Bambini", iesacejiem: "Principiante", petniekiem: "Esploratore", videjais: "Medio", meistars: "Maestro", eksperts: "Esperto" }
-        },
-        de: {
-          appTitle: "Symboljäger", profilePrefix: "Profil:", guest: "Gast",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnier", btnCodex: "📖 Symbolbuch", btnShop: "🛒 Shop",
-          btnInvite: "👥 Einladen", btnDuel: "⚔️ Duell", btnStats: "📊 Statistik", btnAccount: "👤 Konto",
-          flagsBtn: "Flaggen", rankTitle: "Rang & XP", rankBeginner: "Anfänger", rankFast: "Schneller Jäger",
-          streakTitle: "Tägliche Serie", entryFee: "Einsatz: 500 XP", cupsTitle: "Pokale & freie Wahl",
-          cupsHint: "🎯 öffnet im Buch", heroTitle: "Schwierigkeit wählen",
-          heroSub: "Jedes Zielsymbol erscheint genau einmal. Fehler = +2,0s Strafe.",
-          btnDailyChallenge: "📅 Tagesherausforderung (500 XP)", btnQuickChallenge: "⚡ Schnellstart",
-          dailyAlreadyPlayed: "✅ Heute schon gespielt (1x/Tag)",
-          lblBoard: "Feld", lblSymbols: "Symbole", autoLabel: "auto", lblReward: "Belohnung", noRisk: "kein Risiko",
-          btnPlay: "Spielen", hudFoundLabel: "Gefunden", hudMistakesLabel: "Fehler", btnExit: "✖ Beenden",
-          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Pokale", lbDailyWins: "2. 🏆 Tagessiege", lbXp: "3. ✨ XP-Punkte (↻ 1s)",
-          thPlayer: "Spieler", codexTitle: "📖 Symbolbuch",
-          codexPickBanner: "🎯 Du hast eine freie Wahl! Tippe auf ein gesperrtes Symbol.",
-          btnBackToCodex: "← Zurück zum Buch", tournTitle: "⚔️ Turniere", dailyTournTitle: "🏅 Tagesturnier",
-          dailyTournDesc: "Einsatz: 500 XP. Qualifikation (14×14, 4 Symbole): Top 32 in K.-o.-Runden (5 Runden). 🥇 1.: +2 🎯 & +1 🏆 · 🥈 2.: +1 🎯.",
-          btnRegDaily: "Tagesturnier starten (500 XP)",
-          waitOpponent: "⏳ Warte auf deinen Gegner...", waitNextRound: "Die nächste Runde beginnt in:", nextDailyIn: "⏰ Nächstes Turnier in:",
-          fixedTournTitle: "🏆 Kleine (feste) Turniere",
-          fixedTournDesc: "Wähle Level und Spielerzahl für Pokale (🏆) in den Top 10.",
-          lblLevel: "Schwierigkeitsgrad", t8Players: "8 Spieler", t8Meta: "3 Runden · 100 XP · 🏆 +1",
-          t16Players: "16 Spieler", t16Meta: "4 Runden · 200 XP · 🏆 +1", t32Players: "32 Spieler", t32Meta: "5 Runden · 350 XP · 🏆 +2",
-          btnPlay100: "Spielen (100 XP)", btnPlay200: "Spielen (200 XP)", btnPlay350: "Spielen (350 XP)",
-          timedTournTitle: "⏱️ Zeitturniere (Sekunden)", timedTournDesc: "Der Timer läuft nur im Spiel.",
-          btnJoin150: "Beitreten (150 XP)", btnJoin250: "Beitreten (250 XP)", btnJoin400: "Beitreten (400 XP)",
-          shopTitle: "🛒 Shop (DEMO)", shopProTitle: "📊 PRO-Statistik", plan1m: "1 Monat", plan30d: "Statistik (30 Tage)",
-          plan3m: "3 Monate", plan90d: "Statistik (90 Tage)", plan1y: "1 Jahr", plan365d: "Statistik (365 Tage)",
-          shopXpTitle: "✨ XP-Pakete", xp500Desc: "Schnellstart ins Tagesturnier", xp1000Desc: "~24% günstiger pro XP", xp2500Desc: "Großes Paket",
-          shopBundlesTitle: "🎁 Bundles", bStarter: "🚀 Starter-Paket", bTourn: "⚔️ Turnier-Paket", bHunter: "👑 Jäger-Paket",
-          btnPlayAgain: "Nochmal spielen", btnNextRound: "➡️ Nächste Runde", btnClose: "Schließen",
-          inviteTitle: "👥 Freund einladen", inviteDesc: "Link teilen und +300 XP erhalten (DEMO).",
-          lblInviteLink: "Dein Einladungslink", btnCopyLink: "📋 Link kopieren", btnClaimInvite: "🎁 +300 XP abholen (DEMO)",
-          duelTitle: "⚔️ 1v1-Duell", lblSelectedOpp: "Gegner", lblSearchOpp: "Gegner suchen",
-          phName: "Name eingeben...", btnStartDuel: "⚔️ Duell starten", btnCopyDuel: "📋 Link kopieren", btnChallenge: "⚔️ Fordern",
-          statsTitle: "📊 Statistik & PRO", proLockedTitle: "🔒 PRO-Analyse gesperrt",
-          proLockedDesc: "Detaillierten Verlauf und Diagramme freischalten (DEMO).",
-          stGames: "Spiele", stMistakes: "Fehler gesamt", stAvg: "Ø Zeit", stAcc: "Genauigkeit",
-          stBestByLvl: "Bestzeiten pro Level", thLvl: "Level", thGames: "Spiele", thBest: "Bestzeit",
-          btnLockPro: "PRO sperren (DEMO)", authTitle: "👤 Konto & Einstellungen", authQuickTitle: "Schnellanmeldung",
-          btnGoogle: "Mit Google fortfahren", btnLogout: "Abmelden",
-          lblNick: "Spielername", lblCountry: "Land", lblLang: "Sprache", btnSaveProfile: "💾 Profil speichern",
-          privacyLink: "🔒 Datenschutzrichtlinie",
-          flagTitle: "🌍 Land wählen", phSearchCountry: "Land suchen...",
-          winTitle: "🎉 Sieg!", loseTitle: "😔 Niederlage", nextRoundTitle: "🎯 Nächste Runde!",
-          eliminated: "❌ Ausgeschieden, versuch es nochmal!", wonLabel: "🎁 Du hast gewonnen:",
-          langChanged: "Sprache auf DE geändert", needXp: "Nicht genug XP!", saved: "Profil gespeichert!",
-          copied: "Kopiert!", exited: "Spiel beendet", needFreePick: "Gewinne ein Tagesturnier für 🎯!",
-          dailyOnceMsg: "Nur 1 Teilnahme pro Tag beim Tagesturnier!",
-          levels: { mazajiem: "Kinder", iesacejiem: "Anfänger", petniekiem: "Entdecker", videjais: "Mittel", meistars: "Meister", eksperts: "Experte" }
-        },
-        fr: {
-          appTitle: "Chasseur de Symboles", profilePrefix: "Profil :", guest: "Invité",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournoi", btnCodex: "📖 Livre", btnShop: "🛒 Boutique",
-          btnInvite: "👥 Inviter", btnDuel: "⚔️ Duel", btnStats: "📊 Stats", btnAccount: "👤 Compte",
-          flagsBtn: "Drapeaux", rankTitle: "Rang & XP", rankBeginner: "Débutant", rankFast: "Chasseur Rapide",
-          streakTitle: "Série quotidienne", entryFee: "Entrée : 500 XP", cupsTitle: "Coupes & choix libre",
-          cupsHint: "🎯 ouvre le Livre", heroTitle: "Choisir la difficulté",
-          heroSub: "Chaque symbole cible apparaît une fois. Erreur = +2,0s de pénalité.",
-          btnDailyChallenge: "📅 Défi quotidien (500 XP)", btnQuickChallenge: "⚡ Défi rapide",
-          dailyAlreadyPlayed: "✅ Déjà joué aujourd'hui (1x/jour)",
-          lblBoard: "Grille", lblSymbols: "Symboles", autoLabel: "auto", lblReward: "Récompense", noRisk: "sans risque",
-          btnPlay: "Jouer", hudFoundLabel: "Trouvés", hudMistakesLabel: "Erreurs", btnExit: "✖ Quitter",
-          lbTitle: "🏆 Top 10", lbCups: "1. 🏆 Coupes", lbDailyWins: "2. 🏆 Victoires du jour", lbXp: "3. ✨ Points XP (↻ 1s)",
-          thPlayer: "Joueur", codexTitle: "📖 Livre des Symboles",
-          codexPickBanner: "🎯 Vous avez un choix libre ! Touchez un symbole verrouillé.",
-          btnBackToCodex: "← Retour au Livre", tournTitle: "⚔️ Tournois", dailyTournTitle: "🏅 Tournoi quotidien",
-          dailyTournDesc: "Entrée : 500 XP. Qualification (14×14, 4 symboles) : Top 32 en phase finale (5 manches). 🥇 1er : +2 🎯 & +1 🏆 · 🥈 2e : +1 🎯.",
-          btnRegDaily: "Rejoindre le Tournoi (500 XP)",
-          waitOpponent: "⏳ En attente de votre adversaire...", waitNextRound: "La prochaine manche commence dans :", nextDailyIn: "⏰ Prochain tournoi dans :",
-          fixedTournTitle: "🏆 Petits tournois (fixes)",
-          fixedTournDesc: "Choisissez le niveau pour gagner des coupes (🏆) dans le Top 10.",
-          lblLevel: "Niveau de difficulté", t8Players: "8 joueurs", t8Meta: "3 tours · 100 XP · 🏆 +1",
-          t16Players: "16 joueurs", t16Meta: "4 tours · 200 XP · 🏆 +1", t32Players: "32 joueurs", t32Meta: "5 tours · 350 XP · 🏆 +2",
-          btnPlay100: "Jouer (100 XP)", btnPlay200: "Jouer (200 XP)", btnPlay350: "Jouer (350 XP)",
-          timedTournTitle: "⏱️ Tournois chronométrés (secondes)", timedTournDesc: "Le chrono tourne uniquement en jeu.",
-          btnJoin150: "Participer (150 XP)", btnJoin250: "Participer (250 XP)", btnJoin400: "Participer (400 XP)",
-          shopTitle: "🛒 Boutique (DEMO)", shopProTitle: "📊 Stats PRO", plan1m: "1 mois", plan30d: "Stats (30 jours)",
-          plan3m: "3 mois", plan90d: "Stats (90 jours)", plan1y: "1 an", plan365d: "Stats (365 jours)",
-          shopXpTitle: "✨ Jetons XP", xp500Desc: "Accès rapide au tournoi", xp1000Desc: "~24% plus avantageux", xp2500Desc: "Grand pack",
-          shopBundlesTitle: "🎁 Packs", bStarter: "🚀 Pack Débutant", bTourn: "⚔️ Pack Tournoi", bHunter: "👑 Pack Chasseur",
-          btnPlayAgain: "Rejouer", btnNextRound: "➡️ Tour suivant", btnClose: "Fermer",
-          inviteTitle: "👥 Inviter un ami", inviteDesc: "Partagez le lien et gagnez +300 XP (DEMO).",
-          lblInviteLink: "Votre lien d'invitation", btnCopyLink: "📋 Copier le lien", btnClaimInvite: "🎁 +300 XP (DEMO)",
-          duelTitle: "⚔️ Duel 1v1", lblSelectedOpp: "Adversaire", lblSearchOpp: "Chercher un adversaire",
-          phName: "Entrez un nom...", btnStartDuel: "⚔️ Lancer le duel", btnCopyDuel: "📋 Copier le lien", btnChallenge: "⚔️ Défier",
-          statsTitle: "📊 Stats & PRO", proLockedTitle: "🔒 Analyse PRO verrouillée",
-          proLockedDesc: "Débloquez l'historique et les graphiques (DEMO).",
-          stGames: "Parties", stMistakes: "Erreurs totales", stAvg: "Temps moyen", stAcc: "Précision",
-          stBestByLvl: "Meilleurs temps par niveau", thLvl: "Niveau", thGames: "Parties", thBest: "Meilleur temps",
-          btnLockPro: "Verrouiller PRO (DEMO)", authTitle: "👤 Compte et paramètres", authQuickTitle: "Connexion rapide",
-          btnGoogle: "Continuer avec Google", btnLogout: "Déconnexion",
-          lblNick: "Nom", lblCountry: "Pays", lblLang: "Langue", btnSaveProfile: "💾 Enregistrer",
-          privacyLink: "🔒 Politique de confidentialité",
-          flagTitle: "🌍 Choisir un pays", phSearchCountry: "Chercher un pays...",
-          winTitle: "🎉 Victoire !", loseTitle: "😔 Défaite", nextRoundTitle: "🎯 Tour suivant !",
-          eliminated: "❌ Éliminé, réessayez !", wonLabel: "🎁 Vous avez gagné :",
-          langChanged: "Langue changée en FR", needXp: "Pas assez d'XP !", saved: "Profil enregistré !",
-          copied: "Copié !", exited: "Quitté le jeu", needFreePick: "Gagnez un Tournoi quotidien pour obtenir 🎯 !",
-          dailyOnceMsg: "Une seule participation par jour au Tournoi quotidien !",
-          levels: { mazajiem: "Enfants", iesacejiem: "Débutant", petniekiem: "Explorateur", videjais: "Moyen", meistars: "Maître", eksperts: "Expert" }
         }
       };
 
       const COUNTRIES = [
-        { code: "LV", name: "Latvija", flag: "🇱🇻" },
-        { code: "LT", name: "Lietuva", flag: "🇱🇹" },
-        { code: "EE", name: "Igaunija", flag: "🇪🇪" },
-        { code: "GB", name: "Apvienotā Karaliste", flag: "🇬🇧" },
-        { code: "DE", name: "Vācija", flag: "🇩🇪" },
-        { code: "FR", name: "Francija", flag: "🇫🇷" },
-        { code: "ES", name: "Spānija", flag: "🇪🇸" },
-        { code: "IT", name: "Itālija", flag: "🇮🇹" },
-        { code: "PL", name: "Polija", flag: "🇵🇱" },
-        { code: "SE", name: "Zviedrija", flag: "🇸🇪" },
-        { code: "FI", name: "Somija", flag: "🇫🇮" },
-        { code: "NO", name: "Norvēģija", flag: "🇳🇴" },
-        { code: "US", name: "ASV", flag: "🇺🇸" },
-        { code: "UA", name: "Ukraina", flag: "🇺🇦" }
+        { code: "LV", name: "Latvija", flag: "🇱🇻" }, { code: "LT", name: "Lietuva", flag: "🇱🇹" },
+        { code: "EE", name: "Igaunija", flag: "🇪🇪" }, { code: "GB", name: "Apvienotā Karaliste", flag: "🇬🇧" },
+        { code: "DE", name: "Vācija", flag: "🇩🇪" }, { code: "FR", name: "Francija", flag: "🇫🇷" },
+        { code: "ES", name: "Spānija", flag: "🇪🇸" }, { code: "IT", name: "Itālija", flag: "🇮🇹" },
+        { code: "PL", name: "Polija", flag: "🇵🇱" }, { code: "SE", name: "Zviedrija", flag: "🇸🇪" },
+        { code: "FI", name: "Somija", flag: "🇫🇮" }, { code: "NO", name: "Norvēģija", flag: "🇳🇴" },
+        { code: "US", name: "ASV", flag: "🇺🇸" }, { code: "UA", name: "Ukraina", flag: "🇺🇦" }
       ];
 
       const PLAYERS = [
@@ -1117,34 +802,14 @@
       const EMOJIS = [
         "⭐","🔥","💎","🍀","🌙","⚡","🎯","🏆","👑","🎵","🚀","🛸",
         "🧩","🎲","🔑","🧭","🪐","☄️","🌋","🌊","❄️","🌈","🦋","🦉",
-        "🐺","🦊","🐉","🦅","🐬","🦁","🦄","🐢","🐙","🐝","🐞","🌵",
-        "🌻","🍎","🍒","🍋","🍉","🍇","🍓","🍍","🍄","🎨","🎭","🎪",
-        "⚓","⛵","✈️","🚂","🏎️","🚲","🕰️","🔔","🎁","🎈","💡","🔋",
-        "🧲","🔮","🧪","🧬","🔭","🔬","📚","📖","✏️","📌","📎","✂️",
-        "🛡️","⚔️","🏹","🪄","💍","💰","🪙","🧱","⚙️","🛠️","🪓","🧰"
+        "🐺","🦊","🐉","🦅","🐬","🦁","🦄","🐢","🐙","🐝","🐞","🌵"
       ];
 
       const CODEX = [
-        { id: "ankh", glyph: "☥", t: { lv: "Anh", en: "Ankh", es: "Anj", it: "Ankh", de: "Anch", fr: "Ankh" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Nīlas senākā leģenda vēsta, ka Anh bija atslēga uz mūžīgo dzīvību.", en: "The key to eternal life held by the gods.", es: "La llave de la vida eterna.", it: "La chiave della vita eterna.", de: "Der Schlüssel zum ewigen Leben.", fr: "La clé de la vie éternelle." } },
-        { id: "eye_horus", glyph: "𓂀", t: { lv: "Udjat", en: "Eye of Horus", es: "Ojo de Horus", it: "Occhio di Horus", de: "Horusauge", fr: "Œil d'Horus" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Udjat redz cauri jebkurai tumsai un meliem.", en: "Sees through darkness and deceit.", es: "Ve a través de la oscuridad.", it: "Vede oltre l'oscurità.", de: "Durchdringt jede Dunkelheit.", fr: "Perce l'obscurité." } },
-        { id: "scarab", glyph: "🪲", t: { lv: "Skarabejs", en: "Scarab", es: "Escarabajo", it: "Scarabeo", de: "Skarabäus", fr: "Scarabée" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Atdzimšanas un jauna sākuma talismans.", en: "A talisman of rebirth.", es: "Símbolo de renacimiento.", it: "Talismano di rinascita.", de: "Talisman der Wiedergeburt.", fr: "Talisman de renaissance." } },
-        { id: "cartouche", glyph: "𓍹", t: { lv: "Kartuša", en: "Cartouche", es: "Cartucho", it: "Cartiglio", de: "Kartusche", fr: "Cartouche" }, e: { lv: "Ēģipte", en: "Egypt", es: "Egipto", it: "Egitto", de: "Ägypten", fr: "Égypte" }, s: { lv: "Mistiska virve, kas noslēdza valdnieka vārdu.", en: "Seals a ruler's name from evil spirits.", es: "Protegía el nombre del gobernante.", it: "Proteggeva il nome del sovrano.", de: "Schützte den Namen des Herrschers.", fr: "Scellait le nom du souverain." } },
-        { id: "signal", glyph: "📡", t: { lv: "Signāls", en: "Signal", es: "Señal", it: "Segnale", de: "Signal", fr: "Signal" }, e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" }, s: { lv: "Šifrēti impulsi — signāls, ka neviens nav viens.", en: "Encrypted pulses across the front.", es: "Pulsos cifrados en el frente.", it: "Impulsi radio cifrati.", de: "Verschlüsselte Funkimpulse.", fr: "Impulsions radio chiffrées." } },
-        { id: "deaddrop", glyph: "🗝️", t: { lv: "Slēptuve", en: "Dead Drop", es: "Escondite", it: "Nascondiglio", de: "Toter Briefkasten", fr: "Boîte morte" }, e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" }, s: { lv: "Tur izlūki atstāja slepenus ziņojumus.", en: "Secret messages left for allies.", es: "Mensajes secretos.", it: "Messaggi segreti.", de: "Geheime Nachrichten.", fr: "Messages secrets." } },
-        { id: "semaphore", glyph: "🚩", t: { lv: "Semafors", en: "Semaphore", es: "Semáforo", it: "Semaforo", de: "Semaphor", fr: "Sémaphore" }, e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" }, s: { lv: "Signālisti ar karogiem pārraidīja pavēles.", en: "Two flags relaying orders across seas.", es: "Órdenes con dos banderas.", it: "Ordini con due bandiere.", de: "Befehle mit zwei Flaggen.", fr: "Ordres avec deux drapeaux." } },
-        { id: "compass", glyph: "🧭", t: { lv: "Kompass", en: "Compass", es: "Brújula", it: "Bussola", de: "Kompass", fr: "Boussole" }, e: { lv: "Kara laiks", en: "Wartime", es: "Guerra", it: "Guerra", de: "Kriegszeit", fr: "Guerre" }, s: { lv: "Uzticamības simbols, kas parāda ceļu mājās.", en: "Always points the way home.", es: "Muestra el camino a casa.", it: "Indica la strada di casa.", de: "Zeigt den Weg nach Hause.", fr: "Indique le chemin du retour." } },
-        { id: "algiz", glyph: "ᛉ", t: { lv: "Algiz", en: "Algiz", es: "Algiz", it: "Algiz", de: "Algiz", fr: "Algiz" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Modināja iekšējo sargu pret briesmām.", en: "Awakens the inner guardian.", es: "Despierta al guardián interior.", it: "Risveglia il guardiano interiore.", de: "Weckt den inneren Wächter.", fr: "Éveille le gardien intérieur." } },
-        { id: "valknut", glyph: "🔺", t: { lv: "Valknuts", en: "Valknut", es: "Valknut", it: "Valknut", de: "Valknut", fr: "Valknut" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Prāta drosmes un likteņa pieņemšanas zīme.", en: "Courage of mind and fate.", es: "Coraje mental.", it: "Coraggio mentale.", de: "Mut und Schicksal.", fr: "Courage d'esprit." } },
-        { id: "astro", glyph: "☀️", t: { lv: "Astrolabija", en: "Astrolabe", es: "Astrolabio", it: "Astrolabio", de: "Astrolabium", fr: "Astrolabe" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Zvaigžņu dārgakmens ceļam mājās.", en: "Jewel of the stars.", es: "Joya de las estrellas.", it: "Gioiello delle stelle.", de: "Juwel der Sterne.", fr: "Joyau des étoiles." } },
-        { id: "seal", glyph: "🔏", t: { lv: "Vaska zīmogs", en: "Wax Seal", es: "Sello de cera", it: "Sigillo di ceralacca", de: "Wachssiegel", fr: "Sceau de cire" }, e: { lv: "Rūnas", en: "Runes", es: "Runas", it: "Rune", de: "Runen", fr: "Runes" }, s: { lv: "Kamēr zīmogs vesels, patiesība neskarta.", en: "Keeps the truth inside untouched.", es: "Protege la verdad.", it: "Custodisce la verità.", de: "Wahrt die Wahrheit.", fr: "Préserve la vérité." } },
-        { id: "milkyway", glyph: "🌌", t: { lv: "Piena ceļš", en: "Milky Way", es: "Vía Láctea", it: "Via Lattea", de: "Milchstraße", fr: "Voie lactée" }, e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" }, s: { lv: "Bezgalīga zvaigžņu karte klusumā.", en: "An endless star map.", es: "Un mapa estelar infinito.", it: "Una mappa stellare infinita.", de: "Eine endlose Sternenkarte.", fr: "Une carte stellaire infinie." } },
-        { id: "comet", glyph: "☄️", t: { lv: "Komēta", en: "Comet", es: "Cometa", it: "Cometa", de: "Komet", fr: "Comète" }, e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" }, s: { lv: "Vēstnese par lielām pārmaiņām.", en: "Announces great change.", es: "Anuncia grandes cambios.", it: "Annuncia grandi cambiamenti.", de: "Bote großer Veränderungen.", fr: "Annonce de grands changements." } },
-        { id: "planet", glyph: "🪐", t: { lv: "Saturns", en: "Saturn", es: "Saturno", it: "Saturno", de: "Saturn", fr: "Saturne" }, e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" }, s: { lv: "Pacietības un disciplīnas simbols.", en: "Symbolizes patience and discipline.", es: "Paciencia y disciplina.", it: "Pazienza e disciplina.", de: "Geduld und Disziplin.", fr: "Patience et discipline." } },
-        { id: "telescope", glyph: "🔭", t: { lv: "Teleskops", en: "Telescope", es: "Telescopio", it: "Telescopio", de: "Teleskop", fr: "Télescope" }, e: { lv: "Kosmoss", en: "Cosmos", es: "Cosmos", it: "Cosmo", de: "Kosmos", fr: "Cosmos" }, s: { lv: "Zinātkāres zīme — tumsa nav tukša.", en: "The darkness was never empty.", es: "La oscuridad no está vacía.", it: "Il buio non è vuoto.", de: "Die Dunkelheit ist nicht leer.", fr: "La nuit n'est jamais vide." } },
-        { id: "auseklis", glyph: `<img src="./auseklis.png" alt="Auseklis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'✦',style:'font-size:1.9rem;'}))">`, t: { lv: "Auseklis", en: "Auseklis", es: "Auseklis", it: "Auseklis", de: "Auseklis", fr: "Auseklis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" }, s: { lv: "Rīta zvaigznes zīme — gaismas uzvara pār tumsu.", en: "Victory of light over darkness.", es: "Victoria de la luz.", it: "Vittoria della luce.", de: "Sieg des Lichts.", fr: "Victoire de la lumière." } },
-        { id: "jumis", glyph: `<img src="./jumis.png" alt="Jumis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🌾',style:'font-size:1.9rem;'}))">`, t: { lv: "Jumis", en: "Jumis", es: "Jumis", it: "Jumis", de: "Jumis", fr: "Jumis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" }, s: { lv: "Auglības un pārticības simbols.", en: "Symbol of abundance and harvest.", es: "Símbolo de abundancia.", it: "Simbolo di abbondanza.", de: "Symbol für Fülle.", fr: "Symbole d'abondance." } },
-        { id: "zalktis", glyph: `<img src="./zalktis.png" alt="Zalktis" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'〰️',style:'font-size:1.9rem;'}))">`, t: { lv: "Zalktis", en: "Zalktis", es: "Zalktis", it: "Zalktis", de: "Zalktis", fr: "Zalktis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" }, s: { lv: "Gudrības un mājas sarga zīme.", en: "Mark of wisdom and home guardian.", es: "Signo de sabiduría.", it: "Segno di saggezza.", de: "Zeichen der Weisheit.", fr: "Signe de sagesse." } },
-        { id: "laima", glyph: `<img src="./laima.png" alt="Laimas slotiņa" style="width:100%;height:100%;object-fit:contain;border-radius:10px;" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'❖',style:'font-size:1.9rem;'}))">`, t: { lv: "Laimas slotiņa", en: "Laima's Broom", es: "Escoba de Laima", it: "Scopa di Laima", de: "Laimas Besen", fr: "Balai de Laima" }, e: { lv: "Baltu zīmes", en: "Baltic Signs", es: "Signos Bálticos", it: "Segni Baltici", de: "Baltische Zeichen", fr: "Signes Baltes" }, s: { lv: "Slauka prom nelaimes un nes veiksmi.", en: "Sweeps away misfortune.", es: "Barre la mala suerte.", it: "Spazza via la sfortuna.", de: "Fegt Unglück weg.", fr: "Balaie le malheur." } }
+        { id: "auseklis", glyph: "✦", t: { lv: "Auseklis", en: "Auseklis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs" }, s: { lv: "Rīta zvaigznes zīme — gaismas uzvara pār tumsu.", en: "Victory of light over darkness." } },
+        { id: "jumis", glyph: "🌾", t: { lv: "Jumis", en: "Jumis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs" }, s: { lv: "Auglības un pārticības simbols.", en: "Symbol of abundance and harvest." } },
+        { id: "zalktis", glyph: "〰️", t: { lv: "Zalktis", en: "Zalktis" }, e: { lv: "Baltu zīmes", en: "Baltic Signs" }, s: { lv: "Gudrības un mājas sarga zīme.", en: "Mark of wisdom and home guardian." } },
+        { id: "laima", glyph: "❖", t: { lv: "Laimas slotiņa", en: "Laima's Broom" }, e: { lv: "Baltu zīmes", en: "Baltic Signs" }, s: { lv: "Slauka prom nelaimes un nes veiksmi.", en: "Sweeps away misfortune." } }
       ];
 
       const LEVELS = [
@@ -1163,12 +828,23 @@
         user: "Viesis", authProvider: "", authEmail: "", country: "LV", lang: "lv", soundOn: true,
         xp: 600, cups: 0, dailyWins: 0, streak: 0, lastPlayedDate: "", dailyPlayedDate: "", freePicks: 0, unlockedCodex: [],
         isPro: false, gamesPlayed: 0, totalHits: 0, totalMistakes: 0, totalTimeMs: 0, gamesByLevel: {}, bestByLevel: {},
-        levelIdx: 0, mode: "free", running: false, targets: [], found: new Set(), mistakes: 0,
+        levelIdx: 0, mode: "free", running: false, targets: [], found: new Set(), targetTimes: {}, finalTimeMs: 0, mistakes: 0,
         elapsedMs: 0, startTimeMs: 0, penaltyMs: 0, timeLimitMs: 0, dailyWaitSec: 0, dailyWaitTimerId: 0,
         lastFrame: 0, lastBeepSec: -1, rafId: 0, pendingCups: 0, pendingFreePicks: 0,
         tournRound: 0, tournTotalRounds: 0, tournTitle: "", duelOpp: PLAYERS[0], activeDuelId: null
       };
       window.__shState = state;
+
+      const TOURN_STAGES = {
+        lv: ["1/16 fināls (Top 32)", "1/8 fināls (Top 16)", "Ceturtdaļfināls (Top 8)", "Pusfināls (Top 4)", "Fināls"],
+        en: ["Round of 32", "Round of 16", "Quarter-final", "Semi-final", "Final"]
+      };
+      function getStageName(roundNum, totalRounds = 5) {
+        const list = TOURN_STAGES[state.lang] || TOURN_STAGES.lv;
+        if (totalRounds === 3) return ["Ceturtdaļfināls", "Pusfināls", "Fināls"][Math.min(2, Math.max(0, roundNum - 1))];
+        if (totalRounds === 4) return ["1/8 fināls", "Ceturtdaļfināls", "Pusfināls", "Fināls"][Math.min(3, Math.max(0, roundNum - 1))];
+        return list[Math.min(list.length - 1, Math.max(0, roundNum - 1))];
+      }
 
       function loadLocalState() {
         try {
@@ -1209,7 +885,6 @@
           }));
         } catch (_) {}
       }
-
       loadLocalState();
 
       function tr(key) { const d = I18N[state.lang] || I18N.lv; return d[key] || I18N.lv[key] || key; }
@@ -1260,8 +935,6 @@
         const y = new Date(); y.setDate(y.getDate() - 1);
         state.streak = state.lastPlayedDate === y.toISOString().slice(0, 10) ? (state.streak || 0) + 1 : 1;
         state.lastPlayedDate = today; state.xp += 25; rewards.push(`🔥 ${tr("streakTitle")} (${state.streak}d): +25 XP`);
-        if (state.streak % 3 === 0) { state.xp += 100; rewards.push("🔥 3d: +100 XP"); }
-        if (state.streak % 30 === 0) { state.freePicks += 1; rewards.push("🎯 30d: +1"); }
       }
 
       function fitBoardToScreen(size) {
@@ -1280,19 +953,9 @@
         const homeBtn = $("btnStartDaily");
         const canAdvanceRound = played && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds;
         const nextBtn = $("btnPlayNextDailyRound");
-
-        if (regBtn) {
-          regBtn.disabled = played;
-          regBtn.textContent = played ? tr("dailyAlreadyPlayed") : tr("btnRegDaily");
-        }
-        if (homeBtn) {
-          homeBtn.disabled = played;
-          homeBtn.textContent = played ? tr("dailyAlreadyPlayed") : tr("btnDailyChallenge");
-        }
-        if (nextBtn) {
-          nextBtn.style.display = canAdvanceRound ? "inline-flex" : "none";
-          nextBtn.textContent = `${tr("btnNextRound")} (${state.tournRound}/${state.tournTotalRounds})`;
-        }
+        if (regBtn) { regBtn.disabled = played; regBtn.textContent = played ? tr("dailyAlreadyPlayed") : tr("btnRegDaily"); }
+        if (homeBtn) { homeBtn.disabled = played; homeBtn.textContent = played ? tr("dailyAlreadyPlayed") : tr("btnDailyChallenge"); }
+        if (nextBtn) { nextBtn.style.display = canAdvanceRound ? "inline-flex" : "none"; nextBtn.textContent = `${tr("btnNextRound")} (${state.tournRound}/${state.tournTotalRounds})`; }
       }
 
       function applyLang() {
@@ -1301,27 +964,14 @@
         if ($("appTitle")) $("appTitle").textContent = dict.appTitle;
         if ($("accountLangSelect")) $("accountLangSelect").value = state.lang;
         document.querySelectorAll("[data-i18n]").forEach((el) => { const k = el.getAttribute("data-i18n"); if (dict[k]) el.textContent = dict[k]; });
-        document.querySelectorAll("[data-i18n-ph]").forEach((el) => { const k = el.getAttribute("data-i18n-ph"); if (dict[k]) el.placeholder = dict[k]; });
-        if ($("btnOpenLeaderboard")) $("btnOpenLeaderboard").textContent = dict.btnTop10;
-        if ($("btnOpenTournament")) $("btnOpenTournament").textContent = dict.btnTournament;
-        if ($("btnOpenCodex")) $("btnOpenCodex").textContent = dict.btnCodex;
-        if ($("btnOpenShop")) $("btnOpenShop").textContent = dict.btnShop;
-        if ($("btnOpenInvite")) $("btnOpenInvite").textContent = dict.btnInvite;
-        if ($("btnOpenDuel")) $("btnOpenDuel").textContent = dict.btnDuel;
-        if ($("btnOpenStats")) $("btnOpenStats").innerHTML = `${dict.btnStats} <span class="badge badge-pro">PRO</span>`;
-        if ($("btnOpenAuth")) $("btnOpenAuth").textContent = dict.btnAccount;
-        if ($("dailyMissionLabel")) $("dailyMissionLabel").textContent = dict.entryFee;
         const levelOptionsHtml = LEVELS.map((l, i) => `<option value="${i}">${lvlName(l)} (${l.size}×${l.size})</option>`).join("");
         if ($("fixedTournLevelSelect")) { const prev = $("fixedTournLevelSelect").value || "0"; $("fixedTournLevelSelect").innerHTML = levelOptionsHtml; $("fixedTournLevelSelect").value = prev; }
         if ($("timedTournLevelSelect")) { const prev = $("timedTournLevelSelect").value || "0"; $("timedTournLevelSelect").innerHTML = levelOptionsHtml; $("timedTournLevelSelect").value = prev; }
         if ($("duelLevelSelect")) { const prev = $("duelLevelSelect").value || "0"; $("duelLevelSelect").innerHTML = levelOptionsHtml; $("duelLevelSelect").value = prev; }
         renderLevels(); updateUI();
-        if ($("modalCodex")?.classList.contains("open")) renderCodex();
-        if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard();
       }
 
       function toast(msg) { const el = $("toast"); if (!el) return; el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
-      window.__shToast = toast;
       function openModal(id) { document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open")); $(id)?.classList.add("open"); }
       function closeModal(id) { $(id)?.classList.remove("open"); }
       function formatTime(ms) { const c = Math.max(0, Math.floor(ms)); return `${String(Math.floor(c / 60000)).padStart(2, "0")}:${String(Math.floor((c % 60000) / 1000)).padStart(2, "0")}.${String(c % 1000).padStart(3, "0")}`; }
@@ -1335,11 +985,7 @@
 
       function updateUI() {
         const displayUser = state.user === "Viesis" ? tr("guest") : state.user;
-        if ($("currentUserLabel")) $("currentUserLabel").textContent = state.authProvider ? `${tr("profilePrefix")} ${displayUser} (${state.authProvider})` : `${tr("profilePrefix")} ${displayUser}`;
-        if ($("authLoggedOutView")) $("authLoggedOutView").style.display = state.authProvider ? "none" : "flex";
-        if ($("authLoggedInView")) $("authLoggedInView").style.display = state.authProvider ? "flex" : "none";
-        if ($("authProviderStatus")) $("authProviderStatus").textContent = `✅ ${state.authProvider}`;
-        if ($("authProviderEmail")) $("authProviderEmail").textContent = state.authEmail || "";
+        if ($("currentUserLabel")) $("currentUserLabel").textContent = `${tr("profilePrefix")} ${displayUser}`;
         if ($("rankLabel")) $("rankLabel").textContent = `${state.xp >= 500 ? tr("rankFast") : tr("rankBeginner")} · ${state.xp} XP`;
         if ($("xpFill")) $("xpFill").style.width = `${Math.min(100, (state.xp / 1000) * 100)}%`;
         if ($("shopXpBalance")) $("shopXpBalance").textContent = `✨ ${state.xp} XP · 🏆 ${state.cups} · 🎯 ${state.freePicks}`;
@@ -1349,17 +995,8 @@
         if ($("btnQuickCountry")) $("btnQuickCountry").innerHTML = flagHtml(state.country);
         if ($("btnPickFlagLogged")) $("btnPickFlagLogged").innerHTML = `${flagHtml(state.country)} ${tr("flagsBtn")}`;
         if ($("authCountryLogged")) $("authCountryLogged").value = state.country;
-        if ($("statsUnlockedView")) $("statsUnlockedView").style.display = state.isPro ? "block" : "none";
-        if ($("statsLockedView")) $("statsLockedView").style.display = state.isPro ? "none" : "block";
-        if ($("statsGamesCount")) $("statsGamesCount").textContent = String(state.gamesPlayed);
-        if ($("statsMistakesCount")) $("statsMistakesCount").textContent = String(state.totalMistakes);
-        if ($("statsAvgTime")) $("statsAvgTime").textContent = state.gamesPlayed > 0 ? formatTime(state.totalTimeMs / state.gamesPlayed) : "00:00.000";
-        const totalClicks = state.totalHits + state.totalMistakes;
-        if ($("statsAccuracy")) $("statsAccuracy").textContent = totalClicks > 0 ? `${Math.round((state.totalHits / totalClicks) * 100)}%` : "100%";
-        if ($("statsLevelsBody")) $("statsLevelsBody").innerHTML = LEVELS.map((l) => `<tr><td>${lvlName(l)} (${l.size}×${l.size})</td><td>${state.gamesByLevel[l.id] || 0}</td><td><strong>${state.bestByLevel[l.id] ? formatTime(state.bestByLevel[l.id]) : "—"}</strong></td></tr>`).join("");
         updateDailyButtons();
         saveLocalState();
-        if (typeof window.__shCloudSave === "function") window.__shCloudSave();
       }
       window.__shUpdateUI = updateUI;
 
@@ -1403,7 +1040,8 @@
 
       function startGame(idx, mode = "free", timeLimitSec = 0) {
         const lvl = LEVELS[idx] || LEVELS[0];
-        state.levelIdx = idx; state.mode = mode; state.found = new Set(); state.mistakes = 0; state.elapsedMs = 0;
+        state.levelIdx = idx; state.mode = mode; state.found = new Set(); state.targetTimes = {}; state.finalTimeMs = 0;
+        state.mistakes = 0; state.elapsedMs = 0;
         if (mode !== "tournament" && mode !== "daily") { state.pendingCups = 0; state.pendingFreePicks = 0; state.tournRound = 0; state.tournTotalRounds = 0; state.tournTitle = ""; }
         if (mode !== "duel") state.activeDuelId = null;
         state.timeLimitMs = timeLimitSec > 0 ? timeLimitSec * 1000 : ((mode === "tournament" || mode === "daily" || mode === "duel") ? 300000 : 0);
@@ -1419,7 +1057,10 @@
         const boardData = shuffle(cells);
 
         document.body.classList.add("in-game"); $("homeView").style.display = "none"; $("gameView").style.display = "flex";
-        $("hudModeLabel").textContent = mode === "duel" ? `⚔️ ${state.activeDuelId ? "Online Duelis" : (state.duelOpp?.name || "")}` : `${lvlName(lvl)} · ${lvl.size}×${lvl.size}`;
+        const stageLabel = (mode === "tournament" || mode === "daily") && state.tournTotalRounds > 0
+          ? ` · ${getStageName(state.tournRound, state.tournTotalRounds)} (${state.tournRound}/${state.tournTotalRounds})`
+          : "";
+        $("hudModeLabel").textContent = mode === "duel" ? `⚔️ ${state.duelOpp?.name || ""}` : `${lvlName(lvl)} · ${lvl.size}×${lvl.size}${stageLabel}`;
         $("hudFound").textContent = `0 / ${state.targets.length}`; $("hudMistakes").textContent = "0";
         $("hudTimer").textContent = formatTime(state.timeLimitMs > 0 ? state.timeLimitMs : 0);
         $("targetsBar").innerHTML = state.targets.map((sym) => `<span class="target-chip" data-tsym="${sym}">${sym}</span>`).join("");
@@ -1430,15 +1071,20 @@
           cell.addEventListener("click", () => {
             if (!state.running || cell.classList.contains("found")) return;
             const sym = cell.dataset.sym;
+            const nowElapsed = Math.max(0, (Date.now() - state.startTimeMs) + state.penaltyMs);
             if (state.targets.includes(sym) && !state.found.has(sym)) {
-              state.found.add(sym); state.totalHits++; cell.classList.add("found"); spawnFloatPlus(cell, "+1 ✨"); playBeep(784, 0.08, "sine", 0.08);
+              state.found.add(sym); state.targetTimes[sym] = nowElapsed; state.totalHits++; cell.classList.add("found"); spawnFloatPlus(cell, "+1 ✨"); playBeep(784, 0.08, "sine", 0.08);
               $("targetsBar").querySelector(`[data-tsym="${sym}"]`)?.classList.add("found");
               $("hudFound").textContent = `${state.found.size} / ${state.targets.length}`;
-              if (state.found.size === state.targets.length) finishGame(false);
+              if (state.found.size === state.targets.length) { state.elapsedMs = nowElapsed; state.finalTimeMs = nowElapsed; finishGame(false); }
             } else {
               state.mistakes++; state.totalMistakes++; state.penaltyMs += 2000; cell.classList.add("wrong");
               playBeep(220, 0.14, "sawtooth", 0.07); setTimeout(() => cell.classList.remove("wrong"), 320);
               $("hudMistakes").textContent = String(state.mistakes);
+              if (state.timeLimitMs > 0 && ((Date.now() - state.startTimeMs) + state.penaltyMs) >= state.timeLimitMs) {
+                state.elapsedMs = state.timeLimitMs;
+                finishGame(true);
+              }
             }
           });
         });
@@ -1446,47 +1092,54 @@
         cancelAnimationFrame(state.rafId);
         const tick = () => {
           if (!state.running) return;
-          state.elapsedMs = Math.max(0, (Date.now() - state.startTimeMs) + state.penaltyMs);
+          const rawElapsed = Math.max(0, (Date.now() - state.startTimeMs) + state.penaltyMs);
           if (state.timeLimitMs > 0) {
-            const left = Math.max(0, state.timeLimitMs - state.elapsedMs); $("hudTimer").textContent = formatTime(left);
+            const left = Math.max(0, state.timeLimitMs - rawElapsed);
+            state.elapsedMs = Math.min(state.timeLimitMs, rawElapsed);
+            $("hudTimer").textContent = formatTime(left);
             const leftSec = Math.ceil(left / 1000);
             if (leftSec <= 5 && leftSec > 0 && leftSec !== state.lastBeepSec) { state.lastBeepSec = leftSec; playBeep(leftSec === 1 ? 1046 : 660, 0.07, "square", 0.06); }
-            if (left <= 0) { finishGame(true); return; }
-          } else { $("hudTimer").textContent = formatTime(state.elapsedMs); }
+            if (left <= 0 || rawElapsed >= state.timeLimitMs) {
+              state.elapsedMs = state.timeLimitMs;
+              finishGame(true);
+              return;
+            }
+          } else {
+            state.elapsedMs = rawElapsed;
+            $("hudTimer").textContent = formatTime(state.elapsedMs);
+          }
           state.rafId = requestAnimationFrame(tick);
         };
         state.rafId = requestAnimationFrame(tick);
       }
-      window.__shStartGame = startGame;
 
       function exitToHome() { document.body.classList.remove("in-game"); state.running = false; cancelAnimationFrame(state.rafId); $("gameView").style.display = "none"; $("homeView").style.display = "block"; }
 
-      async function finishGame(timeUp = false) {
+      function finishGame(timeUp = false) {
         state.running = false; cancelAnimationFrame(state.rafId);
         const lvl = LEVELS[state.levelIdx] || LEVELS[0]; const rewards = [];
-        let isWin = !timeUp && state.found.size === state.targets.length; let isRoundAdvance = false; let duelExtraHtml = "";
+        let isWin = !timeUp && state.found.size === state.targets.length; let isRoundAdvance = false;
+        const completedRound = state.tournRound; const completedTotal = state.tournTotalRounds;
+        let reachedStageHtml = "";
+
         state.gamesPlayed++; state.totalTimeMs += state.elapsedMs;
         state.gamesByLevel[lvl.id] = (state.gamesByLevel[lvl.id] || 0) + 1;
         if (isWin && (!state.bestByLevel[lvl.id] || state.elapsedMs < state.bestByLevel[lvl.id])) state.bestByLevel[lvl.id] = state.elapsedMs;
         if (isWin) applyDailyStreak(rewards);
 
-        if (state.mode === "duel" && state.activeDuelId && typeof window.__shSubmitDuelResult === "function") {
-          duelExtraHtml = await window.__shSubmitDuelResult(state.activeDuelId, Math.round(state.elapsedMs));
-          if (isWin) { state.xp += 50; rewards.push("✨ +50 XP (Online duelis)"); }
-        } else if (isWin) {
-          if (state.mode === "daily" && state.tournRound === 1 && typeof window.__shSubmitDailyEntry === "function") {
-            window.__shSubmitDailyEntry(Math.round(state.elapsedMs));
-          }
+        if (isWin) {
           const earnedXp = getXpForSize(lvl.size); state.xp += earnedXp; rewards.push(`✨ +${earnedXp} XP`);
           if (state.mistakes === 0) { state.xp += 10; rewards.push("✨ +10 XP"); }
           if ((state.mode === "tournament" || state.mode === "daily") && state.tournTotalRounds > 0) {
             if (state.tournRound < state.tournTotalRounds) {
               isRoundAdvance = true; state.tournRound++;
+              reachedStageHtml = `<div style="margin-top:8px;font-weight:700;color:var(--accent-2);">➡️ ${getStageName(state.tournRound, state.tournTotalRounds)} (${state.tournRound}/${state.tournTotalRounds})</div>`;
               if (state.mode === "daily") startDailyWaitCountdown(Math.max(10, Math.floor((300000 - state.elapsedMs) / 1000)));
             } else {
               if (state.mode === "daily") { state.dailyWins++; state.pendingCups = 1; state.pendingFreePicks = 2; }
               if (state.pendingCups > 0) { state.cups += state.pendingCups; rewards.push(`🏆 +${state.pendingCups}`); }
               if (state.pendingFreePicks > 0) { state.freePicks += state.pendingFreePicks; rewards.push(`🎯 +${state.pendingFreePicks}`); }
+              reachedStageHtml = `<div style="margin-top:8px;font-weight:800;color:var(--ok);">🏆 ${getStageName(completedTotal, completedTotal)}</div>`;
               state.tournRound = 0; state.tournTotalRounds = 0; state.pendingCups = 0; state.pendingFreePicks = 0;
             }
           }
@@ -1494,14 +1147,33 @@
           if (state.mode === "daily" && state.tournRound === state.tournTotalRounds && state.tournTotalRounds > 0) {
             state.freePicks += 1; rewards.push("🥈 2. vieta (Fināls): 🎯 +1");
           }
+          if (completedRound > 0 && completedTotal > 0) {
+            reachedStageHtml = `<div style="margin-top:8px;color:var(--text-muted);">${getStageName(completedRound, completedTotal)} (${completedRound}/${completedTotal})</div>`;
+          }
           state.tournRound = 0; state.tournTotalRounds = 0; state.pendingCups = 0; state.pendingFreePicks = 0;
         }
 
         if (isRoundAdvance) playNextRoundSound(); else if (isWin) { playWinSound(); spawnConfetti(); } else playLoseSound();
         updateUI();
-        $("resultTitle").textContent = isRoundAdvance ? tr("nextRoundTitle") : (isWin ? tr("winTitle") : tr("loseTitle"));
+
+        const isTournamentChampion = isWin && (state.mode === "tournament" || state.mode === "daily") && !isRoundAdvance;
+        const champBannerHtml = isTournamentChampion
+          ? `<div style="margin-top:12px;padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,0.24),rgba(99,102,241,0.2));border:1px solid #fbbf24;text-align:center;">
+               <div style="font-size:1.35rem;font-weight:900;color:#fde68a;">👑 TURNĪRA ČEMPIONS!</div>
+               <div style="margin-top:4px;font-size:0.9rem;">${flagHtml(state.country)} <strong>${state.user === "Viesis" ? tr("guest") : state.user}</strong> — tu pārspēji visus pretiniekus!</div>
+             </div>`
+          : "";
+        const timeoutNoteHtml = timeUp
+          ? `<div style="margin-top:8px;font-size:0.86rem;color:#fca5a5;font-weight:600;">⏱️ 5 minūšu limits ir beidzies — kārta noslēgta, lai citiem nav jāgaida.</div>`
+          : "";
+
+        $("resultTitle").textContent = isTournamentChampion ? `👑 ${tr("winTitle")}` : (isRoundAdvance ? tr("nextRoundTitle") : (isWin ? tr("winTitle") : tr("loseTitle")));
         $("resultBody").innerHTML = `${flagHtml(state.country)} <strong>${state.user === "Viesis" ? tr("guest") : state.user}</strong> · ${lvlName(lvl)} · <strong>${formatTime(state.elapsedMs)}</strong>` +
-          duelExtraHtml + (rewards.length ? `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);"><strong>${tr("wonLabel")}</strong> ${rewards.join(" · ")}</div>` : `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("eliminated")}</div>`);
+          champBannerHtml + timeoutNoteHtml + reachedStageHtml +
+          (rewards.length
+            ? `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);"><strong>${tr("wonLabel")}</strong> ${rewards.join(" · ")}</div>`
+            : `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("eliminated")}</div>`);
+
         const showAgainBtn = isRoundAdvance || (state.mode !== "daily" && state.mode !== "tournament");
         $("btnPlayAgain").style.display = showAgainBtn ? "inline-flex" : "none";
         $("btnPlayAgain").textContent = isRoundAdvance ? tr("btnNextRound") : tr("btnPlayAgain");
@@ -1510,34 +1182,22 @@
 
       function renderLeaderboard() {
         const myName = state.user === "Viesis" ? tr("guest") : state.user;
-        const remote = Array.isArray(window.__shRemotePlayers) ? window.__shRemotePlayers : [];
-        const byName = new Map();
-        PLAYERS.forEach((p) => byName.set(p.name, p));
-        remote.forEach((p) => { if (p && p.name) byName.set(p.name, { name: p.name, country: p.country || "LV", cups: Number(p.cups || 0), dailyWins: Number(p.dailyWins || 0), xp: Number(p.xp || 0) }); });
-        byName.set(myName, { name: myName, country: state.country, cups: state.cups, dailyWins: state.dailyWins, xp: state.xp });
-        const all = Array.from(byName.values());
+        const all = [...PLAYERS, { name: myName, country: state.country, cups: state.cups, dailyWins: state.dailyWins, xp: state.xp }];
         const fill = (id, key) => { const el = $(id); if (!el) return; el.innerHTML = all.slice().sort((a, b) => b[key] - a[key]).slice(0, 10).map((r, i) => `<tr><td>${i + 1}</td><td style="display:flex;align-items:center;gap:6px;">${flagHtml(r.country)} ${r.name}</td><td><strong>${r[key]}</strong></td></tr>`).join(""); };
         fill("topCupsBody", "cups"); fill("topDailyWinsBody", "dailyWins"); fill("topXpBody", "xp");
         if ($("lbLiveTick")) $("lbLiveTick").textContent = `↻ ${new Date().toLocaleTimeString()}`;
       }
-      window.__shRenderLeaderboard = renderLeaderboard;
 
       function renderCodex() {
         $("codexFreePicksCount").textContent = `🎯 ${state.freePicks}`;
         $("codexProgressLabel").textContent = `${state.unlockedCodex.length} / ${CODEX.length}`;
         $("codexPickBanner").style.display = state.freePicks > 0 ? "block" : "none";
-        const L = state.lang; const erasOrder = []; const groups = new Map();
-        CODEX.forEach((item) => { const era = item.e[L] || item.e.lv; if (!groups.has(era)) { groups.set(era, []); erasOrder.push(era); } groups.get(era).push(item); });
-        $("codexGrid").style.display = "block";
-        $("codexGrid").innerHTML = erasOrder.map((era) => {
-          const items = groups.get(era); const unlockedCount = items.filter((x) => state.unlockedCodex.includes(x.id)).length;
-          return `<div style="margin-bottom:18px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);"><strong style="font-size:0.95rem;">${era}</strong><span class="badge">${unlockedCount} / ${items.length}</span></div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">${items.map((item) => `<div class="codex-card ${state.unlockedCodex.includes(item.id) ? "unlocked" : ""}" data-cid="${item.id}"><div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${item.glyph}</div><div><strong>${item.t[L] || item.t.lv}</strong><div class="level-meta">${era}</div></div></div><p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${item.s[L] || item.s.lv}</p></div>`).join("")}</div></div>`;
-        }).join("");
+        const L = state.lang;
+        $("codexGrid").innerHTML = CODEX.map((item) => `<div class="codex-card ${state.unlockedCodex.includes(item.id) ? "unlocked" : ""}" data-cid="${item.id}"><div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${item.glyph}</div><div><strong>${item.t[L] || item.t.lv}</strong><div class="level-meta">${item.e[L] || item.e.lv}</div></div></div><p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${item.s[L] || item.s.lv}</p></div>`).join("");
         $("codexGrid").querySelectorAll("[data-cid]").forEach((card) => card.addEventListener("click", () => {
           const item = CODEX.find((x) => x.id === card.dataset.cid);
           if (!state.unlockedCodex.includes(item.id)) { if (state.freePicks <= 0) { toast(tr("needFreePick")); return; } state.freePicks--; state.unlockedCodex.push(item.id); updateUI(); renderCodex(); }
-          $("codexDetailTitle").textContent = item.t[L] || item.t.lv; $("codexDetailGlyph").innerHTML = item.glyph;
+          $("codexDetailTitle").textContent = item.t[L] || item.t.lv; $("codexDetailGlyph").textContent = item.glyph;
           $("codexDetailEra").textContent = item.e[L] || item.e.lv; $("codexDetailStory").innerHTML = `<em style="font-size:1.02rem;color:var(--text);">„${item.s[L] || item.s.lv}”</em>`;
           playLegendMusic(); openModal("modalCodexDetail");
         }));
@@ -1552,30 +1212,23 @@
 
       function renderFlags(q = "") {
         $("flagPickerGrid").innerHTML = COUNTRIES.filter((c) => !q || c.name.toLowerCase().includes(q.toLowerCase())).map((c) => `<button type="button" class="flag-tile" data-fcode="${c.code}">${flagHtml(c.code)}<span>${c.name}</span></button>`).join("");
-        $("flagPickerGrid").querySelectorAll("[data-fcode]").forEach((b) => b.addEventListener("click", () => { state.country = b.dataset.fcode; updateUI(); if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard(); closeModal("modalFlagPicker"); }));
+        $("flagPickerGrid").querySelectorAll("[data-fcode]").forEach((b) => b.addEventListener("click", () => { state.country = b.dataset.fcode; updateUI(); closeModal("modalFlagPicker"); }));
       }
 
       function startDailyTournament() {
         if (hasPlayedDailyToday()) { toast(tr("dailyOnceMsg")); return; }
         if (state.xp < 500) { toast(tr("needXp")); return; }
-        state.xp -= 500;
-        state.dailyPlayedDate = todayStr();
-        state.pendingCups = 1;
-        state.pendingFreePicks = 2;
-        state.tournRound = 1;
-        state.tournTotalRounds = 5;
-        updateUI();
-        closeModal("modalTournament");
-        startGame(4, "daily");
+        state.xp -= 500; state.dailyPlayedDate = todayStr(); state.pendingCups = 1; state.pendingFreePicks = 2; state.tournRound = 1; state.tournTotalRounds = 5;
+        updateUI(); closeModal("modalTournament"); startGame(4, "daily");
       }
 
       document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => { const id = b.dataset.close; closeModal(id); if (id === "modalResult") exitToHome(); }));
-      $("btnSoundToggle")?.addEventListener("click", () => { state.soundOn = !state.soundOn; $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕"; saveLocalState(); if (state.soundOn) playBeep(660, 0.08, "sine", 0.07); });
+      $("btnSoundToggle")?.addEventListener("click", () => { state.soundOn = !state.soundOn; $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕"; saveLocalState(); });
       $("btnThemeToggle")?.addEventListener("click", () => { document.body.classList.toggle("light"); $("btnThemeToggle").textContent = document.body.classList.contains("light") ? "🌙" : "☀️"; });
       $("btnExitGame")?.addEventListener("click", () => { if (state.running && (state.mode === "tournament" || state.mode === "daily")) { finishGame(true); exitToHome(); return; } exitToHome(); toast(tr("exited")); });
       $("brandHome")?.addEventListener("click", exitToHome);
       $("btnOpenLeaderboard")?.addEventListener("click", () => { renderLeaderboard(); openModal("modalLeaderboard"); });
-      $("btnOpenTournament")?.addEventListener("click", () => { updateDailyButtons(); openModal("modalTournament"); if (typeof window.__shFetchDailyTop32 === "function") window.__shFetchDailyTop32(); });
+      $("btnOpenTournament")?.addEventListener("click", () => { updateDailyButtons(); openModal("modalTournament"); });
       $("btnRegisterDailyTourn")?.addEventListener("click", startDailyTournament);
       $("btnPlayNextDailyRound")?.addEventListener("click", () => { closeModal("modalTournament"); startGame(4, "daily"); });
       document.querySelectorAll("[data-fixed-tourn]").forEach((btn) => btn.addEventListener("click", () => { const size = Number(btn.dataset.fixedTourn || 8); const cost = Number(btn.dataset.cost || 0); if (state.xp < cost) { toast(tr("needXp")); return; } state.xp -= cost; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3; updateUI(); closeModal("modalTournament"); startGame(Number($("fixedTournLevelSelect")?.value || 0), "tournament"); }));
@@ -1592,14 +1245,14 @@
       $("btnOpenDuel")?.addEventListener("click", () => { $("duelSelectedOpponent").innerHTML = `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}`; renderDuelList($("duelSearchInput")?.value || ""); openModal("modalDuel"); });
       $("duelSearchInput")?.addEventListener("input", (e) => renderDuelList(e.target.value));
       $("btnStartDuelNow")?.addEventListener("click", () => { closeModal("modalDuel"); startGame(Number($("duelLevelSelect")?.value || 0), "duel"); });
-      $("btnCopyDuelLink")?.addEventListener("click", async () => { const tmp = document.createElement("input"); tmp.value = window.location.href.split("?")[0] + `?duel=${encodeURIComponent(state.user)}`; document.body.appendChild(tmp); tmp.select(); try { document.execCommand("copy"); } catch {} tmp.remove(); toast(tr("copied")); });
+      $("btnCopyDuelLink")?.addEventListener("click", () => { const tmp = document.createElement("input"); tmp.value = window.location.href.split("?")[0] + `?duel=${encodeURIComponent(state.user)}`; document.body.appendChild(tmp); tmp.select(); try { document.execCommand("copy"); } catch {} tmp.remove(); toast(tr("copied")); });
       $("btnOpenStats")?.addEventListener("click", () => { updateUI(); openModal("modalStats"); });
       document.querySelectorAll("[data-buy-pro]").forEach((btn) => btn.addEventListener("click", () => { state.isPro = true; playCoinSound(); updateUI(); }));
       $("btnDisablePro")?.addEventListener("click", () => { state.isPro = false; updateUI(); });
       $("btnOpenAuth")?.addEventListener("click", () => { $("authNickInput").value = state.user; $("accountLangSelect").value = state.lang; updateUI(); openModal("modalAuth"); });
       $("btnSaveNick")?.addEventListener("click", () => { state.user = $("authNickInput").value.trim() || "Viesis"; updateUI(); closeModal("modalAuth"); toast(tr("saved")); });
       $("accountLangSelect")?.addEventListener("change", (e) => { state.lang = e.target.value; applyLang(); toast(tr("langChanged")); });
-      $("authCountryLogged")?.addEventListener("change", (e) => { state.country = e.target.value; updateUI(); if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard(); });
+      $("authCountryLogged")?.addEventListener("change", (e) => { state.country = e.target.value; updateUI(); });
       $("btnQuickCountry")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
       $("btnPickFlagLogged")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
       $("flagSearchInput")?.addEventListener("input", (e) => renderFlags(e.target.value));
@@ -1612,116 +1265,6 @@
       setInterval(updateNextDailyTimer, 1000);
       setInterval(() => { if ($("modalLeaderboard")?.classList.contains("open")) renderLeaderboard(); }, 1000);
     })();
-  </script>
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCBALzSmZNVwEshE21DVf4JvaoxhZKWTxk",
-      authDomain: "symbol-hunter.firebaseapp.com",
-      projectId: "symbol-hunter",
-      storageBucket: "symbol-hunter.firebasestorage.app",
-      messagingSenderId: "678916873123",
-      appId: "1:678916873123:web:ad5f079d5692c4f4ab5816",
-      measurementId: "G-Z3Q6LNG0XL"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-    let saveTimer = null; let isLoadingCloud = false;
-
-    window.__shCloudSave = () => {
-      const u = auth.currentUser; const s = window.__shState;
-      if (!u || !s || isLoadingCloud) return;
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(async () => {
-        try {
-          await setDoc(doc(db, "players", u.uid), {
-            name: s.user && s.user !== "Viesis" ? s.user : (u.displayName || "Mednieks"),
-            email: u.email || "", country: s.country || "LV", xp: Number(s.xp || 0),
-            cups: Number(s.cups || 0), dailyWins: Number(s.dailyWins || 0), streak: Number(s.streak || 0),
-            lastPlayedDate: String(s.lastPlayedDate || ""), dailyPlayedDate: String(s.dailyPlayedDate || ""),
-            freePicks: Number(s.freePicks || 0), unlockedCodex: Array.isArray(s.unlockedCodex) ? s.unlockedCodex : [],
-            gamesPlayed: Number(s.gamesPlayed || 0), totalMistakes: Number(s.totalMistakes || 0),
-            updatedAt: new Date().toISOString()
-          }, { merge: true });
-        } catch (e) { console.warn("Cloud save error:", e); }
-      }, 400);
-    };
-
-    async function loadCloudProfile(u) {
-      const s = window.__shState; if (!u || !s) return; isLoadingCloud = true;
-      try {
-        const snap = await getDoc(doc(db, "players", u.uid));
-        if (snap.exists()) {
-          const d = snap.data();
-          if (d.name) s.user = d.name; if (d.country) s.country = d.country;
-          if (typeof d.xp === "number") s.xp = Math.max(s.xp, d.xp);
-          if (typeof d.cups === "number") s.cups = Math.max(s.cups, d.cups);
-          if (typeof d.dailyWins === "number") s.dailyWins = Math.max(s.dailyWins, d.dailyWins);
-          if (typeof d.streak === "number") s.streak = Math.max(s.streak, d.streak);
-          if (typeof d.dailyPlayedDate === "string" && d.dailyPlayedDate > (s.dailyPlayedDate || "")) s.dailyPlayedDate = d.dailyPlayedDate;
-          if (typeof d.freePicks === "number") s.freePicks = Math.max(s.freePicks, d.freePicks);
-          if (Array.isArray(d.unlockedCodex)) s.unlockedCodex = Array.from(new Set([...s.unlockedCodex, ...d.unlockedCodex]));
-        } else { s.user = u.displayName || "Mednieks"; }
-        s.authProvider = "Google"; s.authEmail = u.email || "";
-      } catch (e) { console.warn("Cloud load error:", e); }
-      finally { isLoadingCloud = false; if (typeof window.__shUpdateUI === "function") window.__shUpdateUI(); }
-    }
-
-    const oldGoogleBtn = document.getElementById("btnAuthGoogle");
-    if (oldGoogleBtn) {
-      const realGoogleBtn = oldGoogleBtn.cloneNode(true); oldGoogleBtn.replaceWith(realGoogleBtn);
-      realGoogleBtn.addEventListener("click", async () => { try { const result = await signInWithPopup(auth, provider); await loadCloudProfile(result.user); } catch (err) { console.error(err); } });
-    }
-    const oldLogoutBtn = document.getElementById("btnAuthLogout");
-    if (oldLogoutBtn) {
-      const realLogoutBtn = oldLogoutBtn.cloneNode(true); oldLogoutBtn.replaceWith(realLogoutBtn);
-      realLogoutBtn.addEventListener("click", async () => { await signOut(auth); const s = window.__shState; if (s) { s.authProvider = ""; s.authEmail = ""; s.user = "Viesis"; } if (typeof window.__shUpdateUI === "function") window.__shUpdateUI(); });
-    }
-    onAuthStateChanged(auth, async (u) => { if (u) await loadCloudProfile(u); });
-    document.getElementById("btnOpenLeaderboard")?.addEventListener("click", async () => {
-      try {
-        const snap = await getDocs(query(collection(db, "players"), orderBy("xp", "desc"), limit(10)));
-        if (!snap.empty) { window.__shRemotePlayers = snap.docs.map((d) => d.data()); if (typeof window.__shRenderLeaderboard === "function") window.__shRenderLeaderboard(); }
-      } catch (e) { console.warn(e); }
-    });
-
-    window.__shSubmitDailyEntry = async (timeMs) => {
-      const u = auth.currentUser; const s = window.__shState;
-      if (!u || !s) return;
-      const day = new Date().toISOString().slice(0, 10);
-      try {
-        await setDoc(doc(db, "daily_tournaments", day, "entries", u.uid), {
-          name: s.user && s.user !== "Viesis" ? s.user : (u.displayName || "Mednieks"),
-          country: s.country || "LV",
-          timeMs: Number(timeMs),
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-        if (typeof window.__shFetchDailyTop32 === "function") window.__shFetchDailyTop32();
-      } catch (e) { console.warn("Daily entry save error:", e); }
-    };
-
-    window.__shFetchDailyTop32 = async () => {
-      const wrap = document.getElementById("dailyTop32Wrap");
-      const body = document.getElementById("dailyTop32Body");
-      if (!wrap || !body) return;
-      const day = new Date().toISOString().slice(0, 10);
-      try {
-        const snap = await getDocs(query(collection(db, "daily_tournaments", day, "entries"), orderBy("timeMs", "asc"), limit(32)));
-        if (snap.empty) { wrap.style.display = "none"; return; }
-        const fmt = window.__shFormatTime || ((x) => `${(x / 1000).toFixed(3)}s`);
-        body.innerHTML = snap.docs.map((d, i) => {
-          const r = d.data();
-          return `<tr><td>${i + 1}</td><td>${r.name || "Mednieks"} (${r.country || "LV"})</td><td><strong>${fmt(Number(r.timeMs || 0))}</strong></td></tr>`;
-        }).join("");
-        wrap.style.display = "block";
-      } catch (e) { console.warn("Daily Top 32 fetch error:", e); }
-    };
   </script>
 </body>
 </html>
