@@ -1,41 +1,154 @@
 <!DOCTYPE html>
-<html lang="lv">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privātuma politika — Simbolu mednieks</title>
+  <title>Privacy Policy — Symbol Hunter / Simbolu mednieks</title>
   <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 780px;
-      margin: 40px auto;
-      padding: 0 20px;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      color: #0f172a;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .lang-btns { display: flex; gap: 8px; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
       background: #f8fafc;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
     }
-    h1, h2 { color: #1e293b; }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 24px;
+    button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
+    h1 { margin: 0; font-size: 1.6rem; }
+    h2 { margin-top: 22px; margin-bottom: 8px; font-size: 1.15rem; }
+    p, li { color: var(--muted); font-size: 0.96rem; }
+    ul { padding-left: 20px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+    .hidden { display: none; }
+    a { color: var(--accent); }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Privātuma politika — Simbolu mednieks</h1>
-    <p><strong>Atjaunināts:</strong> 2026. gada decembris</p>
+  <div class="container">
+    <div class="top">
+      <div>
+        <h1 id="pageTitle">Privacy Policy — Symbol Hunter</h1>
+        <div class="meta" id="pageMeta">Last updated: December 2026</div>
+      </div>
+      <div class="lang-btns">
+        <button id="btnEn" class="active" type="button">🇬🇧 English</button>
+        <button id="btnLv" type="button">🇱🇻 Latviešu</button>
+      </div>
+    </div>
 
-    <h2>1. Kādi dati tiek glabāti</h2>
-    <p>Spēle <em>Simbolu mednieks</em> glabā spēles progresu, iestatījumus, rekordus un profila datus lokāli lietotāja ierīcē (<code>localStorage</code>). Paroles tiek hešētas ar SHA-256 un sāli.</p>
+    <!-- ENGLISH -->
+    <div id="contentEn">
+      <h2>1. Data We Collect</h2>
+      <p><strong>Symbol Hunter</strong> uses <strong>Google Firebase</strong> (Authentication and Cloud Firestore) to provide cloud saves, online 1v1 duels, and the Top 10 leaderboard. When you sign in with Google, we store:</p>
+      <ul>
+        <li>Your Google display name (or custom nickname) and email address.</li>
+        <li>Your selected country flag and game progress (XP, cups, daily wins, streak, unlocked Symbol Book items, and basic game statistics).</li>
+      </ul>
+      <p>If you play as a Guest without signing in, your data is not linked to a Google account.</p>
 
-    <h2>2. Maksājumi un abonementi</h2>
-    <p>Spēle neglabā bankas karšu numurus vai IBAN datus. Ja tiek izmantoti pirkumi lietotnē vai abonementi (piem., <em>Statistika PRO</em>), tos apstrādā attiecīgā platforma (piem., Google Play Billing).</p>
+      <h2>2. How We Use Your Data</h2>
+      <p>Your data is used solely to operate game features: saving your progress across devices, displaying your nickname and country flag on the public Top 10 leaderboard, and enabling online 1v1 duels.</p>
 
-    <h2>3. Kontakti</h2>
-    <p>Jautājumu gadījumā sazinieties ar spēles izstrādātāju caur GitHub repozitoriju vai Google Play lapu.</p>
+      <h2>3. Payments & Subscriptions</h2>
+      <p>The game does not collect or store bank card numbers or IBAN details. Any future in-app purchases or subscriptions (e.g., PRO statistics) are processed securely by the platform provider (such as Google Play Billing).</p>
+
+      <h2>4. Data Deletion</h2>
+      <p>You can request the deletion of your account and all associated game data at any time by contacting the developer via the GitHub repository or the support email listed on the Google Play store page. Requests are processed within 7 business days.</p>
+
+      <h2>5. Contact</h2>
+      <p>If you have any questions about this Privacy Policy, please contact the developer via the <a href="https://github.com/RBergmanis1983/symbol-hunter" target="_blank" rel="noopener">Symbol Hunter GitHub repository</a> or the Google Play store listing.</p>
+    </div>
+
+    <!-- LATVIEŠU -->
+    <div id="contentLv" class="hidden">
+      <h2>1. Kādi dati tiek vākti</h2>
+      <p>Spēle <strong>Simbolu mednieks</strong> izmanto <strong>Google Firebase</strong> (Authentication un Cloud Firestore), lai nodrošinātu mākoņsaglabāšanu, tiešsaistes 1v1 dueļus un Top 10 tabulu. Pieslēdzoties ar Google kontu, tiek saglabāti:</p>
+      <ul>
+        <li>Jūsu Google vārds (vai izvēlētais segvārds) un e-pasta adrese.</li>
+        <li>Izvēlētās valsts karogs un spēles progress (XP, kausi, dienas uzvaras, dienu sērija, atvērtie Simbolu grāmatas ieraksti un spēļu statistika).</li>
+      </ul>
+      <p>Spēlējot kā Viesim bez pieslēgšanās, dati netiek piesaistīti Google kontam.</p>
+
+      <h2>2. Kā dati tiek izmantoti</h2>
+      <p>Dati tiek izmantoti tikai spēles darbībai: progresa saglabāšanai starp ierīcēm, segvārda un karoga attēlošanai publiskajā Top 10 tabulā un tiešsaistes 1v1 dueļu nodrošināšanai.</p>
+
+      <h2>3. Maksājumi un abonementi</h2>
+      <p>Spēle neglabā bankas karšu numurus vai IBAN datus. Jebkuri turpmāki pirkumi lietotnē vai abonementi (piem., PRO statistika) tiek apstrādāti droši caur platformas nodrošinātāju (piem., Google Play Billing).</p>
+
+      <h2>4. Datu dzēšana</h2>
+      <p>Jūs jebkurā brīdī varat pieprasīt sava konta un visu ar to saistīto spēles datu dzēšanu, sazinoties ar izstrādātāju caur GitHub repozitoriju vai Google Play lapā norādīto e-pastu. Pieprasījumi tiek izpildīti 7 darba dienu laikā.</p>
+
+      <h2>5. Kontakti</h2>
+      <p>Jautājumu gadījumā sazinieties ar spēles izstrādātāju caur <a href="https://github.com/RBergmanis1983/symbol-hunter" target="_blank" rel="noopener">Symbol Hunter GitHub repozitoriju</a> vai Google Play veikala lapu.</p>
+    </div>
   </div>
+
+  <script>
+    const btnEn = document.getElementById('btnEn');
+    const btnLv = document.getElementById('btnLv');
+    const contentEn = document.getElementById('contentEn');
+    const contentLv = document.getElementById('contentLv');
+    const pageTitle = document.getElementById('pageTitle');
+    const pageMeta = document.getElementById('pageMeta');
+
+    function setLang(lang) {
+      const isLv = lang === 'lv';
+      btnLv.classList.toggle('active', isLv);
+      btnEn.classList.toggle('active', !isLv);
+      contentLv.classList.toggle('hidden', !isLv);
+      contentEn.classList.toggle('hidden', isLv);
+      pageTitle.textContent = isLv ? 'Privātuma politika — Simbolu mednieks' : 'Privacy Policy — Symbol Hunter';
+      pageMeta.textContent = isLv ? 'Atjaunināts: 2026. gada decembris' : 'Last updated: December 2026';
+      document.documentElement.lang = lang;
+    }
+
+    btnEn.addEventListener('click', () => setLang('en'));
+    btnLv.addEventListener('click', () => setLang('lv'));
+
+    if ((navigator.language || '').toLowerCase().startsWith('lv')) setLang('lv');
+  </script>
 </body>
 </html>
