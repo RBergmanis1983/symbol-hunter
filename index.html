@@ -688,6 +688,9 @@
         </select>
       </div>
       <button type="button" class="btn-primary" id="btnSaveNick" data-i18n="btnSaveProfile">💾 Saglabāt profilu</button>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);text-align:center;">
+        <a href="./privacy.html" target="_blank" rel="noopener" class="level-meta" style="text-decoration:underline;" data-i18n="privacyLink">🔒 Privātuma politika / Privacy Policy</a>
+      </div>
     </div>
   </div>
 
@@ -749,6 +752,7 @@
           btnLockPro: "Aizslēgt PRO (DEMO)", authTitle: "👤 Konts un iestatījumi", authQuickTitle: "Ātrā pieslēgšanās",
           btnGoogle: "Turpināt ar Google", btnLogout: "Iziet",
           lblNick: "Spēlētāja vārds", lblCountry: "Valsts", lblLang: "Valoda", btnSaveProfile: "💾 Saglabāt profilu",
+          privacyLink: "🔒 Privātuma politika",
           flagTitle: "🌍 Izvēlies valsti", phSearchCountry: "Meklēt valsti...",
           winTitle: "🎉 Uzvara!", loseTitle: "😔 Zaudējums", nextRoundTitle: "🎯 Nākamā kārta!",
           eliminated: "❌ Diemžēl tu izkriti, mēģini vēl!", wonLabel: "🎁 Tu vinnēji:",
@@ -796,6 +800,7 @@
           btnLockPro: "Lock PRO (DEMO)", authTitle: "👤 Account & Settings", authQuickTitle: "Quick Sign-In",
           btnGoogle: "Continue with Google", btnLogout: "Log out",
           lblNick: "Player Name", lblCountry: "Country", lblLang: "Language", btnSaveProfile: "💾 Save Profile",
+          privacyLink: "🔒 Privacy Policy",
           flagTitle: "🌍 Choose Country", phSearchCountry: "Search country...",
           winTitle: "🎉 Victory!", loseTitle: "😔 Defeat", nextRoundTitle: "🎯 Next Round!",
           eliminated: "❌ You were eliminated, try again!", wonLabel: "🎁 You won:",
@@ -843,6 +848,7 @@
           btnLockPro: "Bloquear PRO (DEMO)", authTitle: "👤 Cuenta y ajustes", authQuickTitle: "Acceso rápido",
           btnGoogle: "Continuar con Google", btnLogout: "Salir",
           lblNick: "Nombre", lblCountry: "País", lblLang: "Idioma", btnSaveProfile: "💾 Guardar perfil",
+          privacyLink: "🔒 Política de privacidad",
           flagTitle: "🌍 Elige país", phSearchCountry: "Buscar país...",
           winTitle: "🎉 ¡Victoria!", loseTitle: "😔 Derrota", nextRoundTitle: "🎯 ¡Siguiente ronda!",
           eliminated: "❌ Has sido eliminado, ¡inténtalo de nuevo!", wonLabel: "🎁 Ganaste:",
@@ -890,6 +896,7 @@
           btnLockPro: "Blocca PRO (DEMO)", authTitle: "👤 Account e impostazioni", authQuickTitle: "Accesso rapido",
           btnGoogle: "Continua con Google", btnLogout: "Esci",
           lblNick: "Nome", lblCountry: "Paese", lblLang: "Lingua", btnSaveProfile: "💾 Salva profilo",
+          privacyLink: "🔒 Informativa sulla privacy",
           flagTitle: "🌍 Scegli paese", phSearchCountry: "Cerca paese...",
           winTitle: "🎉 Vittoria!", loseTitle: "😔 Sconfitta", nextRoundTitle: "🎯 Prossimo round!",
           eliminated: "❌ Sei stato eliminato, riprova!", wonLabel: "🎁 Hai vinto:",
@@ -937,6 +944,7 @@
           btnLockPro: "PRO sperren (DEMO)", authTitle: "👤 Konto & Einstellungen", authQuickTitle: "Schnellanmeldung",
           btnGoogle: "Mit Google fortfahren", btnLogout: "Abmelden",
           lblNick: "Spielername", lblCountry: "Land", lblLang: "Sprache", btnSaveProfile: "💾 Profil speichern",
+          privacyLink: "🔒 Datenschutzrichtlinie",
           flagTitle: "🌍 Land wählen", phSearchCountry: "Land suchen...",
           winTitle: "🎉 Sieg!", loseTitle: "😔 Niederlage", nextRoundTitle: "🎯 Nächste Runde!",
           eliminated: "❌ Ausgeschieden, versuch es nochmal!", wonLabel: "🎁 Du hast gewonnen:",
@@ -984,6 +992,7 @@
           btnLockPro: "Verrouiller PRO (DEMO)", authTitle: "👤 Compte et paramètres", authQuickTitle: "Connexion rapide",
           btnGoogle: "Continuer avec Google", btnLogout: "Déconnexion",
           lblNick: "Nom", lblCountry: "Pays", lblLang: "Langue", btnSaveProfile: "💾 Enregistrer",
+          privacyLink: "🔒 Politique de confidentialité",
           flagTitle: "🌍 Choisir un pays", phSearchCountry: "Chercher un pays...",
           winTitle: "🎉 Victoire !", loseTitle: "😔 Défaite", nextRoundTitle: "🎯 Tour suivant !",
           eliminated: "❌ Éliminé, réessayez !", wonLabel: "🎁 Vous avez gagné :",
@@ -1325,8 +1334,8 @@
         dailyWins: 0,
         streak: 0,
         lastPlayedDate: "",
-        freePicks: 99,
-        unlockedCodex: CODEX.map((c) => c.id),
+        freePicks: 0,
+        unlockedCodex: [],
         isPro: false,
         gamesPlayed: 0,
         totalHits: 0,
