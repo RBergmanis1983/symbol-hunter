@@ -480,13 +480,10 @@
         </div>
         <div id="dailyTop32Wrap" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--border);display:none;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-            <div class="retention-title">🏅 Šī 4h loga Top 32 kvalifikācija (14×14)</div>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-              <span class="badge" id="dailySimRankBadge">66 dalībnieki</span>
-              <button type="button" class="btn-sm" id="btnSimulateDaily66">🎲 Simulēt 65 spēlētājus (2–4 min)</button>
-            </div>
+            <div class="retention-title" data-i18n="top32Heading">🏅 Šī 4h loga Top 32 kvalifikācija (14×14)</div>
+            <span class="badge" id="dailySimRankBadge">68 dalībnieki</span>
           </div>
-          <table style="font-size:0.84rem;"><thead><tr><th>#</th><th data-i18n="thPlayer">Spēlētājs</th><th>⏱️</th><th>Statuss</th></tr></thead><tbody id="dailyTop32Body"></tbody></table>
+          <table style="font-size:0.84rem;"><thead><tr><th>#</th><th data-i18n="thPlayer">Spēlētājs</th><th data-i18n="thTimeSpent">Iztērētais laiks</th><th data-i18n="thStatus">Statuss</th></tr></thead><tbody id="dailyTop32Body"></tbody></table>
         </div>
       </div>
 
@@ -524,7 +521,7 @@
   <div class="modal-backdrop" id="modalShop">
     <div class="modal">
       <div class="modal-head">
-        <h3 data-i18n="shopTitle">🛒 Veikals (DEMO)</h3>
+        <h3 data-i18n="shopTitle">🛒 Veikals</h3>
         <div style="display:flex;gap:8px;align-items:center;">
           <span class="badge" id="shopXpBalance">✨ 0 XP</span>
           <button class="btn-sm" data-close="modalShop">✕</button>
@@ -561,9 +558,9 @@
           <thead>
             <tr>
               <th>#</th>
-              <th>Spēlētājs</th>
-              <th>Laiks</th>
-              <th>Statuss</th>
+              <th data-i18n="thPlayer">Spēlētājs</th>
+              <th data-i18n="thTimeSpent">Iztērētais laiks</th>
+              <th data-i18n="thStatus">Statuss</th>
             </tr>
           </thead>
           <tbody id="roundStandingsBody"></tbody>
@@ -573,6 +570,22 @@
         <button class="btn-primary" id="btnPlayAgain" data-i18n="btnPlayAgain">Spēlēt vēlreiz</button>
         <button class="btn-sm" data-close="modalResult" data-i18n="btnClose">Aizvērt</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Invite Modal -->
+  <div class="modal-backdrop" id="modalInvite">
+    <div class="modal">
+      <div class="modal-head"><h3 data-i18n="inviteTitle">👥 Uzaicināt draugu</h3><button class="btn-sm" data-close="modalInvite">✕</button></div>
+      <p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;" data-i18n="inviteDesc">Kopīgo saiti ar draugu un saņem +300 XP bonusu.</p>
+      <div class="form-row"><label for="inviteLinkInput" data-i18n="lblInviteLink">Tava uzaicinājuma saite</label><input id="inviteLinkInput" type="text" readonly /></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <button type="button" class="btn-primary" id="btnCopyInvite" data-i18n="btnCopyLink">📋 Kopēt saiti</button>
+        <a class="btn-link btn-accent" id="inviteWhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn-link" id="inviteTelegram" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn-link" id="inviteFacebook" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <button type="button" class="btn-warning" id="btnClaimInviteDemo" data-i18n="btnClaimInvite">🎁 Saņemt +300 XP</button>
     </div>
   </div>
 
@@ -617,7 +630,7 @@
       <div id="statsLockedView">
         <div class="retention-box" style="margin-bottom:14px;">
           <div class="retention-title" data-i18n="proLockedTitle">🔒 PRO analītika ir aizslēgta</div>
-          <p id="proStatusText" style="margin:6px 0 12px;font-size:0.9rem;color:var(--text-muted);" data-i18n="proLockedDesc">Atbloķē detalizētu progresa vēsturi un reakcijas laika grafiku (DEMO).</p>
+          <p id="proStatusText" style="margin:6px 0 12px;font-size:0.9rem;color:var(--text-muted);" data-i18n="proLockedDesc">Atbloķē detalizētu progresa vēsturi un reakcijas laika grafiku.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
             <div class="match-card"><strong data-i18n="plan1m">1 mēnesis</strong><div class="level-meta" style="margin:4px 0 8px;">30d</div><button type="button" class="btn-sm btn-accent" data-buy-pro="1m">0.99 €</button></div>
             <div class="match-card"><strong data-i18n="plan3m">3 mēneši</strong><div class="level-meta" style="margin:4px 0 8px;">90d</div><button type="button" class="btn-sm btn-primary" data-buy-pro="3m">2.49 €</button></div>
@@ -636,7 +649,7 @@
           <div class="retention-title" style="margin-bottom:6px;" data-i18n="stBestByLvl">Labākie laiki pa līmeņiem</div>
           <table><thead><tr><th data-i18n="thLvl">Līmenis</th><th data-i18n="thGames">Spēles</th><th data-i18n="thBest">Labākais laiks</th></tr></thead><tbody id="statsLevelsBody"></tbody></table>
         </div>
-        <button type="button" class="btn-sm btn-danger" id="btnDisablePro" data-i18n="btnLockPro">Aizslēgt PRO (DEMO)</button>
+        <button type="button" class="btn-sm btn-danger" id="btnDisablePro" data-i18n="btnLockPro">Aizslēgt PRO</button>
       </div>
     </div>
   </div>
@@ -696,7 +709,16 @@
           lblBoard: "Laukums", lblSymbols: "Simboli", autoLabel: "auto", lblReward: "Balva", noRisk: "bez riska",
           btnPlay: "Spēlēt", hudFoundLabel: "Atrasts", hudMistakesLabel: "Kļūdas", btnExit: "✖ Iziet",
           lbTitle: "🏆 Top 10 rezultāti", lbCups: "1. 🏆 Kausi", lbDailyWins: "2. 🏆 Dienas uzvaras", lbXp: "3. ✨ XP punkti (↻ 1s)",
-          thPlayer: "Spēlētājs", codexTitle: "📖 Simbolu grāmata",
+          thPlayer: "Spēlētājs", thTimeSpent: "Iztērētais laiks", thStatus: "Statuss",
+          top32Heading: "🏅 Šī 4h loga Top 32 kvalifikācija (14×14)",
+          statusTop32: "Top 32", statusAdvance: "Tālāk", statusEliminated: "Izslēgts",
+          champTitle: "ČEMPIONA APSVEIKUMS!", champDesc: "Tu uzvarēji {stage} un visu turnīru!",
+          qualifyOk: "🏅 Kvalifikācija: #{rank} / {total} — iekļuvi Top 32!",
+          qualifyBad: "🚫 Kvalifikācija: #{rank} / {total} — ārpus Top 32.",
+          elimStage: "❌ Izslēgts ({stage}): #{rank} / {total} — mēģini nākamreiz!",
+          stageDone: "🎯 Noslēgts: {stage} (#{rank}) → nākamā stadija: {next}!",
+          placeLabel: "Vieta:", timeExpiredMsg: "⏱️ Laiks beidzies (5:00)! Esi izslēgts, lai citiem spēlētājiem nav jāgaida.",
+          codexTitle: "📖 Simbolu grāmata",
           codexPickBanner: "🎯 Tev ir brīva izvēle! Spied uz jebkura slēgta simbola, lai to atvērtu un izlasītu leģendu.",
           btnBackToCodex: "← Atpakaļ uz grāmatu", tournTitle: "⚔️ Turnīri", dailyTournTitle: "🏅 Dienas turnīrs (4h cikls)",
           dailyTournDesc: "Dalības maksa: 500 XP. Kvalifikācija (14×14, 4 simboli): Top 32 tiek izslēgšanas spēlēs (5 kārtas). 🥇 1. vieta: +2 🎯 & +1 🏆 · 🥈 2. vieta: +1 🎯.",
@@ -709,20 +731,20 @@
           btnPlay100: "Spēlēt (100 XP)", btnPlay200: "Spēlēt (200 XP)", btnPlay350: "Spēlēt (350 XP)",
           timedTournTitle: "⏱️ Spēles uz atskaites laiku (sekundēs)", timedTournDesc: "Atskaite sākas tikai spēles laikā.",
           btnJoin150: "Piedalīties (150 XP)", btnJoin250: "Piedalīties (250 XP)", btnJoin400: "Piedalīties (400 XP)",
-          shopTitle: "🛒 Veikals (DEMO)", shopProTitle: "📊 PRO statistika", plan1m: "1 mēnesis", plan30d: "Pilnā statistika (30 dienas)",
+          shopTitle: "🛒 Veikals", shopProTitle: "📊 PRO statistika", plan1m: "1 mēnesis", plan30d: "Pilnā statistika (30 dienas)",
           plan3m: "3 mēneši", plan90d: "Pilnā statistika (90 dienas)", plan1y: "1 gads", plan365d: "Pilnā statistika (365 dienas)",
           shopXpTitle: "✨ XP žetoni", xp500Desc: "Ātrā ieeja Dienas turnīrā", xp1000Desc: "~24% izdevīgāk par 1 XP", xp2500Desc: "Lielā paka aktīviem spēlētājiem",
           shopBundlesTitle: "🎁 Izdevīgie komplekti", bStarter: "🚀 Iesācēja komplekts", bTourn: "⚔️ Turnīra komplekts", bHunter: "👑 Mednieka komplekts",
           btnPlayAgain: "Spēlēt vēlreiz", btnNextRound: "➡️ Nākamā kārta", btnClose: "Aizvērt",
-          inviteTitle: "👥 Uzaicināt draugu", inviteDesc: "Kopīgo saiti ar draugu un saņem +300 XP bonusu (DEMO).",
-          lblInviteLink: "Tava uzaicinājuma saite", btnCopyLink: "📋 Kopēt saiti", btnClaimInvite: "🎁 Saņemt +300 XP (DEMO)",
+          inviteTitle: "👥 Uzaicināt draugu", inviteDesc: "Kopīgo saiti ar draugu un saņem +300 XP bonusu.",
+          lblInviteLink: "Tava uzaicinājuma saite", btnCopyLink: "📋 Kopēt saiti", btnClaimInvite: "🎁 Saņemt +300 XP",
           duelTitle: "⚔️ Duelis 1 pret 1", lblSelectedOpp: "Izvēlētais pretinieks", lblSearchOpp: "Meklēt pretinieku",
           phName: "Ievadi vārdu...", btnStartDuel: "⚔️ Sākt dueli", btnCopyDuel: "📋 Kopēt dueļa saiti", btnChallenge: "⚔️ Izaicināt",
           statsTitle: "📊 Statistika & PRO", proLockedTitle: "🔒 PRO analītika ir aizslēgta",
-          proLockedDesc: "Atbloķē detalizētu progresa vēsturi un reakcijas laika grafiku (DEMO).",
+          proLockedDesc: "Atbloķē detalizētu progresa vēsturi un reakcijas laika grafiku.",
           stGames: "Nospēlētās spēles", stMistakes: "Kopējās kļūdas", stAvg: "Vidējais laiks", stAcc: "Precizitāte",
           stBestByLvl: "Labākie laiki pa līmeņiem", thLvl: "Līmenis", thGames: "Spēles", thBest: "Labākais laiks",
-          btnLockPro: "Aizslēgt PRO (DEMO)", authTitle: "👤 Konts un iestatījumi", authQuickTitle: "Ātrā pieslēgšanās",
+          btnLockPro: "Aizslēgt PRO", authTitle: "👤 Konts un iestatījumi", authQuickTitle: "Ātrā pieslēgšanās",
           btnGoogle: "Turpināt ar Google", btnLogout: "Iziet",
           lblNick: "Spēlētāja vārds", lblCountry: "Valsts", lblLang: "Valoda", btnSaveProfile: "💾 Saglabāt profilu",
           privacyLink: "🔒 Privātuma politika",
@@ -734,11 +756,91 @@
           dailyOnceMsg: "Šajā 4h logā jau piedalījies! Gaidi nākamo 4h ciklu.",
           levels: { mazajiem: "Mazajiem", iesacejiem: "Iesācējiem", petniekiem: "Pētniekiem", videjais: "Vidējais", meistars: "Meistars", eksperts: "Eksperts" }
         },
-        en: { appTitle: "Symbol Hunter", profilePrefix: "Profile:", guest: "Guest", timedTournTitle: "⏱️ Timed games (in seconds)", winTitle: "Victory!", loseTitle: "Defeat", nextRoundTitle: "Next Round!", eliminated: "Eliminated!", wonLabel: "Won:", langChanged: "Language: EN", needXp: "Not enough XP!", saved: "Saved!", copied: "Copied!", exited: "Exited", needFreePick: "Win a Daily Tournament first!", dailyOnceMsg: "Already played in this 4h window!", levels: { mazajiem: "Kids", iesacejiem: "Beginner", petniekiem: "Explorer", videjais: "Medium", meistars: "Master", eksperts: "Expert" } },
-        es: { appTitle: "Cazador de Símbolos", profilePrefix: "Perfil:", guest: "Invitado", timedTournTitle: "⏱️ Juegos por tiempo (en segundos)", winTitle: "¡Victoria!", loseTitle: "Derrota", nextRoundTitle: "¡Siguiente ronda!", eliminated: "Eliminado!", wonLabel: "Ganaste:", langChanged: "Idioma: ES", needXp: "¡Sin XP!", saved: "¡Guardado!", copied: "¡Copiado!", exited: "Saliste", needFreePick: "¡Gana un Torneo!", dailyOnceMsg: "¡Ya jugaste en este ciclo de 4h!", levels: { mazajiem: "Niños", iesacejiem: "Principiante", petniekiem: "Explorador", videjais: "Medio", meistars: "Maestro", eksperts: "Experto" } },
-        it: { appTitle: "Cacciatore di Simboli", profilePrefix: "Profilo:", guest: "Ospite", timedTournTitle: "⏱️ Giochi a tempo (in secondi)", winTitle: "Vittoria!", loseTitle: "Sconfitta", nextRoundTitle: "Round successivo!", eliminated: "Eliminato!", wonLabel: "Vinto:", langChanged: "Lingua: IT", needXp: "XP insufficienti!", saved: "Salvato!", copied: "Copiato!", exited: "Uscito", needFreePick: "Vinci un Torneo!", dailyOnceMsg: "Hai già giocato in questo ciclo di 4h!", levels: { mazajiem: "Bambini", iesacejiem: "Principiante", petniekiem: "Esploratore", videjais: "Medio", meistars: "Maestro", eksperts: "Esperto" } },
-        de: { appTitle: "Symboljäger", profilePrefix: "Profil:", guest: "Gast", timedTournTitle: "⏱️ Zeitspiele (in Sekunden)", winTitle: "Sieg!", loseTitle: "Niederlage", nextRoundTitle: "Nächste Runde!", eliminated: "Ausgeschieden!", wonLabel: "Gewonnen:", langChanged: "Sprache: DE", needXp: "Nicht genug XP!", saved: "Gespeichert!", copied: "Kopiert!", exited: "Beendet", needFreePick: "Gewinne ein Turnier!", dailyOnceMsg: "Bereits in diesem 4h-Zyklus gespielt!", levels: { mazajiem: "Kinder", iesacejiem: "Anfänger", petniekiem: "Entdecker", videjais: "Mittel", meistars: "Meister", eksperts: "Experte" } },
-        fr: { appTitle: "Chasseur de Symboles", profilePrefix: "Profil :", guest: "Invité", timedTournTitle: "⏱️ Jeux chronométrés (en secondes)", winTitle: "Victoire !", loseTitle: "Défaite", nextRoundTitle: "Tour suivant !", eliminated: "Éliminé !", wonLabel: "Gagné :", langChanged: "Langue : FR", needXp: "Pas assez d'XP !", saved: "Enregistré !", copied: "Copié !", exited: "Quitté", needFreePick: "Gagnez un Tournoi !", dailyOnceMsg: "Déjà joué dans ce cycle de 4h !", levels: { mazajiem: "Enfants", iesacejiem: "Débutant", petniekiem: "Explorateur", videjais: "Moyen", meistars: "Maître", eksperts: "Expert" } }
+        en: {
+          appTitle: "Symbol Hunter", profilePrefix: "Profile:", guest: "Guest",
+          shopTitle: "🛒 Shop", inviteDesc: "Share your link with a friend and get a +300 XP bonus.", btnClaimInvite: "🎁 Claim +300 XP",
+          proLockedDesc: "Unlock detailed progress history and reaction time charts.", btnLockPro: "Lock PRO",
+          thTimeSpent: "Time spent", thStatus: "Status", top32Heading: "🏅 Current 4h Top 32 Qualification (14×14)",
+          statusTop32: "Top 32", statusAdvance: "Qualified", statusEliminated: "Eliminated",
+          champTitle: "CHAMPION!", champDesc: "You won {stage} and the entire tournament!",
+          qualifyOk: "🏅 Qualification: #{rank} / {total} — you reached Top 32!",
+          qualifyBad: "🚫 Qualification: #{rank} / {total} — outside Top 32.",
+          elimStage: "❌ Eliminated ({stage}): #{rank} / {total} — try again next time!",
+          stageDone: "🎯 Completed: {stage} (#{rank}) → next stage: {next}!",
+          placeLabel: "Rank:", timeExpiredMsg: "⏱️ Time is up (5:00)! Eliminated so other players don't wait.",
+          timedTournTitle: "⏱️ Timed games (in seconds)", winTitle: "Victory!", loseTitle: "Defeat", nextRoundTitle: "Next Round!",
+          eliminated: "Eliminated!", wonLabel: "Won:", langChanged: "Language: EN", needXp: "Not enough XP!", saved: "Saved!",
+          copied: "Copied!", exited: "Exited", needFreePick: "Win a Daily Tournament first!", dailyOnceMsg: "Already played in this 4h window!",
+          levels: { mazajiem: "Kids", iesacejiem: "Beginner", petniekiem: "Explorer", videjais: "Medium", meistars: "Master", eksperts: "Expert" }
+        },
+        es: {
+          appTitle: "Cazador de Símbolos", profilePrefix: "Perfil:", guest: "Invitado",
+          shopTitle: "🛒 Tienda", inviteDesc: "Comparte tu enlace y recibe +300 XP.", btnClaimInvite: "🎁 Recibir +300 XP",
+          proLockedDesc: "Desbloquea historial detallado y gráficos de reacción.", btnLockPro: "Bloquear PRO",
+          thTimeSpent: "Tiempo usado", thStatus: "Estado", top32Heading: "🏅 Clasificación Top 32 (4h, 14×14)",
+          statusTop32: "Top 32", statusAdvance: "Avanza", statusEliminated: "Eliminado",
+          champTitle: "¡CAMPEÓN!", champDesc: "¡Ganaste {stage} y todo el torneo!",
+          qualifyOk: "🏅 Clasificación: #{rank} / {total} — ¡entraste al Top 32!",
+          qualifyBad: "🚫 Clasificación: #{rank} / {total} — fuera del Top 32.",
+          elimStage: "❌ Eliminado ({stage}): #{rank} / {total} — ¡inténtalo la próxima vez!",
+          stageDone: "🎯 Completado: {stage} (#{rank}) → siguiente fase: {next}!",
+          placeLabel: "Posición:", timeExpiredMsg: "⏱️ ¡Tiempo agotado (5:00)! Eliminado.",
+          timedTournTitle: "⏱️ Juegos por tiempo (en segundos)", winTitle: "¡Victoria!", loseTitle: "Derrota", nextRoundTitle: "¡Siguiente ronda!",
+          eliminated: "¡Eliminado!", wonLabel: "Ganaste:", langChanged: "Idioma: ES", needXp: "¡Sin XP!", saved: "¡Guardado!",
+          copied: "¡Copiado!", exited: "Saliste", needFreePick: "¡Gana un Torneo!", dailyOnceMsg: "¡Ya jugaste en este ciclo de 4h!",
+          levels: { mazajiem: "Niños", iesacejiem: "Principiante", petniekiem: "Explorador", videjais: "Medio", meistars: "Maestro", eksperts: "Experto" }
+        },
+        it: {
+          appTitle: "Cacciatore di Simboli", profilePrefix: "Profilo:", guest: "Ospite",
+          shopTitle: "🛒 Negozio", inviteDesc: "Condividi il link e ottieni +300 XP.", btnClaimInvite: "🎁 Ottieni +300 XP",
+          proLockedDesc: "Sblocca cronologia dettagliata e grafici di reazione.", btnLockPro: "Blocca PRO",
+          thTimeSpent: "Tempo impiegato", thStatus: "Stato", top32Heading: "🏅 Qualificazione Top 32 (4h, 14×14)",
+          statusTop32: "Top 32", statusAdvance: "Avanti", statusEliminated: "Eliminato",
+          champTitle: "CAMPIONE!", champDesc: "Hai vinto {stage} e l'intero torneo!",
+          qualifyOk: "🏅 Qualificazione: #{rank} / {total} — sei nel Top 32!",
+          qualifyBad: "🚫 Qualificazione: #{rank} / {total} — fuori dal Top 32.",
+          elimStage: "❌ Eliminato ({stage}): #{rank} / {total} — riprova la prossima volta!",
+          stageDone: "🎯 Completato: {stage} (#{rank}) → fase successiva: {next}!",
+          placeLabel: "Posizione:", timeExpiredMsg: "⏱️ Tempo scaduto (5:00)! Eliminato.",
+          timedTournTitle: "⏱️ Giochi a tempo (in secondi)", winTitle: "Vittoria!", loseTitle: "Sconfitta", nextRoundTitle: "Round successivo!",
+          eliminated: "Eliminato!", wonLabel: "Vinto:", langChanged: "Lingua: IT", needXp: "XP insufficienti!", saved: "Salvato!",
+          copied: "Copiato!", exited: "Uscito", needFreePick: "Vinci un Torneo!", dailyOnceMsg: "Hai già giocato in questo ciclo di 4h!",
+          levels: { mazajiem: "Bambini", iesacejiem: "Principiante", petniekiem: "Esploratore", videjais: "Medio", meistars: "Maestro", eksperts: "Esperto" }
+        },
+        de: {
+          appTitle: "Symboljäger", profilePrefix: "Profil:", guest: "Gast",
+          shopTitle: "🛒 Shop", inviteDesc: "Teile deinen Link und erhalte +300 XP.", btnClaimInvite: "🎁 +300 XP erhalten",
+          proLockedDesc: "Schalte detaillierte Verlaufsdaten und Reaktionsdiagramme frei.", btnLockPro: "PRO sperren",
+          thTimeSpent: "Benötigte Zeit", thStatus: "Status", top32Heading: "🏅 Top 32 Qualifikation (4h, 14×14)",
+          statusTop32: "Top 32", statusAdvance: "Weiter", statusEliminated: "Ausgeschieden",
+          champTitle: "CHAMPION!", champDesc: "Du hast {stage} und das gesamte Turnier gewonnen!",
+          qualifyOk: "🏅 Qualifikation: #{rank} / {total} — Top 32 erreicht!",
+          qualifyBad: "🚫 Qualifikation: #{rank} / {total} — außerhalb der Top 32.",
+          elimStage: "❌ Ausgeschieden ({stage}): #{rank} / {total} — versuche es beim nächsten Mal!",
+          stageDone: "🎯 Abgeschlossen: {stage} (#{rank}) → nächste Runde: {next}!",
+          placeLabel: "Platz:", timeExpiredMsg: "⏱️ Zeit abgelaufen (5:00)! Ausgeschieden.",
+          timedTournTitle: "⏱️ Zeitspiele (in Sekunden)", winTitle: "Sieg!", loseTitle: "Niederlage", nextRoundTitle: "Nächste Runde!",
+          eliminated: "Ausgeschieden!", wonLabel: "Gewonnen:", langChanged: "Sprache: DE", needXp: "Nicht genug XP!", saved: "Gespeichert!",
+          copied: "Kopiert!", exited: "Beendet", needFreePick: "Gewinne ein Turnier!", dailyOnceMsg: "Bereits in diesem 4h-Zyklus gespielt!",
+          levels: { mazajiem: "Kinder", iesacejiem: "Anfänger", petniekiem: "Entdecker", videjais: "Mittel", meistars: "Meister", eksperts: "Experte" }
+        },
+        fr: {
+          appTitle: "Chasseur de Symboles", profilePrefix: "Profil :", guest: "Invité",
+          shopTitle: "🛒 Boutique", inviteDesc: "Partagez votre lien et recevez +300 XP.", btnClaimInvite: "🎁 Recevoir +300 XP",
+          proLockedDesc: "Débloquez l'historique détaillé et les graphiques de réaction.", btnLockPro: "Verrouiller PRO",
+          thTimeSpent: "Temps passé", thStatus: "Statut", top32Heading: "🏅 Qualification Top 32 (4h, 14×14)",
+          statusTop32: "Top 32", statusAdvance: "Qualifié", statusEliminated: "Éliminé",
+          champTitle: "CHAMPION !", champDesc: "Vous avez gagné {stage} et tout le tournoi !",
+          qualifyOk: "🏅 Qualification : #{rank} / {total} — Top 32 atteint !",
+          qualifyBad: "🚫 Qualification : #{rank} / {total} — hors du Top 32.",
+          elimStage: "❌ Éliminé ({stage}) : #{rank} / {total} — réessayez la prochaine fois !",
+          stageDone: "🎯 Terminé : {stage} (#{rank}) → étape suivante : {next} !",
+          placeLabel: "Rang :", timeExpiredMsg: "⏱️ Temps écoulé (5:00) ! Éliminé.",
+          timedTournTitle: "⏱️ Jeux chronométrés (en secondes)", winTitle: "Victoire !", loseTitle: "Défaite", nextRoundTitle: "Tour suivant !",
+          eliminated: "Éliminé !", wonLabel: "Gagné :", langChanged: "Langue : FR", needXp: "Pas assez d'XP !", saved: "Enregistré !",
+          copied: "Copié !", exited: "Quitté", needFreePick: "Gagnez un Tournoi !", dailyOnceMsg: "Déjà joué dans ce cycle de 4h !",
+          levels: { mazajiem: "Enfants", iesacejiem: "Débutant", petniekiem: "Explorateur", videjais: "Moyen", meistars: "Maître", eksperts: "Expert" }
+        }
       };
 
       const COUNTRIES = [
@@ -1106,7 +1208,7 @@
 
       function buildRoundStandings(roundNum, myTimeMs, isTimedOut = false) {
         const r = Math.max(1, Math.min(5, Number(roundNum) || 1));
-        const totalSize = r === 1 ? 66 : r === 2 ? 32 : r === 3 ? 16 : r === 4 ? 8 : 4;
+        const totalSize = r === 1 ? 68 : r === 2 ? 32 : r === 3 ? 16 : r === 4 ? 8 : 4;
         const cutoff = r === 1 ? 32 : r === 2 ? 16 : r === 3 ? 8 : r === 4 ? 4 : 1;
         const myName = state.user === "Viesis" ? tr("guest") : state.user;
 
@@ -1117,20 +1219,20 @@
             bots.push({
               name: `${base.name}#${i}`,
               country: base.country,
-              timeMs: 120000 + Math.floor(Math.random() * 120001),
+              timeMs: 120000 + Math.floor(Math.random() * 60001),
               isMe: false,
               timedOut: false
             });
           }
           state.roundStandingsCache[r] = bots;
         }
-
+        const simTimeMs = isTimedOut ? TOURN_LIMIT_MS : Math.max(0, Math.round(myTimeMs));
         const combined = state.roundStandingsCache[r]
           .filter((x) => !x.isMe)
           .concat([{
             name: `${myName} (${getKnockoutStageName(r)})`,
             country: state.country,
-            timeMs: Math.max(0, Math.round(myTimeMs)),
+            timeMs: simTimeMs,
             isMe: true,
             timedOut: Boolean(isTimedOut)
           }]);
@@ -1156,7 +1258,7 @@
           const ok = !row.timedOut && rank <= sim.cutoff;
           const badge = row.timedOut
             ? `<span class="status-pill status-bad">5:00</span>`
-            : `<span class="status-pill ${ok ? "status-ok" : "status-bad"}">${ok ? (roundNum === 1 ? "Top 32" : "Tālāk") : "Izslēgts"}</span>`;
+            : `<span class="status-pill ${ok ? "status-ok" : "status-bad"}">${ok ? (roundNum === 1 ? tr("statusTop32") : tr("statusAdvance")) : tr("statusEliminated")}</span>`;
           return `<tr class="${row.isMe ? "my-round-row" : ""}" id="${row.isMe ? "myRoundRow" : ""}">
             <td>${rank}</td>
             <td style="display:flex;align-items:center;gap:6px;">${flagHtml(row.country)} ${row.name}</td>
@@ -1257,7 +1359,7 @@
         if (isWin) applyDailyStreak(rewards);
 
         if (timeUp && (state.mode === "tournament" || state.mode === "daily" || state.mode === "duel")) {
-          timeoutNoteHtml = `<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.16);border:1px solid var(--err);">⏱️ Laiks beidzies (5:00)! Esi izslēgts, lai citiem spēlētājiem nav jāgaida.</div>`;
+          timeoutNoteHtml = `<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.16);border:1px solid var(--err);">${tr("timeExpiredMsg")}</div>`;
         }
 
         const isTournamentMode = state.mode === "tournament" || state.mode === "daily";
@@ -1276,11 +1378,14 @@
 
           if (state.mode === "daily" && completedRound === 1 && roundSim) {
             if (roundSim.qualified) {
-              qualifierHtml = `<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(34,211,238,0.14);border:1px solid var(--accent-2);">🏅 Kvalifikācija: <strong>#${roundSim.myRank} / ${roundSim.total}</strong> — iekļuvi Top 32!</div>`;
+              qualifierHtml = `<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(34,211,238,0.14);border:1px solid var(--accent-2);">${tr("qualifyOk").replace("{rank}", roundSim.myRank).replace("{total}", roundSim.total)}</div>`;
             } else {
               isWin = false;
-              qualifierHtml = `<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">🚫 Kvalifikācija: <strong>#${roundSim.myRank} / ${roundSim.total}</strong> — ārpus Top 32.</div>`;
+              qualifierHtml = `<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("qualifyBad").replace("{rank}", roundSim.myRank).replace("{total}", roundSim.total)}</div>`;
             }
+          } else if (isTournamentMode && completedRound > 1 && roundSim && !roundSim.qualified) {
+            isWin = false;
+            qualifierHtml = `<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("elimStage").replace("{stage}", getKnockoutStageName(completedRound)).replace("{rank}", roundSim.myRank).replace("{total}", roundSim.total)}</div>`;
           }
 
           if (isWin && isTournamentMode && state.tournTotalRounds > 0) {
@@ -1288,14 +1393,14 @@
             if (state.tournRound < state.tournTotalRounds) {
               isRoundAdvance = true; state.tournRound++;
               const nextStage = getKnockoutStageName(state.tournRound);
-              reachedStageHtml = `<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(99,102,241,0.18);border:1px solid var(--accent-2);">🎯 Noslēgts: <strong>${stageLabel}</strong> (#${roundSim ? roundSim.myRank : 1}) → nākamā stadija: <strong>${nextStage}</strong>!</div>`;
+              reachedStageHtml = `<div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(99,102,241,0.18);border:1px solid var(--accent-2);">${tr("stageDone").replace("{stage}", stageLabel).replace("{rank}", roundSim ? roundSim.myRank : 1).replace("{next}", nextStage)}</div>`;
               if (state.mode === "daily") startDailyWaitCountdown(Math.max(10, Math.floor((TOURN_LIMIT_MS - state.elapsedMs) / 1000)));
             } else {
               isTournamentChampion = true;
               if (state.mode === "daily") { state.dailyWins++; state.pendingCups = 1; state.pendingFreePicks = 2; state.xp += 250; rewards.push("👑 +250 XP"); }
               if (state.pendingCups > 0) { state.cups += state.pendingCups; rewards.push(`🏆 +${state.pendingCups}`); }
               if (state.pendingFreePicks > 0) { state.freePicks += state.pendingFreePicks; rewards.push(`🎯 +${state.pendingFreePicks}`); }
-              champBannerHtml = `<div class="champion-banner"><div class="champion-trophy">🏆</div><div style="font-size:1.15rem;font-weight:900;color:#fbbf24;">ČEMPIONA APSVEIKUMS!</div><div style="font-size:0.88rem;margin-top:4px;">Tu uzvarēji <strong>${stageLabel}</strong> un visu turnīru!</div></div>`;
+              champBannerHtml = `<div class="champion-banner"><div class="champion-trophy">🏆</div><div style="font-size:1.15rem;font-weight:900;color:#fbbf24;">${tr("champTitle")}</div><div style="font-size:0.88rem;margin-top:4px;">${tr("champDesc").replace("{stage}", stageLabel)}</div></div>`;
               state.tournRound = 0; state.tournTotalRounds = 0; state.pendingCups = 0; state.pendingFreePicks = 0;
             }
           }
@@ -1310,7 +1415,7 @@
         updateUI();
 
         $("resultTitle").textContent = isTournamentChampion ? `👑 ${tr("winTitle")}` : (isRoundAdvance ? tr("nextRoundTitle") : (isWin ? tr("winTitle") : tr("loseTitle")));
-        const rankLine = roundSim ? ` · Vieta: <strong>#${roundSim.myRank} / ${roundSim.total}</strong>` : "";
+        const rankLine = roundSim ? ` · ${tr("placeLabel")} <strong>#${roundSim.myRank} / ${roundSim.total}</strong>` : "";
         $("resultBody").innerHTML =
           `${flagHtml(state.country)} <strong>${state.user === "Viesis" ? tr("guest") : state.user}</strong> · ${lvlName(lvl)} · <strong>${formatTime(state.finalTimeMs)}</strong>${rankLine}` +
           champBannerHtml + timeoutNoteHtml + qualifierHtml + reachedStageHtml +
@@ -1394,14 +1499,6 @@
       $("brandHome")?.addEventListener("click", exitToHome);
       $("btnOpenLeaderboard")?.addEventListener("click", () => { renderLeaderboard(); openModal("modalLeaderboard"); });
       $("btnOpenTournament")?.addEventListener("click", () => { updateDailyButtons(); openModal("modalTournament"); });
-      $("btnSimulateDaily66")?.addEventListener("click", () => {
-        const myTime = state.finalTimeMs > 0 ? state.finalTimeMs : 155000;
-        const sim = buildRoundStandings(1, myTime, false);
-        $("dailyTop32Body").innerHTML = sim.combined.slice(0, 32).map((r, i) => `<tr class="${r.isMe ? "my-round-row" : ""}"><td>${i + 1}</td><td>${flagHtml(r.country)} ${r.name}</td><td><strong>${formatTime(r.timeMs)}</strong></td><td><span class="status-pill status-ok">Top 32</span></td></tr>`).join("");
-        $("dailySimRankBadge").textContent = `Tava vieta: #${sim.myRank} / ${sim.total}`;
-        $("dailyTop32Wrap").style.display = "block";
-        toast(`🏅 Tava vieta: #${sim.myRank} / ${sim.total}`);
-      });
       $("btnRegisterDailyTourn")?.addEventListener("click", startDailyTournament);
       $("btnPlayNextDailyRound")?.addEventListener("click", () => { closeModal("modalTournament"); startGame(4, "daily"); });
       document.querySelectorAll("[data-fixed-tourn]").forEach((btn) => btn.addEventListener("click", () => { const size = Number(btn.dataset.fixedTourn || 8); const cost = Number(btn.dataset.cost || 0); if (state.xp < cost) { toast(tr("needXp")); return; } state.xp -= cost; state.roundStandingsCache = {}; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3; updateUI(); closeModal("modalTournament"); startGame(Number($("fixedTournLevelSelect")?.value || 0), "tournament"); }));
