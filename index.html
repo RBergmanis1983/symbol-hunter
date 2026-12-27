@@ -733,6 +733,8 @@
           swFreeReplay: "0 XP (bez maksas)",
           swNeedXpTitle: "⚠️ Nepietiek XP punktu!",
           swNeedXpBody: "Šai istabai nepieciešami {cost} XP, bet tev ir {have} XP.",
+          tournNeedXpTitle: "⚠️ Nepietiek XP punktu turnīram!",
+          tournNeedXpBody: "Šim turnīram nepieciešami {cost} XP, bet tev ir {have} XP.",
           swBossWin: "👑 BOSS #{num} uzveikts!", swStageWin: "🎉 Posms #{num} pabeigts!",
           swTimeUpTitle: "⏱️ Laiks beidzies!", swTimeUpBody: "Posmā #{num} ({sec}s) nepaspēji atrast visus simbolus.",
           swTimeUpFallback: "Nepaspēji atrast visus simbolus.", swRetry: "🔄 Vēlreiz",
@@ -805,6 +807,8 @@
           swFreeReplay: "0 XP (free)",
           swNeedXpTitle: "⚠️ Not enough XP!",
           swNeedXpBody: "This room requires {cost} XP, and you have {have} XP.",
+          tournNeedXpTitle: "⚠️ Not enough XP for the tournament!",
+          tournNeedXpBody: "This tournament requires {cost} XP, and you have {have} XP.",
           swBossWin: "👑 BOSS #{num} defeated!", swStageWin: "🎉 Stage #{num} completed!",
           swTimeUpTitle: "⏱️ Time's up!", swTimeUpBody: "In stage #{num} ({sec}s) you didn't find all symbols.",
           swTimeUpFallback: "You didn't find all symbols.", swRetry: "🔄 Retry",
@@ -877,6 +881,8 @@
           swFreeReplay: "0 XP (gratis)",
           swNeedXpTitle: "⚠️ ¡No tienes suficientes XP!",
           swNeedXpBody: "Esta sala necesita {cost} XP y tienes {have} XP.",
+          tournNeedXpTitle: "⚠️ ¡No tienes suficientes XP para el torneo!",
+          tournNeedXpBody: "Este torneo necesita {cost} XP y tienes {have} XP.",
           swBossWin: "👑 ¡JEFE #{num} derrotado!", swStageWin: "🎉 ¡Nivel #{num} completado!",
           swTimeUpTitle: "⏱️ ¡Tiempo agotado!", swTimeUpBody: "En el nivel #{num} ({sec}s) no encontraste todos los símbolos.",
           swTimeUpFallback: "No encontraste todos los símbolos.", swRetry: "🔄 Reintentar",
@@ -949,6 +955,8 @@
           swFreeReplay: "0 XP (gratis)",
           swNeedXpTitle: "⚠️ XP insufficienti!",
           swNeedXpBody: "Questa stanza richiede {cost} XP e hai {have} XP.",
+          tournNeedXpTitle: "⚠️ XP insufficienti per il torneo!",
+          tournNeedXpBody: "Questo torneo richiede {cost} XP e hai {have} XP.",
           swBossWin: "👑 BOSS #{num} sconfitto!", swStageWin: "🎉 Livello #{num} completato!",
           swTimeUpTitle: "⏱️ Tempo scaduto!", swTimeUpBody: "Nel livello #{num} ({sec}s) non hai trovato tutti i simboli.",
           swTimeUpFallback: "Non hai trovato tutti i simboli.", swRetry: "🔄 Riprova",
@@ -1021,6 +1029,8 @@
           swFreeReplay: "0 XP (kostenlos)",
           swNeedXpTitle: "⚠️ Nicht genug XP!",
           swNeedXpBody: "Dieser Raum benötigt {cost} XP, du hast aber {have} XP.",
+          tournNeedXpTitle: "⚠️ Nicht genug XP für das Turnier!",
+          tournNeedXpBody: "Dieses Turnier benötigt {cost} XP, du hast aber {have} XP.",
           swBossWin: "👑 BOSS #{num} besiegt!", swStageWin: "🎉 Stufe #{num} abgeschlossen!",
           swTimeUpTitle: "⏱️ Zeit abgelaufen!", swTimeUpBody: "In Stufe #{num} ({sec}s) wurden nicht alle Symbole gefunden.",
           swTimeUpFallback: "Nicht alle Symbole gefunden.", swRetry: "🔄 Nochmal",
@@ -1093,6 +1103,8 @@
           swFreeReplay: "0 XP (gratuit)",
           swNeedXpTitle: "⚠️ Pas assez d'XP !",
           swNeedXpBody: "Cette salle nécessite {cost} XP et vous avez {have} XP.",
+          tournNeedXpTitle: "⚠️ Pas assez d'XP pour le tournoi !",
+          tournNeedXpBody: "Ce tournoi nécessite {cost} XP et vous avez {have} XP.",
           swBossWin: "👑 BOSS #{num} vaincu !", swStageWin: "🎉 Niveau #{num} terminé !",
           swTimeUpTitle: "⏱️ Temps écoulé !", swTimeUpBody: "Au niveau #{num} ({sec}s), vous n'avez pas trouvé tous les symboles.",
           swTimeUpFallback: "Vous n'avez pas trouvé tous les symboles.", swRetry: "🔄 Rejouer",
@@ -1901,7 +1913,18 @@
 
       function startDailyTournament() {
         if (hasPlayedDailyToday()) { toast(tr("dailyOnceMsg")); return; }
-        if (state.xp < 500) { toast(tr("needXp")); return; }
+        if (state.xp < 500) {
+          closeModal("modalTournament");
+          $("roundStandingsSection").style.display = "none";
+          $("resultTitle").textContent = tr("tournNeedXpTitle");
+          $("resultBody").innerHTML = `<div style="padding:18px;border-radius:16px;background:rgba(239,68,68,0.18);border:2px solid var(--err);text-align:center;">
+            <div style="font-size:2.4rem;line-height:1.1;margin-bottom:8px;">⚡</div>
+            <div style="font-size:1.15rem;font-weight:800;">${tr("tournNeedXpBody").replace("{cost}", 500).replace("{have}", state.xp)}</div>
+          </div>`;
+          $("btnPlayAgain").style.display = "none";
+          openModal("modalResult");
+          return;
+        }
         state.xp -= 500; state.dailyPlayedDate = currentDailySlotKey(); state.roundStandingsCache = {};
         state.pendingCups = 1; state.pendingFreePicks = 2; state.tournRound = 1; state.tournTotalRounds = 5;
         if (typeof window.__shRegisterTournament === "function") {
@@ -2269,7 +2292,41 @@
         const size = Number(btn.dataset.fixedTourn || 8);
         const cost = Number(btn.dataset.cost || 0);
         const lvlIdx = Number($("fixedTournLevelSelect")?.value || 1);
-        if (state.xp < cost) { toast(tr("needXp")); return; }
+        if (state.xp < cost) {
+          closeModal("modalTournament");
+          $("roundStandingsSection").style.display = "none";
+          $("resultTitle").textContent = tr("tournNeedXpTitle");
+          $("resultBody").innerHTML = `<div style="padding:18px;border-radius:16px;background:rgba(239,68,68,0.18);border:2px solid var(--err);text-align:center;">
+            <div style="font-size:2.4rem;line-height:1.1;margin-bottom:8px;">⚡</div>
+            <div style="font-size:1.15rem;font-weight:800;">${tr("tournNeedXpBody").replace("{cost}", cost).replace("{have}", state.xp)}</div>
+          </div>`;
+          $("btnPlayAgain").style.display = "none";
+          openModal("modalResult");
+          return;
+        }
+        state.xp -= cost; state.roundStandingsCache = {}; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3;
+        if (typeof window.__shRegisterTournament === "function") {
+          window.__shRegisterTournament({ type: "fixed", levelIdx, capacity: size, timeSec: 300 });
+        }
+        updateUI(); closeModal("modalTournament"); startGame(lvlIdx, "tournament");
+      }));
+      document.querySelectorAll("[data-timed-tourn]").forEach((btn) => btn.addEventListener("click", () => {
+        const size = Number(btn.dataset.timedTourn || 8);
+        const cost = Number(btn.dataset.cost || 0);
+        const timeSec = Number(btn.dataset.time || 30);
+        const lvlIdx = Number($("timedTournLevelSelect")?.value || 1);
+        if (state.xp < cost) {
+          closeModal("modalTournament");
+          $("roundStandingsSection").style.display = "none";
+          $("resultTitle").textContent = tr("tournNeedXpTitle");
+          $("resultBody").innerHTML = `<div style="padding:18px;border-radius:16px;background:rgba(239,68,68,0.18);border:2px solid var(--err);text-align:center;">
+            <div style="font-size:2.4rem;line-height:1.1;margin-bottom:8px;">⚡</div>
+            <div style="font-size:1.15rem;font-weight:800;">${tr("tournNeedXpBody").replace("{cost}", cost).replace("{have}", state.xp)}</div>
+          </div>`;
+          $("btnPlayAgain").style.display = "none";
+          openModal("modalResult");
+          return;
+        }
         state.xp -= cost; state.roundStandingsCache = {}; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3;
         if (typeof window.__shRegisterTournament === "function") {
           window.__shRegisterTournament({ type: "fixed", levelIdx, capacity: size, timeSec: 300 });
