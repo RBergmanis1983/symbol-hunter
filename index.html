@@ -1145,7 +1145,7 @@
       };
 
       const COUNTRIES = [
-        { code: "LV", name: "Latvija", flag: "🇱🇻" }, { code: "LT", name: "Lietuva", flag: "🇱🇹" }, { code: "EE", name: "Igaunija", flag: "🇪🇪" },
+        { code: "EE", name: "Igaunija", flag: "🇪🇪" }, { code: "LV", name: "Latvija", flag: "🇱🇻" }, { code: "LT", name: "Lietuva", flag: "🇱🇹" },
         { code: "AF", name: "Afganistāna", flag: "🇦🇫" }, { code: "AL", name: "Albānija", flag: "🇦🇱" }, { code: "DZ", name: "Alžīrija", flag: "🇩🇿" },
         { code: "AD", name: "Andora", flag: "🇦🇩" }, { code: "AO", name: "Angola", flag: "🇦🇴" }, { code: "AR", name: "Argentīna", flag: "🇦🇷" },
         { code: "AM", name: "Armēnija", flag: "🇦🇲" }, { code: "AU", name: "Austrālija", flag: "🇦🇺" }, { code: "AT", name: "Austrija", flag: "🇦🇹" },
@@ -2431,6 +2431,17 @@
     window.__shSyncPlayer = () => {
       if (auth.currentUser) syncPlayerToFirestore(auth.currentUser);
     };
+
+    onAuthStateChanged(auth, async (user) => {
+      const loggedOut = $("authLoggedOutView");
+      const loggedIn = $("authLoggedInView");
+      if (user) {
+        if (loggedOut) loggedOut.style.display = "none";
+        if (loggedIn) loggedIn.style.display = "flex";
+        if ($("authProviderStatus")) $("authProviderStatus").textContent = user.displayName || "Google lietotājs";
+        if ($("authProviderEmail")) $("authProviderEmail").textContent = user.email || "";
+        if (window.__shState) {
+          window.__shState.authProvider = "google";
           window.__shState.authEmail = user.email || "";
         }
         await loadPlayerFromFirestore(user);
