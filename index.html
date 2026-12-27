@@ -2169,8 +2169,9 @@
         state.running = false;
         cancelAnimationFrame(state.rafId);
         const stage = state.activeWorldStage;
-        const elapsed = Math.min(state.timeLimitMs, (Date.now() - state.startTimeMs) + state.penaltyMs);
+        const elapsed = Math.min(state.timeLimitMs, (Date.now() - state.startMs) + state.penaltyMs);
         $("roundStandingsSection").style.display = "none";
+        state.worldCanAdvance = false;
 
         if (!timeUp && stage) {
           const firstClear = !state.worldCompleted.includes(stage.num);
@@ -2181,6 +2182,7 @@
           if (stage.num >= state.worldUnlockedUpTo && stage.num < 100) {
             state.worldUnlockedUpTo = stage.num + 1;
           }
+          state.worldCanAdvance = stage.num < 100;
           let rewardMsg = firstClear
             ? `${tr("swRewardLabel")}: +${stage.rewardXp} XP`
             : tr("swAlreadyClaimed");
@@ -2205,7 +2207,9 @@
             : tr("swTimeUpFallback");
         }
         $("btnPlayAgain").style.display = "inline-flex";
-        $("btnPlayAgain").textContent = tr("swRetry");
+        $("btnPlayAgain").textContent = state.worldCanAdvance
+          ? `${tr("btnNextRound")} (#${stage.num + 1})`
+          : tr("swRetry");
         openModal("modalResult");
       }
 
@@ -2236,7 +2240,14 @@
       }));
       $("btnPlayAgain")?.addEventListener("click", () => {
         closeModal("modalResult");
-        if (state.mode === "world" && state.activeWorldStage) { startSymbolWorldStage(state.activeWorldStage); return; }
+        if (state.mode === "world" && state.activeWorldStage) {
+          if (state.worldCanAdvance && state.activeWorldStage.num < 100) {
+            const nextStage = SW_STAGES.find((x) => x.num === state.activeWorldStage.num + 1);
+            if (nextStage) { startSymbolWorldStage(nextStage); return; }
+          }
+          startSymbolWorldStage(state.activeWorldStage);
+          return;
+        }
         if (state.tournTotalRounds > 0 && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds) startGame(state.levelIdx, state.mode);
         else startGame(state.levelIdx, "free");
       });
