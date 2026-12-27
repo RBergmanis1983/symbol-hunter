@@ -303,18 +303,10 @@
     }
     .champion-trophy { font-size: 3.2rem; line-height: 1.1; }
 
-    /* Simbolu pasaules (100 posmu kampaņas) stili */
     .sw-node {
       transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      padding: 10px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-      background: var(--panel);
+      border-radius: 14px; border: 1px solid var(--border); padding: 10px; text-align: left;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px; background: var(--panel);
     }
     .sw-node:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent-2); }
     .sw-node.sw-boss { border-color: rgba(251, 191, 36, 0.7); background: rgba(245, 158, 11, 0.14); }
@@ -328,12 +320,7 @@
       100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -110px)) scale(1.25); }
     }
     .sw-spark {
-      position: fixed;
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      pointer-events: none;
-      z-index: 3200;
+      position: fixed; width: 9px; height: 9px; border-radius: 999px; pointer-events: none; z-index: 3200;
       animation: swFireworkBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
@@ -708,7 +695,7 @@
     </div>
   </div>
 
-  <!-- Simbolu pasaule Modal (bez demo pogām) -->
+  <!-- Simbolu pasaule Modal -->
   <div class="modal-backdrop" id="modalSymbolWorld">
     <div class="modal" style="width:min(960px,100%);">
       <div class="modal-head">
@@ -717,6 +704,7 @@
           <div class="level-meta" data-i18n="swSubtitle">100 simbolu ceļš · 1 spēle: 200 XP · Parastā kārta: +50 XP · Bosi (#20, #40, #60, #80, #100): +500 XP & 🎯 +1</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="badge" id="swXpBadge">✨ 0 XP</span>
           <span class="badge" id="swProgressBadge">🗺️ 0 / 100</span>
           <button class="btn-sm" data-close="modalSymbolWorld">✕</button>
         </div>
@@ -739,8 +727,10 @@
           btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnīrs", btnSymbolWorld: "🗺️ Simbolu pasaule", btnCodex: "📖 Simbolu grāmata", btnShop: "🛒 Veikals",
           swTitle: "🗺️ Simbolu pasaule",
           swSubtitle: "100 simbolu ceļš · 1 spēle: 200 XP · Parastā kārta: +50 XP · Bosi (#20, #40, #60, #80, #100): +500 XP & 🎯 +1",
+          swXpAvailable: "Pieejams",
           swAll: "🗺️ Visi (1–100)", swWorldLabel: "pasaule", swSymShort: "simb.", swCellsShort: "lauc.",
           swRewardLabel: "Balva", swAlreadyClaimed: "Bonuss par šo istabu jau saņemts (0 XP)", swFreeGameBonus: "Brīvā spēle 🎯 +1!",
+          swFreeReplay: "0 XP (bez maksas)",
           swBossWin: "👑 BOSS #{num} uzveikts!", swStageWin: "🎉 Posms #{num} pabeigts!",
           swTimeUpTitle: "⏱️ Laiks beidzies!", swTimeUpBody: "Posmā #{num} ({sec}s) nepaspēji atrast visus simbolus.",
           swTimeUpFallback: "Nepaspēji atrast visus simbolus.", swRetry: "🔄 Vēlreiz",
@@ -807,8 +797,10 @@
           btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournament", btnSymbolWorld: "🗺️ Symbol World", btnCodex: "📖 Symbol Book", btnShop: "🛒 Shop",
           swTitle: "🗺️ Symbol World",
           swSubtitle: "100-symbol journey · 1 game: 200 XP · Normal stage: +50 XP · Bosses (#20, #40, #60, #80, #100): +500 XP & 🎯 +1",
+          swXpAvailable: "Available",
           swAll: "🗺️ All (1–100)", swWorldLabel: "World", swSymShort: "sym.", swCellsShort: "cells",
           swRewardLabel: "Reward", swAlreadyClaimed: "Bonus for this room already claimed (0 XP)", swFreeGameBonus: "Free game 🎯 +1!",
+          swFreeReplay: "0 XP (free)",
           swBossWin: "👑 BOSS #{num} defeated!", swStageWin: "🎉 Stage #{num} completed!",
           swTimeUpTitle: "⏱️ Time's up!", swTimeUpBody: "In stage #{num} ({sec}s) you didn't find all symbols.",
           swTimeUpFallback: "You didn't find all symbols.", swRetry: "🔄 Retry",
@@ -875,8 +867,10 @@
           btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnSymbolWorld: "🗺️ Mundo de Símbolos", btnCodex: "📖 Libro de Símbolos", btnShop: "🛒 Tienda",
           swTitle: "🗺️ Mundo de Símbolos",
           swSubtitle: "Ruta de 100 símbolos · 1 partida: 200 XP · Nivel normal: +50 XP · Jefes (#20, #40, #60, #80, #100): +500 XP y 🎯 +1",
+          swXpAvailable: "Disponible",
           swAll: "🗺️ Todos (1–100)", swWorldLabel: "Mundo", swSymShort: "símb.", swCellsShort: "casillas",
           swRewardLabel: "Recompensa", swAlreadyClaimed: "El bono de esta sala ya fue reclamado (0 XP)", swFreeGameBonus: "¡Partida gratis 🎯 +1!",
+          swFreeReplay: "0 XP (gratis)",
           swBossWin: "👑 ¡JEFE #{num} derrotado!", swStageWin: "🎉 ¡Nivel #{num} completado!",
           swTimeUpTitle: "⏱️ ¡Tiempo agotado!", swTimeUpBody: "En el nivel #{num} ({sec}s) no encontraste todos los símbolos.",
           swTimeUpFallback: "No encontraste todos los símbolos.", swRetry: "🔄 Reintentar",
@@ -942,9 +936,11 @@
           appTitle: "Cacciatore di Simboli", profilePrefix: "Profilo:", guest: "Ospite",
           btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnSymbolWorld: "🗺️ Mondo dei Simboli", btnCodex: "📖 Libro dei Simboli", btnShop: "🛒 Negozio",
           swTitle: "🗺️ Mondo dei Simboli",
-          swSubtitle: "Percorso di 100 simboli · 1 partita: 200 XP · Livello normale: +50 XP · Boss (#20, #40, #60, #80, #100): +500 XP e 🎯 +1",
+          swSubtitle: "Percorso di 100 simboli · 1 partita: 200 XP · Livello normal: +50 XP · Boss (#20, #40, #60, #80, #100): +500 XP e 🎯 +1",
+          swXpAvailable: "Disponibile",
           swAll: "🗺️ Tutti (1–100)", swWorldLabel: "Mondo", swSymShort: "simb.", swCellsShort: "caselle",
           swRewardLabel: "Premio", swAlreadyClaimed: "Bonus per questa stanza già riscattato (0 XP)", swFreeGameBonus: "Partita gratis 🎯 +1!",
+          swFreeReplay: "0 XP (gratis)",
           swBossWin: "👑 BOSS #{num} sconfitto!", swStageWin: "🎉 Livello #{num} completato!",
           swTimeUpTitle: "⏱️ Tempo scaduto!", swTimeUpBody: "Nel livello #{num} ({sec}s) non hai trovato tutti i simboli.",
           swTimeUpFallback: "Non hai trovato tutti i simboli.", swRetry: "🔄 Riprova",
@@ -1011,8 +1007,10 @@
           btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnier", btnSymbolWorld: "🗺️ Symbolwelt", btnCodex: "📖 Symbolbuch", btnShop: "🛒 Shop",
           swTitle: "🗺️ Symbolwelt",
           swSubtitle: "100-Symbole-Reise · 1 Spiel: 200 XP · Normale Stufe: +50 XP · Bosse (#20, #40, #60, #80, #100): +500 XP & 🎯 +1",
+          swXpAvailable: "Verfügbar",
           swAll: "🗺️ Alle (1–100)", swWorldLabel: "Welt", swSymShort: "Symb.", swCellsShort: "Felder",
           swRewardLabel: "Belohnung", swAlreadyClaimed: "Bonus für diesen Raum bereits erhalten (0 XP)", swFreeGameBonus: "Freispiel 🎯 +1!",
+          swFreeReplay: "0 XP (kostenlos)",
           swBossWin: "👑 BOSS #{num} besiegt!", swStageWin: "🎉 Stufe #{num} abgeschlossen!",
           swTimeUpTitle: "⏱️ Zeit abgelaufen!", swTimeUpBody: "In Stufe #{num} ({sec}s) wurden nicht alle Symbole gefunden.",
           swTimeUpFallback: "Nicht alle Symbole gefunden.", swRetry: "🔄 Nochmal",
@@ -1079,8 +1077,10 @@
           btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournoi", btnSymbolWorld: "🗺️ Monde des Symboles", btnCodex: "📖 Livre des Symboles", btnShop: "🛒 Boutique",
           swTitle: "🗺️ Monde des Symboles",
           swSubtitle: "Parcours de 100 symboles · 1 partie : 200 XP · Niveau normal : +50 XP · Boss (#20, #40, #60, #80, #100) : +500 XP & 🎯 +1",
+          swXpAvailable: "Disponible",
           swAll: "🗺️ Tous (1–100)", swWorldLabel: "Monde", swSymShort: "symb.", swCellsShort: "cases",
           swRewardLabel: "Récompense", swAlreadyClaimed: "Bonus pour cette salle déjà obtenu (0 XP)", swFreeGameBonus: "Partie gratuite 🎯 +1 !",
+          swFreeReplay: "0 XP (gratuit)",
           swBossWin: "👑 BOSS #{num} vaincu !", swStageWin: "🎉 Niveau #{num} terminé !",
           swTimeUpTitle: "⏱️ Temps écoulé !", swTimeUpBody: "Au niveau #{num} ({sec}s), vous n'avez pas trouvé tous les symboles.",
           swTimeUpFallback: "Vous n'avez pas trouvé tous les symboles.", swRetry: "🔄 Rejouer",
@@ -1312,7 +1312,7 @@
         mistakes: 0, elapsedMs: 0, startTimeMs: 0, penaltyMs: 0, timeLimitMs: 0,
         dailyWaitSec: 0, dailyWaitTimerId: 0, lastFrame: 0, lastBeepSec: -1, rafId: 0,
         pendingCups: 0, pendingFreePicks: 0, tournRound: 0, tournTotalRounds: 0, tournTitle: "",
-        activeWorldStage: null, worldActiveTab: 0,
+        activeWorldStage: null, worldActiveTab: 0, worldCanAdvance: false,
         duelOpp: PLAYERS[0], activeDuelId: null, dailySimEntries: null, roundStandingsCache: {}
       };
       window.__shState = state;
@@ -1898,7 +1898,7 @@
         updateUI(); closeModal("modalTournament"); startGame(4, "daily");
       }
 
-      // === SIMBOLU PASAULE (100 simbolu ceļš, bez demo pogām) ===
+      // === SIMBOLU PASAULE (100 simbolu ceļš) ===
       const SW_WORLDS = [
         { id: 1, key: "egypt", name: "Ēģipte", icon: "☥", from: 1, to: 20, size: 6, targets: 3 },
         { id: 2, key: "war", name: "Kara laiks", icon: "🧭", from: 21, to: 40, size: 8, targets: 3 },
@@ -2000,6 +2000,8 @@
       function renderSymbolWorldStages() {
         const container = $("swStagesContainer");
         if (!container) return;
+        const xpBadge = $("swXpBadge");
+        if (xpBadge) xpBadge.textContent = `✨ ${state.xp} XP · ${tr("swXpAvailable")}`;
         const badge = $("swProgressBadge");
         if (badge) badge.textContent = `🗺️ ${state.worldCompleted.length} / 100`;
 
@@ -2020,7 +2022,7 @@
               <div class="level-meta" style="font-size:0.72rem;line-height:1.3;">
                 <div>${swGridLabel(s)} · ${s.targets} ${tr("swSymShort")}</div>
                 <div style="color:var(--accent-2);font-weight:700;">⏱️ ${s.timeLimitSec}s</div>
-                <div style="color:var(--warn);">${done ? "0 XP (bez maksas)" : `${s.isBoss ? "BOSS · +500 XP · 🎯 +1" : "+50 XP"} · 200 XP`}</div>
+                <div style="color:var(--warn);">${done ? tr("swFreeReplay") : `${s.isBoss ? "BOSS · +500 XP · 🎯 +1" : "+50 XP"} · 200 XP`}</div>
               </div>
             </button>`;
           }).join("");
@@ -2046,6 +2048,7 @@
         const isReplay = state.worldCompleted.includes(stage.num);
         if (!isReplay && state.xp < stage.costXp) {
           toast(`${tr("needXp")} (${stage.costXp} XP)`);
+          exitToHome();
           return;
         }
         if (!isReplay) {
@@ -2056,6 +2059,7 @@
 
         state.activeWorldStage = stage;
         state.mode = "world";
+        state.worldCanAdvance = false;
         state.found = new Set();
         state.mistakes = 0;
         state.penaltyMs = 0;
@@ -2210,13 +2214,25 @@
             : tr("swTimeUpFallback");
         }
         $("btnPlayAgain").style.display = "inline-flex";
-        $("btnPlayAgain").textContent = state.worldCanAdvance
+        $("btnPlayAgain").textContent = (state.worldCanAdvance && stage)
           ? `${tr("btnNextRound")} (#${stage.num + 1})`
           : tr("swRetry");
         openModal("modalResult");
       }
 
-      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => { const id = b.dataset.close; closeModal(id); if (id === "modalResult") exitToHome(); }));
+      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => {
+        const id = b.dataset.close;
+        closeModal(id);
+        if (id === "modalResult") {
+          const wasWorld = state.mode === "world";
+          exitToHome();
+          if (wasWorld) {
+            renderSymbolWorldTabs();
+            renderSymbolWorldStages();
+            openModal("modalSymbolWorld");
+          }
+        }
+      }));
       $("btnOpenSymbolWorld")?.addEventListener("click", () => { renderSymbolWorldTabs(); renderSymbolWorldStages(); openModal("modalSymbolWorld"); });
       $("btnSoundToggle")?.addEventListener("click", () => { state.soundOn = !state.soundOn; $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕"; saveLocalState(); });
       $("btnThemeToggle")?.addEventListener("click", () => { document.body.classList.toggle("light"); $("btnThemeToggle").textContent = document.body.classList.contains("light") ? "🌙" : "☀️"; });
@@ -2234,6 +2250,18 @@
         const size = Number(btn.dataset.fixedTourn || 8);
         const cost = Number(btn.dataset.cost || 0);
         const lvlIdx = Number($("fixedTournLevelSelect")?.value || 1);
+        if (state.xp < cost) { toast(tr("needXp")); return; }
+        state.xp -= cost; state.roundStandingsCache = {}; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3;
+        if (typeof window.__shRegisterTournament === "function") {
+          window.__shRegisterTournament({ type: "fixed", levelIdx, capacity: size, timeSec: 300 });
+        }
+        updateUI(); closeModal("modalTournament"); startGame(lvlIdx, "tournament");
+      }));
+      document.querySelectorAll("[data-timed-tourn]").forEach((btn) => btn.addEventListener("click", () => {
+        const size = Number(btn.dataset.timedTourn || 8);
+        const cost = Number(btn.dataset.cost || 0);
+        const timeSec = Number(btn.dataset.time || 30);
+        const lvlIdx = Number($("timedTournLevelSelect")?.value || 1);
         if (state.xp < cost) { toast(tr("needXp")); return; }
         state.xp -= cost; state.roundStandingsCache = {}; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3;
         if (typeof window.__shRegisterTournament === "function") {
@@ -2435,6 +2463,7 @@
         if ($("rankLabel")) $("rankLabel").textContent = `${s.xp >= 500 ? "Ātrais Mednieks" : "Iesācējs"} · ${s.xp} XP`;
         if ($("cupsSummaryLabel")) $("cupsSummaryLabel").textContent = `🏆 ${s.cups} · 🎯 ${s.freePicks}`;
         if ($("streakLabel")) $("streakLabel").textContent = `🔥 ${s.streak}`;
+        if ($("swXpBadge")) $("swXpBadge").textContent = `✨ ${s.xp} XP`;
         if ($("swProgressBadge")) $("swProgressBadge").textContent = `🗺️ ${s.worldCompleted.length} / 100`;
       } catch (err) {
         console.warn("Firestore ielādes kļūda:", err);
