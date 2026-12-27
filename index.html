@@ -303,6 +303,40 @@
     }
     .champion-trophy { font-size: 3.2rem; line-height: 1.1; }
 
+    /* Simbolu pasaules (100 posmu kampaņas) stili */
+    .sw-node {
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--panel);
+    }
+    .sw-node:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent-2); }
+    .sw-node.sw-boss { border-color: rgba(251, 191, 36, 0.7); background: rgba(245, 158, 11, 0.14); }
+    .sw-node.sw-done { border-color: rgba(16, 185, 129, 0.6); background: rgba(16, 185, 129, 0.14); }
+    .sw-node.sw-locked { opacity: 0.45; cursor: not-allowed; }
+    .sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+    .sw-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    @keyframes swFireworkBurst {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.3); }
+      75% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -110px)) scale(1.25); }
+    }
+    .sw-spark {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 3200;
+      animation: swFireworkBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(20px);
       padding: 11px 18px; border-radius: 999px; background: #0f172a; color: #fff;
@@ -332,6 +366,7 @@
       <div class="top-actions">
         <button class="btn-sm" id="btnOpenLeaderboard">🏆 Top 10</button>
         <button class="btn-sm" id="btnOpenTournament">⚔️ Turnīrs</button>
+        <button class="btn-sm btn-accent" id="btnOpenSymbolWorld">🗺️ Simbolu pasaule</button>
         <button class="btn-sm" id="btnOpenCodex">📖 Simbolu grāmata</button>
         <button class="btn-sm btn-warning" id="btnOpenShop">🛒 Veikals</button>
         <button class="btn-sm btn-accent" id="btnOpenInvite">👥 Uzaicināt draugu</button>
@@ -670,6 +705,24 @@
       <div class="modal-head"><h3 data-i18n="flagTitle">🌍 Izvēlies valsti</h3><button class="btn-sm" data-close="modalFlagPicker">✕</button></div>
       <div class="form-row"><input id="flagSearchInput" type="text" data-i18n-ph="phSearchCountry" placeholder="Meklēt valsti..." /></div>
       <div class="flag-picker-grid" id="flagPickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- Simbolu pasaule Modal (bez demo pogām) -->
+  <div class="modal-backdrop" id="modalSymbolWorld">
+    <div class="modal" style="width:min(960px,100%);">
+      <div class="modal-head">
+        <div>
+          <h3>🗺️ Simbolu pasaule</h3>
+          <div class="level-meta">100 simbolu ceļš · 1 spēle: 200 XP · Parastā kārta: +50 XP · Bosi (#20, #40, #60, #80, #100): +500 XP & 🎯 +1</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="badge" id="swProgressBadge">🗺️ 0 / 100</span>
+          <button class="btn-sm" data-close="modalSymbolWorld">✕</button>
+        </div>
+      </div>
+      <div id="swWorldTabs" class="sw-tabs"></div>
+      <div id="swStagesContainer" style="display:flex;flex-direction:column;gap:16px;"></div>
     </div>
   </div>
 
@@ -1206,11 +1259,13 @@
       const state = {
         user: "Viesis", authProvider: "", authEmail: "", country: "LV", lang: "lv", soundOn: true,
         xp: 1200, cups: 0, dailyWins: 0, streak: 0, lastPlayedDate: "", dailyPlayedDate: "", freePicks: 0, unlockedCodex: [],
+        worldCompleted: [], worldUnlockedUpTo: 1, worldClaimedMilestones: [],
         isPro: false, gamesPlayed: 0, totalHits: 0, totalMistakes: 0, totalTimeMs: 0, gamesByLevel: {}, bestByLevel: {},
         levelIdx: 0, mode: "free", running: false, targets: [], found: new Set(), targetTimes: {}, finalTimeMs: 0,
         mistakes: 0, elapsedMs: 0, startTimeMs: 0, penaltyMs: 0, timeLimitMs: 0,
         dailyWaitSec: 0, dailyWaitTimerId: 0, lastFrame: 0, lastBeepSec: -1, rafId: 0,
         pendingCups: 0, pendingFreePicks: 0, tournRound: 0, tournTotalRounds: 0, tournTitle: "",
+        activeWorldStage: null, worldActiveTab: 0,
         duelOpp: PLAYERS[0], activeDuelId: null, dailySimEntries: null, roundStandingsCache: {}
       };
       window.__shState = state;
@@ -1232,6 +1287,9 @@
           if (typeof d.dailyPlayedDate === "string") state.dailyPlayedDate = d.dailyPlayedDate;
           if (typeof d.freePicks === "number") state.freePicks = d.freePicks;
           if (Array.isArray(d.unlockedCodex)) state.unlockedCodex = d.unlockedCodex;
+          if (Array.isArray(d.worldCompleted)) state.worldCompleted = d.worldCompleted;
+          if (typeof d.worldUnlockedUpTo === "number") state.worldUnlockedUpTo = Math.max(1, d.worldUnlockedUpTo);
+          if (Array.isArray(d.worldClaimedMilestones)) state.worldClaimedMilestones = d.worldClaimedMilestones;
           if (typeof d.isPro === "boolean") state.isPro = d.isPro;
           if (typeof d.gamesPlayed === "number") state.gamesPlayed = d.gamesPlayed;
           if (typeof d.totalHits === "number") state.totalHits = d.totalHits;
@@ -1249,6 +1307,8 @@
             xp: state.xp, cups: state.cups, dailyWins: state.dailyWins, streak: state.streak,
             lastPlayedDate: state.lastPlayedDate, dailyPlayedDate: state.dailyPlayedDate,
             freePicks: state.freePicks, unlockedCodex: state.unlockedCodex, isPro: state.isPro,
+            worldCompleted: state.worldCompleted, worldUnlockedUpTo: state.worldUnlockedUpTo,
+            worldClaimedMilestones: state.worldClaimedMilestones,
             gamesPlayed: state.gamesPlayed, totalHits: state.totalHits, totalMistakes: state.totalMistakes,
             totalTimeMs: state.totalTimeMs, gamesByLevel: state.gamesByLevel, bestByLevel: state.bestByLevel
           }));
@@ -1786,10 +1846,315 @@
         updateUI(); closeModal("modalTournament"); startGame(4, "daily");
       }
 
+      // === SIMBOLU PASAULE (100 simbolu ceļš, bez demo pogām) ===
+      const SW_WORLDS = [
+        { id: 1, name: "Ēģipte", icon: "☥", from: 1, to: 20, size: 6, targets: 3 },
+        { id: 2, name: "Kara laiks", icon: "🧭", from: 21, to: 40, size: 8, targets: 3 },
+        { id: 3, name: "Rūnas", icon: "ᛉ", from: 41, to: 60, size: 10, targets: 4 },
+        { id: 4, name: "Kosmoss", icon: "🪐", from: 61, to: 80, size: 12, targets: 4 },
+        { id: 5, name: "Baltu zīmes", icon: "✦", from: 81, to: 100, size: 14, targets: 5 }
+      ];
+      const SW_STAGES = [];
+      for (let i = 1; i <= 100; i++) {
+        const w = SW_WORLDS.find((x) => i >= x.from && i <= x.to) || SW_WORLDS[0];
+        const isBoss = i % 20 === 0;
+        const timeLimitSec = i <= 10
+          ? 30
+          : i <= 19
+            ? 25
+            : i === 20
+              ? 20
+              : i <= 40
+                ? (isBoss ? 25 : 35)
+                : i <= 60
+                  ? (isBoss ? 35 : 40)
+                  : i <= 80
+                    ? (isBoss ? 50 : 65)
+                    : (isBoss ? 60 : 75);
+        const cols = i === 20 ? 10 : i === 100 ? 18 : w.size;
+        const totalCells = i === 20 ? 50 : i === 100 ? 324 : (w.size * w.size);
+        const gridLabel = i === 20 ? "5×10 (50 lauc.)" : i === 100 ? "18×18" : `${w.size}×${w.size}`;
+        SW_STAGES.push({
+          num: i,
+          worldId: w.id,
+          worldName: w.name,
+          icon: isBoss ? "👑" : w.icon,
+          size: i === 100 ? 18 : w.size,
+          cols,
+          totalCells,
+          gridLabel,
+          targets: isBoss ? 5 : w.targets,
+          timeLimitSec,
+          isBoss,
+          costXp: 200,
+          rewardXp: isBoss ? 500 : 50
+        });
+      }
+
+      function launchSwBossFireworks() {
+        const colors = ["#fbbf24", "#22d3ee", "#34d399", "#f472b6", "#a78bfa", "#fb7185"];
+        const bursts = [
+          { cx: "22%", cy: "32%" }, { cx: "78%", cy: "30%" },
+          { cx: "50%", cy: "24%" }, { cx: "30%", cy: "65%" }, { cx: "70%", cy: "62%" }
+        ];
+        bursts.forEach((b, bIdx) => {
+          setTimeout(() => {
+            for (let i = 0; i < 16; i++) {
+              const angle = (Math.PI * 2 * i) / 16;
+              const dist = 55 + Math.random() * 65;
+              const spark = document.createElement("span");
+              spark.className = "sw-spark";
+              spark.style.left = b.cx;
+              spark.style.top = b.cy;
+              spark.style.background = colors[(i + bIdx) % colors.length];
+              spark.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+              spark.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+              document.body.appendChild(spark);
+              setTimeout(() => spark.remove(), 1250);
+            }
+          }, bIdx * 170);
+        });
+      }
+
+      function renderSymbolWorldTabs() {
+        const wrap = $("swWorldTabs");
+        if (!wrap) return;
+        const allActive = state.worldActiveTab === 0;
+        const btns = [
+          `<button type="button" class="btn-sm ${allActive ? "btn-primary" : ""}" data-swwid="0">🗺️ Visi (1–100)</button>`,
+          ...SW_WORLDS.map((w) =>
+            `<button type="button" class="btn-sm ${state.worldActiveTab === w.id ? "btn-primary" : ""}" data-swwid="${w.id}">${w.icon} ${w.id}. ${w.name}</button>`
+          )
+        ];
+        wrap.innerHTML = btns.join("");
+        wrap.querySelectorAll("[data-swwid]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.worldActiveTab = Number(btn.dataset.swwid);
+            renderSymbolWorldTabs();
+            renderSymbolWorldStages();
+          });
+        });
+      }
+
+      function renderSymbolWorldStages() {
+        const container = $("swStagesContainer");
+        if (!container) return;
+        const badge = $("swProgressBadge");
+        if (badge) badge.textContent = `🗺️ ${state.worldCompleted.length} / 100`;
+
+        const showAll = state.worldActiveTab === 0;
+        const worldsToRender = showAll ? SW_WORLDS : [SW_WORLDS.find((x) => x.id === state.worldActiveTab) || SW_WORLDS[0]];
+
+        container.innerHTML = worldsToRender.map((world) => {
+          const list = SW_STAGES.filter((s) => s.worldId === world.id);
+          const cards = list.map((s) => {
+            const done = state.worldCompleted.includes(s.num);
+            const unlocked = s.num <= state.worldUnlockedUpTo;
+            const cls = !unlocked ? "sw-locked" : s.isBoss ? "sw-boss" : done ? "sw-done" : "";
+            return `<button type="button" data-swstage="${s.num}" ${!unlocked ? "disabled" : ""} class="sw-node ${cls}">
+              <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+                <strong style="font-size:0.88rem;">#${s.num}</strong>
+                <span>${!unlocked ? "🔒" : s.isBoss ? "👑" : done ? "✅" : s.icon}</span>
+              </div>
+              <div class="level-meta" style="font-size:0.72rem;line-height:1.3;">
+                <div>${s.gridLabel} · ${s.targets} simb.</div>
+                <div style="color:var(--accent-2);font-weight:700;">⏱️ ${s.timeLimitSec}s</div>
+                <div style="color:var(--warn);">${s.isBoss ? "BOSS · +500 XP · 🎯 +1" : "+50 XP"} · 200 XP</div>
+              </div>
+            </button>`;
+          }).join("");
+
+          return `<div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:8px;">
+              <strong style="color:var(--warn);">${world.icon} ${world.id}. pasaule: ${world.name} (${world.from}–${world.to})</strong>
+              <span class="level-meta">${world.size}×${world.size} · ${world.targets} simb.</span>
+            </div>
+            <div class="sw-grid">${cards}</div>
+          </div>`;
+        }).join("");
+
+        container.querySelectorAll("[data-swstage]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const st = SW_STAGES.find((x) => x.num === Number(btn.dataset.swstage));
+            if (st) startSymbolWorldStage(st);
+          });
+        });
+      }
+
+      function startSymbolWorldStage(stage) {
+        if (state.xp < stage.costXp) {
+          toast(`${tr("needXp")} (${stage.costXp} XP)`);
+          return;
+        }
+        state.xp -= stage.costXp;
+        updateUI();
+        closeModal("modalSymbolWorld");
+
+        state.activeWorldStage = stage;
+        state.mode = "world";
+        state.found = new Set();
+        state.mistakes = 0;
+        state.penaltyMs = 0;
+        state.timeLimitMs = stage.timeLimitSec * 1000;
+        state.startTimeMs = Date.now();
+        state.lastBeepSec = -1;
+        state.running = true;
+
+        const pool = shuffle(EMOJIS);
+        state.targets = pool.slice(0, stage.targets);
+        const fillers = pool.slice(stage.targets);
+        const totalCells = stage.totalCells;
+
+        const isMobile = window.innerWidth <= 640;
+        const baseCols = stage.cols;
+        const displayCols = isMobile
+          ? (baseCols >= 18 ? 9 : baseCols >= 14 ? 8 : baseCols >= 12 ? 7 : baseCols >= 10 ? 6 : baseCols)
+          : baseCols;
+
+        const cells = new Array(totalCells);
+        for (let idx = 0; idx < totalCells; idx++) {
+          cells[idx] = fillers[Math.floor(Math.random() * fillers.length)];
+        }
+
+        const placedPositions = [];
+        const allIndices = shuffle(Array.from({ length: totalCells }, (_, idx) => idx));
+        const isFarEnough = (candidateIdx, minDist) => {
+          const r1 = Math.floor(candidateIdx / displayCols);
+          const c1 = candidateIdx % displayCols;
+          return placedPositions.every((pIdx) => {
+            const r2 = Math.floor(pIdx / displayCols);
+            const c2 = pIdx % displayCols;
+            return Math.max(Math.abs(r1 - r2), Math.abs(c1 - c2)) >= minDist;
+          });
+        };
+        state.targets.forEach((sym) => {
+          let chosenIdx = allIndices.find((idx) => !placedPositions.includes(idx) && isFarEnough(idx, displayCols >= 10 ? 3 : 2));
+          if (chosenIdx === undefined) chosenIdx = allIndices.find((idx) => !placedPositions.includes(idx) && isFarEnough(idx, 2));
+          if (chosenIdx === undefined) chosenIdx = allIndices.find((idx) => !placedPositions.includes(idx));
+          placedPositions.push(chosenIdx);
+          cells[chosenIdx] = sym;
+        });
+
+        document.body.classList.add("in-game");
+        $("homeView").style.display = "none";
+        $("gameView").style.display = "flex";
+        $("hudModeLabel").textContent = `${stage.isBoss ? "👑 BOSS " : ""}#${stage.num} ${stage.worldName} (${stage.gridLabel})`;
+        $("hudFound").textContent = `0 / ${stage.targets}`;
+        $("hudMistakes").textContent = "0";
+        $("hudTimer").textContent = formatTime(state.timeLimitMs);
+        $("targetsBar").innerHTML = state.targets.map((sym) => `<span class="target-chip" data-tsym="${sym}">${sym}</span>`).join("");
+
+        const board = $("gridBoard");
+        const wrap = $("boardWrap");
+        const rows = Math.ceil(totalCells / displayCols);
+        const availW = Math.max(180, (wrap?.clientWidth || window.innerWidth) - 16);
+        const availH = Math.max(180, (wrap?.clientHeight || window.innerHeight * 0.7) - 16);
+        const gap = displayCols >= 14 ? 2 : 3;
+        const cellSize = Math.max(14, Math.min(
+          Math.floor((availW - gap * (displayCols - 1)) / displayCols),
+          Math.floor((availH - gap * (rows - 1)) / rows)
+        ));
+        board.style.setProperty("--cell-gap", `${gap}px`);
+        board.style.setProperty("--cell-size", `${cellSize}px`);
+        board.style.gridTemplateColumns = `repeat(${displayCols}, ${cellSize}px)`;
+        board.innerHTML = cells.map((sym) => `<button type="button" class="cell" data-sym="${sym}">${sym}</button>`).join("");
+
+        board.querySelectorAll(".cell").forEach((cell) => {
+          cell.addEventListener("click", () => {
+            if (!state.running || cell.classList.contains("found")) return;
+            const sym = cell.dataset.sym;
+            if (state.targets.includes(sym) && !state.found.has(sym)) {
+              state.found.add(sym);
+              state.totalHits++;
+              cell.classList.add("found");
+              spawnFloatPlus(cell, "+1 ✨");
+              playBeep(784, 0.08, "sine", 0.08);
+              $("targetsBar").querySelector(`[data-tsym="${sym}"]`)?.classList.add("found");
+              $("hudFound").textContent = `${state.found.size} / ${state.targets.length}`;
+              if (state.found.size === state.targets.length) finishSymbolWorldStage(false);
+            } else {
+              state.mistakes++;
+              state.totalMistakes++;
+              state.penaltyMs += 2000;
+              cell.classList.add("wrong");
+              playBeep(220, 0.14, "sawtooth", 0.07);
+              setTimeout(() => cell.classList.remove("wrong"), 320);
+              $("hudMistakes").textContent = String(state.mistakes);
+              if (((Date.now() - state.startTimeMs) + state.penaltyMs) >= state.timeLimitMs) {
+                finishSymbolWorldStage(true);
+              }
+            }
+          });
+        });
+
+        cancelAnimationFrame(state.rafId);
+        const tick = () => {
+          if (!state.running) return;
+          state.elapsedMs = Math.max(0, (Date.now() - state.startTimeMs) + state.penaltyMs);
+          const left = Math.max(0, state.timeLimitMs - state.elapsedMs);
+          $("hudTimer").textContent = formatTime(left);
+          const leftSec = Math.ceil(left / 1000);
+          if (leftSec <= 5 && leftSec > 0 && leftSec !== state.lastBeepSec) {
+            state.lastBeepSec = leftSec;
+            playBeep(leftSec === 1 ? 1046 : 660, 0.07, "square", 0.06);
+          }
+          if (left <= 0) { finishSymbolWorldStage(true); return; }
+          state.rafId = requestAnimationFrame(tick);
+        };
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      function finishSymbolWorldStage(timeUp) {
+        state.running = false;
+        cancelAnimationFrame(state.rafId);
+        const stage = state.activeWorldStage;
+        const elapsed = Math.min(state.timeLimitMs, (Date.now() - state.startTimeMs) + state.penaltyMs);
+        $("roundStandingsSection").style.display = "none";
+
+        if (!timeUp && stage) {
+          const firstClear = !state.worldCompleted.includes(stage.num);
+          if (firstClear) {
+            state.worldCompleted.push(stage.num);
+            state.xp += stage.rewardXp;
+          }
+          if (stage.num >= state.worldUnlockedUpTo && stage.num < 100) {
+            state.worldUnlockedUpTo = stage.num + 1;
+          }
+          let rewardMsg = firstClear
+            ? `Balva: +${stage.rewardXp} XP`
+            : "Bonuss par šo istabu jau saņemts (0 XP)";
+          if (firstClear && stage.isBoss && !state.worldClaimedMilestones.includes(stage.num)) {
+            state.worldClaimedMilestones.push(stage.num);
+            state.freePicks += 1;
+            rewardMsg += " · Brīvā spēle 🎯 +1!";
+          }
+          playWinSound();
+          if (stage.isBoss) launchSwBossFireworks();
+          else spawnConfetti();
+          updateUI();
+          $("resultTitle").textContent = stage.isBoss ? `👑 BOSS #${stage.num} uzveikts!` : `🎉 Posms #${stage.num} pabeigts!`;
+          $("resultBody").innerHTML = `<strong>${stage.worldName}</strong> · ${stage.gridLabel} · Laiks: <strong>${formatTime(elapsed)}</strong><div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);">${rewardMsg}</div>`;
+        } else {
+          playLoseSound();
+          $("resultTitle").textContent = "⏱️ Laiks beidzies!";
+          $("resultBody").innerHTML = stage
+            ? `Posmā #${stage.num} (${stage.timeLimitSec}s) nepaspēji atrast visus simbolus.`
+            : "Nepaspēji atrast visus simbolus.";
+        }
+        $("btnPlayAgain").style.display = "inline-flex";
+        $("btnPlayAgain").textContent = "🔄 Vēlreiz";
+        openModal("modalResult");
+      }
+
       document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => { const id = b.dataset.close; closeModal(id); if (id === "modalResult") exitToHome(); }));
+      $("btnOpenSymbolWorld")?.addEventListener("click", () => { renderSymbolWorldTabs(); renderSymbolWorldStages(); openModal("modalSymbolWorld"); });
       $("btnSoundToggle")?.addEventListener("click", () => { state.soundOn = !state.soundOn; $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕"; saveLocalState(); });
       $("btnThemeToggle")?.addEventListener("click", () => { document.body.classList.toggle("light"); $("btnThemeToggle").textContent = document.body.classList.contains("light") ? "🌙" : "☀️"; });
-      $("btnExitGame")?.addEventListener("click", () => { if (state.running && (state.mode === "tournament" || state.mode === "daily" || state.mode === "duel")) { finishGame(true); return; } exitToHome(); toast(tr("exited")); });
+      $("btnExitGame")?.addEventListener("click", () => {
+        if (state.running && state.mode === "world") { finishSymbolWorldStage(true); return; }
+        if (state.running && (state.mode === "tournament" || state.mode === "daily" || state.mode === "duel")) { finishGame(true); return; }
+        exitToHome(); toast(tr("exited"));
+      });
       $("brandHome")?.addEventListener("click", exitToHome);
       $("btnOpenLeaderboard")?.addEventListener("click", () => { renderLeaderboard(); openModal("modalLeaderboard"); });
       $("btnOpenTournament")?.addEventListener("click", () => { updateDailyButtons(); openModal("modalTournament"); });
@@ -1802,23 +2167,16 @@
         if (state.xp < cost) { toast(tr("needXp")); return; }
         state.xp -= cost; state.roundStandingsCache = {}; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3;
         if (typeof window.__shRegisterTournament === "function") {
-          window.__shRegisterTournament({ type: "fixed", levelIdx, capacity: size, timeSec: 300 });
-        }
-        updateUI(); closeModal("modalTournament"); startGame(lvlIdx, "tournament");
-      }));
-      document.querySelectorAll("[data-timed-tourn]").forEach((btn) => btn.addEventListener("click", () => {
-        const size = Number(btn.dataset.timedTourn || 8);
-        const cost = Number(btn.dataset.cost || 0);
-        const timeSec = Number(btn.dataset.time || 30);
-        const lvlIdx = Number($("timedTournLevelSelect")?.value || 1);
-        if (state.xp < cost) { toast(tr("needXp")); return; }
-        state.xp -= cost; state.roundStandingsCache = {}; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3;
-        if (typeof window.__shRegisterTournament === "function") {
           window.__shRegisterTournament({ type: "timed", levelIdx, capacity: size, timeSec });
         }
         updateUI(); closeModal("modalTournament"); startGame(lvlIdx, "tournament", timeSec);
       }));
-      $("btnPlayAgain")?.addEventListener("click", () => { closeModal("modalResult"); if (state.tournTotalRounds > 0 && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds) startGame(state.levelIdx, state.mode); else startGame(state.levelIdx, "free"); });
+      $("btnPlayAgain")?.addEventListener("click", () => {
+        closeModal("modalResult");
+        if (state.mode === "world" && state.activeWorldStage) { startSymbolWorldStage(state.activeWorldStage); return; }
+        if (state.tournTotalRounds > 0 && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds) startGame(state.levelIdx, state.mode);
+        else startGame(state.levelIdx, "free");
+      });
       $("btnOpenCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
       $("btnBackToCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
       $("btnReplayLegendMusic")?.addEventListener("click", () => { if (activeCodexMusicId) playLegendMusic(activeCodexMusicId); });
