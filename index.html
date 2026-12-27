@@ -366,7 +366,7 @@
       <div class="top-actions">
         <button class="btn-sm" id="btnOpenLeaderboard">🏆 Top 10</button>
         <button class="btn-sm" id="btnOpenTournament">⚔️ Turnīrs</button>
-        <button class="btn-sm btn-accent" id="btnOpenSymbolWorld">🗺️ Simbolu pasaule</button>
+        <button class="btn-sm btn-accent" id="btnOpenSymbolWorld" data-i18n="btnSymbolWorld">🗺️ Simbolu pasaule</button>
         <button class="btn-sm" id="btnOpenCodex">📖 Simbolu grāmata</button>
         <button class="btn-sm btn-warning" id="btnOpenShop">🛒 Veikals</button>
         <button class="btn-sm btn-accent" id="btnOpenInvite">👥 Uzaicināt draugu</button>
@@ -713,8 +713,8 @@
     <div class="modal" style="width:min(960px,100%);">
       <div class="modal-head">
         <div>
-          <h3>🗺️ Simbolu pasaule</h3>
-          <div class="level-meta">100 simbolu ceļš · 1 spēle: 200 XP · Parastā kārta: +50 XP · Bosi (#20, #40, #60, #80, #100): +500 XP & 🎯 +1</div>
+          <h3 data-i18n="swTitle">🗺️ Simbolu pasaule</h3>
+          <div class="level-meta" data-i18n="swSubtitle">100 simbolu ceļš · 1 spēle: 200 XP · Parastā kārta: +50 XP · Bosi (#20, #40, #60, #80, #100): +500 XP & 🎯 +1</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <span class="badge" id="swProgressBadge">🗺️ 0 / 100</span>
@@ -736,7 +736,15 @@
       const I18N = {
         lv: {
           appTitle: "Simbolu mednieks", profilePrefix: "Profils:", guest: "Viesis",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnīrs", btnCodex: "📖 Simbolu grāmata", btnShop: "🛒 Veikals",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnīrs", btnSymbolWorld: "🗺️ Simbolu pasaule", btnCodex: "📖 Simbolu grāmata", btnShop: "🛒 Veikals",
+          swTitle: "🗺️ Simbolu pasaule",
+          swSubtitle: "100 simbolu ceļš · 1 spēle: 200 XP · Parastā kārta: +50 XP · Bosi (#20, #40, #60, #80, #100): +500 XP & 🎯 +1",
+          swAll: "🗺️ Visi (1–100)", swWorldLabel: "pasaule", swSymShort: "simb.", swCellsShort: "lauc.",
+          swRewardLabel: "Balva", swAlreadyClaimed: "Bonuss par šo istabu jau saņemts (0 XP)", swFreeGameBonus: "Brīvā spēle 🎯 +1!",
+          swBossWin: "👑 BOSS #{num} uzveikts!", swStageWin: "🎉 Posms #{num} pabeigts!",
+          swTimeUpTitle: "⏱️ Laiks beidzies!", swTimeUpBody: "Posmā #{num} ({sec}s) nepaspēji atrast visus simbolus.",
+          swTimeUpFallback: "Nepaspēji atrast visus simbolus.", swRetry: "🔄 Vēlreiz",
+          swTimeLabel: "Laiks",
           btnInvite: "👥 Uzaicināt draugu", btnDuel: "⚔️ Duelis", btnStats: "📊 Statistika", btnAccount: "👤 Konts",
           flagsBtn: "Karogi", rankTitle: "Mednieka rangs & XP", rankBeginner: "Iesācējs", rankFast: "Ātrais Mednieks",
           streakTitle: "Dienas sērija", entryFee: "Dalības maksa: 500 XP", cupsTitle: "Kausi & brīvā izvēle",
@@ -796,7 +804,15 @@
         },
         en: {
           appTitle: "Symbol Hunter", profilePrefix: "Profile:", guest: "Guest",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournament", btnCodex: "📖 Symbol Book", btnShop: "🛒 Shop",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournament", btnSymbolWorld: "🗺️ Symbol World", btnCodex: "📖 Symbol Book", btnShop: "🛒 Shop",
+          swTitle: "🗺️ Symbol World",
+          swSubtitle: "100-symbol journey · 1 game: 200 XP · Normal stage: +50 XP · Bosses (#20, #40, #60, #80, #100): +500 XP & 🎯 +1",
+          swAll: "🗺️ All (1–100)", swWorldLabel: "World", swSymShort: "sym.", swCellsShort: "cells",
+          swRewardLabel: "Reward", swAlreadyClaimed: "Bonus for this room already claimed (0 XP)", swFreeGameBonus: "Free game 🎯 +1!",
+          swBossWin: "👑 BOSS #{num} defeated!", swStageWin: "🎉 Stage #{num} completed!",
+          swTimeUpTitle: "⏱️ Time's up!", swTimeUpBody: "In stage #{num} ({sec}s) you didn't find all symbols.",
+          swTimeUpFallback: "You didn't find all symbols.", swRetry: "🔄 Retry",
+          swTimeLabel: "Time",
           btnInvite: "👥 Invite Friend", btnDuel: "⚔️ Duel", btnStats: "📊 Stats", btnAccount: "👤 Account",
           flagsBtn: "Flags", rankTitle: "Hunter Rank & XP", rankBeginner: "Beginner", rankFast: "Fast Hunter",
           streakTitle: "Daily Streak", entryFee: "Entry fee: 500 XP", cupsTitle: "Cups & Free Pick",
@@ -856,7 +872,15 @@
         },
         es: {
           appTitle: "Cazador de Símbolos", profilePrefix: "Perfil:", guest: "Invitado",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnCodex: "📖 Libro de Símbolos", btnShop: "🛒 Tienda",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnSymbolWorld: "🗺️ Mundo de Símbolos", btnCodex: "📖 Libro de Símbolos", btnShop: "🛒 Tienda",
+          swTitle: "🗺️ Mundo de Símbolos",
+          swSubtitle: "Ruta de 100 símbolos · 1 partida: 200 XP · Nivel normal: +50 XP · Jefes (#20, #40, #60, #80, #100): +500 XP y 🎯 +1",
+          swAll: "🗺️ Todos (1–100)", swWorldLabel: "Mundo", swSymShort: "símb.", swCellsShort: "casillas",
+          swRewardLabel: "Recompensa", swAlreadyClaimed: "El bono de esta sala ya fue reclamado (0 XP)", swFreeGameBonus: "¡Partida gratis 🎯 +1!",
+          swBossWin: "👑 ¡JEFE #{num} derrotado!", swStageWin: "🎉 ¡Nivel #{num} completado!",
+          swTimeUpTitle: "⏱️ ¡Tiempo agotado!", swTimeUpBody: "En el nivel #{num} ({sec}s) no encontraste todos los símbolos.",
+          swTimeUpFallback: "No encontraste todos los símbolos.", swRetry: "🔄 Reintentar",
+          swTimeLabel: "Tiempo",
           btnInvite: "👥 Invitar amigo", btnDuel: "⚔️ Duelo", btnStats: "📊 Estadísticas", btnAccount: "👤 Cuenta",
           flagsBtn: "Banderas", rankTitle: "Rango y XP", rankBeginner: "Principiante", rankFast: "Cazador Rápido",
           streakTitle: "Racha diaria", entryFee: "Cuota de entrada: 500 XP", cupsTitle: "Copas y elección libre",
@@ -916,7 +940,15 @@
         },
         it: {
           appTitle: "Cacciatore di Simboli", profilePrefix: "Profilo:", guest: "Ospite",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnCodex: "📖 Libro dei Simboli", btnShop: "🛒 Negozio",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Torneo", btnSymbolWorld: "🗺️ Mondo dei Simboli", btnCodex: "📖 Libro dei Simboli", btnShop: "🛒 Negozio",
+          swTitle: "🗺️ Mondo dei Simboli",
+          swSubtitle: "Percorso di 100 simboli · 1 partita: 200 XP · Livello normale: +50 XP · Boss (#20, #40, #60, #80, #100): +500 XP e 🎯 +1",
+          swAll: "🗺️ Tutti (1–100)", swWorldLabel: "Mondo", swSymShort: "simb.", swCellsShort: "caselle",
+          swRewardLabel: "Premio", swAlreadyClaimed: "Bonus per questa stanza già riscattato (0 XP)", swFreeGameBonus: "Partita gratis 🎯 +1!",
+          swBossWin: "👑 BOSS #{num} sconfitto!", swStageWin: "🎉 Livello #{num} completato!",
+          swTimeUpTitle: "⏱️ Tempo scaduto!", swTimeUpBody: "Nel livello #{num} ({sec}s) non hai trovato tutti i simboli.",
+          swTimeUpFallback: "Non hai trovato tutti i simboli.", swRetry: "🔄 Riprova",
+          swTimeLabel: "Tempo",
           btnInvite: "👥 Invita un amico", btnDuel: "⚔️ Duello", btnStats: "📊 Statistiche", btnAccount: "👤 Account",
           flagsBtn: "Bandiere", rankTitle: "Grado & XP", rankBeginner: "Principiante", rankFast: "Cacciatore Veloce",
           streakTitle: "Serie giornaliera", entryFee: "Quota d'ingresso: 500 XP", cupsTitle: "Coppe & scelta libera",
@@ -976,7 +1008,15 @@
         },
         de: {
           appTitle: "Symboljäger", profilePrefix: "Profil:", guest: "Gast",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnier", btnCodex: "📖 Symbolbuch", btnShop: "🛒 Shop",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Turnier", btnSymbolWorld: "🗺️ Symbolwelt", btnCodex: "📖 Symbolbuch", btnShop: "🛒 Shop",
+          swTitle: "🗺️ Symbolwelt",
+          swSubtitle: "100-Symbole-Reise · 1 Spiel: 200 XP · Normale Stufe: +50 XP · Bosse (#20, #40, #60, #80, #100): +500 XP & 🎯 +1",
+          swAll: "🗺️ Alle (1–100)", swWorldLabel: "Welt", swSymShort: "Symb.", swCellsShort: "Felder",
+          swRewardLabel: "Belohnung", swAlreadyClaimed: "Bonus für diesen Raum bereits erhalten (0 XP)", swFreeGameBonus: "Freispiel 🎯 +1!",
+          swBossWin: "👑 BOSS #{num} besiegt!", swStageWin: "🎉 Stufe #{num} abgeschlossen!",
+          swTimeUpTitle: "⏱️ Zeit abgelaufen!", swTimeUpBody: "In Stufe #{num} ({sec}s) wurden nicht alle Symbole gefunden.",
+          swTimeUpFallback: "Nicht alle Symbole gefunden.", swRetry: "🔄 Nochmal",
+          swTimeLabel: "Zeit",
           btnInvite: "👥 Freund einladen", btnDuel: "⚔️ Duell", btnStats: "📊 Statistik", btnAccount: "👤 Konto",
           flagsBtn: "Flaggen", rankTitle: "Jägerrang & XP", rankBeginner: "Anfänger", rankFast: "Schneller Jäger",
           streakTitle: "Tagesserie", entryFee: "Startgebühr: 500 XP", cupsTitle: "Pokale & freie Wahl",
@@ -1036,7 +1076,15 @@
         },
         fr: {
           appTitle: "Chasseur de Symboles", profilePrefix: "Profil :", guest: "Invité",
-          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournoi", btnCodex: "📖 Livre des Symboles", btnShop: "🛒 Boutique",
+          btnTop10: "🏆 Top 10", btnTournament: "⚔️ Tournoi", btnSymbolWorld: "🗺️ Monde des Symboles", btnCodex: "📖 Livre des Symboles", btnShop: "🛒 Boutique",
+          swTitle: "🗺️ Monde des Symboles",
+          swSubtitle: "Parcours de 100 symboles · 1 partie : 200 XP · Niveau normal : +50 XP · Boss (#20, #40, #60, #80, #100) : +500 XP & 🎯 +1",
+          swAll: "🗺️ Tous (1–100)", swWorldLabel: "Monde", swSymShort: "symb.", swCellsShort: "cases",
+          swRewardLabel: "Récompense", swAlreadyClaimed: "Bonus pour cette salle déjà obtenu (0 XP)", swFreeGameBonus: "Partie gratuite 🎯 +1 !",
+          swBossWin: "👑 BOSS #{num} vaincu !", swStageWin: "🎉 Niveau #{num} terminé !",
+          swTimeUpTitle: "⏱️ Temps écoulé !", swTimeUpBody: "Au niveau #{num} ({sec}s), vous n'avez pas trouvé tous les symboles.",
+          swTimeUpFallback: "Vous n'avez pas trouvé tous les symboles.", swRetry: "🔄 Rejouer",
+          swTimeLabel: "Temps",
           btnInvite: "👥 Inviter un ami", btnDuel: "⚔️ Duel", btnStats: "📊 Statistiques", btnAccount: "👤 Compte",
           flagsBtn: "Drapeaux", rankTitle: "Rang & XP", rankBeginner: "Débutant", rankFast: "Chasseur Rapide",
           streakTitle: "Série quotidienne", entryFee: "Frais d'entrée : 500 XP", cupsTitle: "Coupes & choix libre",
@@ -1466,6 +1514,7 @@
         if ($("accountLangSelect")) $("accountLangSelect").value = state.lang;
         if ($("btnOpenLeaderboard")) $("btnOpenLeaderboard").textContent = dict.btnTop10;
         if ($("btnOpenTournament")) $("btnOpenTournament").textContent = dict.btnTournament;
+        if ($("btnOpenSymbolWorld")) $("btnOpenSymbolWorld").textContent = dict.btnSymbolWorld;
         if ($("btnOpenCodex")) $("btnOpenCodex").textContent = dict.btnCodex;
         if ($("btnOpenShop")) $("btnOpenShop").textContent = dict.btnShop;
         if ($("btnOpenInvite")) $("btnOpenInvite").textContent = dict.btnInvite;
@@ -1485,6 +1534,10 @@
         if ($("timedTournLevelSelect")) { const prev = $("timedTournLevelSelect").value; $("timedTournLevelSelect").innerHTML = tournLevelOptionsHtml; if ([...$("timedTournLevelSelect").options].some((o) => o.value === prev)) $("timedTournLevelSelect").value = prev; }
         if ($("duelLevelSelect")) { const prev = $("duelLevelSelect").value || "0"; $("duelLevelSelect").innerHTML = levelOptionsHtml; $("duelLevelSelect").value = prev; }
         renderLevels(); updateUI();
+        if ($("modalSymbolWorld")?.classList.contains("open")) {
+          renderSymbolWorldTabs();
+          renderSymbolWorldStages();
+        }
       }
 
       function toast(msg) { const el = $("toast"); if (!el) return; el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
@@ -1848,12 +1901,20 @@
 
       // === SIMBOLU PASAULE (100 simbolu ceļš, bez demo pogām) ===
       const SW_WORLDS = [
-        { id: 1, name: "Ēģipte", icon: "☥", from: 1, to: 20, size: 6, targets: 3 },
-        { id: 2, name: "Kara laiks", icon: "🧭", from: 21, to: 40, size: 8, targets: 3 },
-        { id: 3, name: "Rūnas", icon: "ᛉ", from: 41, to: 60, size: 10, targets: 4 },
-        { id: 4, name: "Kosmoss", icon: "🪐", from: 61, to: 80, size: 12, targets: 4 },
-        { id: 5, name: "Baltu zīmes", icon: "✦", from: 81, to: 100, size: 14, targets: 5 }
+        { id: 1, key: "egypt", name: "Ēģipte", icon: "☥", from: 1, to: 20, size: 6, targets: 3 },
+        { id: 2, key: "war", name: "Kara laiks", icon: "🧭", from: 21, to: 40, size: 8, targets: 3 },
+        { id: 3, key: "runes", name: "Rūnas", icon: "ᛉ", from: 41, to: 60, size: 10, targets: 4 },
+        { id: 4, key: "cosmos", name: "Kosmoss", icon: "🪐", from: 61, to: 80, size: 12, targets: 4 },
+        { id: 5, key: "baltic", name: "Baltu zīmes", icon: "✦", from: 81, to: 100, size: 14, targets: 5 }
       ];
+      function swWorldName(world) {
+        const L = I18N[state.lang] ? state.lang : "lv";
+        const key = typeof world === "string" ? world : world?.key;
+        return (ERAS[key] && (ERAS[key][L] || ERAS[key].lv)) || (world?.name || "");
+      }
+      function swGridLabel(stage) {
+        return stage.num === 20 ? `5×10 (50 ${tr("swCellsShort")})` : stage.num === 100 ? "18×18" : `${stage.size}×${stage.size}`;
+      }
       const SW_STAGES = [];
       for (let i = 1; i <= 100; i++) {
         const w = SW_WORLDS.find((x) => i >= x.from && i <= x.to) || SW_WORLDS[0];
@@ -1877,6 +1938,7 @@
         SW_STAGES.push({
           num: i,
           worldId: w.id,
+          worldKey: w.key,
           worldName: w.name,
           icon: isBoss ? "👑" : w.icon,
           size: i === 100 ? 18 : w.size,
@@ -1921,9 +1983,9 @@
         if (!wrap) return;
         const allActive = state.worldActiveTab === 0;
         const btns = [
-          `<button type="button" class="btn-sm ${allActive ? "btn-primary" : ""}" data-swwid="0">🗺️ Visi (1–100)</button>`,
+          `<button type="button" class="btn-sm ${allActive ? "btn-primary" : ""}" data-swwid="0">${tr("swAll")}</button>`,
           ...SW_WORLDS.map((w) =>
-            `<button type="button" class="btn-sm ${state.worldActiveTab === w.id ? "btn-primary" : ""}" data-swwid="${w.id}">${w.icon} ${w.id}. ${w.name}</button>`
+            `<button type="button" class="btn-sm ${state.worldActiveTab === w.id ? "btn-primary" : ""}" data-swwid="${w.id}">${w.icon} ${w.id}. ${swWorldName(w)}</button>`
           )
         ];
         wrap.innerHTML = btns.join("");
@@ -1957,7 +2019,7 @@
                 <span>${!unlocked ? "🔒" : s.isBoss ? "👑" : done ? "✅" : s.icon}</span>
               </div>
               <div class="level-meta" style="font-size:0.72rem;line-height:1.3;">
-                <div>${s.gridLabel} · ${s.targets} simb.</div>
+                <div>${swGridLabel(s)} · ${s.targets} ${tr("swSymShort")}</div>
                 <div style="color:var(--accent-2);font-weight:700;">⏱️ ${s.timeLimitSec}s</div>
                 <div style="color:var(--warn);">${s.isBoss ? "BOSS · +500 XP · 🎯 +1" : "+50 XP"} · 200 XP</div>
               </div>
@@ -1966,8 +2028,8 @@
 
           return `<div>
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:8px;">
-              <strong style="color:var(--warn);">${world.icon} ${world.id}. pasaule: ${world.name} (${world.from}–${world.to})</strong>
-              <span class="level-meta">${world.size}×${world.size} · ${world.targets} simb.</span>
+              <strong style="color:var(--warn);">${world.icon} ${world.id}. ${tr("swWorldLabel")}: ${swWorldName(world)} (${world.from}–${world.to})</strong>
+              <span class="level-meta">${world.size}×${world.size} · ${world.targets} ${tr("swSymShort")}</span>
             </div>
             <div class="sw-grid">${cards}</div>
           </div>`;
@@ -2038,7 +2100,7 @@
         document.body.classList.add("in-game");
         $("homeView").style.display = "none";
         $("gameView").style.display = "flex";
-        $("hudModeLabel").textContent = `${stage.isBoss ? "👑 BOSS " : ""}#${stage.num} ${stage.worldName} (${stage.gridLabel})`;
+        $("hudModeLabel").textContent = `${stage.isBoss ? "👑 BOSS " : ""}#${stage.num} ${swWorldName(stage.worldKey)} (${swGridLabel(stage)})`;
         $("hudFound").textContent = `0 / ${stage.targets}`;
         $("hudMistakes").textContent = "0";
         $("hudTimer").textContent = formatTime(state.timeLimitMs);
@@ -2121,28 +2183,30 @@
             state.worldUnlockedUpTo = stage.num + 1;
           }
           let rewardMsg = firstClear
-            ? `Balva: +${stage.rewardXp} XP`
-            : "Bonuss par šo istabu jau saņemts (0 XP)";
+            ? `${tr("swRewardLabel")}: +${stage.rewardXp} XP`
+            : tr("swAlreadyClaimed");
           if (firstClear && stage.isBoss && !state.worldClaimedMilestones.includes(stage.num)) {
             state.worldClaimedMilestones.push(stage.num);
             state.freePicks += 1;
-            rewardMsg += " · Brīvā spēle 🎯 +1!";
+            rewardMsg += ` · ${tr("swFreeGameBonus")}`;
           }
           playWinSound();
           if (stage.isBoss) launchSwBossFireworks();
           else spawnConfetti();
           updateUI();
-          $("resultTitle").textContent = stage.isBoss ? `👑 BOSS #${stage.num} uzveikts!` : `🎉 Posms #${stage.num} pabeigts!`;
-          $("resultBody").innerHTML = `<strong>${stage.worldName}</strong> · ${stage.gridLabel} · Laiks: <strong>${formatTime(elapsed)}</strong><div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);">${rewardMsg}</div>`;
+          $("resultTitle").textContent = stage.isBoss
+            ? tr("swBossWin").replace("{num}", stage.num)
+            : tr("swStageWin").replace("{num}", stage.num);
+          $("resultBody").innerHTML = `<strong>${swWorldName(stage.worldKey)}</strong> · ${swGridLabel(stage)} · ${tr("swTimeLabel")}: <strong>${formatTime(elapsed)}</strong><div style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);">${rewardMsg}</div>`;
         } else {
           playLoseSound();
-          $("resultTitle").textContent = "⏱️ Laiks beidzies!";
+          $("resultTitle").textContent = tr("swTimeUpTitle");
           $("resultBody").innerHTML = stage
-            ? `Posmā #${stage.num} (${stage.timeLimitSec}s) nepaspēji atrast visus simbolus.`
-            : "Nepaspēji atrast visus simbolus.";
+            ? tr("swTimeUpBody").replace("{num}", stage.num).replace("{sec}", stage.timeLimitSec)
+            : tr("swTimeUpFallback");
         }
         $("btnPlayAgain").style.display = "inline-flex";
-        $("btnPlayAgain").textContent = "🔄 Vēlreiz";
+        $("btnPlayAgain").textContent = tr("swRetry");
         openModal("modalResult");
       }
 
@@ -2319,6 +2383,9 @@
           gamesPlayed: Number(s.gamesPlayed || 0),
           totalMistakes: Number(s.totalMistakes || 0),
           unlockedCodex: Array.isArray(s.unlockedCodex) ? s.unlockedCodex : [],
+          worldCompleted: Array.isArray(s.worldCompleted) ? s.worldCompleted : [],
+          worldUnlockedUpTo: Number(s.worldUnlockedUpTo || 1),
+          worldClaimedMilestones: Array.isArray(s.worldClaimedMilestones) ? s.worldClaimedMilestones : [],
           updatedAt: new Date().toISOString()
         }, { merge: true });
       } catch (err) {
@@ -2344,6 +2411,9 @@
           if (typeof d.gamesPlayed === "number") s.gamesPlayed = d.gamesPlayed;
           if (typeof d.totalMistakes === "number") s.totalMistakes = d.totalMistakes;
           if (Array.isArray(d.unlockedCodex)) s.unlockedCodex = d.unlockedCodex;
+          if (Array.isArray(d.worldCompleted)) s.worldCompleted = d.worldCompleted;
+          if (typeof d.worldUnlockedUpTo === "number") s.worldUnlockedUpTo = Math.max(1, d.worldUnlockedUpTo);
+          if (Array.isArray(d.worldClaimedMilestones)) s.worldClaimedMilestones = d.worldClaimedMilestones;
         } else {
           if (user.displayName) s.user = user.displayName;
           await syncPlayerToFirestore(user);
@@ -2352,21 +2422,15 @@
         if ($("rankLabel")) $("rankLabel").textContent = `${s.xp >= 500 ? "Ātrais Mednieks" : "Iesācējs"} · ${s.xp} XP`;
         if ($("cupsSummaryLabel")) $("cupsSummaryLabel").textContent = `🏆 ${s.cups} · 🎯 ${s.freePicks}`;
         if ($("streakLabel")) $("streakLabel").textContent = `🔥 ${s.streak}`;
+        if ($("swProgressBadge")) $("swProgressBadge").textContent = `🗺️ ${s.worldCompleted.length} / 100`;
       } catch (err) {
         console.warn("Firestore ielādes kļūda:", err);
       }
     }
 
-    onAuthStateChanged(auth, async (user) => {
-      const loggedOut = $("authLoggedOutView");
-      const loggedIn = $("authLoggedInView");
-      if (user) {
-        if (loggedOut) loggedOut.style.display = "none";
-        if (loggedIn) loggedIn.style.display = "flex";
-        if ($("authProviderStatus")) $("authProviderStatus").textContent = user.displayName || "Google lietotājs";
-        if ($("authProviderEmail")) $("authProviderEmail").textContent = user.email || "";
-        if (window.__shState) {
-          window.__shState.authProvider = "google";
+    window.__shSyncPlayer = () => {
+      if (auth.currentUser) syncPlayerToFirestore(auth.currentUser);
+    };
           window.__shState.authEmail = user.email || "";
         }
         await loadPlayerFromFirestore(user);
@@ -2394,6 +2458,12 @@
 
     $("btnSaveNick")?.addEventListener("click", () => {
       if (auth.currentUser) syncPlayerToFirestore(auth.currentUser);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (e.target?.closest("#btnPlayAgain") || e.target?.closest("[data-close='modalResult']")) {
+        if (auth.currentUser) syncPlayerToFirestore(auth.currentUser);
+      }
     });
   </script>
 </body>
