@@ -731,6 +731,8 @@
           swAll: "🗺️ Visi (1–100)", swWorldLabel: "pasaule", swSymShort: "simb.", swCellsShort: "lauc.",
           swRewardLabel: "Balva", swAlreadyClaimed: "Bonuss par šo istabu jau saņemts (0 XP)", swFreeGameBonus: "Brīvā spēle 🎯 +1!",
           swFreeReplay: "0 XP (bez maksas)",
+          swNeedXpTitle: "⚠️ Nepietiek XP punktu!",
+          swNeedXpBody: "Šai istabai nepieciešami {cost} XP, bet tev ir {have} XP.",
           swBossWin: "👑 BOSS #{num} uzveikts!", swStageWin: "🎉 Posms #{num} pabeigts!",
           swTimeUpTitle: "⏱️ Laiks beidzies!", swTimeUpBody: "Posmā #{num} ({sec}s) nepaspēji atrast visus simbolus.",
           swTimeUpFallback: "Nepaspēji atrast visus simbolus.", swRetry: "🔄 Vēlreiz",
@@ -801,6 +803,8 @@
           swAll: "🗺️ All (1–100)", swWorldLabel: "World", swSymShort: "sym.", swCellsShort: "cells",
           swRewardLabel: "Reward", swAlreadyClaimed: "Bonus for this room already claimed (0 XP)", swFreeGameBonus: "Free game 🎯 +1!",
           swFreeReplay: "0 XP (free)",
+          swNeedXpTitle: "⚠️ Not enough XP!",
+          swNeedXpBody: "This room requires {cost} XP, and you have {have} XP.",
           swBossWin: "👑 BOSS #{num} defeated!", swStageWin: "🎉 Stage #{num} completed!",
           swTimeUpTitle: "⏱️ Time's up!", swTimeUpBody: "In stage #{num} ({sec}s) you didn't find all symbols.",
           swTimeUpFallback: "You didn't find all symbols.", swRetry: "🔄 Retry",
@@ -871,6 +875,8 @@
           swAll: "🗺️ Todos (1–100)", swWorldLabel: "Mundo", swSymShort: "símb.", swCellsShort: "casillas",
           swRewardLabel: "Recompensa", swAlreadyClaimed: "El bono de esta sala ya fue reclamado (0 XP)", swFreeGameBonus: "¡Partida gratis 🎯 +1!",
           swFreeReplay: "0 XP (gratis)",
+          swNeedXpTitle: "⚠️ ¡No tienes suficientes XP!",
+          swNeedXpBody: "Esta sala necesita {cost} XP y tienes {have} XP.",
           swBossWin: "👑 ¡JEFE #{num} derrotado!", swStageWin: "🎉 ¡Nivel #{num} completado!",
           swTimeUpTitle: "⏱️ ¡Tiempo agotado!", swTimeUpBody: "En el nivel #{num} ({sec}s) no encontraste todos los símbolos.",
           swTimeUpFallback: "No encontraste todos los símbolos.", swRetry: "🔄 Reintentar",
@@ -941,6 +947,8 @@
           swAll: "🗺️ Tutti (1–100)", swWorldLabel: "Mondo", swSymShort: "simb.", swCellsShort: "caselle",
           swRewardLabel: "Premio", swAlreadyClaimed: "Bonus per questa stanza già riscattato (0 XP)", swFreeGameBonus: "Partita gratis 🎯 +1!",
           swFreeReplay: "0 XP (gratis)",
+          swNeedXpTitle: "⚠️ XP insufficienti!",
+          swNeedXpBody: "Questa stanza richiede {cost} XP e hai {have} XP.",
           swBossWin: "👑 BOSS #{num} sconfitto!", swStageWin: "🎉 Livello #{num} completato!",
           swTimeUpTitle: "⏱️ Tempo scaduto!", swTimeUpBody: "Nel livello #{num} ({sec}s) non hai trovato tutti i simboli.",
           swTimeUpFallback: "Non hai trovato tutti i simboli.", swRetry: "🔄 Riprova",
@@ -1011,6 +1019,8 @@
           swAll: "🗺️ Alle (1–100)", swWorldLabel: "Welt", swSymShort: "Symb.", swCellsShort: "Felder",
           swRewardLabel: "Belohnung", swAlreadyClaimed: "Bonus für diesen Raum bereits erhalten (0 XP)", swFreeGameBonus: "Freispiel 🎯 +1!",
           swFreeReplay: "0 XP (kostenlos)",
+          swNeedXpTitle: "⚠️ Nicht genug XP!",
+          swNeedXpBody: "Dieser Raum benötigt {cost} XP, du hast aber {have} XP.",
           swBossWin: "👑 BOSS #{num} besiegt!", swStageWin: "🎉 Stufe #{num} abgeschlossen!",
           swTimeUpTitle: "⏱️ Zeit abgelaufen!", swTimeUpBody: "In Stufe #{num} ({sec}s) wurden nicht alle Symbole gefunden.",
           swTimeUpFallback: "Nicht alle Symbole gefunden.", swRetry: "🔄 Nochmal",
@@ -1081,6 +1091,8 @@
           swAll: "🗺️ Tous (1–100)", swWorldLabel: "Monde", swSymShort: "symb.", swCellsShort: "cases",
           swRewardLabel: "Récompense", swAlreadyClaimed: "Bonus pour cette salle déjà obtenu (0 XP)", swFreeGameBonus: "Partie gratuite 🎯 +1 !",
           swFreeReplay: "0 XP (gratuit)",
+          swNeedXpTitle: "⚠️ Pas assez d'XP !",
+          swNeedXpBody: "Cette salle nécessite {cost} XP et vous avez {have} XP.",
           swBossWin: "👑 BOSS #{num} vaincu !", swStageWin: "🎉 Niveau #{num} terminé !",
           swTimeUpTitle: "⏱️ Temps écoulé !", swTimeUpBody: "Au niveau #{num} ({sec}s), vous n'avez pas trouvé tous les symboles.",
           swTimeUpFallback: "Vous n'avez pas trouvé tous les symboles.", swRetry: "🔄 Rejouer",
@@ -2047,8 +2059,15 @@
       function startSymbolWorldStage(stage) {
         const isReplay = state.worldCompleted.includes(stage.num);
         if (!isReplay && state.xp < stage.costXp) {
-          toast(`${tr("needXp")} (${stage.costXp} XP)`);
-          exitToHome();
+          closeModal("modalSymbolWorld");
+          $("roundStandingsSection").style.display = "none";
+          $("resultTitle").textContent = tr("swNeedXpTitle");
+          $("resultBody").innerHTML = `<div style="padding:18px;border-radius:16px;background:rgba(239,68,68,0.18);border:2px solid var(--err);text-align:center;">
+            <div style="font-size:2.4rem;line-height:1.1;margin-bottom:8px;">⚡</div>
+            <div style="font-size:1.15rem;font-weight:800;">${tr("swNeedXpBody").replace("{cost}", stage.costXp).replace("{have}", state.xp)}</div>
+          </div>`;
+          $("btnPlayAgain").style.display = "none";
+          openModal("modalResult");
           return;
         }
         if (!isReplay) {
@@ -2274,7 +2293,26 @@
         if (state.mode === "world" && state.activeWorldStage) {
           if (state.worldCanAdvance && state.activeWorldStage.num < 100) {
             const nextStage = SW_STAGES.find((x) => x.num === state.activeWorldStage.num + 1);
-            if (nextStage) { startSymbolWorldStage(nextStage); return; }
+            if (nextStage) {
+              const isReplay = state.worldCompleted.includes(nextStage.num);
+              if (!isReplay && state.xp < nextStage.costXp) {
+                exitToHome();
+                renderSymbolWorldTabs();
+                renderSymbolWorldStages();
+                openModal("modalSymbolWorld");
+                $("roundStandingsSection").style.display = "none";
+                $("resultTitle").textContent = tr("swNeedXpTitle");
+                $("resultBody").innerHTML = `<div style="padding:18px;border-radius:16px;background:rgba(239,68,68,0.18);border:2px solid var(--err);text-align:center;">
+                  <div style="font-size:2.4rem;line-height:1.1;margin-bottom:8px;">⚡</div>
+                  <div style="font-size:1.15rem;font-weight:800;">${tr("swNeedXpBody").replace("{cost}", nextStage.costXp).replace("{have}", state.xp)}</div>
+                </div>`;
+                $("btnPlayAgain").style.display = "none";
+                openModal("modalResult");
+                return;
+              }
+              startSymbolWorldStage(nextStage);
+              return;
+            }
           }
           startSymbolWorldStage(state.activeWorldStage);
           return;
@@ -2371,7 +2409,7 @@
       const uid = auth.currentUser?.uid || `guest_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
       const entry = {
         uid,
-        name: s?.user || auth.currentUser?.displayName || "Viesis",
+        name: s?.user || auth.currentUser?.displayName || (I18N[s?.lang]?.guest || "Viesis"),
         country: s?.country || "LV",
         joinedAt: new Date().toISOString()
       };
@@ -2459,11 +2497,11 @@
           if (user.displayName) s.user = user.displayName;
           await syncPlayerToFirestore(user);
         }
-        if ($("currentUserLabel")) $("currentUserLabel").textContent = `Profils: ${s.user}`;
-        if ($("rankLabel")) $("rankLabel").textContent = `${s.xp >= 500 ? "Ātrais Mednieks" : "Iesācējs"} · ${s.xp} XP`;
+        if ($("currentUserLabel")) $("currentUserLabel").textContent = `${I18N[s.lang]?.profilePrefix || "Profils:"} ${s.user}`;
+        if ($("rankLabel")) $("rankLabel").textContent = `${s.xp >= 500 ? (I18N[s.lang]?.rankFast || "Ātrais Mednieks") : (I18N[s.lang]?.rankBeginner || "Iesācējs")} · ${s.xp} XP`;
         if ($("cupsSummaryLabel")) $("cupsSummaryLabel").textContent = `🏆 ${s.cups} · 🎯 ${s.freePicks}`;
         if ($("streakLabel")) $("streakLabel").textContent = `🔥 ${s.streak}`;
-        if ($("swXpBadge")) $("swXpBadge").textContent = `✨ ${s.xp} XP`;
+        if ($("swXpBadge")) $("swXpBadge").textContent = `✨ ${s.xp} XP · ${I18N[s.lang]?.swXpAvailable || "Pieejams"}`;
         if ($("swProgressBadge")) $("swProgressBadge").textContent = `🗺️ ${s.worldCompleted.length} / 100`;
       } catch (err) {
         console.warn("Firestore ielādes kļūda:", err);
