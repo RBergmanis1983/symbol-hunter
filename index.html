@@ -698,15 +698,15 @@
   <!-- Simbolu pasaule Modal -->
   <div class="modal-backdrop" id="modalSymbolWorld">
     <div class="modal" style="width:min(960px,100%);">
-      <div class="modal-head">
-        <div>
+      <div class="modal-head" style="align-items:flex-start;">
+        <div style="flex:1;min-width:220px;">
           <h3 data-i18n="swTitle">🗺️ Simbolu pasaule</h3>
           <div class="level-meta" data-i18n="swSubtitle">100 simbolu ceļš · 1 spēle: 200 XP · Parastā kārta: +50 XP · Bosi (#20, #40, #60, #80, #100): +500 XP & 🎯 +1</div>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;">
           <span class="badge" id="swXpBadge">✨ 0 XP</span>
           <span class="badge" id="swProgressBadge">🗺️ 0 / 100</span>
-          <button class="btn-sm" data-close="modalSymbolWorld">✕</button>
+          <button class="btn-sm" style="flex-shrink:0;" data-close="modalSymbolWorld">✕</button>
         </div>
       </div>
       <div id="swWorldTabs" class="sw-tabs"></div>
@@ -1579,6 +1579,7 @@
         const displayUser = state.user === "Viesis" ? tr("guest") : state.user;
         if ($("currentUserLabel")) $("currentUserLabel").textContent = `${tr("profilePrefix")} ${displayUser}`;
         if ($("rankLabel")) $("rankLabel").textContent = `${state.xp >= 500 ? tr("rankFast") : tr("rankBeginner")} · ${state.xp} XP`;
+        if ($("swXpBadge")) $("swXpBadge").textContent = `✨ ${state.xp} XP · ${tr("swXpAvailable")}`;
         if ($("xpFill")) $("xpFill").style.width = `${Math.min(100, (state.xp / 1000) * 100)}%`;
         if ($("shopXpBalance")) $("shopXpBalance").textContent = `✨ ${state.xp} XP · 🏆 ${state.cups} · 🎯 ${state.freePicks}`;
         if ($("streakLabel")) $("streakLabel").textContent = `🔥 ${state.streak}`;
@@ -2560,6 +2561,10 @@
         if ($("streakLabel")) $("streakLabel").textContent = `🔥 ${s.streak}`;
         if ($("swXpBadge")) $("swXpBadge").textContent = `✨ ${s.xp} XP · ${I18N[s.lang]?.swXpAvailable || "Pieejams"}`;
         if ($("swProgressBadge")) $("swProgressBadge").textContent = `🗺️ ${s.worldCompleted.length} / 100`;
+        if (typeof window.__shSaveLocalState === "function") window.__shSaveLocalState();
+        if ($("modalSymbolWorld")?.classList.contains("open") && typeof window.__shRenderSymbolWorld === "function") {
+          window.__shRenderSymbolWorld();
+        }
       } catch (err) {
         console.warn("Firestore ielādes kļūda:", err);
       }
