@@ -470,6 +470,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button class="btn-accent" id="btnRegisterDailyTourn" data-i18n="btnRegDaily">Pieteikties Dienas turnīram (500 XP)</button>
           <button class="btn-primary" id="btnPlayNextDailyRound" style="display:none;" data-i18n="btnNextRound">➡️ Nākamā kārta</button>
+          <span class="badge" id="dailyRegCountBadge">👥 0 / ∞</span>
         </div>
         <div id="dailyWaitBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(99,102,241,0.16);border:1px solid var(--accent-2);align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <div>
@@ -495,9 +496,9 @@
           <select id="fixedTournLevelSelect"></select>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
-          <div class="match-card"><strong data-i18n="t8Players">8 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;" data-i18n="t8Meta">3 kārtas · 100 XP · 🏆 +1</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="8" data-cups="1" data-cost="100" data-i18n="btnPlay100">Spēlēt (100 XP)</button></div>
-          <div class="match-card"><strong data-i18n="t16Players">16 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;" data-i18n="t16Meta">4 kārtas · 200 XP · 🏆 +1</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="16" data-cups="1" data-cost="200" data-i18n="btnPlay200">Spēlēt (200 XP)</button></div>
-          <div class="match-card"><strong data-i18n="t32Players">32 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;" data-i18n="t32Meta">5 kārtas · 350 XP · 🏆 +2</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="32" data-cups="2" data-cost="350" data-i18n="btnPlay350">Spēlēt (350 XP)</button></div>
+          <div class="match-card" style="display:flex;flex-direction:column;align-items:flex-start;"><strong data-i18n="t8Players">8 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;" data-i18n="t8Meta">3 kārtas · 100 XP · 🏆 +1</div><div class="badge" id="fixedBadge8" style="margin-bottom:8px;">👥 0 / 8</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="8" data-cups="1" data-cost="100" data-i18n="btnPlay100">Spēlēt (100 XP)</button></div>
+          <div class="match-card" style="display:flex;flex-direction:column;align-items:flex-start;"><strong data-i18n="t16Players">16 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;" data-i18n="t16Meta">4 kārtas · 200 XP · 🏆 +1</div><div class="badge" id="fixedBadge16" style="margin-bottom:8px;">👥 0 / 16</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="16" data-cups="1" data-cost="200" data-i18n="btnPlay200">Spēlēt (200 XP)</button></div>
+          <div class="match-card" style="display:flex;flex-direction:column;align-items:flex-start;"><strong data-i18n="t32Players">32 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;" data-i18n="t32Meta">5 kārtas · 350 XP · 🏆 +2</div><div class="badge" id="fixedBadge32" style="margin-bottom:8px;">👥 0 / 32</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="32" data-cups="2" data-cost="350" data-i18n="btnPlay350">Spēlēt (350 XP)</button></div>
         </div>
       </div>
 
@@ -509,9 +510,9 @@
           <select id="timedTournLevelSelect"></select>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
-          <div class="match-card"><strong>⏱️ 30s</strong><div class="level-meta" style="margin:4px 0 8px;">150 XP · 🏆 +1</div><button type="button" class="btn-sm btn-accent" data-timed-tourn="30s" data-cups="1" data-cost="150" data-i18n="btnJoin150">Piedalīties (150 XP)</button></div>
-          <div class="match-card"><strong>⏱️ 60s</strong><div class="level-meta" style="margin:4px 0 8px;">250 XP · 🏆 +1</div><button type="button" class="btn-sm btn-primary" data-timed-tourn="60s" data-cups="1" data-cost="250" data-i18n="btnJoin250">Piedalīties (250 XP)</button></div>
-          <div class="match-card"><strong>⏱️ 90s</strong><div class="level-meta" style="margin:4px 0 8px;">400 XP · 🏆 +2</div><button type="button" class="btn-sm btn-warning" data-timed-tourn="90s" data-cups="2" data-cost="400" data-i18n="btnJoin400">Piedalīties (400 XP)</button></div>
+          <div class="match-card" style="display:flex;flex-direction:column;align-items:flex-start;"><strong data-i18n="t8Players">8 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;" data-i18n="t8Meta">3 kārtas · 100 XP · 🏆 +1</div><div class="badge" id="timedBadge8" style="margin-bottom:8px;">👥 0 / 8</div><button type="button" class="btn-sm btn-accent" data-timed-tourn="8" data-time="30" data-cups="1" data-cost="100" data-i18n="btnPlay100">Spēlēt (100 XP)</button></div>
+          <div class="match-card" style="display:flex;flex-direction:column;align-items:flex-start;"><strong data-i18n="t16Players">16 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;" data-i18n="t16Meta">4 kārtas · 200 XP · 🏆 +1</div><div class="badge" id="timedBadge16" style="margin-bottom:8px;">👥 0 / 16</div><button type="button" class="btn-sm btn-primary" data-timed-tourn="16" data-time="60" data-cups="1" data-cost="200" data-i18n="btnPlay200">Spēlēt (200 XP)</button></div>
+          <div class="match-card" style="display:flex;flex-direction:column;align-items:flex-start;"><strong data-i18n="t32Players">32 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;" data-i18n="t32Meta">5 kārtas · 350 XP · 🏆 +2</div><div class="badge" id="timedBadge32" style="margin-bottom:8px;">👥 0 / 32</div><button type="button" class="btn-sm btn-warning" data-timed-tourn="32" data-time="90" data-cups="2" data-cost="350" data-i18n="btnPlay350">Spēlēt (350 XP)</button></div>
         </div>
       </div>
     </div>
@@ -677,7 +678,7 @@
   <script>
     (() => {
       const $ = (id) => document.getElementById(id);
-      const TOURN_LIMIT_MS = 300000; // 5 minūtes
+      const TOURN_LIMIT_MS = 300000;
 
       const I18N = {
         lv: {
@@ -1389,6 +1390,10 @@
         const homeBtn = $("btnStartDaily");
         const canAdvanceRound = played && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds;
         const nextBtn = $("btnPlayNextDailyRound");
+        const regCountBadge = $("dailyRegCountBadge");
+        if (regCountBadge && window.__shTournCounts) {
+          regCountBadge.textContent = `👥 ${window.__shTournCounts.daily || 0} / ∞`;
+        }
         if (regBtn) { regBtn.disabled = played; regBtn.textContent = played ? tr("dailyAlreadyPlayed") : tr("btnRegDaily"); }
         if (homeBtn) { homeBtn.disabled = played; homeBtn.textContent = played ? tr("dailyAlreadyPlayed") : tr("btnDailyChallenge"); }
         if (nextBtn) { nextBtn.style.display = canAdvanceRound ? "inline-flex" : "none"; nextBtn.textContent = `${tr("btnNextRound")} (${state.tournRound}/${state.tournTotalRounds})`; }
@@ -1411,8 +1416,13 @@
         document.querySelectorAll("[data-i18n]").forEach((el) => { const k = el.getAttribute("data-i18n"); if (dict[k]) el.textContent = dict[k]; });
         document.querySelectorAll("[data-i18n-ph]").forEach((el) => { const k = el.getAttribute("data-i18n-ph"); if (dict[k]) el.setAttribute("placeholder", dict[k]); });
         const levelOptionsHtml = LEVELS.map((l, i) => `<option value="${i}">${lvlName(l)} (${l.size}×${l.size})</option>`).join("");
-        if ($("fixedTournLevelSelect")) { const prev = $("fixedTournLevelSelect").value || "0"; $("fixedTournLevelSelect").innerHTML = levelOptionsHtml; $("fixedTournLevelSelect").value = prev; }
-        if ($("timedTournLevelSelect")) { const prev = $("timedTournLevelSelect").value || "0"; $("timedTournLevelSelect").innerHTML = levelOptionsHtml; $("timedTournLevelSelect").value = prev; }
+        const tournLevelOptionsHtml = LEVELS
+          .map((l, i) => ({ l, i }))
+          .filter(({ l }) => l.id === "iesacejiem" || l.id === "videjais" || l.id === "eksperts")
+          .map(({ l, i }) => `<option value="${i}">${lvlName(l)} (${l.size}×${l.size})</option>`)
+          .join("");
+        if ($("fixedTournLevelSelect")) { const prev = $("fixedTournLevelSelect").value; $("fixedTournLevelSelect").innerHTML = tournLevelOptionsHtml; if ([...$("fixedTournLevelSelect").options].some((o) => o.value === prev)) $("fixedTournLevelSelect").value = prev; }
+        if ($("timedTournLevelSelect")) { const prev = $("timedTournLevelSelect").value; $("timedTournLevelSelect").innerHTML = tournLevelOptionsHtml; if ([...$("timedTournLevelSelect").options].some((o) => o.value === prev)) $("timedTournLevelSelect").value = prev; }
         if ($("duelLevelSelect")) { const prev = $("duelLevelSelect").value || "0"; $("duelLevelSelect").innerHTML = levelOptionsHtml; $("duelLevelSelect").value = prev; }
         renderLevels(); updateUI();
       }
@@ -1503,34 +1513,20 @@
 
       function buildRoundStandings(roundNum, myTimeMs, isTimedOut = false) {
         const r = Math.max(1, Math.min(5, Number(roundNum) || 1));
-        const totalSize = r === 1 ? 68 : r === 2 ? 32 : r === 3 ? 16 : r === 4 ? 8 : 4;
         const cutoff = r === 1 ? 32 : r === 2 ? 16 : r === 3 ? 8 : r === 4 ? 4 : 1;
         const myName = state.user === "Viesis" ? tr("guest") : state.user;
-
-        if (!Array.isArray(state.roundStandingsCache[r])) {
-          const bots = [];
-          for (let i = 1; i < totalSize; i++) {
-            const base = PLAYERS[(i - 1) % PLAYERS.length];
-            bots.push({
-              name: `${base.name}#${i}`,
-              country: base.country,
-              timeMs: 120000 + Math.floor(Math.random() * 60001),
-              isMe: false,
-              timedOut: false
-            });
-          }
-          state.roundStandingsCache[r] = bots;
-        }
         const simTimeMs = isTimedOut ? TOURN_LIMIT_MS : Math.max(0, Math.round(myTimeMs));
-        const combined = state.roundStandingsCache[r]
-          .filter((x) => !x.isMe)
-          .concat([{
-            name: `${myName} (${getKnockoutStageName(r)})`,
-            country: state.country,
-            timeMs: simTimeMs,
-            isMe: true,
-            timedOut: Boolean(isTimedOut)
-          }]);
+
+        const realOthers = Array.isArray(state.roundStandingsCache[r])
+          ? state.roundStandingsCache[r].filter((x) => !x.isMe)
+          : [];
+        const combined = realOthers.concat([{
+          name: `${myName} (${getKnockoutStageName(r)})`,
+          country: state.country,
+          timeMs: simTimeMs,
+          isMe: true,
+          timedOut: Boolean(isTimedOut)
+        }]);
 
         combined.sort((a, b) => {
           if (a.timedOut && !b.timedOut) return 1;
@@ -1784,6 +1780,9 @@
         if (state.xp < 500) { toast(tr("needXp")); return; }
         state.xp -= 500; state.dailyPlayedDate = currentDailySlotKey(); state.roundStandingsCache = {};
         state.pendingCups = 1; state.pendingFreePicks = 2; state.tournRound = 1; state.tournTotalRounds = 5;
+        if (typeof window.__shRegisterTournament === "function") {
+          window.__shRegisterTournament({ type: "daily", levelIdx: 4, capacity: 0, timeSec: 300 });
+        }
         updateUI(); closeModal("modalTournament"); startGame(4, "daily");
       }
 
@@ -1796,8 +1795,29 @@
       $("btnOpenTournament")?.addEventListener("click", () => { updateDailyButtons(); openModal("modalTournament"); });
       $("btnRegisterDailyTourn")?.addEventListener("click", startDailyTournament);
       $("btnPlayNextDailyRound")?.addEventListener("click", () => { closeModal("modalTournament"); startGame(4, "daily"); });
-      document.querySelectorAll("[data-fixed-tourn]").forEach((btn) => btn.addEventListener("click", () => { const size = Number(btn.dataset.fixedTourn || 8); const cost = Number(btn.dataset.cost || 0); if (state.xp < cost) { toast(tr("needXp")); return; } state.xp -= cost; state.roundStandingsCache = {}; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3; updateUI(); closeModal("modalTournament"); startGame(Number($("fixedTournLevelSelect")?.value || 0), "tournament"); }));
-      document.querySelectorAll("[data-timed-tourn]").forEach((btn) => btn.addEventListener("click", () => { const cost = Number(btn.dataset.cost || 0); if (state.xp < cost) { toast(tr("needXp")); return; } state.xp -= cost; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; updateUI(); closeModal("modalTournament"); startGame(Number($("timedTournLevelSelect")?.value || 0), "tournament", parseInt(btn.dataset.timedTourn, 10) || 30); }));
+      document.querySelectorAll("[data-fixed-tourn]").forEach((btn) => btn.addEventListener("click", () => {
+        const size = Number(btn.dataset.fixedTourn || 8);
+        const cost = Number(btn.dataset.cost || 0);
+        const lvlIdx = Number($("fixedTournLevelSelect")?.value || 1);
+        if (state.xp < cost) { toast(tr("needXp")); return; }
+        state.xp -= cost; state.roundStandingsCache = {}; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3;
+        if (typeof window.__shRegisterTournament === "function") {
+          window.__shRegisterTournament({ type: "fixed", levelIdx, capacity: size, timeSec: 300 });
+        }
+        updateUI(); closeModal("modalTournament"); startGame(lvlIdx, "tournament");
+      }));
+      document.querySelectorAll("[data-timed-tourn]").forEach((btn) => btn.addEventListener("click", () => {
+        const size = Number(btn.dataset.timedTourn || 8);
+        const cost = Number(btn.dataset.cost || 0);
+        const timeSec = Number(btn.dataset.time || 30);
+        const lvlIdx = Number($("timedTournLevelSelect")?.value || 1);
+        if (state.xp < cost) { toast(tr("needXp")); return; }
+        state.xp -= cost; state.roundStandingsCache = {}; state.pendingCups = Number(btn.dataset.cups || 1); state.pendingFreePicks = 0; state.tournRound = 1; state.tournTotalRounds = size === 32 ? 5 : size === 16 ? 4 : 3;
+        if (typeof window.__shRegisterTournament === "function") {
+          window.__shRegisterTournament({ type: "timed", levelIdx, capacity: size, timeSec });
+        }
+        updateUI(); closeModal("modalTournament"); startGame(lvlIdx, "tournament", timeSec);
+      }));
       $("btnPlayAgain")?.addEventListener("click", () => { closeModal("modalResult"); if (state.tournTotalRounds > 0 && state.tournRound > 1 && state.tournRound <= state.tournTotalRounds) startGame(state.levelIdx, state.mode); else startGame(state.levelIdx, "free"); });
       $("btnOpenCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
       $("btnBackToCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
@@ -1836,7 +1856,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, addDoc, onSnapshot, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCBALzSmZNVwEshE21DVf4JvaoxhZKWTxk",
@@ -1854,6 +1874,75 @@
     const provider = new GoogleAuthProvider();
 
     const $ = (id) => document.getElementById(id);
+
+    window.__shTournCounts = { daily: 0, fixed: { 8: 0, 16: 0, 32: 0 }, timed: { 8: 0, 16: 0, 32: 0 } };
+    const tournCol = collection(db, "tournaments");
+    let latestRooms = [];
+
+    function updateTournamentBadges() {
+      const c = { daily: 0, fixed: { 8: 0, 16: 0, 32: 0 }, timed: { 8: 0, 16: 0, 32: 0 } };
+      latestRooms.forEach((r) => {
+        if (r.status !== "open") return;
+        const count = Array.isArray(r.players) ? r.players.length : 0;
+        if (r.type === "daily") c.daily = Math.max(c.daily, count);
+        else if (r.type === "fixed" && c.fixed[r.capacity] !== undefined) c.fixed[r.capacity] = Math.max(c.fixed[r.capacity], count);
+        else if (r.type === "timed" && c.timed[r.capacity] !== undefined) c.timed[r.capacity] = Math.max(c.timed[r.capacity], count);
+      });
+      window.__shTournCounts = c;
+      if ($("dailyRegCountBadge")) $("dailyRegCountBadge").textContent = `👥 ${c.daily} / ∞`;
+      if ($("fixedBadge8")) $("fixedBadge8").textContent = `👥 ${c.fixed[8]} / 8`;
+      if ($("fixedBadge16")) $("fixedBadge16").textContent = `👥 ${c.fixed[16]} / 16`;
+      if ($("fixedBadge32")) $("fixedBadge32").textContent = `👥 ${c.fixed[32]} / 32`;
+      if ($("timedBadge8")) $("timedBadge8").textContent = `👥 ${c.timed[8]} / 8`;
+      if ($("timedBadge16")) $("timedBadge16").textContent = `👥 ${c.timed[16]} / 16`;
+      if ($("timedBadge32")) $("timedBadge32").textContent = `👥 ${c.timed[32]} / 32`;
+    }
+
+    onSnapshot(tournCol, (snap) => {
+      latestRooms = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      updateTournamentBadges();
+    }, (err) => console.warn("Tournaments snapshot kļūda:", err));
+
+    window.__shRegisterTournament = async ({ type, levelIdx, capacity, timeSec }) => {
+      const s = window.__shState;
+      const uid = auth.currentUser?.uid || `guest_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const entry = {
+        uid,
+        name: s?.user || auth.currentUser?.displayName || "Viesis",
+        country: s?.country || "LV",
+        joinedAt: new Date().toISOString()
+      };
+      try {
+        const openRoom = latestRooms.find((r) =>
+          r.status === "open" &&
+          r.type === type &&
+          Number(r.capacity) === Number(capacity) &&
+          Number(r.levelIdx) === Number(levelIdx) &&
+          (Number(capacity) === 0 || (Array.isArray(r.players) ? r.players.length : 0) < Number(capacity))
+        );
+        if (openRoom) {
+          const nextCount = (Array.isArray(openRoom.players) ? openRoom.players.length : 0) + 1;
+          await updateDoc(doc(db, "tournaments", openRoom.id), {
+            players: arrayUnion(entry),
+            status: (Number(capacity) > 0 && nextCount >= Number(capacity)) ? "started" : "open",
+            updatedAt: new Date().toISOString()
+          });
+        } else {
+          await addDoc(tournCol, {
+            type,
+            levelIdx: Number(levelIdx),
+            capacity: Number(capacity),
+            timeSec: Number(timeSec || 300),
+            status: "open",
+            players: [entry],
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          });
+        }
+      } catch (err) {
+        console.warn("Turnīra reģistrācijas kļūda:", err);
+      }
+    };
 
     async function syncPlayerToFirestore(user) {
       if (!user || !window.__shState) return;
