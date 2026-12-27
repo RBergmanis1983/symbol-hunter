@@ -1349,11 +1349,37 @@
 
       function fitBoardToScreen(size) {
         const board = $("gridBoard"); const wrap = $("boardWrap"); if (!board || !wrap) return;
+        const availW = Math.max(180, wrap.clientWidth - 10);
+        const availH = Math.max(180, wrap.clientHeight - 10);
         const gap = size >= 16 ? 2 : size >= 10 ? 3 : 4;
-        const maxSide = Math.min(Math.max(180, wrap.clientWidth - 10), Math.max(180, wrap.clientHeight - 10));
-        const cellSize = Math.max(14, Math.floor((maxSide - gap * (size - 1)) / size));
-        board.style.setProperty("--cell-gap", `${gap}px`); board.style.setProperty("--cell-size", `${cellSize}px`);
-        board.style.gridTemplateColumns = `repeat(${size}, ${cellSize}px)`;
+        const isPortraitPhone = availW < availH && size >= 16;
+
+        let cols = size;
+        let rows = size;
+        if (isPortraitPhone) {
+          const total = size * size;
+          let bestCell = 0;
+          let bestCols = size;
+          for (let c = 8; c <= size; c++) {
+            const r = Math.ceil(total / c);
+            const cellW = Math.floor((availW - gap * (c - 1)) / c);
+            const cellH = Math.floor((availH - gap * (r - 1)) / r);
+            const candidate = Math.min(cellW, cellH);
+            if (candidate > bestCell) {
+              bestCell = candidate;
+              bestCols = c;
+            }
+          }
+          cols = bestCols;
+          rows = Math.ceil(total / cols);
+        }
+
+        const cellW = Math.floor((availW - gap * (cols - 1)) / cols);
+        const cellH = Math.floor((availH - gap * (rows - 1)) / rows);
+        const cellSize = Math.max(14, Math.min(cellW, cellH));
+        board.style.setProperty("--cell-gap", `${gap}px`);
+        board.style.setProperty("--cell-size", `${cellSize}px`);
+        board.style.gridTemplateColumns = `repeat(${cols}, ${cellSize}px)`;
       }
       window.addEventListener("resize", () => { if (document.body.classList.contains("in-game")) fitBoardToScreen((LEVELS[state.levelIdx] || LEVELS[0]).size); });
 
