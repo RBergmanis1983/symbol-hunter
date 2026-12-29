@@ -1326,12 +1326,12 @@
       };
 
       const LEVELS = [
-        { id: "mazajiem", size: 6, targets: 3, name: "Mazajiem", xp: 10 },
-        { id: "iesacejiem", size: 8, targets: 3, name: "Iesācējiem", xp: 10 },
-        { id: "petniekiem", size: 10, targets: 4, name: "Pētniekiem", xp: 20 },
-        { id: "videjais", size: 12, targets: 4, name: "Vidējais", xp: 20 },
-        { id: "meistars", size: 14, targets: 4, name: "Meistars", xp: 20 },
-        { id: "eksperts", size: 16, targets: 5, name: "Eksperts", xp: 30 }
+        { id: "mazajiem", size: 4, targets: 5, name: "Mazajiem", xp: 10 },
+        { id: "iesacejiem", size: 6, targets: 5, name: "Iesācējiem", xp: 10 },
+        { id: "petniekiem", size: 8, targets: 5, name: "Pētniekiem", xp: 10 },
+        { id: "videjais", size: 12, targets: 5, name: "Vidējais", xp: 20 },
+        { id: "meistars", size: 14, targets: 5, name: "Meistars", xp: 20 },
+        { id: "eksperts", size: 18, targets: 5, name: "Eksperts", xp: 30 }
       ];
 
       const KNOCKOUT_STAGES = ["Kvalifikācija", "1/16 fināls", "1/8 fināls", "Ceturtdaļfināls", "Fināls"];
@@ -1664,19 +1664,19 @@
 
       function getTargetsForSize(size) { return size <= 8 ? 3 : size <= 14 ? 4 : 5; }
       function getXpForSize(size) { return size <= 8 ? 10 : size <= 14 ? 20 : 30; }
+      function getTargetsForSize() { return 5; }
+      function getXpForSize(size) { return size <= 8 ? 10 : size <= 14 ? 20 : 30; }
 
       function renderLevels() {
-        const sizes = [4, 6, 8, 10, 12, 14, 16, 18];
         $("levelsGrid").innerHTML = LEVELS.map((l, i) => {
-          l.targets = getTargetsForSize(l.size); l.xp = getXpForSize(l.size);
+          l.targets = 5; l.xp = getXpForSize(l.size);
           return `<div class="level-card"><div><div class="level-top"><span class="level-name">${lvlName(l)}</span><span class="badge">${l.size}×${l.size}</span></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-            <label class="level-meta" style="display:flex;flex-direction:column;gap:4px;">${tr("lblBoard")}<select data-lvl-size="${i}" style="padding:6px 8px;font-size:0.84rem;">${sizes.map((s) => `<option value="${s}" ${s === l.size ? "selected" : ""}>${s}×${s}</option>`).join("")}</select></label>
-            <div class="level-meta" style="display:flex;flex-direction:column;gap:4px;">${tr("lblSymbols")}<div style="padding:6px 8px;font-size:0.84rem;border-radius:12px;border:1px solid var(--border);background:var(--panel);font-weight:700;">${l.targets} (${tr("autoLabel")})</div></div>
+            <div class="level-meta" style="display:flex;flex-direction:column;gap:4px;">${tr("lblBoard")}<div style="padding:6px 8px;font-size:0.84rem;border-radius:12px;border:1px solid var(--border);background:var(--panel);font-weight:700;">${l.size}×${l.size}</div></div>
+            <div class="level-meta" style="display:flex;flex-direction:column;gap:4px;">${tr("lblSymbols")}<div style="padding:6px 8px;font-size:0.84rem;border-radius:12px;border:1px solid var(--border);background:var(--panel);font-weight:700;">${l.targets}</div></div>
           </div><div class="level-meta" style="margin-top:8px;">${tr("lblReward")}: <strong>+${l.xp} XP</strong> (${tr("noRisk")})</div></div>
           <button class="btn-primary" data-lvl="${i}">${tr("btnPlay")}</button></div>`;
         }).join("");
-        $("levelsGrid").querySelectorAll("[data-lvl-size]").forEach((sel) => sel.addEventListener("change", () => { const idx = Number(sel.dataset.lvlSize); const ns = Number(sel.value); LEVELS[idx].size = ns; LEVELS[idx].targets = getTargetsForSize(ns); LEVELS[idx].xp = getXpForSize(ns); renderLevels(); }));
         $("levelsGrid").querySelectorAll("[data-lvl]").forEach((b) => b.addEventListener("click", () => startGame(Number(b.dataset.lvl), "free")));
       }
 
