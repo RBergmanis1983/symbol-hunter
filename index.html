@@ -2433,8 +2433,80 @@
       $("btnBackToCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
       $("btnReplayLegendMusic")?.addEventListener("click", () => { if (activeCodexMusicId) playLegendMusic(activeCodexMusicId); });
       $("btnOpenShop")?.addEventListener("click", () => { updateUI(); openModal("modalShop"); });
-      document.querySelectorAll("[data-buy-xp]").forEach((btn) => btn.addEventListener("click", () => { state.xp += Number(btn.dataset.buyXp || 0); playCoinSound(); updateUI(); }));
-      document.querySelectorAll("[data-buy-bundle]").forEach((btn) => btn.addEventListener("click", () => { const k = btn.dataset.buyBundle; if (k === "starter") { state.xp += 500; state.cups += 1; } else if (k === "tournament") { state.xp += 1500; state.cups += 2; } else if (k === "hunter") { state.xp += 1000; state.isPro = true; } playCoinSound(); updateUI(); }));
+
+      // Google Play Digital Goods API (TWA / Android lietotnei)
+      const PLAY_BILLING_METHOD = "https://play.google.com/billing";
+      let digitalGoodsService = null;
+
+      async function getPlayBillingService() {
+        if (digitalGoodsService) return digitalGoodsService;
+        if ("getDigitalGoodsService" in window) {
+          try {
+            digitalGoodsService = await window.getDigitalGoodsService(PLAY_BILLING_METHOD);
+            return digitalGoodsService;
+          } catch (err) {
+            console.warn("Google Play Billing nav pieejams šajā ierīcē:", err);
+          }
+        }
+        return null;
+      }
+
+      async function purchasePlayProduct(sku, onSuccess) {
+        const service = await getPlayBillingService();
+        if (service && "PaymentRequest" in window) {
+          try {
+            const request = new PaymentRequest(
+              [{ supportedMethods: PLAY_BILLING_METHOD, data: { sku } }],
+              { total: { label: sku, amount: { currency: "EUR", value: "0.00" } } }
+            );
+            const paymentResponse = await request.show();
+            const token = paymentResponse.details?.purchaseToken;
+            await paymentResponse.complete("success");
+            // Patērējam vienreizējos XP/komplektu pirkumus, lai tos varētu pirkt atkārtoti
+            if (token && !sku.startsWith("pro_")) {
+              try { await service.consume(token); } catch (_) {}
+            }
+            onSuccess();
+            if (typeof window.__shSyncPlayer === "function") window.__shSyncPlayer();
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              toast("Pirkums atcelts");
+              return;
+            }
+            console.warn("Google Play pirkuma kļūda:", err);
+            toast("Neizdevās pabeigt Google Play pirkumu");
+            return;
+          }
+        }
+        // Testa / pārlūka režīms (kad nav atvērts caur Google Play Android lietotni)
+        onSuccess();
+        if (typeof window.__shSyncPlayer === "function") window.__shSyncPlayer();
+      }
+
+      document.querySelectorAll("[data-buy-xp]").forEach((btn) => btn.addEventListener("click", () => {
+        const amt = Number(btn.dataset.buyXp || 0);
+        const sku = `xp_${amt}`;
+        purchasePlayProduct(sku, () => {
+          state.xp += amt;
+          playCoinSound();
+          updateUI();
+          toast(`+${amt} XP!`);
+        });
+      }));
+
+      document.querySelectorAll("[data-buy-bundle]").forEach((btn) => btn.addEventListener("click", () => {
+        const k = btn.dataset.buyBundle;
+        const sku = `bundle_${k}`;
+        purchasePlayProduct(sku, () => {
+          if (k === "starter") { state.xp += 500; state.cups += 1; }
+          else if (k === "tournament") { state.xp += 1500; state.cups += 2; }
+          else if (k === "hunter") { state.xp += 1000; state.isPro = true; }
+          playCoinSound();
+          updateUI();
+          toast("Komplekts pievienots!");
+        });
+      }));
       $("btnOpenInvite")?.addEventListener("click", () => { const url = window.location.href.split("?")[0] + `?ref=${encodeURIComponent(state.user)}`; $("inviteLinkInput").value = url; $("inviteWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(url)}`; $("inviteTelegram").href = `https://t.me/share/url?url=${encodeURIComponent(url)}`; $("inviteFacebook").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`; openModal("modalInvite"); });
       $("btnCopyInvite")?.addEventListener("click", () => { $("inviteLinkInput").select(); try { document.execCommand("copy"); } catch {} toast(tr("copied")); });
       $("btnClaimInviteDemo")?.addEventListener("click", () => { state.xp += 300; playCoinSound(); updateUI(); });
@@ -2443,7 +2515,16 @@
       $("btnStartDuelNow")?.addEventListener("click", () => { closeModal("modalDuel"); startGame(Number($("duelLevelSelect")?.value || 0), "duel"); });
       $("btnCopyDuelLink")?.addEventListener("click", () => { const tmp = document.createElement("input"); tmp.value = window.location.href.split("?")[0] + `?duel=${encodeURIComponent(state.user)}`; document.body.appendChild(tmp); tmp.select(); try { document.execCommand("copy"); } catch {} tmp.remove(); toast(tr("copied")); });
       $("btnOpenStats")?.addEventListener("click", () => { updateUI(); openModal("modalStats"); });
-      document.querySelectorAll("[data-buy-pro]").forEach((btn) => btn.addEventListener("click", () => { state.isPro = true; playCoinSound(); updateUI(); }));
+      document.querySelectorAll("[data-buy-pro]").forEach((btn) => btn.addEventListener("click", () => {
+        const plan = btn.dataset.buyPro;
+        const sku = `pro_${plan}`;
+        purchasePlayProduct(sku, () => {
+          state.isPro = true;
+          playCoinSound();
+          updateUI();
+          toast("PRO aktivizēts!");
+        });
+      }));
       $("btnDisablePro")?.addEventListener("click", () => { state.isPro = false; updateUI(); });
       $("btnOpenAuth")?.addEventListener("click", () => { $("authNickInput").value = state.user; $("accountLangSelect").value = state.lang; updateUI(); openModal("modalAuth"); });
       $("btnSaveNick")?.addEventListener("click", () => { state.user = $("authNickInput").value.trim() || "Viesis"; updateUI(); closeModal("modalAuth"); toast(tr("saved")); });
