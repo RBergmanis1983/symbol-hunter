@@ -314,6 +314,108 @@
     .sw-node.sw-locked { opacity: 0.45; cursor: not-allowed; }
     .sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
     .sw-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+    /* Līkloču piedzīvojumu karte Simbolu pasaulei */
+    .sw-world-map {
+      position: relative;
+      padding: 18px 14px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(99, 102, 241, 0.14), rgba(15, 23, 42, 0.55));
+    }
+    .sw-world-map[data-world="1"] { background: radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.24), rgba(15, 23, 42, 0.72) 72%); }
+    .sw-world-map[data-world="2"] { background: radial-gradient(circle at 80% 15%, rgba(239, 68, 68, 0.20), rgba(15, 23, 42, 0.74) 72%); }
+    .sw-world-map[data-world="3"] { background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.22), rgba(15, 23, 42, 0.74) 72%); }
+    .sw-world-map[data-world="4"] { background: radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.24), rgba(15, 23, 42, 0.76) 72%); }
+    .sw-world-map[data-world="5"] { background: radial-gradient(circle at 50% 15%, rgba(251, 191, 36, 0.24), rgba(30, 27, 75, 0.76) 72%); }
+
+    .sw-map-header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sw-trail-wrap {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px 12px;
+      align-items: center;
+    }
+
+    .sw-trail-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sw-path-base {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.48);
+      stroke-width: 3.5;
+      stroke-dasharray: 7 8;
+      stroke-linecap: round;
+    }
+    .sw-path-done {
+      fill: none;
+      stroke: #34d399;
+      stroke-width: 4;
+      stroke-dasharray: 8 6;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.45));
+    }
+
+    .sw-node.sw-map-node {
+      position: relative;
+      z-index: 2;
+      border-radius: 18px;
+      padding: 10px 8px;
+      text-align: center;
+      align-items: center;
+      min-height: 108px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .sw-node.sw-current {
+      border-color: #22d3ee;
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.45), 0 12px 28px rgba(34, 211, 238, 0.25);
+    }
+
+    .sw-walker {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      background: linear-gradient(135deg, #22d3ee, #6366f1);
+      border: 2px solid #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      animation: swWalkerBob 1.2s ease-in-out infinite;
+    }
+    @keyframes swWalkerBob {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -4px); }
+    }
+
+    @media (max-width: 640px) {
+      .sw-trail-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; }
+    }
     @keyframes swFireworkBurst {
       0% { opacity: 1; transform: translate(0, 0) scale(0.3); }
       75% { opacity: 1; }
@@ -2017,19 +2119,22 @@
       for (let i = 1; i <= 100; i++) {
         const w = SW_WORLDS.find((x) => i >= x.from && i <= x.to) || SW_WORLDS[0];
         const isBoss = i % 20 === 0;
-        const timeLimitSec = i <= 10
-          ? 20
-          : i <= 19
-            ? 15
-            : i === 20
-              ? 20
-              : i <= 40
-                ? (isBoss ? 25 : 35)
-                : i <= 60
-                  ? (isBoss ? 35 : 40)
-                  : i <= 80
-                    ? (isBoss ? 50 : 65)
-                    : (isBoss ? 60 : 75);
+        const timeLimitSec =
+          i === 20 ? 10 :
+          i === 40 ? 15 :
+          i === 60 ? 15 :
+          i === 80 ? 20 :
+          i === 100 ? 45 :
+          i <= 10 ? 6 :
+          i <= 19 ? 5 :
+          i <= 30 ? 8 :
+          i <= 39 ? 7 :
+          i <= 50 ? 13 :
+          i <= 59 ? 12 :
+          i <= 70 ? 16 :
+          i <= 79 ? 15 :
+          i <= 90 ? 35 :
+          30;
         const cols = i === 20 ? 10 : i === 100 ? 18 : w.size;
         const totalCells = i === 20 ? 50 : i === 100 ? 324 : (w.size * w.size);
         const gridLabel = i === 20 ? "5×10 (50 lauc.)" : i === 100 ? "18×18" : `${w.size}×${w.size}`;
@@ -2109,29 +2214,74 @@
 
         container.innerHTML = worldsToRender.map((world) => {
           const list = SW_STAGES.filter((s) => s.worldId === world.id);
-          const cards = list.map((s) => {
+          const cols = window.innerWidth <= 640 ? 3 : 4;
+          const rows = Math.ceil(list.length / cols);
+          const cellW = 100 / cols;
+          const cellH = 100 / Math.max(1, rows);
+
+          // Aprēķinām līkloču (serpentīna) pozīcijas SVG punktotajam ceļam
+          const points = list.map((s, idx) => {
+            const row = Math.floor(idx / cols);
+            const colInRow = idx % cols;
+            const col = row % 2 === 1 ? (cols - 1 - colInRow) : colInRow;
+            return {
+              stage: s,
+              row,
+              col,
+              x: col * cellW + cellW / 2,
+              y: row * cellH + cellH / 2
+            };
+          });
+
+          const orderedForGrid = points.slice().sort((a, b) => (a.row - b.row) || (a.col - b.col));
+
+          const baseSegments = [];
+          const doneSegments = [];
+          for (let i = 0; i < points.length - 1; i++) {
+            const p1 = points[i];
+            const p2 = points[i + 1];
+            const midX = (p1.x + p2.x) / 2;
+            const seg = `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} Q ${midX.toFixed(2)} ${p1.y.toFixed(2)} ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+            baseSegments.push(`<path class="sw-path-base" d="${seg}" />`);
+            if (state.worldCompleted.includes(p1.stage.num) && (state.worldCompleted.includes(p2.stage.num) || p2.stage.num <= state.worldUnlockedUpTo)) {
+              doneSegments.push(`<path class="sw-path-done" d="${seg}" />`);
+            }
+          }
+
+          const currentStageNum = Math.min(100, state.worldUnlockedUpTo);
+
+          const cards = orderedForGrid.map(({ stage: s }) => {
             const done = state.worldCompleted.includes(s.num);
             const unlocked = s.num <= state.worldUnlockedUpTo;
+            const isCurrent = s.num === currentStageNum;
             const cls = !unlocked ? "sw-locked" : s.isBoss ? "sw-boss" : done ? "sw-done" : "";
-            return `<button type="button" data-swstage="${s.num}" ${!unlocked ? "disabled" : ""} class="sw-node ${cls}">
+            const walkerHtml = isCurrent ? `<span class="sw-walker" title="Mednieks">🦊</span>` : "";
+            return `<button type="button" data-swstage="${s.num}" ${!unlocked ? "disabled" : ""} class="sw-node sw-map-node ${cls} ${isCurrent ? "sw-current" : ""}">
+              ${walkerHtml}
               <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
-                <strong style="font-size:0.88rem;">#${s.num}</strong>
+                <strong style="font-size:0.86rem;">#${s.num}</strong>
                 <span>${!unlocked ? "🔒" : s.isBoss ? "👑" : done ? "✅" : s.icon}</span>
               </div>
-              <div class="level-meta" style="font-size:0.72rem;line-height:1.3;">
+              <div class="level-meta" style="font-size:0.70rem;line-height:1.28;width:100%;">
                 <div>${swGridLabel(s)} · ${s.targets} ${tr("swSymShort")}</div>
-                <div style="color:var(--accent-2);font-weight:700;">⏱️ ${s.timeLimitSec}s</div>
+                <div style="color:var(--accent-2);font-weight:700;">🦊 ${s.timeLimitSec}s</div>
                 <div style="color:var(--warn);">${done ? tr("swFreeReplay") : `${s.isBoss ? "BOSS · +500 XP · 🎯 +1" : "+50 XP"} · 200 XP`}</div>
               </div>
             </button>`;
           }).join("");
 
-          return `<div>
-            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:8px;">
+          return `<div class="sw-world-map" data-world="${world.id}">
+            <div class="sw-map-header">
               <strong style="color:var(--warn);">${world.icon} ${world.id}. ${tr("swWorldLabel")}: ${swWorldName(world)} (${world.from}–${world.to})</strong>
               <span class="level-meta">${world.size}×${world.size} · ${world.targets} ${tr("swSymShort")}</span>
             </div>
-            <div class="sw-grid">${cards}</div>
+            <div style="position:relative;">
+              <svg class="sw-trail-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                ${baseSegments.join("")}
+                ${doneSegments.join("")}
+              </svg>
+              <div class="sw-trail-wrap">${cards}</div>
+            </div>
           </div>`;
         }).join("");
 
@@ -2182,7 +2332,7 @@
         const isMobile = window.innerWidth <= 640;
         const baseCols = stage.cols;
         const displayCols = isMobile
-          ? (baseCols >= 18 ? 9 : baseCols >= 14 ? 8 : baseCols >= 12 ? 7 : baseCols >= 10 ? 6 : baseCols)
+          ? (stage.num === 100 ? 12 : baseCols >= 18 ? 9 : baseCols >= 14 ? 8 : baseCols >= 12 ? 7 : baseCols >= 10 ? 6 : baseCols)
           : baseCols;
 
         const cells = new Array(totalCells);
@@ -2462,7 +2612,6 @@
             const paymentResponse = await request.show();
             const token = paymentResponse.details?.purchaseToken;
             await paymentResponse.complete("success");
-            // Patērējam vienreizējos XP/komplektu pirkumus, lai tos varētu pirkt atkārtoti
             if (token && !sku.startsWith("pro_")) {
               try { await service.consume(token); } catch (_) {}
             }
@@ -2479,7 +2628,6 @@
             return;
           }
         }
-        // Testa / pārlūka režīms (kad nav atvērts caur Google Play Android lietotni)
         onSuccess();
         if (typeof window.__shSyncPlayer === "function") window.__shSyncPlayer();
       }
