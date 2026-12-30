@@ -358,7 +358,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
+      z-index: 0;
     }
 
     .sw-path-base {
@@ -385,7 +385,21 @@
       text-align: center;
       align-items: center;
       min-height: 108px;
+      background: #161f3b;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    body.light .sw-node.sw-map-node {
+      background: #ffffff;
+    }
+    .sw-node.sw-map-node.sw-done {
+      background: #0d3a32;
+    }
+    .sw-node.sw-map-node.sw-boss {
+      background: #3d2c0b;
+    }
+    .sw-node.sw-map-node.sw-locked {
+      background: #111827;
+      opacity: 0.72;
     }
     .sw-node.sw-current {
       border-color: #22d3ee;
