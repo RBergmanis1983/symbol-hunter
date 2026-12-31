@@ -163,13 +163,16 @@
     .tourn-card-daily { border-left-color: #f59e0b; background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(234, 88, 12, 0.06)); }
     .tourn-card-fixed { border-left-color: #6366f1; background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(79, 70, 229, 0.05)); }
     .tourn-card-timed { border-left-color: #06b6d4; background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(37, 99, 235, 0.05)); }
+    .tourn-card-friends { border-left-color: #10b981; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.05)); }
     .tourn-heading { font-size: 1.05rem; font-weight: 900; letter-spacing: 0.03em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
     .tourn-heading-daily { color: #fbbf24; }
     .tourn-heading-fixed { color: #a5b4fc; }
     .tourn-heading-timed { color: #67e8f9; }
+    .tourn-heading-friends { color: #34d399; }
     body.light .tourn-heading-daily { color: #b45309; }
     body.light .tourn-heading-fixed { color: #4338ca; }
     body.light .tourn-heading-timed { color: #0e7490; }
+    body.light .tourn-heading-friends { color: #047857; }
 
     .hero { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; }
     .hero h2 { margin: 0; font-size: 1.55rem; font-weight: 800; }
@@ -670,6 +673,47 @@
           <div class="match-card" style="display:flex;flex-direction:column;align-items:flex-start;"><strong data-i18n="t32Players">32 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;" data-i18n="t32Meta">5 kārtas · 350 XP · 🏆 +2</div><div class="badge" id="timedBadge32" style="margin-bottom:8px;">👥 0 / 32</div><button type="button" class="btn-sm btn-warning" data-timed-tourn="32" data-time="90" data-cups="2" data-cost="350" data-i18n="btnPlay350">Spēlēt (350 XP)</button></div>
         </div>
       </div>
+
+      <div class="tourn-card tourn-card-friends" style="margin-top:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+          <div class="tourn-heading tourn-heading-friends" data-i18n="friendsTournTitle">👥 Draugu turnīrs (WhatsApp / lietotnē)</div>
+          <span class="badge" id="friendsTournBadge">👥 1 / 4</span>
+        </div>
+        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);" data-i18n="friendsTournDesc">Uzaicini draugus caur WhatsApp vai lietotnē. Kad visi piekrīt, turnīrs sākas! Iemaksa kā duelī — uzvarētājs paņem kopējo XP banku.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px;">
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="friendsTournLevelSelect" data-i18n="lblLevel">Grūtības pakāpe (līmenis)</label>
+            <select id="friendsTournLevelSelect"></select>
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="friendsTournSizeSelect" data-i18n="lblFriendsCount">Dalībnieku skaits</label>
+            <select id="friendsTournSizeSelect">
+              <option value="2">2</option>
+              <option value="4" selected>4</option>
+              <option value="8">8</option>
+            </select>
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <label for="friendsTournStakeSelect" data-i18n="lblFriendsStake">✨ XP iemaksa (kā duelī)</label>
+            <select id="friendsTournStakeSelect">
+              <option value="0">0 XP</option>
+              <option value="100">100 XP</option>
+              <option value="250" selected>250 XP</option>
+              <option value="500">500 XP</option>
+              <option value="1000">1000 XP</option>
+            </select>
+          </div>
+        </div>
+        <div id="friendsTournLobbyBox" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid var(--ok);">
+          <div class="retention-title" id="friendsTournLobbyTitle" style="margin-bottom:6px;"></div>
+          <div id="friendsTournPlayersList" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="btn-sm btn-primary" id="btnStartFriendsTourn" data-i18n="btnStartFriendsTourn">🚀 Sākt draugu turnīru</button>
+          <button type="button" class="btn-sm btn-accent" id="btnCopyFriendsTournLink" data-i18n="btnCopyFriendsTourn">📋 Kopēt uzaicinājumu</button>
+          <a class="btn-link btn-warning btn-sm" id="btnWhatsAppFriendsTourn" href="#" target="_blank" rel="noopener" data-i18n="btnWhatsAppFriendsTourn">💬 Sūtīt uz WhatsApp</a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -921,6 +965,16 @@
           t16Players: "16 spēlētāji", t16Meta: "4 kārtas · 200 XP · 🏆 +1", t32Players: "32 spēlētāji", t32Meta: "5 kārtas · 350 XP · 🏆 +2",
           btnPlay100: "Spēlēt (100 XP)", btnPlay200: "Spēlēt (200 XP)", btnPlay350: "Spēlēt (350 XP)",
           timedTournTitle: "⏱️ Spēles uz atskaites laiku (sekundēs)", timedTournDesc: "Atskaite sākas tikai spēles laikā.",
+          friendsTournTitle: "👥 Draugu turnīrs (WhatsApp / lietotnē)",
+          friendsTournDesc: "Uzaicini draugus caur WhatsApp vai lietotnē. Kad visi piekrīt, turnīrs sākas! Iemaksa kā duelī — uzvarētājs paņem kopējo XP banku.",
+          lblFriendsCount: "Dalībnieku skaits",
+          lblFriendsStake: "✨ XP iemaksa (kā duelī)",
+          btnStartFriendsTourn: "🚀 Sākt draugu turnīru",
+          btnCopyFriendsTourn: "📋 Kopēt uzaicinājumu",
+          btnWhatsAppFriendsTourn: "💬 Sūtīt uz WhatsApp",
+          friendsTournWaiting: "⏳ Gaidām, kad visi draugi piekritīs ({count}/{max}) · Banka: {pot} XP",
+          friendsTournInviteMsg: "🏆 Uzaicinu tevi uz Draugu turnīru ({size} spēlētāji, {stake} XP iemaksa)! Atver saiti un pievienojies: {url}",
+          friendsTournNeedXp: "⚠️ Nepietiek XP iemaksai! Vajag {cost} XP.",
           btnJoin150: "Piedalīties (150 XP)", btnJoin250: "Piedalīties (250 XP)", btnJoin400: "Piedalīties (400 XP)",
           shopTitle: "🛒 Veikals", shopProTitle: "📊 PRO statistika", plan1m: "1 mēnesis", plan30d: "Pilnā statistika (30 dienas)",
           plan3m: "3 mēneši", plan90d: "Pilnā statistika (90 dienas)", plan1y: "1 gads", plan365d: "Pilnā statistika (365 dienas)",
@@ -998,6 +1052,16 @@
           t16Players: "16 players", t16Meta: "4 rounds · 200 XP · 🏆 +1", t32Players: "32 players", t32Meta: "5 rounds · 350 XP · 🏆 +2",
           btnPlay100: "Play (100 XP)", btnPlay200: "Play (200 XP)", btnPlay350: "Play (350 XP)",
           timedTournTitle: "⏱️ Timed games (in seconds)", timedTournDesc: "Countdown starts only during gameplay.",
+          friendsTournTitle: "👥 Friends Tournament (WhatsApp / In-App)",
+          friendsTournDesc: "Invite friends via WhatsApp or in-app. Once everyone accepts, the tournament begins! Duel-style entry fee — winner takes the total XP pot.",
+          lblFriendsCount: "Player count",
+          lblFriendsStake: "✨ XP entry fee (same as duel)",
+          btnStartFriendsTourn: "🚀 Start Friends Tournament",
+          btnCopyFriendsTourn: "📋 Copy Invite Link",
+          btnWhatsAppFriendsTourn: "💬 Send on WhatsApp",
+          friendsTournWaiting: "⏳ Waiting for all friends to accept ({count}/{max}) · Pot: {pot} XP",
+          friendsTournInviteMsg: "🏆 Join my Friends Tournament ({size} players, {stake} XP entry)! Open link to join: {url}",
+          friendsTournNeedXp: "⚠️ Not enough XP for entry! Need {cost} XP.",
           btnJoin150: "Join (150 XP)", btnJoin250: "Join (250 XP)", btnJoin400: "Join (400 XP)",
           shopTitle: "🛒 Shop", shopProTitle: "📊 PRO Stats", plan1m: "1 month", plan30d: "Full stats (30 days)",
           plan3m: "3 months", plan90d: "Full stats (90 days)", plan1y: "1 year", plan365d: "Full stats (365 days)",
@@ -1075,6 +1139,16 @@
           t16Players: "16 jugadores", t16Meta: "4 rondas · 200 XP · 🏆 +1", t32Players: "32 jugadores", t32Meta: "5 rondas · 350 XP · 🏆 +2",
           btnPlay100: "Jugar (100 XP)", btnPlay200: "Jugar (200 XP)", btnPlay350: "Jugar (350 XP)",
           timedTournTitle: "⏱️ Juegos por tiempo (en segundos)", timedTournDesc: "La cuenta atrás empieza solo al jugar.",
+          friendsTournTitle: "👥 Torneo de amigos (WhatsApp / App)",
+          friendsTournDesc: "Invita a tus amigos por WhatsApp o en la app. ¡Cuando todos acepten, empieza el torneo! Entrada igual que en el duelo: el ganador se lleva todo el bote XP.",
+          lblFriendsCount: "Número de jugadores",
+          lblFriendsStake: "✨ Entrada XP (como en duelo)",
+          btnStartFriendsTourn: "🚀 Iniciar torneo",
+          btnCopyFriendsTourn: "📋 Copiar invitación",
+          btnWhatsAppFriendsTourn: "💬 Enviar por WhatsApp",
+          friendsTournWaiting: "⏳ Esperando a que todos acepten ({count}/{max}) · Bote: {pot} XP",
+          friendsTournInviteMsg: "🏆 ¡Te invito a un Torneo de amigos ({size} jugadores, {stake} XP)! Abre el enlace para unirte: {url}",
+          friendsTournNeedXp: "⚠️ ¡No tienes suficiente XP! Necesitas {cost} XP.",
           btnJoin150: "Participar (150 XP)", btnJoin250: "Participar (250 XP)", btnJoin400: "Participar (400 XP)",
           shopTitle: "🛒 Tienda", shopProTitle: "📊 Estadísticas PRO", plan1m: "1 mes", plan30d: "Estadísticas completas (30 días)",
           plan3m: "3 meses", plan90d: "Estadísticas completas (90 días)", plan1y: "1 año", plan365d: "Estadísticas completas (365 días)",
@@ -1152,6 +1226,16 @@
           t16Players: "16 giocatori", t16Meta: "4 round · 200 XP · 🏆 +1", t32Players: "32 giocatori", t32Meta: "5 round · 350 XP · 🏆 +2",
           btnPlay100: "Gioca (100 XP)", btnPlay200: "Gioca (200 XP)", btnPlay350: "Gioca (350 XP)",
           timedTournTitle: "⏱️ Giochi a tempo (in secondi)", timedTournDesc: "Il conto alla rovescia parte solo durante il gioco.",
+          friendsTournTitle: "👥 Torneo tra amici (WhatsApp / App)",
+          friendsTournDesc: "Invita gli amici via WhatsApp o nell'app. Quando tutti accettano, inizia il torneo! Quota come nel duello: il vincitore prende tutto il montepremi XP.",
+          lblFriendsCount: "Numero di giocatori",
+          lblFriendsStake: "✨ Quota XP (come duello)",
+          btnStartFriendsTourn: "🚀 Avvia torneo",
+          btnCopyFriendsTourn: "📋 Copia invito",
+          btnWhatsAppFriendsTourn: "💬 Invia su WhatsApp",
+          friendsTournWaiting: "⏳ In attesa che tutti accettino ({count}/{max}) · Montepremi: {pot} XP",
+          friendsTournInviteMsg: "🏆 Ti invito al Torneo tra amici ({size} giocatori, {stake} XP)! Apri il link per partecipare: {url}",
+          friendsTournNeedXp: "⚠️ XP insufficienti! Servono {cost} XP.",
           btnJoin150: "Partecipa (150 XP)", btnJoin250: "Partecipa (250 XP)", btnJoin400: "Partecipa (400 XP)",
           shopTitle: "🛒 Negozio", shopProTitle: "📊 Statistiche PRO", plan1m: "1 mese", plan30d: "Statistiche complete (30 giorni)",
           plan3m: "3 mesi", plan90d: "Statistiche complete (90 giorni)", plan1y: "1 anno", plan365d: "Statistiche complete (365 giorni)",
@@ -1229,6 +1313,16 @@
           t16Players: "16 Spieler", t16Meta: "4 Runden · 200 XP · 🏆 +1", t32Players: "32 Spieler", t32Meta: "5 Runden · 350 XP · 🏆 +2",
           btnPlay100: "Spielen (100 XP)", btnPlay200: "Spielen (200 XP)", btnPlay350: "Spielen (350 XP)",
           timedTournTitle: "⏱️ Zeitspiele (in Sekunden)", timedTournDesc: "Der Countdown startet nur während des Spiels.",
+          friendsTournTitle: "👥 Freundeturnier (WhatsApp / App)",
+          friendsTournDesc: "Lade Freunde per WhatsApp oder in der App ein. Sobald alle zustimmen, startet das Turnier! Einsatz wie im Duell: Der Gewinner holt den gesamten XP-Pot.",
+          lblFriendsCount: "Spieleranzahl",
+          lblFriendsStake: "✨ XP-Einsatz (wie Duell)",
+          btnStartFriendsTourn: "🚀 Turnier starten",
+          btnCopyFriendsTourn: "📋 Einladung kopieren",
+          btnWhatsAppFriendsTourn: "💬 Per WhatsApp senden",
+          friendsTournWaiting: "⏳ Warten auf Zustimmung aller Freunde ({count}/{max}) · Pot: {pot} XP",
+          friendsTournInviteMsg: "🏆 Komm in mein Freundeturnier ({size} Spieler, {stake} XP Einsatz)! Link öffnen: {url}",
+          friendsTournNeedXp: "⚠️ Nicht genug XP! Du brauchst {cost} XP.",
           btnJoin150: "Teilnehmen (150 XP)", btnJoin250: "Teilnehmen (250 XP)", btnJoin400: "Teilnehmen (400 XP)",
           shopTitle: "🛒 Shop", shopProTitle: "📊 PRO-Statistik", plan1m: "1 Monat", plan30d: "Volle Statistik (30 Tage)",
           plan3m: "3 Monate", plan90d: "Volle Statistik (90 Tage)", plan1y: "1 Jahr", plan365d: "Volle Statistik (365 Tage)",
@@ -1306,6 +1400,16 @@
           t16Players: "16 joueurs", t16Meta: "4 tours · 200 XP · 🏆 +1", t32Players: "32 joueurs", t32Meta: "5 tours · 350 XP · 🏆 +2",
           btnPlay100: "Jouer (100 XP)", btnPlay200: "Jouer (200 XP)", btnPlay350: "Jouer (350 XP)",
           timedTournTitle: "⏱️ Jeux chronométrés (en secondes)", timedTournDesc: "Le compte à rebours ne démarre qu'en jeu.",
+          friendsTournTitle: "👥 Tournoi entre amis (WhatsApp / App)",
+          friendsTournDesc: "Invitez vos amis via WhatsApp ou dans l'app. Dès que tout le monde accepte, le tournoi commence ! Mise identique au duel : le vainqueur remporte toute la cagnotte XP.",
+          lblFriendsCount: "Nombre de joueurs",
+          lblFriendsStake: "✨ Mise XP (comme duel)",
+          btnStartFriendsTourn: "🚀 Lancer le tournoi",
+          btnCopyFriendsTourn: "📋 Copier l'invitation",
+          btnWhatsAppFriendsTourn: "💬 Envoyer sur WhatsApp",
+          friendsTournWaiting: "⏳ En attente que tous acceptent ({count}/{max}) · Cagnotte : {pot} XP",
+          friendsTournInviteMsg: "🏆 Rejoins mon Tournoi entre amis ({size} joueurs, {stake} XP) ! Ouvre le lien : {url}",
+          friendsTournNeedXp: "⚠️ Pas assez d'XP ! Il faut {cost} XP.",
           btnJoin150: "Participer (150 XP)", btnJoin250: "Participer (250 XP)", btnJoin400: "Participer (400 XP)",
           shopTitle: "🛒 Boutique", shopProTitle: "📊 Statistiques PRO", plan1m: "1 mois", plan30d: "Statistiques complètes (30 jours)",
           plan3m: "3 mois", plan90d: "Statistiques complètes (90 jours)", plan1y: "1 an", plan365d: "Statistiques complètes (365 jours)",
@@ -1504,6 +1608,7 @@
         pendingCups: 0, pendingFreePicks: 0, tournRound: 0, tournTotalRounds: 0, tournTitle: "",
         activeWorldStage: null, worldActiveTab: 0, worldCanAdvance: false,
         duelOpp: PLAYERS[0], activeDuelId: null, duelStakeXp: 0, duelStakePaid: false, duelRewardClaimedId: "",
+        activeFriendsTournId: null,
         dailySimEntries: null, roundStandingsCache: {}
       };
       window.__shState = state;
@@ -1765,6 +1870,7 @@
           .join("");
         if ($("fixedTournLevelSelect")) { const prev = $("fixedTournLevelSelect").value; $("fixedTournLevelSelect").innerHTML = tournLevelOptionsHtml; if ([...$("fixedTournLevelSelect").options].some((o) => o.value === prev)) $("fixedTournLevelSelect").value = prev; }
         if ($("timedTournLevelSelect")) { const prev = $("timedTournLevelSelect").value; $("timedTournLevelSelect").innerHTML = tournLevelOptionsHtml; if ([...$("timedTournLevelSelect").options].some((o) => o.value === prev)) $("timedTournLevelSelect").value = prev; }
+        if ($("friendsTournLevelSelect")) { const prev = $("friendsTournLevelSelect").value || "1"; $("friendsTournLevelSelect").innerHTML = levelOptionsHtml; $("friendsTournLevelSelect").value = prev; }
         if ($("duelLevelSelect")) { const prev = $("duelLevelSelect").value || "0"; $("duelLevelSelect").innerHTML = levelOptionsHtml; $("duelLevelSelect").value = prev; }
         renderLevels(); updateUI();
         if ($("modalSymbolWorld")?.classList.contains("open")) {
@@ -2598,6 +2704,61 @@
         }
         updateUI(); closeModal("modalTournament"); startGame(lvlIdx, "tournament", timeSec);
       }));
+      $("btnStartFriendsTourn")?.addEventListener("click", () => {
+        const size = Number($("friendsTournSizeSelect")?.value || 4);
+        const cost = Number($("friendsTournStakeSelect")?.value || 0);
+        const lvlIdx = Number($("friendsTournLevelSelect")?.value || 1);
+        if (cost > 0 && state.xp < cost) {
+          toast(tr("friendsTournNeedXp").replace("{cost}", cost));
+          return;
+        }
+        if (cost > 0) state.xp -= cost;
+        state.roundStandingsCache = {};
+        state.pendingCups = size >= 8 ? 2 : 1;
+        state.pendingFreePicks = 0;
+        state.tournRound = 1;
+        state.tournTotalRounds = size === 8 ? 3 : size === 4 ? 2 : 1;
+        if (typeof window.__shStartFriendsTournRoom === "function") {
+          window.__shStartFriendsTournRoom(state.activeFriendsTournId);
+        }
+        updateUI();
+        closeModal("modalTournament");
+        startGame(lvlIdx, "tournament");
+      });
+      $("btnCopyFriendsTournLink")?.addEventListener("click", () => {
+        const size = Number($("friendsTournSizeSelect")?.value || 4);
+        const stake = Number($("friendsTournStakeSelect")?.value || 0);
+        const lvlIdx = Number($("friendsTournLevelSelect")?.value || 1);
+        const roomId = state.activeFriendsTournId || `ft_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+        state.activeFriendsTournId = roomId;
+        const url = `${window.location.href.split("?")[0]}?ftourn=${encodeURIComponent(roomId)}&lvl=${lvlIdx}&size=${size}&xp=${stake}&from=${encodeURIComponent(state.user)}`;
+        if (typeof window.__shCreateFriendsTournRoom === "function") {
+          window.__shCreateFriendsTournRoom(roomId, lvlIdx, size, stake);
+        }
+        const tmp = document.createElement("input");
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand("copy"); } catch {}
+        tmp.remove();
+        toast(tr("copied"));
+      });
+      $("btnWhatsAppFriendsTourn")?.addEventListener("click", (e) => {
+        const size = Number($("friendsTournSizeSelect")?.value || 4);
+        const stake = Number($("friendsTournStakeSelect")?.value || 0);
+        const lvlIdx = Number($("friendsTournLevelSelect")?.value || 1);
+        const roomId = state.activeFriendsTournId || `ft_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+        state.activeFriendsTournId = roomId;
+        const url = `${window.location.href.split("?")[0]}?ftourn=${encodeURIComponent(roomId)}&lvl=${lvlIdx}&size=${size}&xp=${stake}&from=${encodeURIComponent(state.user)}`;
+        if (typeof window.__shCreateFriendsTournRoom === "function") {
+          window.__shCreateFriendsTournRoom(roomId, lvlIdx, size, stake);
+        }
+        const msg = tr("friendsTournInviteMsg")
+          .replace("{size}", size)
+          .replace("{stake}", stake)
+          .replace("{url}", url);
+        e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      });
       $("btnPlayAgain")?.addEventListener("click", () => {
         closeModal("modalResult");
         if (state.mode === "world" && state.activeWorldStage) {
@@ -3000,11 +3161,9 @@
         if (shownIncomingDuelIds.has(duelId)) return;
         const target = (d.targetName || "").trim().toLowerCase();
         const creator = (d.createdBy || "").trim().toLowerCase();
-        // Parādām zīmi tikai, ja neesam paši izveidotāji un (ja norādīts) tas ir adresēts mums
         if (myName && creator && creator === myName) return;
         if (target && myName && target !== myName) return;
         if (s?.activeDuelId === duelId) return;
-        // Neparādām vecus dueļus, kas izveidoti pirms vairāk nekā 10 minūtēm
         const createdMs = d.createdAt ? Date.parse(d.createdAt) : 0;
         if (createdMs && (Date.now() - createdMs) > 10 * 60 * 1000) return;
         shownIncomingDuelIds.add(duelId);
@@ -3112,6 +3271,101 @@
           document.getElementById("btnStartDuelNow")?.click();
         }
       }, 600);
+    })();
+
+    // === DRAUGU TURNĪRS (Firestore reāllaika istaba) ===
+    let friendsTournUnsub = null;
+    function renderFriendsTournLobby(data) {
+      const box = $("friendsTournLobbyBox");
+      const title = $("friendsTournLobbyTitle");
+      const list = $("friendsTournPlayersList");
+      const badge = $("friendsTournBadge");
+      if (!box || !title || !list || !data) return;
+      const players = Array.isArray(data.players) ? data.players : [];
+      const max = Number(data.capacity || 4);
+      const pot = Number(data.stakeXp || 0) * max;
+      if (badge) badge.textContent = `👥 ${players.length} / ${max}`;
+      const tpl = (window.__shState && (I18N?.[window.__shState.lang]?.friendsTournWaiting)) || "⏳ Gaidām, kad visi draugi piekritīs ({count}/{max}) · Banka: {pot} XP";
+      title.textContent = tpl.replace("{count}", players.length).replace("{max}", max).replace("{pot}", pot);
+      list.innerHTML = players.map((p) => `<span class="badge" style="background:rgba(16,185,129,0.22);border:1px solid var(--ok);">✅ ${p.name}</span>`).join("");
+      box.style.display = "block";
+    }
+
+    function watchFriendsTournRoom(roomId) {
+      if (!roomId) return;
+      if (friendsTournUnsub) friendsTournUnsub();
+      friendsTournUnsub = onSnapshot(doc(db, "tournaments", roomId), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        renderFriendsTournLobby(data);
+        const players = Array.isArray(data.players) ? data.players : [];
+        const max = Number(data.capacity || 4);
+        if (data.status === "started" || players.length >= max) {
+          const modal = $("modalTournament");
+          if (modal && modal.classList.contains("open")) {
+            $("btnStartFriendsTourn")?.click();
+          }
+        }
+      }, (err) => console.warn("Friends tournament snapshot kļūda:", err));
+    }
+
+    window.__shCreateFriendsTournRoom = async (roomId, levelIdx, capacity, stakeXp) => {
+      const s = window.__shState;
+      const uid = auth.currentUser?.uid || `guest_${Date.now()}`;
+      const entry = { uid, name: s?.user || "Viesis", country: s?.country || "LV", accepted: true };
+      try {
+        await setDoc(doc(db, "tournaments", roomId), {
+          type: "friends",
+          levelIdx: Number(levelIdx || 1),
+          capacity: Number(capacity || 4),
+          stakeXp: Number(stakeXp || 0),
+          status: "open",
+          players: [entry],
+          createdBy: s?.user || "Viesis",
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        watchFriendsTournRoom(roomId);
+      } catch (err) {
+        console.warn("Draugu turnīra izveides kļūda:", err);
+      }
+    };
+
+    window.__shStartFriendsTournRoom = async (roomId) => {
+      if (!roomId) return;
+      try {
+        await updateDoc(doc(db, "tournaments", roomId), {
+          status: "started",
+          updatedAt: new Date().toISOString()
+        });
+      } catch (_) {}
+    };
+
+    // Ja spēle atvērta caur Draugu turnīra saiti (?ftourn=...)
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const roomId = params.get("ftourn");
+      if (!roomId) return;
+      const lvlParam = Number(params.get("lvl") || 1);
+      const sizeParam = Number(params.get("size") || 4);
+      const stakeParam = Number(params.get("xp") || 0);
+      const s = window.__shState;
+      if (s) s.activeFriendsTournId = roomId;
+      setTimeout(async () => {
+        if ($("friendsTournLevelSelect")) $("friendsTournLevelSelect").value = String(lvlParam);
+        if ($("friendsTournSizeSelect")) $("friendsTournSizeSelect").value = String(sizeParam);
+        if ($("friendsTournStakeSelect")) $("friendsTournStakeSelect").value = String(stakeParam);
+        const uid = auth.currentUser?.uid || `guest_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+        const entry = { uid, name: s?.user || "Viesis", country: s?.country || "LV", accepted: true };
+        try {
+          await updateDoc(doc(db, "tournaments", roomId), {
+            players: arrayUnion(entry),
+            updatedAt: new Date().toISOString()
+          });
+        } catch (_) {}
+        $("btnOpenTournament")?.click();
+        watchFriendsTournRoom(roomId);
+      }, 650);
     })();
 
     onAuthStateChanged(auth, async (user) => {
