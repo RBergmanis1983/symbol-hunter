@@ -3163,6 +3163,7 @@
     onSnapshot(collection(db, "duels"), (snap) => {
       const s = window.__shState;
       const myName = (s?.user || "").trim().toLowerCase();
+      const myUid = auth.currentUser?.uid || "";
       snap.docChanges().forEach((change) => {
         if (change.type !== "added") return;
         const d = { id: change.doc.id, ...change.doc.data() };
@@ -3170,6 +3171,7 @@
         if (shownIncomingDuelIds.has(duelId)) return;
         const target = (d.targetName || "").trim().toLowerCase();
         const creator = (d.createdBy || "").trim().toLowerCase();
+        if (myUid && d.createdByUid && d.createdByUid === myUid) return;
         if (myName && creator && creator === myName) return;
         if (target && myName && target !== myName) return;
         if (s?.activeDuelId === duelId) return;
@@ -3182,15 +3184,18 @@
 
     window.__shCreateDuelRoom = async (duelId, levelIdx, stakeXp = 0) => {
       const s = window.__shState;
+      const myUid = auth.currentUser?.uid || `host_${(s?.user || "Viesis").replace(/[^a-zA-Z0-9_]/g, "")}`;
+      shownIncomingDuelIds.add(duelId);
       try {
         await setDoc(doc(db, "duels", duelId), {
           duelId,
           levelIdx: Number(levelIdx || 0),
           stakeXp: Number(stakeXp || 0),
           createdBy: s?.user || "Viesis",
+          createdByUid: myUid,
           targetName: s?.duelOpp?.name || "",
           status: "waiting",
-          onlinePlayers: { [auth.currentUser?.uid || (s?.user || "host")]: true },
+          onlinePlayers: { [myUid]: true },
           createdAt: new Date().toISOString(),
           results: {}
         }, { merge: true });
@@ -3365,6 +3370,7 @@
           status: "open",
           players: [entry],
           createdBy: s?.user || "Viesis",
+          createdByUid: uid,
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString()
         }, { merge: true });
