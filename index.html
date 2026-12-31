@@ -3123,6 +3123,23 @@
     let duelUnsub = null;
     let pendingIncomingDuel = null;
     const shownIncomingDuelIds = new Set();
+    let initialDuelsLoaded = false;
+
+    function getMyCreatedDuelIds() {
+      try {
+        return JSON.parse(localStorage.getItem("sh_my_created_duels") || "[]");
+      } catch (_) { return []; }
+    }
+    function markDuelAsMine(duelId) {
+      if (!duelId) return;
+      shownIncomingDuelIds.add(duelId);
+      const list = getMyCreatedDuelIds();
+      if (!list.includes(duelId)) {
+        list.push(duelId);
+        if (list.length > 50) list.shift();
+        try { localStorage.setItem("sh_my_created_duels", JSON.stringify(list)); } catch (_) {}
+      }
+    }
 
     function showIncomingDuelBadge(duelData) {
       pendingIncomingDuel = duelData;
@@ -3164,11 +3181,21 @@
       const s = window.__shState;
       const myName = (s?.user || "").trim().toLowerCase();
       const myUid = auth.currentUser?.uid || "";
+      const myCreatedIds = getMyCreatedDuelIds();
+      if (!initialDuelsLoaded) {
+        // Ieejot spēlē, ignorējam visus jau iepriekš izveidotos dueļus, lai neparādās veca zīme
+        snap.docs.forEach((docSnap) => {
+          const d = docSnap.data();
+          shownIncomingDuelIds.add(d.duelId || docSnap.id);
+        });
+        initialDuelsLoaded = true;
+        return;
+      }
       snap.docChanges().forEach((change) => {
         if (change.type !== "added") return;
         const d = { id: change.doc.id, ...change.doc.data() };
         const duelId = d.duelId || d.id;
-        if (shownIncomingDuelIds.has(duelId)) return;
+        if (shownIncomingDuelIds.has(duelId) || myCreatedIds.includes(duelId)) return;
         const target = (d.targetName || "").trim().toLowerCase();
         const creator = (d.createdBy || "").trim().toLowerCase();
         if (myUid && d.createdByUid && d.createdByUid === myUid) return;
@@ -3185,7 +3212,7 @@
     window.__shCreateDuelRoom = async (duelId, levelIdx, stakeXp = 0) => {
       const s = window.__shState;
       const myUid = auth.currentUser?.uid || `host_${(s?.user || "Viesis").replace(/[^a-zA-Z0-9_]/g, "")}`;
-      shownIncomingDuelIds.add(duelId);
+      markDuelAsMine(duelId);
       try {
         await setDoc(doc(db, "duels", duelId), {
           duelId,
