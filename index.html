@@ -448,6 +448,23 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* Neuzbāzīga dueļa izaicinājuma zīme (netraucē spēli) */
+    .duel-incoming-badge {
+      position: fixed; top: 14px; right: 14px; z-index: 2500;
+      display: none; align-items: center; gap: 8px;
+      padding: 8px 13px; border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff; border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.45);
+      font-size: 0.84rem; font-weight: 800; cursor: pointer;
+      animation: duelBadgePulse 1.6s ease-in-out infinite;
+    }
+    .duel-incoming-badge.show { display: inline-flex; }
+    @keyframes duelBadgePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
     @media (max-width: 640px) { .top4-grid { grid-template-columns: 1fr; } }
   </style>
   <link rel="manifest" href="./manifest.json">
@@ -843,6 +860,9 @@
   </div>
 
   <div class="toast" id="toast"></div>
+  <button type="button" class="duel-incoming-badge" id="duelIncomingBadge" title="Pieņemt dueli">
+    <span id="duelIncomingText">⚔️ Duelis!</span>
+  </button>
 
   <script>
     (() => {
@@ -2931,6 +2951,67 @@
 
     // === DUEĻI CAUR WHATSAPP (Firestore reāllaika sinhronizācija) ===
     let duelUnsub = null;
+    let pendingIncomingDuel = null;
+    const shownIncomingDuelIds = new Set();
+
+    function showIncomingDuelBadge(duelData) {
+      pendingIncomingDuel = duelData;
+      const badge = $("duelIncomingBadge");
+      const text = $("duelIncomingText");
+      if (!badge || !text) return;
+      const stake = Number(duelData.stakeXp || 0);
+      const from = duelData.createdBy || "Draugs";
+      text.textContent = `⚔️ ${from}${stake > 0 ? ` · ${stake} XP` : ""}`;
+      badge.classList.add("show");
+    }
+
+    $("duelIncomingBadge")?.addEventListener("click", () => {
+      if (!pendingIncomingDuel) return;
+      const d = pendingIncomingDuel;
+      const badge = $("duelIncomingBadge");
+      if (badge) badge.classList.remove("show");
+      const s = window.__shState;
+      const stake = Number(d.stakeXp || 0);
+      const lvlIdx = Number(d.levelIdx || 0);
+      const stakeTxt = stake > 0 ? ` uz ${stake} XP (uzvarētājs paņem ${stake * 2} XP)` : "";
+      if (confirm(`⚔️ ${d.createdBy || "Draugs"} tevi izaicina uz dueli${stakeTxt}! Sākt spēli?`)) {
+        if (s) {
+          s.activeDuelId = d.duelId || d.id;
+          s.duelStakeXp = stake;
+          if (d.createdBy) s.duelOpp = { name: d.createdBy, country: "LV", cups: 0, dailyWins: 0, xp: 0 };
+        }
+        const sel = $("duelLevelSelect");
+        if (sel) sel.value = String(lvlIdx);
+        const stakeSel = $("duelStakeSelect");
+        if (stakeSel) stakeSel.value = String(stake);
+        $("btnStartDuelNow")?.click();
+      }
+      pendingIncomingDuel = null;
+    });
+
+    // Klausāmies jaunus dueļus reāllaikā, netraucējot iesāktajai spēlei
+    onSnapshot(collection(db, "duels"), (snap) => {
+      const s = window.__shState;
+      const myName = (s?.user || "").trim().toLowerCase();
+      snap.docChanges().forEach((change) => {
+        if (change.type !== "added") return;
+        const d = { id: change.doc.id, ...change.doc.data() };
+        const duelId = d.duelId || d.id;
+        if (shownIncomingDuelIds.has(duelId)) return;
+        const target = (d.targetName || "").trim().toLowerCase();
+        const creator = (d.createdBy || "").trim().toLowerCase();
+        // Parādām zīmi tikai, ja neesam paši izveidotāji un (ja norādīts) tas ir adresēts mums
+        if (myName && creator && creator === myName) return;
+        if (target && myName && target !== myName) return;
+        if (s?.activeDuelId === duelId) return;
+        // Neparādām vecus dueļus, kas izveidoti pirms vairāk nekā 10 minūtēm
+        const createdMs = d.createdAt ? Date.parse(d.createdAt) : 0;
+        if (createdMs && (Date.now() - createdMs) > 10 * 60 * 1000) return;
+        shownIncomingDuelIds.add(duelId);
+        showIncomingDuelBadge(d);
+      });
+    }, (err) => console.warn("Duels snapshot kļūda:", err));
+
     window.__shCreateDuelRoom = async (duelId, levelIdx, stakeXp = 0) => {
       const s = window.__shState;
       try {
@@ -2939,6 +3020,7 @@
           levelIdx: Number(levelIdx || 0),
           stakeXp: Number(stakeXp || 0),
           createdBy: s?.user || "Viesis",
+          targetName: s?.duelOpp?.name || "",
           createdAt: new Date().toISOString(),
           results: {}
         }, { merge: true });
