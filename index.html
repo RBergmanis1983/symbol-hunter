@@ -2925,6 +2925,9 @@
         const stakeTxt = stake > 0 ? ` uz ${stake} XP (uzvarētājs paņem ${stake * 2} XP)` : "";
         const msg = `⚔️ Izaicinu tevi uz Simbolu mednieka dueli${stakeTxt}! Atver saiti un spēlējam 1 pret 1: ${duelUrl}`;
         e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        e.currentTarget.target = "_blank";
+        e.currentTarget.rel = "noopener noreferrer";
+        try { sessionStorage.setItem("sh_whatsapp_invite_in_progress", duelId); } catch (_) {}
       });
       $("btnOpenStats")?.addEventListener("click", () => { updateUI(); openModal("modalStats"); });
       document.querySelectorAll("[data-buy-pro]").forEach((btn) => btn.addEventListener("click", () => {
@@ -3182,6 +3185,8 @@
       const myName = (s?.user || "").trim().toLowerCase();
       const myUid = auth.currentUser?.uid || "";
       const myCreatedIds = getMyCreatedDuelIds();
+      let waInviteDuelId = "";
+      try { waInviteDuelId = sessionStorage.getItem("sh_whatsapp_invite_in_progress") || ""; } catch (_) {}
       if (!initialDuelsLoaded) {
         // Ieejot spēlē, ignorējam visus jau iepriekš izveidotos dueļus, lai neparādās veca zīme
         snap.docs.forEach((docSnap) => {
@@ -3196,6 +3201,8 @@
         const d = { id: change.doc.id, ...change.doc.data() };
         const duelId = d.duelId || d.id;
         if (shownIncomingDuelIds.has(duelId) || myCreatedIds.includes(duelId)) return;
+        if (waInviteDuelId && waInviteDuelId === duelId) return;
+        if (s?.running) return;
         const target = (d.targetName || "").trim().toLowerCase();
         const creator = (d.createdBy || "").trim().toLowerCase();
         if (myUid && d.createdByUid && d.createdByUid === myUid) return;
@@ -3331,12 +3338,23 @@
       const fromName = params.get("from");
       if (!duelId) return;
       const s = window.__shState;
+      const myName = (s?.user || "").trim().toLowerCase();
+      const myCreatedIds = getMyCreatedDuelIds();
+      // Ja atvērām savu paša izveidoto dueļa saiti (piem., atgriežoties no WhatsApp), neizmetam un neprasām sākt no jauna
+      if (myCreatedIds.includes(duelId) || (fromName && myName && fromName.trim().toLowerCase() === myName)) {
+        if (s) {
+          s.activeDuelId = duelId;
+          s.duelStakeXp = stakeParam;
+        }
+        return;
+      }
       if (s) {
         s.activeDuelId = duelId;
         s.duelStakeXp = stakeParam;
         if (fromName) s.duelOpp = { name: fromName, country: "LV", cups: 0, dailyWins: 0, xp: 0 };
       }
       setTimeout(() => {
+        if (window.__shState?.running) return;
         const stakeTxt = stakeParam > 0 ? ` uz ${stakeParam} XP (uzvarētājs paņem ${stakeParam * 2} XP)` : "";
         if (confirm(`⚔️ ${fromName || "Draugs"} tevi izaicina uz dueli${stakeTxt}! Sākt spēli?`)) {
           const sel = document.getElementById("duelLevelSelect");
