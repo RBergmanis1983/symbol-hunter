@@ -734,12 +734,23 @@
     <div class="modal">
       <div class="modal-head"><h3 data-i18n="duelTitle">⚔️ Duelis 1 pret 1</h3><button class="btn-sm" data-close="modalDuel">✕</button></div>
       <div class="form-row"><label for="duelLevelSelect" data-i18n="lblLevel">Grūtības pakāpe (līmenis)</label><select id="duelLevelSelect"></select></div>
+      <div class="form-row">
+        <label for="duelStakeSelect">✨ XP likme (uzvarētājs paņem visu kopējo XP)</label>
+        <select id="duelStakeSelect">
+          <option value="0">0 XP (draudzības spēle)</option>
+          <option value="100">100 XP (kopā: 200 XP)</option>
+          <option value="250" selected>250 XP (kopā: 500 XP)</option>
+          <option value="500">500 XP (kopā: 1000 XP)</option>
+          <option value="1000">1000 XP (kopā: 2000 XP)</option>
+        </select>
+      </div>
       <div class="retention-box" style="margin-bottom:12px;"><div class="retention-title" data-i18n="lblSelectedOpp">Izvēlētais pretinieks</div><div id="duelSelectedOpponent" style="display:flex;align-items:center;gap:8px;font-weight:700;margin-top:4px;"></div></div>
       <div class="form-row"><label for="duelSearchInput" data-i18n="lblSearchOpp">Meklēt pretinieku</label><input id="duelSearchInput" type="text" data-i18n-ph="phName" placeholder="Ievadi vārdu..." /></div>
       <div id="duelPlayersList" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;margin-bottom:12px;"></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <button type="button" class="btn-primary" id="btnStartDuelNow" data-i18n="btnStartDuel">⚔️ Sākt dueli</button>
         <button type="button" class="btn-accent" id="btnCopyDuelLink" data-i18n="btnCopyDuel">📋 Kopēt dueļa saiti</button>
+        <a class="btn-link btn-warning" id="btnWhatsAppDuel" href="#" target="_blank" rel="noopener">💬 Sūtīt uz WhatsApp</a>
       </div>
     </div>
   </div>
@@ -1472,7 +1483,8 @@
         dailyWaitSec: 0, dailyWaitTimerId: 0, lastFrame: 0, lastBeepSec: -1, rafId: 0,
         pendingCups: 0, pendingFreePicks: 0, tournRound: 0, tournTotalRounds: 0, tournTitle: "",
         activeWorldStage: null, worldActiveTab: 0, worldCanAdvance: false,
-        duelOpp: PLAYERS[0], activeDuelId: null, dailySimEntries: null, roundStandingsCache: {}
+        duelOpp: PLAYERS[0], activeDuelId: null, duelStakeXp: 0, duelStakePaid: false, duelRewardClaimedId: "",
+        dailySimEntries: null, roundStandingsCache: {}
       };
       window.__shState = state;
 
@@ -2028,7 +2040,12 @@
           champBannerHtml + timeoutNoteHtml + qualifierHtml + reachedStageHtml +
           (rewards.length
             ? `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);"><strong>${tr("wonLabel")}</strong> ${rewards.join(" · ")}</div>`
-            : `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("eliminated")}</div>`);
+            : `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("eliminated")}</div>`) +
+          (state.mode === "duel" && state.activeDuelId ? `<div id="duelLiveStatus" style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(99,102,241,0.16);border:1px solid var(--accent-2);font-size:0.9rem;">⏳ Gaidām pretinieka rezultātu duelī...</div>` : "");
+
+        if (state.mode === "duel" && state.activeDuelId && typeof window.__shSubmitDuelResult === "function") {
+          window.__shSubmitDuelResult(state.activeDuelId, state.finalTimeMs, timeUp);
+        }
 
         const showAgainBtn = isRoundAdvance || (state.mode !== "daily" && state.mode !== "tournament");
         $("btnPlayAgain").style.display = showAgainBtn ? "inline-flex" : "none";
@@ -2674,8 +2691,51 @@
       $("btnClaimInviteDemo")?.addEventListener("click", () => { state.xp += 300; playCoinSound(); updateUI(); });
       $("btnOpenDuel")?.addEventListener("click", () => { $("duelSelectedOpponent").innerHTML = `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}`; renderDuelList($("duelSearchInput")?.value || ""); openModal("modalDuel"); });
       $("duelSearchInput")?.addEventListener("input", (e) => renderDuelList(e.target.value));
-      $("btnStartDuelNow")?.addEventListener("click", () => { closeModal("modalDuel"); startGame(Number($("duelLevelSelect")?.value || 0), "duel"); });
-      $("btnCopyDuelLink")?.addEventListener("click", () => { const tmp = document.createElement("input"); tmp.value = window.location.href.split("?")[0] + `?duel=${encodeURIComponent(state.user)}`; document.body.appendChild(tmp); tmp.select(); try { document.execCommand("copy"); } catch {} tmp.remove(); toast(tr("copied")); });
+      $("btnStartDuelNow")?.addEventListener("click", () => {
+        const lvlIdx = Number($("duelLevelSelect")?.value || 0);
+        const stake = Number($("duelStakeSelect")?.value || 0);
+        if (stake > 0 && state.xp < stake) {
+          toast(`⚠️ Nepietiek XP likmei! Vajag ${stake} XP.`);
+          return;
+        }
+        state.duelStakeXp = stake;
+        state.duelStakePaid = false;
+        if (stake > 0) {
+          state.xp -= stake;
+          state.duelStakePaid = true;
+          updateUI();
+        }
+        closeModal("modalDuel");
+        startGame(lvlIdx, "duel");
+      });
+      $("btnCopyDuelLink")?.addEventListener("click", () => {
+        const lvlIdx = Number($("duelLevelSelect")?.value || 0);
+        const stake = Number($("duelStakeSelect")?.value || 0);
+        const duelId = state.activeDuelId || `d_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+        state.activeDuelId = duelId;
+        state.duelStakeXp = stake;
+        const duelUrl = `${window.location.href.split("?")[0]}?duel=${encodeURIComponent(duelId)}&lvl=${lvlIdx}&xp=${stake}&from=${encodeURIComponent(state.user)}`;
+        if (typeof window.__shCreateDuelRoom === "function") window.__shCreateDuelRoom(duelId, lvlIdx, stake);
+        const tmp = document.createElement("input");
+        tmp.value = duelUrl;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand("copy"); } catch {}
+        tmp.remove();
+        toast(tr("copied"));
+      });
+      $("btnWhatsAppDuel")?.addEventListener("click", (e) => {
+        const lvlIdx = Number($("duelLevelSelect")?.value || 0);
+        const stake = Number($("duelStakeSelect")?.value || 0);
+        const duelId = `d_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+        state.activeDuelId = duelId;
+        state.duelStakeXp = stake;
+        const duelUrl = `${window.location.href.split("?")[0]}?duel=${encodeURIComponent(duelId)}&lvl=${lvlIdx}&xp=${stake}&from=${encodeURIComponent(state.user)}`;
+        if (typeof window.__shCreateDuelRoom === "function") window.__shCreateDuelRoom(duelId, lvlIdx, stake);
+        const stakeTxt = stake > 0 ? ` uz ${stake} XP (uzvarētājs paņem ${stake * 2} XP)` : "";
+        const msg = `⚔️ Izaicinu tevi uz Simbolu mednieka dueli${stakeTxt}! Atver saiti un spēlējam 1 pret 1: ${duelUrl}`;
+        e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      });
       $("btnOpenStats")?.addEventListener("click", () => { updateUI(); openModal("modalStats"); });
       document.querySelectorAll("[data-buy-pro]").forEach((btn) => btn.addEventListener("click", () => {
         const plan = btn.dataset.buyPro;
@@ -2781,6 +2841,27 @@
             status: (Number(capacity) > 0 && nextCount >= Number(capacity)) ? "started" : "open",
             updatedAt: new Date().toISOString()
           });
+        const rankLine = roundSim ? ` · ${tr("placeLabel")} <strong>#${roundSim.myRank} / ${roundSim.total}</strong>` : "";
+        $("resultBody").innerHTML =
+          `${flagHtml(state.country)} <strong>${state.user === "Viesis" ? tr("guest") : state.user}</strong> · ${lvlName(lvl)} · <strong>${formatTime(state.finalTimeMs)}</strong>${rankLine}` +
+          champBannerHtml + timeoutNoteHtml + qualifierHtml + reachedStageHtml +
+          (rewards.length
+            ? `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);"><strong>${tr("wonLabel")}</strong> ${rewards.join(" · ")}</div>`
+            : `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("eliminated")}</div>`) +
+          (state.mode === "duel" && state.activeDuelId ? `<div id="duelLiveStatus" style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(99,102,241,0.16);border:1px solid var(--accent-2);font-size:0.9rem;">⏳ Gaidām pretinieka rezultātu duelī...</div>` : "");
+
+        if (state.mode === "duel" && state.activeDuelId && typeof window.__shSubmitDuelResult === "function") {
+          window.__shSubmitDuelResult(state.activeDuelId, state.finalTimeMs, timeUp);
+        }
+
+        const showAgainBtn = isRoundAdvance || (state.mode !== "daily" && state.mode !== "tournament");
+        if (openRoom) {
+          const nextCount = (Array.isArray(openRoom.players) ? openRoom.players.length : 0) + 1;
+          await updateDoc(doc(db, "tournaments", openRoom.id), {
+            players: arrayUnion(entry),
+            status: (Number(capacity) > 0 && nextCount >= Number(capacity)) ? "started" : "open",
+            updatedAt: new Date().toISOString()
+          });
         } else {
           await addDoc(tournCol, {
             type,
@@ -2868,6 +2949,109 @@
     window.__shSyncPlayer = () => {
       if (auth.currentUser) syncPlayerToFirestore(auth.currentUser);
     };
+
+    // === DUEĻI CAUR WHATSAPP (Firestore reāllaika sinhronizācija) ===
+    let duelUnsub = null;
+    window.__shCreateDuelRoom = async (duelId, levelIdx, stakeXp = 0) => {
+      const s = window.__shState;
+      try {
+        await setDoc(doc(db, "duels", duelId), {
+          duelId,
+          levelIdx: Number(levelIdx || 0),
+          stakeXp: Number(stakeXp || 0),
+          createdBy: s?.user || "Viesis",
+          createdAt: new Date().toISOString(),
+          results: {}
+        }, { merge: true });
+      } catch (err) {
+        console.warn("Dueļa istabas izveides kļūda:", err);
+      }
+    };
+
+    window.__shSubmitDuelResult = async (duelId, timeMs, timedOut) => {
+      const s = window.__shState;
+      const myKey = auth.currentUser?.uid || `g_${(s?.user || "Viesis").replace(/[^a-zA-Z0-9_]/g, "")}_${Date.now().toString(36).slice(-4)}`;
+      const roomRef = doc(db, "duels", duelId);
+      try {
+        await setDoc(roomRef, {
+          results: {
+            [myKey]: {
+              name: s?.user || "Viesis",
+              country: s?.country || "LV",
+              timeMs: Number(timeMs || 0),
+              timedOut: Boolean(timedOut),
+              finishedAt: new Date().toISOString()
+            }
+          }
+        }, { merge: true });
+      } catch (err) {
+        console.warn("Dueļa rezultāta saglabāšanas kļūda:", err);
+      }
+
+      if (duelUnsub) duelUnsub();
+      duelUnsub = onSnapshot(roomRef, (snap) => {
+        const box = document.getElementById("duelLiveStatus");
+        if (!box || !snap.exists()) return;
+        const data = snap.data();
+        const stakeXp = Number(data.stakeXp || s?.duelStakeXp || 0);
+        const totalPot = stakeXp * 2;
+        const entries = Object.entries(data.results || {}).map(([k, v]) => ({ key: k, ...v }));
+        if (entries.length < 2) {
+          box.innerHTML = `⏳ Tavi dati saglabāti${stakeXp > 0 ? ` (likme: <strong>${stakeXp} XP</strong>, banka: <strong>${totalPot} XP</strong>)` : ""}. Gaidām pretinieka finišu...`;
+          return;
+        }
+        entries.sort((a, b) => {
+          if (a.timedOut && !b.timedOut) return 1;
+          if (!a.timedOut && b.timedOut) return -1;
+          return a.timeMs - b.timeMs;
+        });
+        const fmt = (ms) => (typeof window.__shFormatTime === "function" ? window.__shFormatTime(ms) : `${(ms / 1000).toFixed(2)}s`);
+        const winner = entries[0];
+        let payoutNote = "";
+        if (stakeXp > 0 && winner.key === myKey && s && s.duelRewardClaimedId !== duelId) {
+          s.duelRewardClaimedId = duelId;
+          s.xp += totalPot;
+          if (typeof window.__shSyncPlayer === "function") window.__shSyncPlayer();
+          if (document.getElementById("rankLabel")) {
+            document.getElementById("rankLabel").textContent = `${s.xp >= 500 ? "Ātrais Mednieks" : "Iesācējs"} · ${s.xp} XP`;
+          }
+          payoutNote = `<div style="margin-top:6px;color:#34d399;font-weight:800;">🎉 Tu paņēmi kopējo banku: +${totalPot} XP!</div>`;
+        } else if (stakeXp > 0 && winner.key !== myKey) {
+          payoutNote = `<div style="margin-top:6px;color:#fca5a5;font-weight:700;">💸 Kopējo banku (${totalPot} XP) paņēma ${winner.name}.</div>`;
+        }
+        box.innerHTML = `<strong>🏆 Dueļa uzvarētājs: ${winner.name} (${winner.timedOut ? "5:00" : fmt(winner.timeMs)})</strong>` +
+          payoutNote +
+          `<div style="margin-top:6px;font-size:0.84rem;">` +
+          entries.map((r, i) => `${i + 1}. ${r.name} — <strong>${r.timedOut ? "05:00.000" : fmt(r.timeMs)}</strong>`).join("<br>") +
+          `</div>`;
+      });
+    };
+
+    // Ja spēle tiek atvērta caur WhatsApp dueļa saiti (?duel=...)
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const duelId = params.get("duel");
+      const lvlParam = Number(params.get("lvl") || 0);
+      const stakeParam = Number(params.get("xp") || 0);
+      const fromName = params.get("from");
+      if (!duelId) return;
+      const s = window.__shState;
+      if (s) {
+        s.activeDuelId = duelId;
+        s.duelStakeXp = stakeParam;
+        if (fromName) s.duelOpp = { name: fromName, country: "LV", cups: 0, dailyWins: 0, xp: 0 };
+      }
+      setTimeout(() => {
+        const stakeTxt = stakeParam > 0 ? ` uz ${stakeParam} XP (uzvarētājs paņem ${stakeParam * 2} XP)` : "";
+        if (confirm(`⚔️ ${fromName || "Draugs"} tevi izaicina uz dueli${stakeTxt}! Sākt spēli?`)) {
+          const sel = document.getElementById("duelLevelSelect");
+          if (sel) sel.value = String(lvlParam);
+          const stakeSel = document.getElementById("duelStakeSelect");
+          if (stakeSel) stakeSel.value = String(stakeParam);
+          document.getElementById("btnStartDuelNow")?.click();
+        }
+      }, 600);
+    })();
 
     onAuthStateChanged(auth, async (user) => {
       const loggedOut = $("authLoggedOutView");
