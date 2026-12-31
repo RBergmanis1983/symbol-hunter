@@ -2841,27 +2841,6 @@
             status: (Number(capacity) > 0 && nextCount >= Number(capacity)) ? "started" : "open",
             updatedAt: new Date().toISOString()
           });
-        const rankLine = roundSim ? ` · ${tr("placeLabel")} <strong>#${roundSim.myRank} / ${roundSim.total}</strong>` : "";
-        $("resultBody").innerHTML =
-          `${flagHtml(state.country)} <strong>${state.user === "Viesis" ? tr("guest") : state.user}</strong> · ${lvlName(lvl)} · <strong>${formatTime(state.finalTimeMs)}</strong>${rankLine}` +
-          champBannerHtml + timeoutNoteHtml + qualifierHtml + reachedStageHtml +
-          (rewards.length
-            ? `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);"><strong>${tr("wonLabel")}</strong> ${rewards.join(" · ")}</div>`
-            : `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("eliminated")}</div>`) +
-          (state.mode === "duel" && state.activeDuelId ? `<div id="duelLiveStatus" style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(99,102,241,0.16);border:1px solid var(--accent-2);font-size:0.9rem;">⏳ Gaidām pretinieka rezultātu duelī...</div>` : "");
-
-        if (state.mode === "duel" && state.activeDuelId && typeof window.__shSubmitDuelResult === "function") {
-          window.__shSubmitDuelResult(state.activeDuelId, state.finalTimeMs, timeUp);
-        }
-
-        const showAgainBtn = isRoundAdvance || (state.mode !== "daily" && state.mode !== "tournament");
-        if (openRoom) {
-          const nextCount = (Array.isArray(openRoom.players) ? openRoom.players.length : 0) + 1;
-          await updateDoc(doc(db, "tournaments", openRoom.id), {
-            players: arrayUnion(entry),
-            status: (Number(capacity) > 0 && nextCount >= Number(capacity)) ? "started" : "open",
-            updatedAt: new Date().toISOString()
-          });
         } else {
           await addDoc(tournCol, {
             type,
