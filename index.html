@@ -1604,7 +1604,7 @@
         pendingCups: 0, pendingFreePicks: 0, tournRound: 0, tournTotalRounds: 0, tournTitle: "",
         activeWorldStage: null, worldActiveTab: 0, worldCanAdvance: false,
         duelOpp: PLAYERS[0], activeDuelId: null, duelStakeXp: 0, duelStakePaid: false, duelRewardClaimedId: "",
-        activeFriendsTournId: null,
+        activeFriendsTournId: null, friendsTournStakeXp: 0, friendsTournSize: 0, friendsTournRewardClaimedId: "",
         dailySimEntries: null, roundStandingsCache: {}
       };
       window.__shState = state;
@@ -2163,10 +2163,14 @@
           (rewards.length
             ? `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid var(--ok);"><strong>${tr("wonLabel")}</strong> ${rewards.join(" · ")}</div>`
             : `<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid var(--err);">${tr("eliminated")}</div>`) +
-          (state.mode === "duel" && state.activeDuelId ? `<div id="duelLiveStatus" style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(99,102,241,0.16);border:1px solid var(--accent-2);font-size:0.9rem;">⏳ Gaidām pretinieka rezultātu duelī...</div>` : "");
+          (state.mode === "duel" && state.activeDuelId ? `<div id="duelLiveStatus" style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(99,102,241,0.16);border:1px solid var(--accent-2);font-size:0.9rem;">⏳ Gaidām pretinieka rezultātu duelī...</div>` : "") +
+          (state.activeFriendsTournId && state.mode === "tournament" ? `<div id="friendsTournLiveStatus" style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,185,129,0.16);border:1px solid var(--ok);font-size:0.9rem;">⏳ Gaidām pārējo online dalībnieku finišu...</div>` : "");
 
         if (state.mode === "duel" && state.activeDuelId && typeof window.__shSubmitDuelResult === "function") {
           window.__shSubmitDuelResult(state.activeDuelId, state.finalTimeMs, timeUp);
+        }
+        if (state.activeFriendsTournId && state.mode === "tournament" && typeof window.__shSubmitFriendsTournResult === "function") {
+          window.__shSubmitFriendsTournResult(state.activeFriendsTournId, state.finalTimeMs, timeUp);
         }
 
         const showAgainBtn = isRoundAdvance || (state.mode !== "daily" && state.mode !== "tournament");
@@ -2709,12 +2713,14 @@
           toast(tr("friendsTournNeedXp").replace("{cost}", cost));
           return;
         }
+        state.friendsTournStakeXp = cost;
+        state.friendsTournSize = size;
         if (cost > 0) state.xp -= cost;
         state.roundStandingsCache = {};
         state.pendingCups = size >= 8 ? 2 : 1;
         state.pendingFreePicks = 0;
         state.tournRound = 1;
-        state.tournTotalRounds = Math.max(1, Math.ceil(Math.log2(size)));
+        state.tournTotalRounds = 1; // Visi spēlē vienu kārtu online — labākais laiks paņem visu banku
         if (typeof window.__shStartFriendsTournRoom === "function") {
           window.__shStartFriendsTournRoom(state.activeFriendsTournId);
         }
@@ -2884,6 +2890,10 @@
           state.xp -= stake;
           state.duelStakePaid = true;
           updateUI();
+        }
+        // Online sinhronizētais starts, ja duelis ir izveidots
+        if (state.activeDuelId && typeof window.__shJoinDuelOnline === "function") {
+          window.__shJoinDuelOnline(state.activeDuelId, lvlIdx, stake);
         }
         closeModal("modalDuel");
         startGame(lvlIdx, "duel");
@@ -3179,12 +3189,26 @@
           stakeXp: Number(stakeXp || 0),
           createdBy: s?.user || "Viesis",
           targetName: s?.duelOpp?.name || "",
+          status: "waiting",
+          onlinePlayers: { [auth.currentUser?.uid || (s?.user || "host")]: true },
           createdAt: new Date().toISOString(),
           results: {}
         }, { merge: true });
       } catch (err) {
         console.warn("Dueļa istabas izveides kļūda:", err);
       }
+    };
+
+    window.__shJoinDuelOnline = async (duelId, levelIdx, stakeXp = 0) => {
+      const s = window.__shState;
+      const myKey = auth.currentUser?.uid || (s?.user || "guest");
+      try {
+        await setDoc(doc(db, "duels", duelId), {
+          onlinePlayers: { [myKey]: true },
+          status: "started",
+          startedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (_) {}
     };
 
     window.__shSubmitDuelResult = async (duelId, timeMs, timedOut) => {
@@ -3210,6 +3234,7 @@
       if (duelUnsub) duelUnsub();
       duelUnsub = onSnapshot(roomRef, (snap) => {
         const box = document.getElementById("duelLiveStatus");
+        const titleEl = document.getElementById("resultTitle");
         if (!box || !snap.exists()) return;
         const data = snap.data();
         const stakeXp = Number(data.stakeXp || s?.duelStakeXp || 0);
@@ -3226,22 +3251,41 @@
         });
         const fmt = (ms) => (typeof window.__shFormatTime === "function" ? window.__shFormatTime(ms) : `${(ms / 1000).toFixed(2)}s`);
         const winner = entries[0];
-        let payoutNote = "";
-        if (stakeXp > 0 && winner.key === myKey && s && s.duelRewardClaimedId !== duelId) {
-          s.duelRewardClaimedId = duelId;
-          s.xp += totalPot;
-          if (typeof window.__shSyncPlayer === "function") window.__shSyncPlayer();
-          if (document.getElementById("rankLabel")) {
-            document.getElementById("rankLabel").textContent = `${s.xp >= 500 ? "Ātrais Mednieks" : "Iesācējs"} · ${s.xp} XP`;
-          }
-          payoutNote = `<div style="margin-top:6px;color:#34d399;font-weight:800;">🎉 Tu paņēmi kopējo banku: +${totalPot} XP!</div>`;
-        } else if (stakeXp > 0 && winner.key !== myKey) {
-          payoutNote = `<div style="margin-top:6px;color:#fca5a5;font-weight:700;">💸 Kopējo banku (${totalPot} XP) paņēma ${winner.name}.</div>`;
+        const myRank = entries.findIndex((e) => e.key === myKey) + 1;
+        const iWon = winner.key === myKey;
+
+        if (titleEl) {
+          titleEl.textContent = iWon
+            ? `🏆 Tu uzvarēji dueli!`
+            : `😔 Zaudējums duelī · #${myRank} vieta`;
         }
-        box.innerHTML = `<strong>🏆 Dueļa uzvarētājs: ${winner.name} (${winner.timedOut ? "5:00" : fmt(winner.timeMs)})</strong>` +
-          payoutNote +
-          `<div style="margin-top:6px;font-size:0.84rem;">` +
-          entries.map((r, i) => `${i + 1}. ${r.name} — <strong>${r.timedOut ? "05:00.000" : fmt(r.timeMs)}</strong>`).join("<br>") +
+
+        let bannerHtml = "";
+        if (iWon) {
+          if (stakeXp > 0 && s && s.duelRewardClaimedId !== duelId) {
+            s.duelRewardClaimedId = duelId;
+            s.xp += totalPot;
+            if (typeof window.__shSyncPlayer === "function") window.__shSyncPlayer();
+            if (document.getElementById("rankLabel")) {
+              document.getElementById("rankLabel").textContent = `${s.xp >= 500 ? "Ātrais Mednieks" : "Iesācējs"} · ${s.xp} XP`;
+            }
+          }
+          bannerHtml = `<div class="champion-banner" style="margin-bottom:10px;">
+            <div class="champion-trophy">🏆</div>
+            <div style="font-size:1.1rem;font-weight:900;color:#fbbf24;">UZVARĒTĀJS!</div>
+            <div style="margin-top:4px;font-weight:800;color:#34d399;">${stakeXp > 0 ? `Balva: +${totalPot} XP!` : "Apsveicam ar uzvaru!"}</div>
+          </div>`;
+        } else {
+          bannerHtml = `<div style="margin-bottom:10px;padding:12px;border-radius:14px;background:rgba(239,68,68,0.18);border:2px solid var(--err);text-align:center;">
+            <div style="font-size:2rem;line-height:1.1;">😔</div>
+            <div style="font-size:1.05rem;font-weight:900;color:#fca5a5;">Zaudētājs · Tava vieta tabulā: #${myRank} / ${entries.length}</div>
+            <div style="font-size:0.85rem;margin-top:4px;">${stakeXp > 0 ? `Kopējo banku (${totalPot} XP) paņēma ${winner.name}.` : `Uzvarēja ${winner.name}.`}</div>
+          </div>`;
+        }
+
+        box.innerHTML = bannerHtml +
+          `<div style="font-size:0.86rem;">` +
+          entries.map((r, i) => `<div style="padding:4px 6px;border-radius:8px;${r.key === myKey ? "background:rgba(34,211,238,0.2);font-weight:800;" : ""}">${i + 1}. ${r.name} — <strong>${r.timedOut ? "05:00.000" : fmt(r.timeMs)}</strong> ${i === 0 ? "🏆" : ""}</div>`).join("") +
           `</div>`;
       });
     };
@@ -3335,9 +3379,87 @@
       try {
         await updateDoc(doc(db, "tournaments", roomId), {
           status: "started",
+          startedAt: new Date().toISOString(),
           updatedAt: new Date().toISOString()
         });
       } catch (_) {}
+    };
+
+    let friendsTournResultUnsub = null;
+    window.__shSubmitFriendsTournResult = async (roomId, timeMs, timedOut) => {
+      const s = window.__shState;
+      const myKey = auth.currentUser?.uid || `g_${(s?.user || "Viesis").replace(/[^a-zA-Z0-9_]/g, "")}_${Date.now().toString(36).slice(-4)}`;
+      const roomRef = doc(db, "tournaments", roomId);
+      try {
+        await setDoc(roomRef, {
+          results: {
+            [myKey]: {
+              name: s?.user || "Viesis",
+              country: s?.country || "LV",
+              timeMs: Number(timeMs || 0),
+              timedOut: Boolean(timedOut),
+              finishedAt: new Date().toISOString()
+            }
+          }
+        }, { merge: true });
+      } catch (err) {
+        console.warn("Draugu turnīra rezultāta kļūda:", err);
+      }
+
+      if (friendsTournResultUnsub) friendsTournResultUnsub();
+      friendsTournResultUnsub = onSnapshot(roomRef, (snap) => {
+        const box = document.getElementById("friendsTournLiveStatus");
+        const titleEl = document.getElementById("resultTitle");
+        if (!box || !snap.exists()) return;
+        const data = snap.data();
+        const maxPlayers = Number(data.capacity || s?.friendsTournSize || 2);
+        const stakeXp = Number(data.stakeXp || s?.friendsTournStakeXp || 0);
+        const totalPot = stakeXp * maxPlayers;
+        const entries = Object.entries(data.results || {}).map(([k, v]) => ({ key: k, ...v }));
+        entries.sort((a, b) => {
+          if (a.timedOut && !b.timedOut) return 1;
+          if (!a.timedOut && b.timedOut) return -1;
+          return a.timeMs - b.timeMs;
+        });
+
+        const fmt = (ms) => (typeof window.__shFormatTime === "function" ? window.__shFormatTime(ms) : `${(ms / 1000).toFixed(2)}s`);
+        const allFinished = entries.length >= maxPlayers;
+        const myRank = entries.findIndex((e) => e.key === myKey) + 1;
+        const winner = entries[0];
+        const iWon = allFinished && winner && winner.key === myKey;
+
+        let headerHtml = "";
+        if (!allFinished) {
+          headerHtml = `<div style="margin-bottom:8px;font-weight:700;">⏳ Finišējuši: ${entries.length} / ${maxPlayers} · Banka: <strong>${totalPot} XP</strong></div>`;
+        } else if (iWon) {
+          if (titleEl) titleEl.textContent = "👑 Tu uzvarēji Draugu turnīru!";
+          if (stakeXp > 0 && s && s.friendsTournRewardClaimedId !== roomId) {
+            s.friendsTournRewardClaimedId = roomId;
+            s.xp += totalPot;
+            if (typeof window.__shSyncPlayer === "function") window.__shSyncPlayer();
+            if (document.getElementById("rankLabel")) {
+              document.getElementById("rankLabel").textContent = `${s.xp >= 500 ? "Ātrais Mednieks" : "Iesācējs"} · ${s.xp} XP`;
+            }
+          }
+          headerHtml = `<div class="champion-banner" style="margin-bottom:10px;">
+            <div class="champion-trophy">👑</div>
+            <div style="font-size:1.1rem;font-weight:900;color:#fbbf24;">TURNĪRA UZVARĒTĀJS!</div>
+            <div style="margin-top:4px;font-weight:800;color:#34d399;">${stakeXp > 0 ? `Balva: +${totalPot} XP!` : "1. vieta Draugu turnīrā!"}</div>
+          </div>`;
+        } else {
+          if (titleEl) titleEl.textContent = `😔 Turnīrs beidzies · #${myRank} vieta`;
+          headerHtml = `<div style="margin-bottom:10px;padding:12px;border-radius:14px;background:rgba(239,68,68,0.18);border:2px solid var(--err);text-align:center;">
+            <div style="font-size:2rem;line-height:1.1;">😔</div>
+            <div style="font-size:1.05rem;font-weight:900;color:#fca5a5;">Zaudētājs · Tava vieta tabulā: #${myRank} / ${entries.length}</div>
+            <div style="font-size:0.85rem;margin-top:4px;">${stakeXp > 0 ? `Kopējo banku (${totalPot} XP) paņēma ${winner.name}.` : `Uzvarēja ${winner.name}.`}</div>
+          </div>`;
+        }
+
+        box.innerHTML = headerHtml +
+          `<div style="font-size:0.86rem;">` +
+          entries.map((r, i) => `<div style="padding:4px 6px;border-radius:8px;${r.key === myKey ? "background:rgba(34,211,238,0.2);font-weight:800;" : ""}">${i + 1}. ${r.name} — <strong>${r.timedOut ? "05:00.000" : fmt(r.timeMs)}</strong> ${i === 0 ? "🏆" : ""}</div>`).join("") +
+          `</div>`;
+      });
     };
 
     // Ja spēle atvērta caur Draugu turnīra saiti (?ftourn=...)
