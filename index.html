@@ -687,11 +687,7 @@
           </div>
           <div class="form-row" style="margin-bottom:0;">
             <label for="friendsTournSizeSelect" data-i18n="lblFriendsCount">Dalībnieku skaits</label>
-            <select id="friendsTournSizeSelect">
-              <option value="2">2</option>
-              <option value="4" selected>4</option>
-              <option value="8">8</option>
-            </select>
+            <input id="friendsTournSizeSelect" type="number" min="2" max="64" value="4" inputmode="numeric" />
           </div>
           <div class="form-row" style="margin-bottom:0;">
             <label for="friendsTournStakeSelect" data-i18n="lblFriendsStake">✨ XP iemaksa (kā duelī)</label>
@@ -2705,7 +2701,8 @@
         updateUI(); closeModal("modalTournament"); startGame(lvlIdx, "tournament", timeSec);
       }));
       $("btnStartFriendsTourn")?.addEventListener("click", () => {
-        const size = Number($("friendsTournSizeSelect")?.value || 4);
+        const size = Math.max(2, Math.min(64, parseInt($("friendsTournSizeSelect")?.value, 10) || 4));
+        if ($("friendsTournSizeSelect")) $("friendsTournSizeSelect").value = String(size);
         const cost = Number($("friendsTournStakeSelect")?.value || 0);
         const lvlIdx = Number($("friendsTournLevelSelect")?.value || 1);
         if (cost > 0 && state.xp < cost) {
@@ -2717,7 +2714,7 @@
         state.pendingCups = size >= 8 ? 2 : 1;
         state.pendingFreePicks = 0;
         state.tournRound = 1;
-        state.tournTotalRounds = size === 8 ? 3 : size === 4 ? 2 : 1;
+        state.tournTotalRounds = Math.max(1, Math.ceil(Math.log2(size)));
         if (typeof window.__shStartFriendsTournRoom === "function") {
           window.__shStartFriendsTournRoom(state.activeFriendsTournId);
         }
@@ -2726,7 +2723,8 @@
         startGame(lvlIdx, "tournament");
       });
       $("btnCopyFriendsTournLink")?.addEventListener("click", () => {
-        const size = Number($("friendsTournSizeSelect")?.value || 4);
+        const size = Math.max(2, Math.min(64, parseInt($("friendsTournSizeSelect")?.value, 10) || 4));
+        if ($("friendsTournSizeSelect")) $("friendsTournSizeSelect").value = String(size);
         const stake = Number($("friendsTournStakeSelect")?.value || 0);
         const lvlIdx = Number($("friendsTournLevelSelect")?.value || 1);
         const roomId = state.activeFriendsTournId || `ft_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
@@ -2744,7 +2742,8 @@
         toast(tr("copied"));
       });
       $("btnWhatsAppFriendsTourn")?.addEventListener("click", (e) => {
-        const size = Number($("friendsTournSizeSelect")?.value || 4);
+        const size = Math.max(2, Math.min(64, parseInt($("friendsTournSizeSelect")?.value, 10) || 4));
+        if ($("friendsTournSizeSelect")) $("friendsTournSizeSelect").value = String(size);
         const stake = Number($("friendsTournStakeSelect")?.value || 0);
         const lvlIdx = Number($("friendsTournLevelSelect")?.value || 1);
         const roomId = state.activeFriendsTournId || `ft_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
