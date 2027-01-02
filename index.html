@@ -224,12 +224,17 @@
     .champion-trophy { font-size: 3.2rem; line-height: 1.1; }
 
     .sw-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .sw-world-map { position: relative; padding: 18px 14px 20px; border-radius: 20px; border: 1px solid var(--border); overflow: hidden; background: rgba(15, 23, 42, 0.65); }
-    .sw-map-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-    .sw-trail-wrap { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 12px; }
+    .sw-world-map { position: relative; padding: 18px 14px 20px; border-radius: 20px; border: 1px solid var(--border); overflow: hidden; background: linear-gradient(160deg, rgba(99, 102, 241, 0.14), rgba(15, 23, 42, 0.55)); }
+    .sw-world-map[data-world="1"] { background: radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.24), rgba(15, 23, 42, 0.72) 72%); }
+    .sw-world-map[data-world="2"] { background: radial-gradient(circle at 80% 15%, rgba(239, 68, 68, 0.20), rgba(15, 23, 42, 0.74) 72%); }
+    .sw-world-map[data-world="3"] { background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.22), rgba(15, 23, 42, 0.74) 72%); }
+    .sw-world-map[data-world="4"] { background: radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.24), rgba(15, 23, 42, 0.76) 72%); }
+    .sw-world-map[data-world="5"] { background: radial-gradient(circle at 50% 15%, rgba(251, 191, 36, 0.24), rgba(30, 27, 75, 0.76) 72%); }
+    .sw-map-header { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .sw-trail-wrap { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 12px; align-items: center; }
     .sw-trail-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-    .sw-path-base { fill: none; stroke: rgba(148, 163, 184, 0.45); stroke-width: 3.5; stroke-dasharray: 7 8; }
-    .sw-path-done { fill: none; stroke: #34d399; stroke-width: 4; stroke-dasharray: 8 6; }
+    .sw-path-base { fill: none; stroke: rgba(148, 163, 184, 0.48); stroke-width: 3.5; stroke-dasharray: 7 8; stroke-linecap: round; }
+    .sw-path-done { fill: none; stroke: #34d399; stroke-width: 4; stroke-dasharray: 8 6; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.45)); }
     .sw-node {
       position: relative; z-index: 2; border-radius: 18px; padding: 10px 8px; text-align: center;
       min-height: 104px; background: #161f3b; border: 1px solid var(--border);
@@ -237,18 +242,13 @@
     }
     .sw-node.sw-done { background: #0d3a32; border-color: rgba(16, 185, 129, 0.6); }
     .sw-node.sw-boss { background: #3d2c0b; border-color: rgba(251, 191, 36, 0.7); }
-    .sw-node.sw-locked { opacity: 0.55; cursor: not-allowed; }
+    .sw-node.sw-locked { opacity: 0.62; cursor: not-allowed; }
+    .sw-node.sw-current { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.45); }
     .sw-walker {
       position: absolute; top: -13px; left: 50%; transform: translateX(-50%); width: 28px; height: 28px;
       border-radius: 999px; display: grid; place-items: center; background: linear-gradient(135deg, #22d3ee, #6366f1); border: 2px solid #fff;
     }
-    @media (max-width: 640px) { .sw-trail-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); } .top4-grid { grid-template-columns: 1fr; } }
-
-    .toast {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(20px);
-      padding: 11px 18px; border-radius: 999px; background: #0f172a; color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2); font-weight: 600; font-size: 0.9rem;
-      opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease; z-index: 2000;
+    @media (max-width: 640px) { .sw-trail-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; } }
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -606,9 +606,23 @@
         { id: "ankh", era: "Ēģipte", glyph: "☥", title: "Anh", short: "Dzīvības atslēga.", story: "Nīlas senākā leģenda vēsta, ka Anh atver vārtus uz skaidru prātu." },
         { id: "udjat", era: "Ēģipte", glyph: "𓂀", title: "Udjat", short: "Hora acs.", story: "Aizsardzības un modrības simbols." },
         { id: "scarab", era: "Ēģipte", glyph: "🪲", title: "Skarabejs", short: "Atdzimšanas talismans.", story: "Rīta saules ceļa zīme." },
-        { id: "algiz", era: "Rūnas", glyph: "ᛉ", title: "Algiz", short: "Ziemeļu aizsardzības rūna.", story: "Sargā ceļinieku mežā." },
+        { id: "cartouche", era: "Ēģipte", glyph: "𓍹", title: "Kartuša", short: "Valdnieka zīmogs.", story: "Noslēgta virve ap vārdu." },
+        { id: "signal", era: "Kara laiks", glyph: "📡", title: "Signāls", short: "Šifrēti impulsi naktī.", story: "Cerības un sakaru zīme." },
+        { id: "deaddrop", era: "Kara laiks", glyph: "🗝️", title: "Slēptuve", short: "Slepena vieta.", story: "Uzticamu ziņojumu glabātuve." },
+        { id: "semaphore", era: "Kara laiks", glyph: "🚩", title: "Semafors", short: "Karogu valoda.", story: "Ziņas pāri torņiem un kalniem." },
+        { id: "compass", era: "Kara laiks", glyph: "🧭", title: "Kompass", short: "Ceļš uz mājām.", story: "Adata, kas vienmēr atrod virzienu." },
+        { id: "algiz", era: "Rūnas", glyph: "ᛉ", title: "Algiz", short: "Aizsardzības rūna.", story: "Modrības zīme ziemeļu mežā." },
+        { id: "valknut", era: "Rūnas", glyph: "🔺", title: "Valknuts", short: "Trīs trijstūri.", story: "Drosmes un likteņa zīme." },
+        { id: "astro", era: "Rūnas", glyph: "☀️", title: "Astrolabija", short: "Zvaigžņu mērītājs.", story: "Senais navigācijas disks." },
+        { id: "seal", era: "Rūnas", glyph: "🔏", title: "Vaska zīmogs", short: "Goda apliecinājums.", story: "Neskarts patiesības zīmogs." },
+        { id: "milkyway", era: "Kosmoss", glyph: "🌌", title: "Piena ceļš", short: "Zvaigžņu karte.", story: "Putnu ceļš pāri debesīm." },
+        { id: "comet", era: "Kosmoss", glyph: "☄️", title: "Komēta", short: "Debesu vēstnese.", story: "Reti redzama zvaigžņu aste." },
+        { id: "planet", era: "Kosmoss", glyph: "🪐", title: "Saturns", short: "Kārtības simbols.", story: "Pacietības un harmonijas planēta." },
+        { id: "telescope", era: "Kosmoss", glyph: "🔭", title: "Teleskops", short: "Zinātkāres acs.", story: "Atver neredzētus Visuma tālumi." },
         { id: "auseklis", era: "Baltu zīmes", glyph: "✦", title: "Auseklis", short: "Rīta zvaigzne.", story: "Gaismas uzvara pār tumsu." },
-        { id: "jumis", era: "Baltu zīmes", glyph: "🌾", title: "Jumis", short: "Pārticības zīme.", story: "Divas kopā saaugušas vārpas." }
+        { id: "jumis", era: "Baltu zīmes", glyph: "🌾", title: "Jumis", short: "Pārticības zīme.", story: "Divas kopā saaugušas vārpas." },
+        { id: "zalktis", era: "Baltu zīmes", glyph: "〰️", title: "Zalktis", short: "Mājas sargs.", story: "Gudrības un dzīvības spēka zīme." },
+        { id: "laima", era: "Baltu zīmes", glyph: "❖", title: "Laimas slotiņa", short: "Labā likteņa zīme.", story: "Slauka prom nelaimes." }
       ];
       const SW_WORLDS = [
         { id: 1, name: "Ēģipte", icon: "☥", from: 1, to: 20, size: 6, targets: 3 },
@@ -796,9 +810,33 @@
         $("codexFreePicksCount").textContent = `🎯 ${state.freePicks}`;
         $("codexProgressLabel").textContent = `${state.unlockedCodex.length} / ${CODEX.length}`;
         $("codexPickBanner").style.display = state.freePicks > 0 ? "block" : "none";
-        $("codexGrid").innerHTML = CODEX.map((item) => {
-          const unlocked = state.unlockedCodex.includes(item.id);
-          return `<div class="codex-card ${unlocked ? "unlocked" : ""}" data-cid="${item.id}"><div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${item.glyph}</div><div><strong>${item.title}</strong><div class="level-meta">${item.era}</div></div></div><p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${item.short}</p></div>`;
+        const erasOrder = [];
+        const groups = new Map();
+        CODEX.forEach((item) => {
+          if (!groups.has(item.era)) { groups.set(item.era, []); erasOrder.push(item.era); }
+          groups.get(item.era).push(item);
+        });
+        $("codexGrid").style.display = "block";
+        $("codexGrid").innerHTML = erasOrder.map((era) => {
+          const items = groups.get(era);
+          const unlockedCount = items.filter((x) => state.unlockedCodex.includes(x.id)).length;
+          return `<div style="margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">
+              <strong style="font-size:0.95rem;">${era}</strong><span class="badge">${unlockedCount} / ${items.length}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+              ${items.map((item) => {
+                const unlocked = state.unlockedCodex.includes(item.id);
+                return `<div class="codex-card ${unlocked ? "unlocked" : ""}" data-cid="${item.id}">
+                  <div style="display:flex;gap:10px;align-items:center;">
+                    <div class="codex-symbol">${item.glyph}</div>
+                    <div><strong>${item.title}</strong><div class="level-meta">${era}</div></div>
+                  </div>
+                  <p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${item.short}</p>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>`;
         }).join("");
         $("codexGrid").querySelectorAll("[data-cid]").forEach((card) => card.addEventListener("click", () => {
           const item = CODEX.find((x) => x.id === card.dataset.cid);
@@ -827,17 +865,53 @@
         const worlds = state.worldActiveTab === 0 ? SW_WORLDS : [SW_WORLDS.find((x) => x.id === state.worldActiveTab) || SW_WORLDS[0]];
         $("swStagesContainer").innerHTML = worlds.map((world) => {
           const list = SW_STAGES.filter((s) => s.worldId === world.id);
-          const cards = list.map((s) => {
+          const cols = window.innerWidth <= 640 ? 3 : 4;
+          const rows = Math.ceil(list.length / cols);
+          const cellW = 100 / cols;
+          const cellH = 100 / Math.max(1, rows);
+
+          const points = list.map((s, idx) => {
+            const row = Math.floor(idx / cols);
+            const colInRow = idx % cols;
+            const col = row % 2 === 1 ? (cols - 1 - colInRow) : colInRow;
+            return { stage: s, row, col, x: col * cellW + cellW / 2, y: row * cellH + cellH / 2 };
+          });
+          const orderedForGrid = points.slice().sort((a, b) => (a.row - b.row) || (a.col - b.col));
+
+          const baseSegments = [];
+          const doneSegments = [];
+          for (let i = 0; i < points.length - 1; i++) {
+            const p1 = points[i]; const p2 = points[i + 1];
+            const midX = (p1.x + p2.x) / 2;
+            const seg = `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} Q ${midX.toFixed(2)} ${p1.y.toFixed(2)} ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+            baseSegments.push(`<path class="sw-path-base" d="${seg}" />`);
+            if (state.worldCompleted.includes(p1.stage.num) && (state.worldCompleted.includes(p2.stage.num) || p2.stage.num <= state.worldUnlockedUpTo)) {
+              doneSegments.push(`<path class="sw-path-done" d="${seg}" />`);
+            }
+          }
+
+          const cards = orderedForGrid.map(({ stage: s }) => {
             const done = state.worldCompleted.includes(s.num);
             const unlocked = s.num <= state.worldUnlockedUpTo;
+            const isCurrent = s.num === state.worldUnlockedUpTo;
             const cls = !unlocked ? "sw-locked" : s.isBoss ? "sw-boss" : done ? "sw-done" : "";
-            return `<button type="button" class="sw-node ${cls}" data-swstage="${s.num}" ${!unlocked ? "disabled" : ""}>
-              ${s.num === state.worldUnlockedUpTo ? '<span class="sw-walker">🦊</span>' : ""}
+            return `<button type="button" class="sw-node ${cls} ${isCurrent ? "sw-current" : ""}" data-swstage="${s.num}" ${!unlocked ? "disabled" : ""}>
+              ${isCurrent ? '<span class="sw-walker">🦊</span>' : ""}
               <div style="display:flex;justify-content:space-between;"><strong>#${s.num}</strong><span>${!unlocked ? "🔒" : s.isBoss ? "👑" : done ? "✅" : s.icon}</span></div>
               <div class="level-meta" style="font-size:0.72rem;">${s.size}×${s.size} · ${done ? "0 XP" : `${s.rewardXp} XP`}</div>
             </button>`;
           }).join("");
-          return `<div class="sw-world-map"><div class="sw-map-header"><strong>${world.icon} ${world.name} (${world.from}–${world.to})</strong></div><div class="sw-trail-wrap">${cards}</div></div>`;
+
+          return `<div class="sw-world-map" data-world="${world.id}">
+            <div class="sw-map-header"><strong>${world.icon} ${world.id}. pasaule: ${world.name} (${world.from}–${world.to})</strong></div>
+            <div style="position:relative;">
+              <svg class="sw-trail-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                ${baseSegments.join("")}
+                ${doneSegments.join("")}
+              </svg>
+              <div class="sw-trail-wrap">${cards}</div>
+            </div>
+          </div>`;
         }).join("");
         $("swStagesContainer").querySelectorAll("[data-swstage]").forEach((b) => b.addEventListener("click", () => {
           const st = SW_STAGES.find((x) => x.num === Number(b.dataset.swstage));
