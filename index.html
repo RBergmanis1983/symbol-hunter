@@ -51,23 +51,23 @@
     body.in-game .app { max-width: 100%; height: 100dvh; padding: 6px; display: flex; flex-direction: column; }
     body.in-game header.topbar { display: none !important; }
     body.in-game #gameView {
-      margin-top: 0; padding: 8px; border-radius: 16px;
-      flex: 1; display: flex !important; flex-direction: column; min-height: 0; overflow: hidden;
+      margin-top: 0; padding: 8px; border-radius: 16px; flex: 1;
+      display: flex !important; flex-direction: column; min-height: 0; overflow: hidden;
     }
 
     .app { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 16px; }
 
     header.topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 18px; border-radius: 20px; background: var(--panel); backdrop-filter: blur(16px);
-      border: 1px solid var(--border); box-shadow: var(--shadow);
+      padding: 14px 18px; border-radius: 20px; background: var(--panel);
+      backdrop-filter: blur(16px); border: 1px solid var(--border); box-shadow: var(--shadow);
     }
 
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .brand-logo {
       width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
-      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35); overflow: hidden;
     }
     .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand h1 { margin: 0; font-size: 1.25rem; font-weight: 800; }
@@ -139,7 +139,8 @@
 
     .game-hud {
       display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 10px; border-radius: 12px; background: var(--panel-strong); border: 1px solid var(--border); margin-bottom: 6px; flex-shrink: 0;
+      padding: 6px 10px; border-radius: 12px; background: var(--panel-strong); border: 1px solid var(--border);
+      margin-bottom: 6px; flex-shrink: 0;
     }
     .hud-stats { display: flex; flex-wrap: nowrap; gap: 10px; align-items: center; }
     .hud-box .level-meta { font-size: 0.68rem; line-height: 1.1; }
@@ -147,7 +148,8 @@
 
     .targets-bar {
       display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; align-items: center; justify-content: center;
-      padding: 6px 8px; border-radius: 12px; background: var(--panel-strong); border: 1px solid var(--border); margin-bottom: 6px; flex-shrink: 0;
+      padding: 6px 8px; border-radius: 12px; background: var(--panel-strong); border: 1px solid var(--border);
+      margin-bottom: 6px; flex-shrink: 0;
     }
     .target-chip {
       display: inline-flex; align-items: center; justify-content: center; padding: 4px 9px; border-radius: 999px;
@@ -156,8 +158,8 @@
     .target-chip.found { background: rgba(16, 185, 129, 0.22); border-color: var(--ok); text-decoration: line-through; opacity: 0.65; }
 
     .board-wrap {
-      flex: 1; min-height: 0; width: 100%; overflow: hidden; padding: 4px;
-      border-radius: 14px; background: rgba(0, 0, 0, 0.18); border: 1px solid var(--border); display: grid; place-items: center;
+      flex: 1; min-height: 0; width: 100%; overflow: hidden; padding: 4px; border-radius: 14px;
+      background: rgba(0, 0, 0, 0.18); border: 1px solid var(--border); display: grid; place-items: center;
     }
     .grid-board { display: grid; gap: var(--cell-gap, 3px); }
     .cell {
@@ -169,13 +171,25 @@
     .cell.found { background: rgba(16, 185, 129, 0.35); border-color: var(--ok); }
     .cell.wrong { background: rgba(239, 68, 68, 0.42); border-color: var(--err); }
 
+    .float-plus {
+      position: fixed; font-weight: 800; font-size: 1.25rem; color: #34d399;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65); pointer-events: none; z-index: 3000;
+      animation: floatUp 0.75s ease-out forwards;
+    }
+    @keyframes floatUp { 0% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -44px) scale(1.25); } }
+    .confetti-piece {
+      position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 2px;
+      pointer-events: none; z-index: 3000; animation: confettiFall 1.8s linear forwards;
+    }
+    @keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
+
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(8px);
       display: none; place-items: center; padding: 16px; z-index: 1000;
     }
     .modal-backdrop.open { display: grid; }
     .modal {
-      width: min(760px, 100%); max-height: 88vh; overflow-y: auto; padding: 22px;
+      width: min(780px, 100%); max-height: 88vh; overflow-y: auto; padding: 22px;
       border-radius: 22px; background: var(--bg-2); border: 1px solid var(--border); box-shadow: var(--shadow);
     }
     body.light .modal { background: #fff; }
@@ -192,11 +206,43 @@
     .codex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
     .codex-card { padding: 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--border); cursor: pointer; }
     .codex-card.unlocked { border-color: var(--ok); background: rgba(16, 185, 129, 0.10); }
-    .codex-symbol { font-size: 1.9rem; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--panel-strong); border: 1px solid var(--border); flex-shrink: 0; }
+    .codex-symbol {
+      font-size: 1.9rem; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--panel-strong); border: 1px solid var(--border); flex-shrink: 0; overflow: hidden;
+    }
+    .codex-card:not(.unlocked) .codex-symbol { filter: grayscale(1) blur(1.5px); opacity: 0.45; }
 
-    .sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
-    .sw-node { border-radius: 14px; border: 1px solid var(--border); padding: 10px; text-align: left; display: flex; flex-direction: column; gap: 6px; background: var(--panel); }
-    .sw-node.sw-done { border-color: rgba(16, 185, 129, 0.6); background: rgba(16, 185, 129, 0.14); }
+    .flag-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 16px; border-radius: 3px; flex-shrink: 0; }
+    .wf-flag-img { width: 24px; height: 16px; border-radius: 3px; object-fit: cover; display: block; }
+    .flag-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+    .flag-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); font-size: 0.78rem; }
+
+    .champion-banner {
+      margin-top: 12px; padding: 14px; border-radius: 16px; text-align: center;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(245, 158, 11, 0.1)); border: 2px solid #fbbf24;
+    }
+    .champion-trophy { font-size: 3.2rem; line-height: 1.1; }
+
+    .sw-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .sw-world-map { position: relative; padding: 18px 14px 20px; border-radius: 20px; border: 1px solid var(--border); overflow: hidden; background: rgba(15, 23, 42, 0.65); }
+    .sw-map-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .sw-trail-wrap { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 12px; }
+    .sw-trail-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .sw-path-base { fill: none; stroke: rgba(148, 163, 184, 0.45); stroke-width: 3.5; stroke-dasharray: 7 8; }
+    .sw-path-done { fill: none; stroke: #34d399; stroke-width: 4; stroke-dasharray: 8 6; }
+    .sw-node {
+      position: relative; z-index: 2; border-radius: 18px; padding: 10px 8px; text-align: center;
+      min-height: 104px; background: #161f3b; border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    }
+    .sw-node.sw-done { background: #0d3a32; border-color: rgba(16, 185, 129, 0.6); }
+    .sw-node.sw-boss { background: #3d2c0b; border-color: rgba(251, 191, 36, 0.7); }
+    .sw-node.sw-locked { opacity: 0.55; cursor: not-allowed; }
+    .sw-walker {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%); width: 28px; height: 28px;
+      border-radius: 999px; display: grid; place-items: center; background: linear-gradient(135deg, #22d3ee, #6366f1); border: 2px solid #fff;
+    }
+    @media (max-width: 640px) { .sw-trail-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); } .top4-grid { grid-template-columns: 1fr; } }
 
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(20px);
@@ -206,7 +252,12 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 640px) { .top4-grid { grid-template-columns: 1fr; } }
+    .duel-incoming-badge {
+      position: fixed; top: 14px; right: 14px; z-index: 2500; display: none; align-items: center; gap: 8px;
+      padding: 8px 13px; border-radius: 999px; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.65); font-size: 0.84rem; font-weight: 800; cursor: pointer;
+    }
+    .duel-incoming-badge.show { display: inline-flex; }
   </style>
 </head>
 <body>
@@ -230,6 +281,8 @@
         <button class="btn-sm btn-primary" id="btnOpenDuel">⚔️ Duelis</button>
         <button class="btn-sm btn-warning" id="btnOpenStats">📊 Statistika <span class="badge badge-pro">PRO</span></button>
         <button class="btn-sm" id="btnOpenAuth">👤 Konts</button>
+        <button class="btn-sm" id="btnQuickCountry" title="Valsts"></button>
+        <button class="btn-sm" id="btnSoundToggle" title="Skaņa">🔔</button>
         <button class="btn-sm" id="btnThemeToggle" title="Tēma">☀️</button>
       </div>
     </header>
@@ -244,7 +297,7 @@
         <div class="retention-box">
           <div class="retention-title">Dienas sērija</div>
           <div class="retention-val" id="streakLabel">🔥 0</div>
-          <div class="level-meta">Šodien: +200 XP</div>
+          <div class="level-meta" id="dailyMissionLabel">Šodien: +200 XP</div>
         </div>
         <div class="retention-box">
           <div class="retention-title">Kausi & brīvā izvēle</div>
@@ -283,11 +336,14 @@
   <!-- Top 10 Modal -->
   <div class="modal-backdrop" id="modalLeaderboard">
     <div class="modal">
-      <div class="modal-head"><h3>🏆 Top 10 rezultāti</h3><button class="btn-sm" data-close="modalLeaderboard">✕</button></div>
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><h3>🏆 Top 10 rezultāti</h3><span class="badge" id="lbLiveTick">↻ 1s</span></div>
+        <button class="btn-sm" data-close="modalLeaderboard">✕</button>
+      </div>
       <div class="top4-grid">
         <div class="match-card"><div class="retention-title" style="margin-bottom:6px;">1. 🏆 Kausi</div><table><thead><tr><th>#</th><th>Spēlētājs</th><th>🏆</th></tr></thead><tbody id="topCupsBody"></tbody></table></div>
         <div class="match-card"><div class="retention-title" style="margin-bottom:6px;">2. 🏆 Dienas uzvaras</div><table><thead><tr><th>#</th><th>Spēlētājs</th><th>🏆</th></tr></thead><tbody id="topDailyWinsBody"></tbody></table></div>
-        <div class="match-card" style="grid-column: 1 / -1;"><div class="retention-title" style="margin-bottom:6px;">3. ✨ XP punkti</div><table><thead><tr><th>#</th><th>Spēlētājs</th><th>✨ XP</th></tr></thead><tbody id="topXpBody"></tbody></table></div>
+        <div class="match-card" style="grid-column:1 / -1;"><div class="retention-title" style="margin-bottom:6px;">3. ✨ XP punkti</div><table><thead><tr><th>#</th><th>Spēlētājs</th><th>✨ XP</th></tr></thead><tbody id="topXpBody"></tbody></table></div>
       </div>
     </div>
   </div>
@@ -296,13 +352,12 @@
   <div class="modal-backdrop" id="modalTournament">
     <div class="modal">
       <div class="modal-head"><h3>⚔️ Turnīri</h3><button class="btn-sm" data-close="modalTournament">✕</button></div>
-
       <div class="tourn-card tourn-card-daily" style="margin-bottom:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div class="tourn-heading tourn-heading-daily">🏅 Dienas turnīrs (4h cikls)</div>
-          <div><span class="level-meta">⏰ Nākamais 4h logs:</span> <strong id="dailyNextTimer">--:--:--</strong></div>
+          <strong id="dailyNextTimer" style="font-variant-numeric:tabular-nums;color:var(--accent-2);">--:--:--</strong>
         </div>
-        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);">Dalība: 500 XP. Kvalifikācija (14×14): Top 32 izslēgšanas spēles.</p>
+        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);">Dalība: 500 XP · 5 kārtas · 🥇 +2 🎯 & +1 🏆</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button class="btn-accent" id="btnRegisterDailyTourn">Pieteikties Dienas turnīram (500 XP)</button>
           <span class="badge" id="dailyRegCountBadge">👥 0 / ∞</span>
@@ -311,33 +366,38 @@
 
       <div class="tourn-card tourn-card-fixed" style="margin-bottom:14px;">
         <div class="tourn-heading tourn-heading-fixed">🏆 Mazie (fiksētie) turnīri</div>
-        <div class="form-row" style="margin-top:8px;"><label for="fixedTournLevelSelect">Grūtības pakāpe</label><select id="fixedTournLevelSelect"></select></div>
+        <div class="form-row" style="margin-top:8px;"><label for="fixedTournLevelSelect">Līmenis</label><select id="fixedTournLevelSelect"></select></div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
-          <div class="match-card"><strong>8 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;">3 kārtas · 100 XP · 🏆 +1</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="8" data-cups="1" data-cost="100">Spēlēt (100 XP)</button></div>
-          <div class="match-card"><strong>16 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;">4 kārtas · 200 XP · 🏆 +1</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="16" data-cups="1" data-cost="200">Spēlēt (200 XP)</button></div>
-          <div class="match-card"><strong>32 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;">5 kārtas · 350 XP · 🏆 +2</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="32" data-cups="2" data-cost="350">Spēlēt (350 XP)</button></div>
+          <div class="match-card"><strong>8 spēlētāji</strong><div class="badge" id="fixedBadge8" style="margin:6px 0;">👥 0 / 8</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="8" data-cups="1" data-cost="100">Spēlēt (100 XP)</button></div>
+          <div class="match-card"><strong>16 spēlētāji</strong><div class="badge" id="fixedBadge16" style="margin:6px 0;">👥 0 / 16</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="16" data-cups="1" data-cost="200">Spēlēt (200 XP)</button></div>
+          <div class="match-card"><strong>32 spēlētāji</strong><div class="badge" id="fixedBadge32" style="margin:6px 0;">👥 0 / 32</div><button type="button" class="btn-sm btn-primary" data-fixed-tourn="32" data-cups="2" data-cost="350">Spēlēt (350 XP)</button></div>
         </div>
       </div>
 
       <div class="tourn-card tourn-card-timed" style="margin-bottom:14px;">
         <div class="tourn-heading tourn-heading-timed">⏱️ Spēles uz atskaites laiku</div>
-        <div class="form-row" style="margin-top:8px;"><label for="timedTournLevelSelect">Grūtības pakāpe</label><select id="timedTournLevelSelect"></select></div>
+        <div class="form-row" style="margin-top:8px;"><label for="timedTournLevelSelect">Līmenis</label><select id="timedTournLevelSelect"></select></div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
-          <div class="match-card"><strong>8 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;">30s · 100 XP · 🏆 +1</div><button type="button" class="btn-sm btn-accent" data-timed-tourn="8" data-cups="1" data-cost="100">Spēlēt (100 XP)</button></div>
-          <div class="match-card"><strong>16 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;">60s · 200 XP · 🏆 +1</div><button type="button" class="btn-sm btn-primary" data-timed-tourn="16" data-cups="1" data-cost="200">Spēlēt (200 XP)</button></div>
-          <div class="match-card"><strong>32 spēlētāji</strong><div class="level-meta" style="margin:4px 0 8px;">90s · 350 XP · 🏆 +2</div><button type="button" class="btn-sm btn-warning" data-timed-tourn="32" data-cups="2" data-cost="350">Spēlēt (350 XP)</button></div>
+          <div class="match-card"><strong>30s · 8 spēlētāji</strong><div class="badge" id="timedBadge8" style="margin:6px 0;">👥 0 / 8</div><button type="button" class="btn-sm btn-accent" data-timed-tourn="8" data-time="30" data-cups="1" data-cost="100">Spēlēt (100 XP)</button></div>
+          <div class="match-card"><strong>60s · 16 spēlētāji</strong><div class="badge" id="timedBadge16" style="margin:6px 0;">👥 0 / 16</div><button type="button" class="btn-sm btn-primary" data-timed-tourn="16" data-time="60" data-cups="1" data-cost="200">Spēlēt (200 XP)</button></div>
+          <div class="match-card"><strong>90s · 32 spēlētāji</strong><div class="badge" id="timedBadge32" style="margin:6px 0;">👥 0 / 32</div><button type="button" class="btn-sm btn-warning" data-timed-tourn="32" data-time="90" data-cups="2" data-cost="350">Spēlēt (350 XP)</button></div>
         </div>
       </div>
 
       <div class="tourn-card tourn-card-friends">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div class="tourn-heading tourn-heading-friends">👥 Draugu turnīrs (WhatsApp / lietotnē)</div>
-          <span class="badge" id="friendsTournBadge">👥 1 / 5</span>
+          <span class="badge" id="friendsTournBadge">👥 1 / 4</span>
         </div>
+        <p style="margin:6px 0 10px;font-size:0.88rem;color:var(--text-muted);">Uzaicini draugus — labākais rezultāts paņem visu XP banku.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px;">
-          <div class="form-row" style="margin-bottom:0;"><label for="friendsTournLevelSelect">Grūtības pakāpe</label><select id="friendsTournLevelSelect"></select></div>
-          <div class="form-row" style="margin-bottom:0;"><label for="friendsTournSizeSelect">Dalībnieku skaits (2–64)</label><input id="friendsTournSizeSelect" type="number" min="2" max="64" value="5" /></div>
-          <div class="form-row" style="margin-bottom:0;"><label for="friendsTournStakeSelect">✨ XP iemaksa</label><select id="friendsTournStakeSelect"><option value="0">0 XP</option><option value="100">100 XP</option><option value="250" selected>250 XP</option><option value="500">500 XP</option></select></div>
+          <div class="form-row" style="margin-bottom:0;"><label for="friendsTournLevelSelect">Līmenis</label><select id="friendsTournLevelSelect"></select></div>
+          <div class="form-row" style="margin-bottom:0;"><label for="friendsTournSizeSelect">Dalībnieki (2–64)</label><input id="friendsTournSizeSelect" type="number" min="2" max="64" value="4" /></div>
+          <div class="form-row" style="margin-bottom:0;"><label for="friendsTournStakeSelect">✨ XP iemaksa</label><select id="friendsTournStakeSelect"><option value="0">0 XP</option><option value="100">100 XP</option><option value="250" selected>250 XP</option><option value="500">500 XP</option><option value="1000">1000 XP</option></select></div>
+        </div>
+        <div id="friendsTournLobbyBox" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid var(--ok);">
+          <div class="retention-title" id="friendsTournLobbyTitle" style="margin-bottom:6px;"></div>
+          <div id="friendsTournPlayersList" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <button type="button" class="btn-sm btn-primary" id="btnStartFriendsTourn">🚀 Sākt draugu turnīru</button>
@@ -348,50 +408,52 @@
     </div>
   </div>
 
-  <!-- Duel Modal -->
-  <div class="modal-backdrop" id="modalDuel">
-    <div class="modal">
-      <div class="modal-head"><h3>⚔️ Duelis 1 pret 1</h3><button class="btn-sm" data-close="modalDuel">✕</button></div>
-      <div class="form-row"><label for="duelLevelSelect">Grūtības pakāpe</label><select id="duelLevelSelect"></select></div>
-      <div class="form-row"><label for="duelStakeSelect">✨ XP likme</label><select id="duelStakeSelect"><option value="0">0 XP</option><option value="100">100 XP</option><option value="250" selected>250 XP</option><option value="500">500 XP</option></select></div>
-      <div id="duelMatchmakingBox" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(34,211,238,0.14);border:1px solid var(--accent-2);align-items:center;justify-content:space-between;gap:8px;">
-        <span id="duelMatchmakingText" style="font-weight:700;">⏳ Meklējam random pretinieku...</span>
-        <button type="button" class="btn-sm btn-danger" id="btnCancelRandomDuel">✕ Atcelt</button>
+  <!-- Symbol World Modal -->
+  <div class="modal-backdrop" id="modalSymbolWorld">
+    <div class="modal" style="width:min(960px,100%);">
+      <div class="modal-head">
+        <div><h3>🗺️ Simbolu pasaule</h3><div class="level-meta">100 posmi · 5 pasaules · Bosi (#20, #40, #60, #80, #100): +500 XP & 🎯 +1</div></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="badge" id="swXpBadge">✨ 0 XP</span>
+          <span class="badge" id="swProgressBadge">🗺️ 0 / 100</span>
+          <button class="btn-sm" data-close="modalSymbolWorld">✕</button>
+        </div>
       </div>
-      <div id="duelPlayersList" style="display:flex;flex-direction:column;gap:8px;max-height:180px;overflow-y:auto;margin-bottom:12px;"></div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <button type="button" class="btn-warning" id="btnFindRandomDuel">🎲 Duelis (Random pretinieks)</button>
-        <button type="button" class="btn-primary" id="btnStartDuelNow">⚔️ Sākt dueli</button>
-        <button type="button" class="btn-sm" id="btnOpenDuelWins">🏆 Dueļa uzvaras</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Duel Wins Modal -->
-  <div class="modal-backdrop" id="modalDuelWins">
-    <div class="modal">
-      <div class="modal-head"><h3>🏆 Dueļa uzvaras pa līmeņiem</h3><button class="btn-sm" data-close="modalDuelWins">✕</button></div>
-      <div class="retention-box" style="margin-bottom:12px;">
-        <div class="retention-title">Kopā uzvarēti dueļi</div>
-        <div class="retention-val" id="duelWinsTotalVal">0</div>
-      </div>
-      <table><thead><tr><th>Līmenis</th><th>Izmērs</th><th>🏆 Uzvaras</th></tr></thead><tbody id="duelWinsLevelsBody"></tbody></table>
+      <div id="swWorldTabs" class="sw-tabs"></div>
+      <div id="swStagesContainer" style="display:flex;flex-direction:column;gap:16px;"></div>
     </div>
   </div>
 
   <!-- Codex Modal -->
   <div class="modal-backdrop" id="modalCodex">
     <div class="modal">
-      <div class="modal-head"><h3>📖 Simbolu grāmata</h3><button class="btn-sm" data-close="modalCodex">✕</button></div>
+      <div class="modal-head">
+        <h3>📖 Simbolu grāmata</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="badge" id="codexFreePicksCount">🎯 0</span>
+          <span class="badge" id="codexProgressLabel">0 / 20</span>
+          <button class="btn-sm" data-close="modalCodex">✕</button>
+        </div>
+      </div>
+      <div id="codexPickBanner" style="display:none;padding:10px 12px;border-radius:12px;background:rgba(34,211,238,0.14);border:1px solid var(--accent-2);margin-bottom:10px;font-size:0.88rem;font-weight:600;">
+        🎯 Tev ir brīva izvēle! Spied uz jebkura slēgta simbola, lai to atvērtu.
+      </div>
       <div class="codex-grid" id="codexGrid"></div>
     </div>
   </div>
 
-  <!-- Symbol World Modal -->
-  <div class="modal-backdrop" id="modalSymbolWorld">
+  <!-- Codex Detail Modal -->
+  <div class="modal-backdrop" id="modalCodexDetail">
     <div class="modal">
-      <div class="modal-head"><h3>🗺️ Simbolu pasaule</h3><button class="btn-sm" data-close="modalSymbolWorld">✕</button></div>
-      <div class="sw-grid" id="swStagesContainer"></div>
+      <div class="modal-head"><h3 id="codexDetailTitle">Simbols</h3><button class="btn-sm" data-close="modalCodexDetail">✕</button></div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
+        <div id="codexDetailGlyph" style="font-size:3rem;width:78px;height:78px;border-radius:18px;display:grid;place-items:center;background:var(--panel-strong);border:1px solid var(--border);"></div>
+        <div><div class="badge" id="codexDetailEra"></div><p id="codexDetailStory" style="margin:10px 0 0;color:var(--text-muted);line-height:1.5;"></p></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-accent" id="btnReplayLegendMusic" type="button">🎵 Atskaņot melodiju</button>
+        <button class="btn-primary" id="btnBackToCodex">← Atpakaļ uz grāmatu</button>
+      </div>
     </div>
   </div>
 
@@ -399,10 +461,24 @@
   <div class="modal-backdrop" id="modalShop">
     <div class="modal">
       <div class="modal-head"><h3>🛒 Veikals</h3><span class="badge" id="shopXpBalance">✨ 0 XP</span><button class="btn-sm" data-close="modalShop">✕</button></div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
-        <div class="match-card"><strong>500 XP</strong><div class="level-meta" style="margin:4px 0 10px;">Ātrā ieeja</div><button type="button" class="btn-sm btn-warning" data-buy-xp="500">0.49 €</button></div>
-        <div class="match-card"><strong>1000 XP</strong><div class="level-meta" style="margin:4px 0 10px;">Izdevīgāk</div><button type="button" class="btn-sm btn-primary" data-buy-xp="1000">0.99 €</button></div>
-        <div class="match-card"><strong>2500 XP</strong><div class="level-meta" style="margin:4px 0 10px;">Lielā paka</div><button type="button" class="btn-sm btn-accent" data-buy-xp="2500">1.50 €</button></div>
+      <div class="retention-title" style="margin-bottom:8px;">📊 PRO statistika</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px;">
+        <div class="match-card"><strong>1 mēnesis</strong><div class="level-meta" style="margin:4px 0 8px;">30 dienas</div><button type="button" class="btn-sm btn-accent" data-buy-pro="1m">0.99 €</button></div>
+        <div class="match-card"><strong>3 mēneši</strong><div class="level-meta" style="margin:4px 0 8px;">90 dienas</div><button type="button" class="btn-sm btn-primary" data-buy-pro="3m">2.49 €</button></div>
+        <div class="match-card"><strong>1 gads</strong><div class="level-meta" style="margin:4px 0 8px;">365 dienas</div><button type="button" class="btn-sm btn-warning" data-buy-pro="1y">6.99 €</button></div>
+      </div>
+      <div class="retention-title" style="margin-bottom:8px;">✨ XP žetoni</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px;">
+        <div class="match-card"><strong>500 XP</strong><div class="level-meta" style="margin:4px 0 8px;">Ātrā ieeja</div><button type="button" class="btn-sm btn-warning" data-buy-xp="500">0.49 €</button></div>
+        <div class="match-card"><strong>1000 XP</strong><div class="level-meta" style="margin:4px 0 8px;">Izdevīgāk</div><button type="button" class="btn-sm btn-primary" data-buy-xp="1000">0.99 €</button></div>
+        <div class="match-card"><strong>2500 XP</strong><div class="level-meta" style="margin:4px 0 8px;">Lielā paka</div><button type="button" class="btn-sm btn-accent" data-buy-xp="2500">1.50 €</button></div>
+        <div class="match-card"><strong>10 000 XP</strong><div class="level-meta" style="margin:4px 0 8px;">Milzu paka</div><button type="button" class="btn-sm btn-warning" data-buy-xp="10000">4.99 €</button></div>
+      </div>
+      <div class="retention-title" style="margin-bottom:8px;">🎁 Komplekti</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+        <div class="match-card"><strong>🚀 Iesācēja</strong><div class="level-meta" style="margin:4px 0 8px;">+500 XP · +1 🏆</div><button type="button" class="btn-sm btn-accent" data-buy-bundle="starter">1.49 €</button></div>
+        <div class="match-card"><strong>⚔️ Turnīra</strong><div class="level-meta" style="margin:4px 0 8px;">+1500 XP · +2 🏆</div><button type="button" class="btn-sm btn-primary" data-buy-bundle="tournament">2.99 €</button></div>
+        <div class="match-card"><strong>👑 Mednieka</strong><div class="level-meta" style="margin:4px 0 8px;">+1000 XP · PRO</div><button type="button" class="btn-sm btn-warning" data-buy-bundle="hunter">6.99 €</button></div>
       </div>
     </div>
   </div>
@@ -411,18 +487,62 @@
   <div class="modal-backdrop" id="modalInvite">
     <div class="modal">
       <div class="modal-head"><h3>👥 Uzaicināt draugu</h3><button class="btn-sm" data-close="modalInvite">✕</button></div>
-      <div class="form-row"><input id="inviteLinkInput" type="text" readonly /></div>
-      <button type="button" class="btn-primary" id="btnCopyInvite">📋 Kopēt saiti</button>
+      <p style="margin-top:0;color:var(--text-muted);font-size:0.9rem;">Kopīgo saiti ar draugu un saņem +300 XP bonusu.</p>
+      <div class="form-row"><label for="inviteLinkInput">Tava uzaicinājuma saite</label><input id="inviteLinkInput" type="text" readonly /></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button type="button" class="btn-primary" id="btnCopyInvite">📋 Kopēt saiti</button>
+        <a class="btn-link btn-accent" id="inviteWhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <button type="button" class="btn-warning" id="btnClaimInviteDemo">🎁 Saņemt +300 XP</button>
+    </div>
+  </div>
+
+  <!-- Duel Modal -->
+  <div class="modal-backdrop" id="modalDuel">
+    <div class="modal">
+      <div class="modal-head"><h3>⚔️ Duelis 1 pret 1</h3><button class="btn-sm" data-close="modalDuel">✕</button></div>
+      <div class="form-row"><label for="duelLevelSelect">Līmenis</label><select id="duelLevelSelect"></select></div>
+      <div class="form-row"><label for="duelStakeSelect">✨ XP likme</label><select id="duelStakeSelect"><option value="0">0 XP</option><option value="100">100 XP</option><option value="250" selected>250 XP</option><option value="500">500 XP</option><option value="1000">1000 XP</option></select></div>
+      <div class="retention-box" style="margin-bottom:12px;"><div class="retention-title">Izvēlētais pretinieks</div><div id="duelSelectedOpponent" style="font-weight:700;margin-top:4px;">Nav izvēlēts</div></div>
+      <div class="form-row"><label for="duelSearchInput">Meklēt pretinieku</label><input id="duelSearchInput" type="text" placeholder="Ievadi vārdu..." /></div>
+      <div id="duelPlayersList" style="display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto;margin-bottom:12px;"></div>
+      <div id="duelMatchmakingBox" style="display:none;margin-bottom:12px;padding:12px;border-radius:12px;background:rgba(34,211,238,0.14);border:1px solid var(--accent-2);align-items:center;justify-content:space-between;gap:10px;">
+        <div id="duelMatchmakingText" style="font-size:0.9rem;font-weight:700;">⏳ Meklējam random pretinieku...</div>
+        <button type="button" class="btn-sm btn-danger" id="btnCancelRandomDuel">✕ Atcelt</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-warning" id="btnFindRandomDuel">🎲 Duelis (Random pretinieks)</button>
+        <button type="button" class="btn-primary" id="btnStartDuelNow">⚔️ Sākt dueli</button>
+        <button type="button" class="btn-accent" id="btnCopyDuelLink">📋 Kopēt dueļa saiti</button>
+        <button type="button" class="btn-sm" id="btnOpenDuelWins">🏆 Dueļa uzvaras</button>
+        <a class="btn-link btn-warning" id="btnWhatsAppDuel" href="#" target="_blank" rel="noopener">💬 Sūtīt uz WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Duel Wins Modal -->
+  <div class="modal-backdrop" id="modalDuelWins">
+    <div class="modal">
+      <div class="modal-head"><h3>🏆 Dueļa uzvaras pa līmeņiem</h3><button class="btn-sm" data-close="modalDuelWins">✕</button></div>
+      <div class="retention-box" style="margin-bottom:12px;"><div class="retention-title">Kopā uzvarēti dueļi</div><div class="retention-val" id="duelWinsTotalVal">0</div></div>
+      <div class="match-card"><table><thead><tr><th>Līmenis</th><th>Laukums</th><th>🏆 Uzvaras</th></tr></thead><tbody id="duelWinsLevelsBody"></tbody></table></div>
+      <div style="margin-top:12px;"><button type="button" class="btn-primary" id="btnBackToDuelFromWins">← Atpakaļ uz dueli</button></div>
     </div>
   </div>
 
   <!-- Stats Modal -->
   <div class="modal-backdrop" id="modalStats">
     <div class="modal">
-      <div class="modal-head"><h3>📊 Statistika PRO</h3><button class="btn-sm" data-close="modalStats">✕</button></div>
-      <div class="top4-grid">
-        <div class="match-card"><div class="retention-title">XP</div><strong id="statsXpVal" style="font-size:1.3rem;">0</strong></div>
-        <div class="match-card"><div class="retention-title">Īstie draugi</div><strong id="statsFriendsVal" style="font-size:1.3rem;">0</strong></div>
+      <div class="modal-head"><h3>📊 Statistika & PRO</h3><button class="btn-sm" data-close="modalStats">✕</button></div>
+      <div id="statsLockedView"><div class="retention-box"><div class="retention-title">🔒 PRO analītika ir aizslēgta</div><p style="margin:6px 0 10px;color:var(--text-muted);">Atbloķē veikalā vai ar PRO komplektu.</p></div></div>
+      <div id="statsUnlockedView" style="display:none;">
+        <div class="top4-grid" style="margin-bottom:12px;">
+          <div class="match-card"><div class="retention-title">Spēles</div><strong id="statsGamesCount" style="font-size:1.3rem;">0</strong></div>
+          <div class="match-card"><div class="retention-title">Kļūdas</div><strong id="statsMistakesCount" style="font-size:1.3rem;">0</strong></div>
+          <div class="match-card"><div class="retention-title">Vidējais laiks</div><strong id="statsAvgTime" style="font-size:1.3rem;">00:00.000</strong></div>
+          <div class="match-card"><div class="retention-title">Precizitāte</div><strong id="statsAccuracy" style="font-size:1.3rem;">100%</strong></div>
+        </div>
+        <button type="button" class="btn-sm btn-danger" id="btnDisablePro">Aizslēgt PRO</button>
       </div>
     </div>
   </div>
@@ -431,8 +551,20 @@
   <div class="modal-backdrop" id="modalAuth">
     <div class="modal">
       <div class="modal-head"><h3>👤 Konts un iestatījumi</h3><button class="btn-sm" data-close="modalAuth">✕</button></div>
+      <div id="authLoggedOutView" style="margin-bottom:12px;"><button type="button" class="btn-primary" id="btnAuthGoogle">Turpināt ar Google</button></div>
+      <div id="authLoggedInView" style="display:none;justify-content:space-between;align-items:center;margin-bottom:12px;"><span id="authProviderStatus">Pieslēdzies</span><button type="button" class="btn-sm btn-danger" id="btnAuthLogout">Iziet</button></div>
       <div class="form-row"><label for="authNickInput">Spēlētāja vārds</label><input id="authNickInput" type="text" placeholder="Ievadi vārdu..." /></div>
+      <div class="form-row"><label for="authCountryLogged">Valsts</label><div style="display:flex;gap:8px;"><select id="authCountryLogged" style="flex:1;"></select><button type="button" class="btn-sm" id="btnPickFlagLogged">🌍 Karogi</button></div></div>
       <button type="button" class="btn-primary" id="btnSaveNick">💾 Saglabāt profilu</button>
+    </div>
+  </div>
+
+  <!-- Flag Picker Modal -->
+  <div class="modal-backdrop" id="modalFlagPicker">
+    <div class="modal">
+      <div class="modal-head"><h3>🌍 Izvēlies valsti</h3><button class="btn-sm" data-close="modalFlagPicker">✕</button></div>
+      <div class="form-row"><input id="flagSearchInput" type="text" placeholder="Meklēt valsti..." /></div>
+      <div class="flag-picker-grid" id="flagPickerGrid"></div>
     </div>
   </div>
 
@@ -441,21 +573,26 @@
     <div class="modal">
       <div class="modal-head"><h3 id="resultTitle"></h3><button class="btn-sm" data-close="modalResult">✕</button></div>
       <div id="resultBody"></div>
-      <div style="display:flex;gap:10px;margin-top:14px;"><button class="btn-sm" data-close="modalResult">Aizvērt</button></div>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn-primary" id="btnPlayAgain">Spēlēt vēlreiz</button>
+        <button class="btn-sm" data-close="modalResult">Aizvērt</button>
+      </div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
+  <button type="button" class="duel-incoming-badge" id="duelIncomingBadge"><span id="duelIncomingText">⚔️ Duelis!</span></button>
 
   <script>
     (() => {
       const $ = (id) => document.getElementById(id);
       const LOCAL_KEY = "symbol_hunter_state_v1";
       const EMOJIS = ["⭐","🔥","💎","🍀","🌙","⚡","🎯","🏆","👑","🎵","🚀","🛸","🧩","🎲","🔑","🧭","🪐","☄️","🌋","🌊","❄️","🌈","🦋","🦉","🐺","🦊","🐉","🦅","🐬","🦁","🦄","🐢","🐙","🐝","🐞","🌵"];
-      const CODEX = [
-        { id: "ankh", era: "egypt", glyph: "☥", t: { lv: "Anh" }, s: { lv: "Dzīvības atslēga, kas savieno Zemi ar Debesīm." }, l: { lv: "Nīlas senākā leģenda vēsta, ka dievs Osīriss atstāja Anh kā neredzamu atslēgu pie mūžīgās upes vārtiem." } },
-        { id: "eye_horus", era: "egypt", glyph: "𓂀", t: { lv: "Udjat" }, s: { lv: "Hora acs — aizsardzības, modrības un dziedināšanas zīme." }, l: { lv: "Pēc senā ēģiptiešu mīta Hora acs tika salauzta cīņā par taisnību, bet gudrais dievs Tots to atjaunoja." } },
-        { id: "auseklis", era: "baltic", glyph: "✦", t: { lv: "Auseklis" }, s: { lv: "Rīta zvaigznes zīme — gaismas uzvara pār tumsu." }, l: { lv: "Latviešu tautasdziesmās Auseklis ir stāsts par neuzvaramo gaismu." } }
+      const COUNTRIES = [
+        { code: "LV", name: "Latvija", flag: "🇱🇻" }, { code: "LT", name: "Lietuva", flag: "🇱🇹" }, { code: "EE", name: "Igaunija", flag: "🇪🇪" },
+        { code: "ES", name: "Spānija", flag: "🇪🇸" }, { code: "IT", name: "Itālija", flag: "🇮🇹" }, { code: "DE", name: "Vācija", flag: "🇩🇪" },
+        { code: "FR", name: "Francija", flag: "🇫🇷" }, { code: "SE", name: "Zviedrija", flag: "🇸🇪" }, { code: "GB", name: "Apvienotā Karaliste", flag: "🇬🇧" },
+        { code: "US", name: "ASV", flag: "🇺🇸" }
       ];
       const LEVELS = [
         { id: "mazajiem", size: 4, targets: 5, name: "Mazajiem", xp: 10 },
@@ -465,55 +602,66 @@
         { id: "meistars", size: 14, targets: 5, name: "Meistars", xp: 20 },
         { id: "eksperts", size: 18, targets: 5, name: "Eksperts", xp: 30 }
       ];
-      const LOCAL_KEY = "symbol_hunter_state_v1";
+      const CODEX = [
+        { id: "ankh", era: "Ēģipte", glyph: "☥", title: "Anh", short: "Dzīvības atslēga.", story: "Nīlas senākā leģenda vēsta, ka Anh atver vārtus uz skaidru prātu." },
+        { id: "udjat", era: "Ēģipte", glyph: "𓂀", title: "Udjat", short: "Hora acs.", story: "Aizsardzības un modrības simbols." },
+        { id: "scarab", era: "Ēģipte", glyph: "🪲", title: "Skarabejs", short: "Atdzimšanas talismans.", story: "Rīta saules ceļa zīme." },
+        { id: "algiz", era: "Rūnas", glyph: "ᛉ", title: "Algiz", short: "Ziemeļu aizsardzības rūna.", story: "Sargā ceļinieku mežā." },
+        { id: "auseklis", era: "Baltu zīmes", glyph: "✦", title: "Auseklis", short: "Rīta zvaigzne.", story: "Gaismas uzvara pār tumsu." },
+        { id: "jumis", era: "Baltu zīmes", glyph: "🌾", title: "Jumis", short: "Pārticības zīme.", story: "Divas kopā saaugušas vārpas." }
+      ];
+      const SW_WORLDS = [
+        { id: 1, name: "Ēģipte", icon: "☥", from: 1, to: 20, size: 6, targets: 3 },
+        { id: 2, name: "Kara laiks", icon: "🧭", from: 21, to: 40, size: 8, targets: 3 },
+        { id: 3, name: "Rūnas", icon: "ᛉ", from: 41, to: 60, size: 10, targets: 4 },
+        { id: 4, name: "Kosmoss", icon: "🪐", from: 61, to: 80, size: 12, targets: 4 },
+        { id: 5, name: "Baltu zīmes", icon: "✦", from: 81, to: 100, size: 14, targets: 5 }
+      ];
+      const SW_STAGES = Array.from({ length: 100 }, (_, idx) => {
+        const num = idx + 1;
+        const w = SW_WORLDS.find((x) => num >= x.from && num <= x.to) || SW_WORLDS[0];
+        const isBoss = num % 20 === 0;
+        return { num, worldId: w.id, worldName: w.name, icon: isBoss ? "👑" : w.icon, size: w.size, targets: isBoss ? 5 : w.targets, isBoss, costXp: 200, rewardXp: isBoss ? 500 : 50 };
+      });
+
       const state = {
-        user: "Viesis", authProvider: "", authEmail: "", country: "LV", lang: "lv", soundOn: true,
-        xp: 1200, cups: 0, dailyWins: 0, streak: 0, lastPlayedDate: "", dailyPlayedDate: "", freePicks: 0, unlockedCodex: [],
-        worldCompleted: [], worldUnlockedUpTo: 1, worldClaimedMilestones: [],
-        friends: [],
-        isPro: false, gamesPlayed: 0, totalHits: 0, totalMistakes: 0, totalTimeMs: 0, gamesByLevel: {}, bestByLevel: {},
-        levelIdx: 0, mode: "free", running: false, targets: [], found: new Set(), targetTimes: {}, finalTimeMs: 0,
-        mistakes: 0, elapsedMs: 0, startTimeMs: 0, penaltyMs: 0, timeLimitMs: 0,
-        dailyWaitSec: 0, dailyWaitTimerId: 0, lastFrame: 0, lastBeepSec: -1, rafId: 0,
-        pendingCups: 0, pendingFreePicks: 0, tournRound: 0, tournTotalRounds: 0, tournTitle: "",
-        activeWorldStage: null, worldActiveTab: 0, worldCanAdvance: false,
-        duelOpp: null, activeDuelId: null, duelStakeXp: 0, duelStakePaid: false, duelRewardClaimedId: "",
-        duelWinsByLevel: {},
+        user: "Viesis", country: "LV", soundOn: true, xp: 1200, cups: 0, dailyWins: 0, streak: 0, freePicks: 0,
+        unlockedCodex: [], worldCompleted: [], worldUnlockedUpTo: 1, worldActiveTab: 0,
+        friends: [], isPro: false, gamesPlayed: 0, totalHits: 0, totalMistakes: 0, totalTimeMs: 0,
+        duelOpp: null, activeDuelId: null, duelStakeXp: 0, duelStakePaid: false, duelRewardClaimedId: "", duelWinRecordedId: "", duelWinsByLevel: {},
         activeFriendsTournId: null, friendsTournStakeXp: 0, friendsTournSize: 0, friendsTournRewardClaimedId: "",
-        dailySimEntries: null, roundStandingsCache: {}
+        levelIdx: 0, mode: "free", running: false, targets: [], found: new Set(), mistakes: 0, penaltyMs: 0, startTimeMs: 0, rafId: 0
       };
       window.__shState = state;
+      window.__shLivePlayers = [];
 
       function loadLocalState() {
         try {
-          const raw = localStorage.getItem(LOCAL_KEY);
-          if (!raw) return;
-          const d = JSON.parse(raw);
-          if (d.user) state.user = d.user; if (d.country) state.country = d.country; if (d.lang && I18N[d.lang]) state.lang = d.lang;
-          if (typeof d.soundOn === "boolean") state.soundOn = d.soundOn; if (typeof d.xp === "number") state.xp = d.xp;
-          if (typeof d.cups === "number") state.cups = d.cups; if (typeof d.dailyWins === "number") state.dailyWins = d.dailyWins;
-          if (typeof d.streak === "number") state.streak = d.streak; if (typeof d.freePicks === "number") state.freePicks = d.freePicks;
-          if (Array.isArray(d.unlockedCodex)) state.unlockedCodex = d.unlockedCodex;
-          if (Array.isArray(d.worldCompleted)) state.worldCompleted = d.worldCompleted;
-          if (typeof d.worldUnlockedUpTo === "number") state.worldUnlockedUpTo = Math.max(1, d.worldUnlockedUpTo);
-          if (Array.isArray(d.worldClaimedMilestones)) state.worldClaimedMilestones = d.worldClaimedMilestones;
-          if (Array.isArray(d.friends)) state.friends = d.friends;
-          if (typeof d.isPro === "boolean") state.isPro = d.isPro;
-          if (d.duelWinsByLevel && typeof d.duelWinsByLevel === "object") state.duelWinsByLevel = d.duelWinsByLevel;
+          const d = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
+          if (!d) return;
+          Object.assign(state, {
+            user: d.user || state.user, country: d.country || state.country,
+            xp: typeof d.xp === "number" ? d.xp : state.xp, cups: Number(d.cups || 0),
+            dailyWins: Number(d.dailyWins || 0), streak: Number(d.streak || 0), freePicks: Number(d.freePicks || 0),
+            unlockedCodex: Array.isArray(d.unlockedCodex) ? d.unlockedCodex : [],
+            worldCompleted: Array.isArray(d.worldCompleted) ? d.worldCompleted : [],
+            worldUnlockedUpTo: Math.max(1, Number(d.worldUnlockedUpTo || 1)),
+            friends: Array.isArray(d.friends) ? d.friends : [],
+            isPro: Boolean(d.isPro), gamesPlayed: Number(d.gamesPlayed || 0),
+            totalHits: Number(d.totalHits || 0), totalMistakes: Number(d.totalMistakes || 0),
+            totalTimeMs: Number(d.totalTimeMs || 0),
+            duelWinsByLevel: (d.duelWinsByLevel && typeof d.duelWinsByLevel === "object") ? d.duelWinsByLevel : {}
+          });
         } catch (_) {}
       }
       function saveLocalState() {
         try {
           localStorage.setItem(LOCAL_KEY, JSON.stringify({
-            user: state.user, country: state.country, lang: state.lang, soundOn: state.soundOn,
-            xp: state.xp, cups: state.cups, dailyWins: state.dailyWins, streak: state.streak,
-            lastPlayedDate: state.lastPlayedDate, dailyPlayedDate: state.dailyPlayedDate,
-            freePicks: state.freePicks, unlockedCodex: state.unlockedCodex, isPro: state.isPro,
+            user: state.user, country: state.country, xp: state.xp, cups: state.cups, dailyWins: state.dailyWins,
+            streak: state.streak, freePicks: state.freePicks, unlockedCodex: state.unlockedCodex,
             worldCompleted: state.worldCompleted, worldUnlockedUpTo: state.worldUnlockedUpTo,
-            worldClaimedMilestones: state.worldClaimedMilestones,
-            friends: state.friends,
-            gamesPlayed: state.gamesPlayed, totalHits: state.totalHits, totalMistakes: state.totalMistakes,
-            totalTimeMs: state.totalTimeMs, gamesByLevel: state.gamesByLevel, bestByLevel: state.bestByLevel,
+            friends: state.friends, isPro: state.isPro, gamesPlayed: state.gamesPlayed,
+            totalHits: state.totalHits, totalMistakes: state.totalMistakes, totalTimeMs: state.totalTimeMs,
             duelWinsByLevel: state.duelWinsByLevel
           }));
         } catch (_) {}
@@ -522,8 +670,7 @@
 
       function addFriendLocal(name, country = "LV") {
         const clean = String(name || "").trim();
-        if (!clean || clean === "Viesis" || clean.toLowerCase() === String(state.user || "").trim().toLowerCase()) return false;
-        if (!Array.isArray(state.friends)) state.friends = [];
+        if (!clean || clean === "Viesis" || clean.toLowerCase() === state.user.trim().toLowerCase()) return false;
         if (state.friends.some((f) => String(f.name || "").toLowerCase() === clean.toLowerCase())) return false;
         state.friends.push({ name: clean, country: country || "LV" });
         saveLocalState();
@@ -533,67 +680,99 @@
       window.__shAddFriend = addFriendLocal;
 
       loadLocalState();
-      function tr(key) { const d = I18N[state.lang] || I18N.lv; return d[key] || I18N.lv[key] || key; }
-      function lvlName(lvl) { const d = I18N[state.lang] || I18N.lv; return (d.levels && d.levels[lvl.id]) || lvl.name; }
-      function toast(msg) { const el = $("toast"); if (!el) return; el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
+
+      function toast(msg) { const el = $("toast"); if (!el) return; el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2500); }
       function openModal(id) { document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open")); $(id)?.classList.add("open"); }
       function closeModal(id) { $(id)?.classList.remove("open"); }
+      window.__shOpenModal = openModal;
+      window.__shCloseModal = closeModal;
+
       function formatTime(ms) { const c = Math.max(0, Math.floor(ms)); return `${String(Math.floor(c / 60000)).padStart(2, "0")}:${String(Math.floor((c % 60000) / 1000)).padStart(2, "0")}.${String(c % 1000).padStart(3, "0")}`; }
       window.__shFormatTime = formatTime;
-      function flagHtml(code) { const c = COUNTRIES.find((x) => x.code === code) || COUNTRIES[0]; return `<span class="flag-badge" title="${c.name}">${c.flag}</span>`; }
+      function flagHtml(code) { const c = COUNTRIES.find((x) => x.code === code) || COUNTRIES[0]; return `<span class="flag-badge"><img class="wf-flag-img" src="https://flagcdn.com/${c.code.toLowerCase()}.svg" alt="${c.name}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${c.flag}'}))"></span>`; }
       function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
       function updateUI() {
-        const displayUser = state.user === "Viesis" ? tr("guest") : state.user;
-        if ($("currentUserLabel")) $("currentUserLabel").textContent = `${tr("profilePrefix")} ${displayUser}`;
-        if ($("rankLabel")) $("rankLabel").textContent = `${state.xp >= 500 ? tr("rankFast") : tr("rankBeginner")} · ${state.xp} XP`;
+        if ($("currentUserLabel")) $("currentUserLabel").textContent = `Profils: ${state.user}`;
+        if ($("rankLabel")) $("rankLabel").textContent = `${state.xp >= 500 ? "Ātrais Mednieks" : "Iesācējs"} · ${state.xp} XP`;
         if ($("xpFill")) $("xpFill").style.width = `${Math.min(100, (state.xp / 1000) * 100)}%`;
-        if ($("shopXpBalance")) $("shopXpBalance").textContent = `✨ ${state.xp} XP · 🏆 ${state.cups} · 🎯 ${state.freePicks}`;
+        if ($("shopXpBalance")) $("shopXpBalance").textContent = `✨ ${state.xp} XP`;
         if ($("streakLabel")) $("streakLabel").textContent = `🔥 ${state.streak}`;
         if ($("cupsSummaryLabel")) $("cupsSummaryLabel").textContent = `🏆 ${state.cups} · 🎯 ${state.freePicks}`;
         if ($("btnQuickCountry")) $("btnQuickCountry").innerHTML = flagHtml(state.country);
         if ($("statsUnlockedView")) $("statsUnlockedView").style.display = state.isPro ? "block" : "none";
         if ($("statsLockedView")) $("statsLockedView").style.display = state.isPro ? "none" : "block";
+        if ($("statsGamesCount")) $("statsGamesCount").textContent = String(state.gamesPlayed);
+        if ($("statsMistakesCount")) $("statsMistakesCount").textContent = String(state.totalMistakes);
+        if ($("statsAvgTime")) $("statsAvgTime").textContent = state.gamesPlayed > 0 ? formatTime(state.totalTimeMs / state.gamesPlayed) : "00:00.000";
+        const totalClicks = state.totalHits + state.totalMistakes;
+        if ($("statsAccuracy")) $("statsAccuracy").textContent = totalClicks > 0 ? `${Math.round((state.totalHits / totalClicks) * 100)}%` : "100%";
         saveLocalState();
       }
-      function getTargetsForSize(size) { return size <= 8 ? 3 : size <= 14 ? 4 : 5; }
-      function getXpForSize(size) { return size <= 8 ? 10 : size <= 14 ? 20 : 30; }
+      window.__shUpdateUI = updateUI;
 
       function renderLevels() {
-        const opts = LEVELS.map((l, i) => `<option value="${i}">${lvlName(l)} (${l.size}×${l.size})</option>`).join("");
-        if ($("duelLevelSelect")) $("duelLevelSelect").innerHTML = opts;
-        if ($("friendsTournLevelSelect")) $("friendsTournLevelSelect").innerHTML = opts;
+        const opts = LEVELS.map((l, i) => `<option value="${i}">${l.name} (${l.size}×${l.size})</option>`).join("");
         if ($("fixedTournLevelSelect")) $("fixedTournLevelSelect").innerHTML = opts;
         if ($("timedTournLevelSelect")) $("timedTournLevelSelect").innerHTML = opts;
-        $("levelsGrid").innerHTML = LEVELS.map((l, i) => `<div class="level-card"><div><div class="level-top"><span class="level-name">${lvlName(l)}</span><span class="badge">${l.size}×${l.size}</span></div><div class="level-meta" style="margin-top:8px;">${tr("lblReward")}: <strong>+${l.xp} XP</strong> (${tr("noRisk")})</div></div><button class="btn-primary" data-lvl="${i}">${tr("btnPlay")}</button></div>`).join("");
+        if ($("friendsTournLevelSelect")) $("friendsTournLevelSelect").innerHTML = opts;
+        if ($("duelLevelSelect")) $("duelLevelSelect").innerHTML = opts;
+        $("levelsGrid").innerHTML = LEVELS.map((l, i) => `
+          <div class="level-card">
+            <div><div class="level-top"><span class="level-name">${l.name}</span><span class="badge">${l.size}×${l.size}</span></div>
+            <div class="level-meta" style="margin-top:8px;">Balva: <strong>+${l.xp} XP</strong> (bez riska)</div></div>
+            <button class="btn-primary" data-lvl="${i}">Spēlēt</button>
+          </div>`).join("");
         $("levelsGrid").querySelectorAll("[data-lvl]").forEach((b) => b.addEventListener("click", () => startGame(Number(b.dataset.lvl), "free")));
+      }
+
+      function fitBoardToScreen(size) {
+        const board = $("gridBoard"), wrap = $("boardWrap");
+        if (!board || !wrap) return;
+        const availW = Math.max(180, wrap.clientWidth - 10);
+        const availH = Math.max(180, wrap.clientHeight - 10);
+        const gap = size >= 14 ? 2 : 3;
+        const cellSize = Math.max(14, Math.min(Math.floor((availW - gap * (size - 1)) / size), Math.floor((availH - gap * (size - 1)) / size)));
+        board.style.setProperty("--cell-gap", `${gap}px`);
+        board.style.setProperty("--cell-size", `${cellSize}px`);
+        board.style.gridTemplateColumns = `repeat(${size}, ${cellSize}px)`;
       }
 
       function startGame(idx, mode = "free") {
         const lvl = LEVELS[idx] || LEVELS[0];
-        state.levelIdx = idx; state.mode = mode; state.found = new Set(); state.mistakes = 0; state.startTimeMs = Date.now(); state.penaltyMs = 0; state.running = true;
+        state.levelIdx = idx; state.mode = mode; state.found = new Set(); state.mistakes = 0; state.penaltyMs = 0; state.startTimeMs = Date.now(); state.running = true;
         const pool = shuffle(EMOJIS); state.targets = pool.slice(0, lvl.targets);
         const total = lvl.size * lvl.size; const fillers = pool.slice(lvl.targets); const cells = state.targets.slice();
         while (cells.length < total) cells.push(fillers[Math.floor(Math.random() * fillers.length)]);
         document.body.classList.add("in-game"); $("homeView").style.display = "none"; $("gameView").style.display = "flex";
-        $("hudModeLabel").textContent = mode === "duel" ? `⚔️ ${state.duelOpp?.name || "Duelis"}` : `${lvlName(lvl)} · ${lvl.size}×${lvl.size}`;
+        $("hudModeLabel").textContent = mode === "duel" ? `⚔️ ${state.duelOpp?.name || "Duelis"}` : `${lvl.name} · ${lvl.size}×${lvl.size}`;
         $("hudFound").textContent = `0 / ${state.targets.length}`; $("hudMistakes").textContent = "0";
         $("targetsBar").innerHTML = state.targets.map((sym) => `<span class="target-chip" data-tsym="${sym}">${sym}</span>`).join("");
-        const board = $("gridBoard"); board.style.gridTemplateColumns = `repeat(${lvl.size}, 42px)`;
+        const board = $("gridBoard");
         board.innerHTML = shuffle(cells).map((sym) => `<button type="button" class="cell" data-sym="${sym}">${sym}</button>`).join("");
+        requestAnimationFrame(() => fitBoardToScreen(lvl.size));
         board.querySelectorAll(".cell").forEach((cell) => cell.addEventListener("click", () => {
           if (!state.running || cell.classList.contains("found")) return;
           const sym = cell.dataset.sym;
           if (state.targets.includes(sym) && !state.found.has(sym)) {
-            state.found.add(sym); cell.classList.add("found"); $("targetsBar").querySelector(`[data-tsym="${sym}"]`)?.classList.add("found");
+            state.found.add(sym); state.totalHits++; cell.classList.add("found");
+            $("targetsBar").querySelector(`[data-tsym="${sym}"]`)?.classList.add("found");
             $("hudFound").textContent = `${state.found.size} / ${state.targets.length}`;
             if (state.found.size === state.targets.length) {
-              state.running = false; cancelAnimationFrame(state.rafId); state.xp += lvl.xp; updateUI();
-              $("resultTitle").textContent = tr("winTitle"); $("resultBody").innerHTML = `Laiks: <strong>${formatTime((Date.now() - state.startTimeMs) + state.penaltyMs)}</strong> · +${lvl.xp} XP`;
+              state.running = false; cancelAnimationFrame(state.rafId);
+              const elapsed = (Date.now() - state.startTimeMs) + state.penaltyMs;
+              state.gamesPlayed++; state.totalTimeMs += elapsed; state.xp += lvl.xp; updateUI();
+              $("resultTitle").textContent = "🏆 Uzvara!";
+              $("resultBody").innerHTML = `Laiks: <strong>${formatTime(elapsed)}</strong> · +${lvl.xp} XP` +
+                (state.mode === "duel" && state.activeDuelId ? `<div id="duelLiveStatus" style="margin-top:10px;">⏳ Gaidām pretinieka rezultātu...</div>` : "") +
+                (state.mode === "tournament" && state.activeFriendsTournId ? `<div id="friendsTournLiveStatus" style="margin-top:10px;">⏳ Gaidām pārējo dalībnieku finišu...</div>` : "");
+              if (state.mode === "duel" && state.activeDuelId && typeof window.__shSubmitDuelResult === "function") window.__shSubmitDuelResult(state.activeDuelId, elapsed, false);
+              if (state.mode === "tournament" && state.activeFriendsTournId && typeof window.__shSubmitFriendsTournResult === "function") window.__shSubmitFriendsTournResult(state.activeFriendsTournId, elapsed, false);
               openModal("modalResult");
             }
-          } else { state.mistakes++; state.penaltyMs += 2000; cell.classList.add("wrong"); setTimeout(() => cell.classList.remove("wrong"), 320); $("hudMistakes").textContent = String(state.mistakes); }
+          } else { state.mistakes++; state.totalMistakes++; state.penaltyMs += 2000; cell.classList.add("wrong"); setTimeout(() => cell.classList.remove("wrong"), 320); $("hudMistakes").textContent = String(state.mistakes); }
         }));
+        cancelAnimationFrame(state.rafId);
         const tick = () => { if (!state.running) return; $("hudTimer").textContent = formatTime((Date.now() - state.startTimeMs) + state.penaltyMs); state.rafId = requestAnimationFrame(tick); };
         state.rafId = requestAnimationFrame(tick);
       }
@@ -602,164 +781,419 @@
       function exitToHome() { document.body.classList.remove("in-game"); state.running = false; cancelAnimationFrame(state.rafId); $("gameView").style.display = "none"; $("homeView").style.display = "block"; }
 
       function renderLeaderboard() {
-        try {
-          const myName = state.user === "Viesis" ? tr("guest") : state.user;
-          const liveMap = new Map();
-          const addRow = (r) => {
-            if (!r || !r.name) return;
-            const key = String(r.name).trim().toLowerCase();
-            if (!key) return;
-            liveMap.set(key, {
-              name: r.name,
-              country: r.country || "LV",
-              cups: Number(r.cups || 0),
-              dailyWins: Number(r.dailyWins || 0),
-              xp: Number(r.xp || 0)
-            });
-          };
-          if (Array.isArray(window.__shLivePlayers)) {
-            window.__shLivePlayers.forEach(addRow);
+        const map = new Map();
+        const add = (r) => { if (!r?.name) return; const k = String(r.name).trim().toLowerCase(); if (!map.has(k)) map.set(k, { name: r.name, country: r.country || "LV", cups: Number(r.cups || 0), dailyWins: Number(r.dailyWins || 0), xp: Number(r.xp || 0) }); };
+        (window.__shLivePlayers || []).forEach(add);
+        (state.friends || []).forEach((f) => add({ name: f.name, country: f.country || "LV" }));
+        add({ name: state.user, country: state.country, cups: state.cups, dailyWins: state.dailyWins, xp: state.xp });
+        const all = Array.from(map.values());
+        const fill = (id, key) => { $(id).innerHTML = all.slice().sort((a, b) => b[key] - a[key]).slice(0, 10).map((r, i) => `<tr><td>${i + 1}</td><td>${flagHtml(r.country)} ${r.name}</td><td><strong>${r[key]}</strong></td></tr>`).join(""); };
+        fill("topCupsBody", "cups"); fill("topDailyWinsBody", "dailyWins"); fill("topXpBody", "xp");
+        if ($("lbLiveTick")) $("lbLiveTick").textContent = `↻ ${new Date().toLocaleTimeString()}`;
+      }
+
+      function renderCodex() {
+        $("codexFreePicksCount").textContent = `🎯 ${state.freePicks}`;
+        $("codexProgressLabel").textContent = `${state.unlockedCodex.length} / ${CODEX.length}`;
+        $("codexPickBanner").style.display = state.freePicks > 0 ? "block" : "none";
+        $("codexGrid").innerHTML = CODEX.map((item) => {
+          const unlocked = state.unlockedCodex.includes(item.id);
+          return `<div class="codex-card ${unlocked ? "unlocked" : ""}" data-cid="${item.id}"><div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${item.glyph}</div><div><strong>${item.title}</strong><div class="level-meta">${item.era}</div></div></div><p style="margin:8px 0 0;font-size:0.82rem;color:var(--text-muted);">${item.short}</p></div>`;
+        }).join("");
+        $("codexGrid").querySelectorAll("[data-cid]").forEach((card) => card.addEventListener("click", () => {
+          const item = CODEX.find((x) => x.id === card.dataset.cid);
+          if (!item) return;
+          if (!state.unlockedCodex.includes(item.id)) {
+            if (state.freePicks <= 0) { toast("Vajag 🎯 brīvo izvēli!"); return; }
+            state.freePicks--; state.unlockedCodex.push(item.id); updateUI(); renderCodex();
           }
-          if (Array.isArray(state.friends)) {
-            state.friends.forEach((f) => addRow({ name: f.name, country: f.country || "LV", cups: 0, dailyWins: 0, xp: 0 }));
-          }
-          addRow({ name: myName, country: state.country, cups: state.cups, dailyWins: state.dailyWins, xp: state.xp });
-          const all = Array.from(liveMap.values());
-          const fill = (id, key) => {
-            const el = $(id);
-            if (!el) return;
-            el.innerHTML = all.slice().sort((a, b) => b[key] - a[key]).slice(0, 10)
-              .map((r, i) => `<tr><td>${i + 1}</td><td style="display:flex;align-items:center;gap:6px;">${flagHtml(r.country)} ${r.name}</td><td><strong>${r[key]}</strong></td></tr>`).join("");
-          };
-          fill("topCupsBody", "cups");
-          fill("topDailyWinsBody", "dailyWins");
-          fill("topXpBody", "xp");
-          if ($("lbLiveTick")) $("lbLiveTick").textContent = `↻ ${new Date().toLocaleTimeString()}`;
-        } catch (err) {
-          console.warn("renderLeaderboard kļūda:", err);
-        }
+          $("codexDetailTitle").textContent = item.title; $("codexDetailGlyph").textContent = item.glyph;
+          $("codexDetailEra").textContent = item.era; $("codexDetailStory").textContent = item.story;
+          openModal("modalCodexDetail");
+        }));
+      }
+
+      function renderSymbolWorldTabs() {
+        $("swWorldTabs").innerHTML = [
+          `<button type="button" class="btn-sm ${state.worldActiveTab === 0 ? "btn-primary" : ""}" data-swwid="0">🗺️ Visi (1–100)</button>`,
+          ...SW_WORLDS.map((w) => `<button type="button" class="btn-sm ${state.worldActiveTab === w.id ? "btn-primary" : ""}" data-swwid="${w.id}">${w.icon} ${w.id}. ${w.name}</button>`)
+        ].join("");
+        $("swWorldTabs").querySelectorAll("[data-swwid]").forEach((b) => b.addEventListener("click", () => { state.worldActiveTab = Number(b.dataset.swwid); renderSymbolWorldTabs(); renderSymbolWorldStages(); }));
+      }
+
+      function renderSymbolWorldStages() {
+        if ($("swXpBadge")) $("swXpBadge").textContent = `✨ ${state.xp} XP`;
+        if ($("swProgressBadge")) $("swProgressBadge").textContent = `🗺️ ${state.worldCompleted.length} / 100`;
+        const worlds = state.worldActiveTab === 0 ? SW_WORLDS : [SW_WORLDS.find((x) => x.id === state.worldActiveTab) || SW_WORLDS[0]];
+        $("swStagesContainer").innerHTML = worlds.map((world) => {
+          const list = SW_STAGES.filter((s) => s.worldId === world.id);
+          const cards = list.map((s) => {
+            const done = state.worldCompleted.includes(s.num);
+            const unlocked = s.num <= state.worldUnlockedUpTo;
+            const cls = !unlocked ? "sw-locked" : s.isBoss ? "sw-boss" : done ? "sw-done" : "";
+            return `<button type="button" class="sw-node ${cls}" data-swstage="${s.num}" ${!unlocked ? "disabled" : ""}>
+              ${s.num === state.worldUnlockedUpTo ? '<span class="sw-walker">🦊</span>' : ""}
+              <div style="display:flex;justify-content:space-between;"><strong>#${s.num}</strong><span>${!unlocked ? "🔒" : s.isBoss ? "👑" : done ? "✅" : s.icon}</span></div>
+              <div class="level-meta" style="font-size:0.72rem;">${s.size}×${s.size} · ${done ? "0 XP" : `${s.rewardXp} XP`}</div>
+            </button>`;
+          }).join("");
+          return `<div class="sw-world-map"><div class="sw-map-header"><strong>${world.icon} ${world.name} (${world.from}–${world.to})</strong></div><div class="sw-trail-wrap">${cards}</div></div>`;
+        }).join("");
+        $("swStagesContainer").querySelectorAll("[data-swstage]").forEach((b) => b.addEventListener("click", () => {
+          const st = SW_STAGES.find((x) => x.num === Number(b.dataset.swstage));
+          if (!st) return;
+          const isReplay = state.worldCompleted.includes(st.num);
+          if (!isReplay && state.xp < st.costXp) { toast(`Nepietiek XP (${st.costXp})!`); return; }
+          if (!isReplay) state.xp -= st.costXp;
+          if (!isReplay) { state.worldCompleted.push(st.num); state.xp += st.rewardXp; if (st.isBoss) state.freePicks++; }
+          if (st.num >= state.worldUnlockedUpTo && st.num < 100) state.worldUnlockedUpTo = st.num + 1;
+          updateUI(); closeModal("modalSymbolWorld"); startGame(st.isBoss ? 4 : 1, "free");
+        }));
       }
 
       function renderDuelList(q = "") {
-        try {
-          const listEl = $("duelPlayersList");
-          if (!listEl) return;
-          const myName = String(state.user || "").trim().toLowerCase();
-          const poolMap = new Map();
-          const addOpp = (p) => {
-            if (!p || !p.name) return;
-            const clean = String(p.name).trim();
-            const key = clean.toLowerCase();
-            if (!key || clean === "Viesis" || key === myName) return;
-            if (!poolMap.has(key)) {
-              poolMap.set(key, { name: clean, country: p.country || "LV", isFriend: Boolean(p.isFriend) });
-            } else if (p.isFriend) {
-              poolMap.get(key).isFriend = true;
-            }
-          };
-          (state.friends || []).forEach((f) => addOpp({ name: f.name, country: f.country || "LV", isFriend: true }));
-          (window.__shLivePlayers || []).forEach((p) => addOpp({ name: p.name, country: p.country || "LV", isFriend: false }));
-
-          const candidates = Array.from(poolMap.values()).filter((p) => !q || p.name.toLowerCase().includes(q.toLowerCase()));
-          if (!candidates.length) {
-            listEl.innerHTML = `<div style="padding:14px;border-radius:12px;background:var(--panel);border:1px dashed var(--border);text-align:center;color:var(--text-muted);font-size:0.88rem;">👥 Vēl nav pievienotu īsto draugu vai citu tiešsaistes spēlētāju. Nosūti uzaicinājuma vai WhatsApp dueļa saiti, vai spied <strong>🎲 Duelis (Random pretinieks)</strong>!</div>`;
-            return;
-          }
-          listEl.innerHTML = candidates.map((p) => `<div data-dname="${p.name}" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:${state.duelOpp?.name === p.name ? "rgba(99,102,241,0.22)" : "var(--panel)"};border:1px solid ${state.duelOpp?.name === p.name ? "var(--accent-2)" : "var(--border)"};"><span style="display:flex;align-items:center;gap:8px;">${flagHtml(p.country)} <strong>${p.name}</strong>${p.isFriend ? '<span class="badge">draugs</span>' : ""}</span><button type="button" class="btn-sm btn-primary" data-dgo="${p.name}">${tr("btnChallenge")}</button></div>`).join("");
-          listEl.querySelectorAll("[data-dname]").forEach((row) => row.addEventListener("click", (e) => {
-            if (e.target.closest("button")) return;
-            state.duelOpp = candidates.find((x) => x.name === row.dataset.dname);
-            if ($("duelSelectedOpponent")) $("duelSelectedOpponent").innerHTML = `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}`;
-            renderDuelList($("duelSearchInput")?.value || "");
-          }));
-          listEl.querySelectorAll("[data-dgo]").forEach((btn) => btn.addEventListener("click", () => {
-            state.duelOpp = candidates.find((x) => x.name === btn.dataset.dgo);
-            closeModal("modalDuel");
-            startGame(Number($("duelLevelSelect")?.value || 0), "duel");
-          }));
-        } catch (err) {
-          console.warn("renderDuelList kļūda:", err);
+        const listEl = $("duelPlayersList"); if (!listEl) return;
+        const myKey = state.user.trim().toLowerCase();
+        const pool = new Map();
+        const add = (p, isFriend) => { if (!p?.name) return; const k = p.name.trim().toLowerCase(); if (!k || p.name === "Viesis" || k === myKey) return; if (!pool.has(k)) pool.set(k, { name: p.name, country: p.country || "LV", isFriend }); };
+        (state.friends || []).forEach((f) => add(f, true));
+        (window.__shLivePlayers || []).forEach((p) => add(p, false));
+        const rows = Array.from(pool.values()).filter((p) => !q || p.name.toLowerCase().includes(q.toLowerCase()));
+        if (!rows.length) {
+          listEl.innerHTML = `<div class="match-card" style="text-align:center;color:var(--text-muted);">👥 Nav draugu. Nosūti saiti vai spied <strong>🎲 Duelis (Random pretinieks)</strong>.</div>`;
+          return;
         }
+        listEl.innerHTML = rows.map((p) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--border);"><span>${flagHtml(p.country)} <strong>${p.name}</strong></span><button type="button" class="btn-sm btn-primary" data-dgo="${p.name}">⚔️ Izaicināt</button></div>`).join("");
+        listEl.querySelectorAll("[data-dgo]").forEach((btn) => btn.addEventListener("click", () => { state.duelOpp = rows.find((x) => x.name === btn.dataset.dgo); closeModal("modalDuel"); startGame(Number($("duelLevelSelect")?.value || 0), "duel"); }));
       }
 
       function renderDuelWinsModal() {
         const wins = state.duelWinsByLevel || {};
-        const total = LEVELS.reduce((sum, l) => sum + Number(wins[l.id] || 0), 0);
-        if ($("duelWinsTotalVal")) $("duelWinsTotalVal").textContent = String(total);
-        if ($("duelWinsLevelsBody")) {
-          $("duelWinsLevelsBody").innerHTML = LEVELS.map((l) => `<tr><td>${lvlName(l)}</td><td>${l.size}×${l.size}</td><td><strong>${Number(wins[l.id] || 0)}</strong></td></tr>`).join("");
-        }
+        $("duelWinsTotalVal").textContent = String(LEVELS.reduce((s, l) => s + Number(wins[l.id] || 0), 0));
+        $("duelWinsLevelsBody").innerHTML = LEVELS.map((l) => `<tr><td>${l.name}</td><td>${l.size}×${l.size}</td><td><strong>${Number(wins[l.id] || 0)}</strong></td></tr>`).join("");
+      }
+
+      function renderFlags(q = "") {
+        $("flagPickerGrid").innerHTML = COUNTRIES.filter((c) => !q || c.name.toLowerCase().includes(q.toLowerCase())).map((c) => `<button type="button" class="flag-tile" data-fcode="${c.code}">${flagHtml(c.code)}<span>${c.name}</span></button>`).join("");
+        $("flagPickerGrid").querySelectorAll("[data-fcode]").forEach((b) => b.addEventListener("click", () => { state.country = b.dataset.fcode; updateUI(); closeModal("modalFlagPicker"); }));
       }
 
       document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => { closeModal(b.dataset.close); if (b.dataset.close === "modalResult") exitToHome(); }));
       $("btnExitGame")?.addEventListener("click", exitToHome);
+      $("brandHome")?.addEventListener("click", exitToHome);
       $("btnOpenLeaderboard")?.addEventListener("click", () => { renderLeaderboard(); openModal("modalLeaderboard"); });
       $("btnOpenTournament")?.addEventListener("click", () => openModal("modalTournament"));
-      $("btnOpenSymbolWorld")?.addEventListener("click", () => {
-        if ($("swStagesContainer")) {
-          $("swStagesContainer").innerHTML = Array.from({ length: 12 }, (_, i) => `<button type="button" class="btn-sm" data-swi="${i}">#${i + 1} Spēlēt</button>`).join("");
-          $("swStagesContainer").querySelectorAll("[data-swi]").forEach((b) => b.addEventListener("click", () => { closeModal("modalSymbolWorld"); startGame(1, "free"); }));
-        }
-        openModal("modalSymbolWorld");
-      });
-      $("btnOpenCodex")?.addEventListener("click", () => {
-        if ($("codexGrid")) {
-          $("codexGrid").innerHTML = CODEX.map((s) => `<div class="codex-card unlocked"><div style="display:flex;gap:10px;align-items:center;"><div class="codex-symbol">${s.glyph}</div><div><strong>${s.t.lv}</strong><div class="level-meta">${s.s.lv}</div></div></div></div>`).join("");
-        }
-        openModal("modalCodex");
-      });
+      $("btnOpenSymbolWorld")?.addEventListener("click", () => { renderSymbolWorldTabs(); renderSymbolWorldStages(); openModal("modalSymbolWorld"); });
+      $("btnOpenCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
+      $("btnBackToCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
       $("btnOpenShop")?.addEventListener("click", () => { updateUI(); openModal("modalShop"); });
+      document.querySelectorAll("[data-buy-xp]").forEach((b) => b.addEventListener("click", () => { state.xp += Number(b.dataset.buyXp || 0); updateUI(); toast("XP pievienoti!"); }));
+      document.querySelectorAll("[data-buy-pro]").forEach((b) => b.addEventListener("click", () => { state.isPro = true; updateUI(); toast("PRO aktivizēts!"); }));
+      document.querySelectorAll("[data-buy-bundle]").forEach((b) => b.addEventListener("click", () => {
+        const k = b.dataset.buyBundle;
+        if (k === "starter") { state.xp += 500; state.cups += 1; }
+        else if (k === "tournament") { state.xp += 1500; state.cups += 2; }
+        else if (k === "hunter") { state.xp += 1000; state.isPro = true; }
+        updateUI(); toast("Komplekts pievienots!");
+      }));
+      $("btnDisablePro")?.addEventListener("click", () => { state.isPro = false; updateUI(); });
       $("btnOpenInvite")?.addEventListener("click", () => {
         const url = `${window.location.href.split("?")[0]}?ref=${encodeURIComponent(state.user)}`;
-        if ($("inviteLinkInput")) $("inviteLinkInput").value = url;
-        if ($("inviteWhatsApp")) $("inviteWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(url)}`;
-        openModal("modalInvite");
+        $("inviteLinkInput").value = url; $("inviteWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(url)}`; openModal("modalInvite");
       });
-      $("btnCopyInvite")?.addEventListener("click", () => { $("inviteLinkInput")?.select(); try { document.execCommand("copy"); } catch {} toast(tr("copied")); });
+      $("btnCopyInvite")?.addEventListener("click", () => { $("inviteLinkInput").select(); try { document.execCommand("copy"); } catch {} toast("Nokopēts!"); });
+      $("btnClaimInviteDemo")?.addEventListener("click", () => { state.xp += 300; updateUI(); toast("+300 XP!"); });
       $("btnOpenDuel")?.addEventListener("click", () => {
-        if ($("duelSelectedOpponent")) {
-          $("duelSelectedOpponent").innerHTML = state.duelOpp
-            ? `${flagHtml(state.duelOpp.country || "LV")} ${state.duelOpp.name}`
-            : `<span style="color:var(--text-muted);font-weight:500;">Nav izvēlēts</span>`;
-        }
-        renderDuelList($("duelSearchInput")?.value || "");
-        openModal("modalDuel");
+        $("duelSelectedOpponent").innerHTML = state.duelOpp ? `${flagHtml(state.duelOpp.country)} ${state.duelOpp.name}` : "Nav izvēlēts";
+        renderDuelList($("duelSearchInput")?.value || ""); openModal("modalDuel");
       });
       $("duelSearchInput")?.addEventListener("input", (e) => renderDuelList(e.target.value));
-      $("btnStartDuelNow")?.addEventListener("click", () => {
-        const lvlIdx = Number($("duelLevelSelect")?.value || 0);
-        const stake = Number($("duelStakeSelect")?.value || 0);
-        if (stake > 0 && state.xp < stake) { toast(`⚠️ Nepietiek XP likmei! Vajag ${stake} XP.`); return; }
-        if (stake > 0) { state.xp -= stake; updateUI(); }
-        state.duelStakeXp = stake;
-        closeModal("modalDuel");
-        startGame(lvlIdx, "duel");
-      });
-      $("btnFindRandomDuel")?.addEventListener("click", () => {
-        const lvlIdx = Number($("duelLevelSelect")?.value || 0);
-        const stake = Number($("duelStakeSelect")?.value || 0);
-        if (stake > 0 && state.xp < stake) { toast(`⚠️ Nepietiek XP likmei! Vajag ${stake} XP.`); return; }
-        if (typeof window.__shFindRandomDuel === "function") window.__shFindRandomDuel(lvlIdx, stake);
-      });
-      $("btnCancelRandomDuel")?.addEventListener("click", () => {
-        if (typeof window.__shCancelRandomDuel === "function") window.__shCancelRandomDuel();
-      });
       $("btnOpenDuelWins")?.addEventListener("click", () => { renderDuelWinsModal(); openModal("modalDuelWins"); });
       $("btnBackToDuelFromWins")?.addEventListener("click", () => { closeModal("modalDuelWins"); openModal("modalDuel"); });
-      $("btnOpenStats")?.addEventListener("click", () => { updateUI(); openModal("modalStats"); });
-      $("btnOpenAuth")?.addEventListener("click", () => {
-        if ($("authNickInput")) $("authNickInput").value = state.user;
-        openModal("modalAuth");
+      $("btnFindRandomDuel")?.addEventListener("click", () => { if (typeof window.__shFindRandomDuel === "function") window.__shFindRandomDuel(Number($("duelLevelSelect")?.value || 0), Number($("duelStakeSelect")?.value || 0)); });
+      $("btnCancelRandomDuel")?.addEventListener("click", () => { if (typeof window.__shCancelRandomDuel === "function") window.__shCancelRandomDuel(); });
+      $("btnStartDuelNow")?.addEventListener("click", () => {
+        const stake = Number($("duelStakeSelect")?.value || 0);
+        if (stake > 0 && state.xp < stake) { toast(`Nepietiek XP (${stake})!`); return; }
+        if (stake > 0) { state.xp -= stake; state.duelStakePaid = true; updateUI(); }
+        state.duelStakeXp = stake; closeModal("modalDuel"); startGame(Number($("duelLevelSelect")?.value || 0), "duel");
       });
-      $("btnSaveNick")?.addEventListener("click", () => { state.user = $("authNickInput")?.value.trim() || "Viesis"; updateUI(); closeModal("modalAuth"); toast(tr("saved")); });
-      $("btnSoundToggle")?.addEventListener("click", () => { state.soundOn = !state.soundOn; if ($("btnSoundToggle")) $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕"; });
-      $("btnThemeToggle")?.addEventListener("click", () => { document.body.classList.toggle("light"); if ($("btnThemeToggle")) $("btnThemeToggle").textContent = document.body.classList.contains("light") ? "🌙" : "☀️"; });
-      $("btnStartDaily")?.addEventListener("click", () => { if (state.xp < 500) { toast(tr("needXp")); return; } state.xp -= 500; state.dailyWins++; updateUI(); startGame(4, "tournament"); });
+      $("btnCopyDuelLink")?.addEventListener("click", () => {
+        const duelId = `d_${Date.now().toString(36)}`; state.activeDuelId = duelId;
+        const url = `${window.location.href.split("?")[0]}?duel=${encodeURIComponent(duelId)}&lvl=${Number($("duelLevelSelect")?.value || 0)}&xp=${Number($("duelStakeSelect")?.value || 0)}&from=${encodeURIComponent(state.user)}`;
+        if (typeof window.__shCreateDuelRoom === "function") window.__shCreateDuelRoom(duelId, Number($("duelLevelSelect")?.value || 0), Number($("duelStakeSelect")?.value || 0));
+        const tmp = document.createElement("input"); tmp.value = url; document.body.appendChild(tmp); tmp.select(); try { document.execCommand("copy"); } catch {} tmp.remove();
+        toast("Dueļa saite nokopēta!");
+      });
+      $("btnWhatsAppDuel")?.addEventListener("click", (e) => {
+        const duelId = `d_${Date.now().toString(36)}`; state.activeDuelId = duelId;
+        const url = `${window.location.href.split("?")[0]}?duel=${encodeURIComponent(duelId)}&lvl=${Number($("duelLevelSelect")?.value || 0)}&xp=${Number($("duelStakeSelect")?.value || 0)}&from=${encodeURIComponent(state.user)}`;
+        if (typeof window.__shCreateDuelRoom === "function") window.__shCreateDuelRoom(duelId, Number($("duelLevelSelect")?.value || 0), Number($("duelStakeSelect")?.value || 0));
+        e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`⚔️ Duelis: ${url}`)}`;
+      });
+      $("btnStartFriendsTourn")?.addEventListener("click", () => {
+        const size = Math.max(2, Math.min(64, Number($("friendsTournSizeSelect")?.value || 4)));
+        const stake = Number($("friendsTournStakeSelect")?.value || 0);
+        if (stake > 0 && state.xp < stake) { toast(`Nepietiek XP (${stake})!`); return; }
+        if (stake > 0) { state.xp -= stake; updateUI(); }
+        state.friendsTournSize = size; state.friendsTournStakeXp = stake;
+        closeModal("modalTournament"); startGame(Number($("friendsTournLevelSelect")?.value || 1), "tournament");
+      });
+      $("btnCopyFriendsTournLink")?.addEventListener("click", () => {
+        const roomId = `ft_${Date.now().toString(36)}`; state.activeFriendsTournId = roomId;
+        const url = `${window.location.href.split("?")[0]}?ftourn=${encodeURIComponent(roomId)}&size=${Number($("friendsTournSizeSelect")?.value || 4)}&xp=${Number($("friendsTournStakeSelect")?.value || 0)}&from=${encodeURIComponent(state.user)}`;
+        const tmp = document.createElement("input"); tmp.value = url; document.body.appendChild(tmp); tmp.select(); try { document.execCommand("copy"); } catch {} tmp.remove();
+        toast("Turnīra saite nokopēta!");
+      });
+      $("btnWhatsAppFriendsTourn")?.addEventListener("click", (e) => {
+        const roomId = `ft_${Date.now().toString(36)}`; state.activeFriendsTournId = roomId;
+        const url = `${window.location.href.split("?")[0]}?ftourn=${encodeURIComponent(roomId)}&size=${Number($("friendsTournSizeSelect")?.value || 4)}&xp=${Number($("friendsTournStakeSelect")?.value || 0)}&from=${encodeURIComponent(state.user)}`;
+        e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`🏆 Draugu turnīrs: ${url}`)}`;
+      });
+      $("btnRegisterDailyTourn")?.addEventListener("click", () => {
+        if (state.xp < 500) { toast("Nepietiek 500 XP!"); return; }
+        state.xp -= 500; updateUI(); closeModal("modalTournament"); startGame(4, "tournament");
+      });
+      $("btnStartDaily")?.addEventListener("click", () => {
+        if (state.xp < 500) { toast("Nepietiek 500 XP!"); return; }
+        state.xp -= 500; updateUI(); startGame(4, "tournament");
+      });
       $("btnQuickChallenge")?.addEventListener("click", () => startGame(Math.floor(Math.random() * LEVELS.length), "free"));
-      document.querySelectorAll("[data-buy-xp]").forEach((btn) => btn.addEventListener("click", () => { state.xp += Number(btn.dataset.buyXp || 0); updateUI(); toast("XP pievienoti!"); }));
+      $("btnOpenStats")?.addEventListener("click", () => { updateUI(); openModal("modalStats"); });
+      $("btnOpenAuth")?.addEventListener("click", () => { $("authNickInput").value = state.user; openModal("modalAuth"); });
+      $("btnSaveNick")?.addEventListener("click", () => { state.user = $("authNickInput").value.trim() || "Viesis"; updateUI(); closeModal("modalAuth"); toast("Profils saglabāts!"); });
+      $("btnQuickCountry")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
+      $("btnPickFlagLogged")?.addEventListener("click", () => { renderFlags(""); openModal("modalFlagPicker"); });
+      $("flagSearchInput")?.addEventListener("input", (e) => renderFlags(e.target.value));
+      $("btnSoundToggle")?.addEventListener("click", () => { state.soundOn = !state.soundOn; $("btnSoundToggle").textContent = state.soundOn ? "🔔" : "🔕"; });
+      $("btnThemeToggle")?.addEventListener("click", () => { document.body.classList.toggle("light"); $("btnThemeToggle").textContent = document.body.classList.contains("light") ? "🌙" : "☀️"; });
+      $("btnPlayAgain")?.addEventListener("click", () => { closeModal("modalResult"); startGame(state.levelIdx, state.mode); });
+
+      if ($("authCountryLogged")) $("authCountryLogged").innerHTML = COUNTRIES.map((c) => `<option value="${c.code}">${c.name}</option>`).join("");
       renderLevels();
       updateUI();
+      setInterval(() => {
+        const el = $("dailyNextTimer");
+        if (!el) return;
+        const now = new Date();
+        const nextHour = (Math.floor(now.getHours() / 4) + 1) * 4;
+        const next = new Date(now); next.setMinutes(0, 0, 0);
+        if (nextHour >= 24) { next.setDate(next.getDate() + 1); next.setHours(0, 0, 0, 0); } else next.setHours(nextHour, 0, 0, 0);
+        const diff = Math.max(0, Math.floor((next - now) / 1000));
+        el.textContent = `${String(Math.floor(diff / 3600)).padStart(2, "0")}:${String(Math.floor((diff % 3600) / 60)).padStart(2, "0")}:${String(diff % 60).padStart(2, "0")}`;
+      }, 1000);
     })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, addDoc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCBALzSmZNVwEshE21DVf4JvaoxhZKWTxk",
+      authDomain: "symbol-hunter.firebaseapp.com",
+      projectId: "symbol-hunter",
+      storageBucket: "symbol-hunter.firebasestorage.app",
+      messagingSenderId: "678916873123",
+      appId: "1:678916873123:web:ad5f079d5692c4f4ab5816",
+      measurementId: "G-Z3Q6LNG0XL"
+    };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    const $ = (id) => document.getElementById(id);
+
+    async function syncPlayerToFirestore(user) {
+      if (!user || !window.__shState) return;
+      const s = window.__shState;
+      try {
+        await setDoc(doc(db, "players", user.uid), {
+          name: s.user || user.displayName || "Viesis",
+          country: s.country || "LV",
+          xp: Number(s.xp || 0),
+          cups: Number(s.cups || 0),
+          dailyWins: Number(s.dailyWins || 0),
+          friends: Array.isArray(s.friends) ? s.friends : [],
+          duelWinsByLevel: s.duelWinsByLevel || {},
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (_) {}
+    }
+    window.__shSyncPlayer = () => { if (auth.currentUser) syncPlayerToFirestore(auth.currentUser); };
+
+    onSnapshot(collection(db, "players"), (snap) => {
+      window.__shLivePlayers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    }, () => {});
+
+    let randomDuelUnsub = null;
+    let activeRandomDuelId = null;
+
+    window.__shCancelRandomDuel = async () => {
+      if (randomDuelUnsub) { randomDuelUnsub(); randomDuelUnsub = null; }
+      if ($("duelMatchmakingBox")) $("duelMatchmakingBox").style.display = "none";
+      if ($("btnFindRandomDuel")) $("btnFindRandomDuel").disabled = false;
+      if (activeRandomDuelId) {
+        const id = activeRandomDuelId; activeRandomDuelId = null;
+        try { await updateDoc(doc(db, "duels", id), { status: "cancelled" }); } catch (_) {}
+      }
+    };
+
+    window.__shFindRandomDuel = async (levelIdx, stakeXp = 0) => {
+      const s = window.__shState; if (!s) return;
+      const myUid = auth.currentUser?.uid || `rnd_${Date.now().toString(36)}`;
+      if ($("duelMatchmakingBox")) $("duelMatchmakingBox").style.display = "flex";
+      if ($("duelMatchmakingText")) $("duelMatchmakingText").textContent = `⏳ Meklējam random pretinieku (${stakeXp} XP)...`;
+      if ($("btnFindRandomDuel")) $("btnFindRandomDuel").disabled = true;
+
+      let matched = null;
+      try {
+        const snap = await Promise.race([
+          new Promise((resolve, reject) => { const u = onSnapshot(collection(db, "duels"), (qs) => { u(); resolve(qs); }, (e) => { u(); reject(e); }); }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 4000))
+        ]);
+        snap.docs.forEach((docSnap) => {
+          if (matched) return;
+          const d = docSnap.data();
+          if (d?.isRandom && d.status === "waiting" && Number(d.levelIdx) === Number(levelIdx) && Number(d.stakeXp) === Number(stakeXp) && d.createdByUid !== myUid) {
+            matched = { id: docSnap.id, ...d };
+          }
+        });
+      } catch (_) {}
+
+      if (matched) {
+        const duelId = matched.duelId || matched.id;
+        await setDoc(doc(db, "duels", duelId), { status: "started", opponentName: s.user, opponentCountry: s.country }, { merge: true }).catch(() => {});
+        if ($("btnFindRandomDuel")) $("btnFindRandomDuel").disabled = false;
+        if ($("duelMatchmakingBox")) $("duelMatchmakingBox").style.display = "none";
+        s.activeDuelId = duelId; s.duelStakeXp = Number(stakeXp || 0); s.duelOpp = { name: matched.createdBy || "Pretinieks", country: matched.createdByCountry || "LV" };
+        if (stakeXp > 0 && !s.duelStakePaid) { s.xp = Math.max(0, s.xp - stakeXp); s.duelStakePaid = true; window.__shUpdateUI?.(); }
+        window.__shCloseModal?.("modalDuel"); window.__shStartGame?.(Number(levelIdx || 0), "duel");
+        return;
+      }
+
+      const duelId = `rnd_${Date.now().toString(36)}`; activeRandomDuelId = duelId;
+      await setDoc(doc(db, "duels", duelId), {
+        duelId, isRandom: true, levelIdx: Number(levelIdx || 0), stakeXp: Number(stakeXp || 0),
+        createdBy: s.user, createdByCountry: s.country, createdByUid: myUid, status: "waiting",
+        createdAt: new Date().toISOString(), results: {}
+      }, { merge: true }).catch(() => {});
+
+      if (randomDuelUnsub) randomDuelUnsub();
+      randomDuelUnsub = onSnapshot(doc(db, "duels", duelId), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (d.status === "started" && d.opponentName) {
+          if (randomDuelUnsub) { randomDuelUnsub(); randomDuelUnsub = null; }
+          if ($("btnFindRandomDuel")) $("btnFindRandomDuel").disabled = false;
+          if ($("duelMatchmakingBox")) $("duelMatchmakingBox").style.display = "none";
+          s.activeDuelId = duelId; s.duelStakeXp = Number(stakeXp || 0); s.duelOpp = { name: d.opponentName, country: d.opponentCountry || "LV" };
+          if (stakeXp > 0 && !s.duelStakePaid) { s.xp = Math.max(0, s.xp - stakeXp); s.duelStakePaid = true; window.__shUpdateUI?.(); }
+          window.__shCloseModal?.("modalDuel"); window.__shStartGame?.(Number(levelIdx || 0), "duel");
+        }
+      });
+    };
+
+    window.__shCreateDuelRoom = async (duelId, levelIdx, stakeXp = 0) => {
+      const s = window.__shState;
+      await setDoc(doc(db, "duels", duelId), {
+        duelId, levelIdx: Number(levelIdx || 0), stakeXp: Number(stakeXp || 0),
+        createdBy: s?.user || "Viesis", createdAt: new Date().toISOString(), results: {}
+      }, { merge: true }).catch(() => {});
+    };
+
+    window.__shSubmitDuelResult = async (duelId, timeMs, timedOut) => {
+      const s = window.__shState;
+      const myKey = auth.currentUser?.uid || `g_${(s?.user || "Viesis").replace(/[^a-zA-Z0-9_]/g, "")}`;
+      const roomRef = doc(db, "duels", duelId);
+      await setDoc(roomRef, { results: { [myKey]: { name: s?.user || "Viesis", timeMs: Number(timeMs || 0), timedOut: Boolean(timedOut) } } }, { merge: true }).catch(() => {});
+      onSnapshot(roomRef, (snap) => {
+        const box = document.getElementById("duelLiveStatus");
+        if (!box || !snap.exists()) return;
+        const data = snap.data();
+        const entries = Object.entries(data.results || {}).map(([k, v]) => ({ key: k, ...v })).sort((a, b) => a.timeMs - b.timeMs);
+        if (entries.length < 2) { box.innerHTML = "⏳ Gaidām pretinieka finišu..."; return; }
+        const winner = entries[0];
+        const pot = Number(data.stakeXp || 0) * 2;
+        if (winner.key === myKey && s) {
+          const lvlId = ["mazajiem", "iesacejiem", "petniekiem", "videjais", "meistars", "eksperts"][Number(s.levelIdx || 0)] || "mazajiem";
+          if (s.duelWinRecordedId !== duelId) { s.duelWinRecordedId = duelId; s.duelWinsByLevel[lvlId] = Number(s.duelWinsByLevel[lvlId] || 0) + 1; }
+          if (pot > 0 && s.duelRewardClaimedId !== duelId) { s.duelRewardClaimedId = duelId; s.xp += pot; }
+          window.__shUpdateUI?.(); syncPlayerToFirestore(auth.currentUser);
+        }
+        box.innerHTML = `🏆 Uzvarētājs: <strong>${winner.name}</strong>${pot > 0 ? ` · Banka: ${pot} XP` : ""}`;
+      });
+    };
+
+    window.__shSubmitFriendsTournResult = async (roomId, timeMs, timedOut) => {
+      const s = window.__shState;
+      const myKey = auth.currentUser?.uid || `g_${(s?.user || "Viesis").replace(/[^a-zA-Z0-9_]/g, "")}`;
+      const roomRef = doc(db, "tournaments", roomId);
+      await setDoc(roomRef, { results: { [myKey]: { name: s?.user || "Viesis", timeMs: Number(timeMs || 0), timedOut: Boolean(timedOut) } } }, { merge: true }).catch(() => {});
+      onSnapshot(roomRef, (snap) => {
+        const box = document.getElementById("friendsTournLiveStatus");
+        if (!box || !snap.exists()) return;
+        const data = snap.data();
+        const maxP = Number(data.capacity || s?.friendsTournSize || 2);
+        const entries = Object.entries(data.results || {}).map(([k, v]) => ({ key: k, ...v })).sort((a, b) => a.timeMs - b.timeMs);
+        if (entries.length < maxP) { box.innerHTML = `⏳ Finišējuši: ${entries.length} / ${maxP}`; return; }
+        const winner = entries[0];
+        const pot = Number(data.stakeXp || 0) * maxP;
+        if (pot > 0 && winner.key === myKey && s && s.friendsTournRewardClaimedId !== roomId) {
+          s.friendsTournRewardClaimedId = roomId; s.xp += pot; window.__shUpdateUI?.(); syncPlayerToFirestore(auth.currentUser);
+        }
+        box.innerHTML = `👑 Turnīra uzvarētājs: <strong>${winner.name}</strong>${pot > 0 ? ` · Banka: ${pot} XP` : ""}`;
+      });
+    };
+
+    // Abpusēja draugu pievienošana caur saiti
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const refName = params.get("ref") || params.get("from");
+      if (!refName) return;
+      window.__shAddFriend?.(refName, "LV");
+      const myName = window.__shState?.user || "Viesis";
+      if (myName !== "Viesis" && myName.toLowerCase() !== refName.trim().toLowerCase()) {
+        addDoc(collection(db, "friend_links"), { inviter: refName.trim(), invitee: myName.trim(), inviteeCountry: window.__shState?.country || "LV", createdAt: new Date().toISOString() }).catch(() => {});
+      }
+    })();
+
+    onSnapshot(collection(db, "friend_links"), (snap) => {
+      const myName = String(window.__shState?.user || "").trim().toLowerCase();
+      if (!myName || myName === "viesis") return;
+      snap.docs.forEach((docSnap) => {
+        const d = docSnap.data(); if (!d) return;
+        if (String(d.inviter || "").trim().toLowerCase() === myName && d.invitee) window.__shAddFriend?.(d.invitee, d.inviteeCountry || "LV");
+        if (String(d.invitee || "").trim().toLowerCase() === myName && d.inviter) window.__shAddFriend?.(d.inviter, "LV");
+      });
+    }, () => {});
+
+    onAuthStateChanged(auth, async (user) => {
+      if ($("authLoggedOutView")) $("authLoggedOutView").style.display = user ? "none" : "block";
+      if ($("authLoggedInView")) $("authLoggedInView").style.display = user ? "flex" : "none";
+      if (!user || !window.__shState) return;
+      if ($("authProviderStatus")) $("authProviderStatus").textContent = user.displayName || "Google lietotājs";
+      try {
+        const snap = await getDoc(doc(db, "players", user.uid));
+        if (snap.exists()) {
+          const d = snap.data();
+          const s = window.__shState;
+          if (d.name) s.user = d.name;
+          if (d.country) s.country = d.country;
+          if (typeof d.xp === "number") s.xp = d.xp;
+          if (typeof d.cups === "number") s.cups = d.cups;
+          if (typeof d.dailyWins === "number") s.dailyWins = d.dailyWins;
+          if (Array.isArray(d.friends)) s.friends = d.friends;
+          if (d.duelWinsByLevel && typeof d.duelWinsByLevel === "object") s.duelWinsByLevel = d.duelWinsByLevel;
+          window.__shUpdateUI?.();
+        }
+      } catch (_) {}
+    });
+
+    $("btnAuthGoogle")?.addEventListener("click", () => signInWithPopup(auth, provider).catch(() => {}));
+    $("btnAuthLogout")?.addEventListener("click", () => signOut(auth).catch(() => {}));
+    $("btnSaveNick")?.addEventListener("click", () => { if (auth.currentUser) syncPlayerToFirestore(auth.currentUser); });
   </script>
 </body>
 </html>
