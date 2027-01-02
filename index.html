@@ -2773,6 +2773,32 @@
       $("btnBackToCodex")?.addEventListener("click", () => { renderCodex(); openModal("modalCodex"); });
       $("btnReplayLegendMusic")?.addEventListener("click", () => { if (activeCodexMusicId) playLegendMusic(activeCodexMusicId); });
       $("btnOpenShop")?.addEventListener("click", () => { updateUI(); openModal("modalShop"); });
+      $("btnOpenInvite")?.addEventListener("click", () => {
+        const displayUser = state.user === "Viesis" ? tr("guest") : state.user;
+        const baseUrl = window.location.href.split("?")[0];
+        const inviteUrl = `${baseUrl}?ref=${encodeURIComponent(displayUser)}`;
+        if ($("inviteLinkInput")) $("inviteLinkInput").value = inviteUrl;
+        const shareText = `🔎 Spēlē Simbolu mednieku kopā ar mani! ${inviteUrl}`;
+        if ($("inviteWhatsApp")) $("inviteWhatsApp").href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+        if ($("inviteTelegram")) $("inviteTelegram").href = `https://t.me/share/url?url=${encodeURIComponent(inviteUrl)}&text=${encodeURIComponent("🔎 Simbolu mednieks")}`;
+        if ($("inviteFacebook")) $("inviteFacebook").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(inviteUrl)}`;
+        openModal("modalInvite");
+      });
+      $("btnCopyInvite")?.addEventListener("click", () => {
+        const inp = $("inviteLinkInput");
+        if (!inp) return;
+        inp.focus();
+        inp.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        toast(tr("copied"));
+      });
+      $("btnClaimInviteDemo")?.addEventListener("click", () => {
+        state.xp += 300;
+        playCoinSound();
+        updateUI();
+        if (typeof window.__shSyncPlayer === "function") window.__shSyncPlayer();
+        toast("🎁 +300 XP!");
+      });
 
       // Google Play Digital Goods API (TWA / Android lietotnei)
       const PLAY_BILLING_METHOD = "https://play.google.com/billing";
